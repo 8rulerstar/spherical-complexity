@@ -1,0 +1,4 @@
+checked 110 slack cases, 11 cap degeneracies
+zero 0.755957468544166061338763496588913885269446 J at .7575 -0.0033530389603964694285011257996026922046736
+direct entropy integral replay on every depth at zero slack and at .001
+profile Hessian includes the shift-optimization correction at every depth

@@ -1,0 +1,1 @@
+p=4..100: 145 exact polynomial signs and 145 cells passed; changed p=12 branch rejected. 17.451s.

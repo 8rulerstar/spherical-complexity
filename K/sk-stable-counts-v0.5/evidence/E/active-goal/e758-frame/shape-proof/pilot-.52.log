@@ -1,0 +1,16 @@
+0 0.3570970456385892 0.5717219501354367 -0.30666666666666664
+bank 20 top -0.00011018304629811793
+Traceback (most recent call last):
+  File "<workspace>/E/active-goal/e758-frame/shape-proof/plane_integrals.py", line 80, in <module>
+    if __name__=='__main__':main(sys.argv[1:])
+                            ~~~~^^^^^^^^^^^^^^
+  File "<workspace>/E/active-goal/e758-frame/shape-proof/plane_integrals.py", line 48, in main
+    bank=(here/f'planes-{q}.txt').read_text().splitlines()
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 986, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/pathlib/__init__.py", line 970, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<workspace>/E/active-goal/e758-frame/shape-proof/planes-.52.txt'

@@ -1,0 +1,7 @@
+item,reference_work,independent_work,reference_seconds,independent_seconds,agreement,scope
+SK_reference_geometry,747961_nodes,374035_original_leaves_plus_1698_child_nodes,47.203,0.765,pass,109_slabs_original_geometry
+SK_independent_geometry,747961_nodes,343659_nodes,47.203,1.338,pass,109_slabs_entire_domain
+SK_signed_log_integrals,2692_intervals,2692_integrals_422566_quadrature_boxes,,1.833,2692_intersections,input_stage_only
+sphere_pair_cover,6_drivers,17_inequalities_444_cells,1.626,0.059,pass,old_includes_startup_and_numerical_checks
+sphere_1FRSB,Arb_76_parameter_boxes,Bernstein_and_Rolle,0.211,0.049,pass,entire_open_interval
+sphere_degree_boundary,Arb_96_degrees,96_degrees_204_boxes,0.460,1.328,96_intersections,plus_analytic_degree_3

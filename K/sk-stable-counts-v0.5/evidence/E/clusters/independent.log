@@ -1,0 +1,12 @@
+quadrature 0.72 0.06737887863386183 sqrt delta gap 0.009447078451587085 altered -0.04877791067196616
+quadrature 0.74 0.032439401818649016 sqrt delta gap 0.004887837786658293 altered -0.0706076048071338
+quadrature 0.75 0.012588707433246027 sqrt delta gap 0.005731443197654333 altered -0.08027538235058215
+margin 0.01 uniform geometric radius boundary 3.792910981100181e-07
+margin 0.093 uniform geometric radius boundary 4.630747572943718e-05
+margin 0.00999 uniform geometric radius boundary 3.784839652183891e-07
+margin 0.09299 uniform geometric radius boundary 4.6296584778953646e-05
+independent margin family 0.72 0.01 0.06575186771989117
+independent margin family 0.72 0.093 0.05189837295885252
+independent margin family 0.74 0.01 0.031080950072830404
+independent margin family 0.74 0.093 0.020765882060015395
+independent positive rate 0.75 0.093 0.002849096845141008

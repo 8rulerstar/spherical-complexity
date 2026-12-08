@@ -1,0 +1,5 @@
+critical mean-shift and depth brackets 2176332734437/2000000000000 108816636721861/100000000000000 840166219851/1250000000000 672132975881/1000000000000
+central Taylor verifier accepted all |q| <= .1
+whole middle |q| in [.1,.998], boxes 160 leaves 160 largest upper -4.9159555183000324e-06
+deleted cell rejected; changed shift upper [1.35607526124438771971717981431736904605992 +/- 3.33e-42]
+outer Hamming margin [0.054780392558 +/- 4.14e-13]

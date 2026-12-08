@@ -1,0 +1,5 @@
+512 density cells; standardized density ceiling 0.398827375378459692001342773437500000000000 quantization floor [0.130975131043451700435783811184415137948113 +/- 3.92e-43]
+middle derivative ceiling [1676.02749099 +/- 2.90e-9] margin spent [1.67602749099e-11 +/- 2.90e-23]
+same transport test at tolerance 1e-14 rejected
+outer macro square 352 {'outside': 2, 'entropy': 112, 'plane': 66} worst strict plane -6.196495151228498e-05
+homogeneous center 1119 {'accepted': 370, 'outside': 192} worst upper -1.0517736090275189e-05

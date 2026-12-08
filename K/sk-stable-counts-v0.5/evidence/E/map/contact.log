@@ -1,0 +1,6 @@
+local boxes 1024 energy derivative lower 0.7076099707722528 q Hessian upper -0.09520345631361193 boundary derivatives [0.00032 +/- 7.24e-6] [-0.00033 +/- 8.97e-6]
+profile bracket .74564467728126 [-8e-15 +/- 4.78e-16] [-8e-15 +/- 4.78e-16] q gradient [-4.2e-14 +/- 5.78e-16]
+profile bracket .74564467728129 [1.3e-14 +/- 4.86e-16] [1.3e-14 +/- 4.86e-16] q gradient [7.3e-14 +/- 7.74e-16]
+contact q in (.747551290263,.747551290269), gradient inward lower bounds [2.497824430417903505978874361237846411330e-13 +/- 1.82e-54] [2.182431689767172262208260041684184761691e-13 +/- 8.81e-54]
+fixed q 373775645133/500000000000 positive branch 32 energy derivative lower 0.6839602565781769
+control shifted Hessian upper -.14 FAIL: [-0.1297567369092 +/- 7.08e-14]

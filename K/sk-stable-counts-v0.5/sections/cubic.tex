@@ -1,0 +1,667 @@
+\section{A sharp local deficit on the zero-margin axis}\label{sec:sk-cubic}
+Throughout this section $b=0$ in \eqref{eq:pars}. Write $m=2e$,
+$d=2-m$, $V=V(e)$, $D=V-d$, $v_c=2-2e_c$, and $\Sigma=\Sigma_0$.
+Write $\underline s(e)$ and $\overline s(e)$ for the lower and upper
+local high-probability exponents of $n^{-1}\log(1+X_n(0,I))$.
+More explicitly, at each open window centered at $e$, take the supremum
+of the lower bounds and the infimum of the upper bounds holding with
+probability tending to one, then shrink the window. These two numbers
+always exist by monotonicity. They also bound the lower and upper limits
+of the expected normalized logarithm by uniform boundedness.
+
+\begin{theorem}[Cubic loss, proof and interval certificate]\label{th:sk-cubic}
+For either $s_0=\underline s$ or $s_0=\overline s$,
+\[
+ \lim_{\delta\downarrow0}
+ \frac{\Sigma(e_c+\delta)-s_0(e_c+\delta)}{\delta^3}
+       =\frac{D'(e_c)^3}{6v_c^3}\in
+       (14.40609703287438,14.40609703287440).
+\]
+The volume limit precedes the energy-window limit, and both precede
+the limit in $\delta$. Agreement of these coefficients leaves open the
+existence and value of the typical limit at an individual correlated depth.
+\end{theorem}
+
+\subsection{An upper bound from the quadratic spectrum}
+Let $T$ be the normal of unit untruncated variance restricted to the
+positive half-line, with mean $m$ and variance $V$. Define
+\begin{align}
+ K_e(v)&=\sup_{a\in\R,\,z<1/2}
+    \{am+z(m^2+v)-\log \E_T e^{aH+zH^2}\},\nonumber\\
+ F(t)&=\tfrac12[\log(1+t)-t+t^2/2],\qquad
+ t(v)=\max(0,\min(1,v/d-1)),\nonumber\\
+ U(e)&=\Sigma(e)-\inf_{v\ge0}\{K_e(v)+F(t(v))\}.\label{eq:sk-U}
+\end{align}
+Add independent $N(0,2/n)$ diagonal entries to the hollow disorder
+to form a GOE matrix $A$. Their maximum absolute size tends to zero
+in probability; the energies shift by half their empirical mean.
+Relaxing the energy and margin windows therefore transfers any
+high-probability upper bound back to the hollow model.
+For a fixed spin in its positive gauge set $u=\mathbf1/\sqrt n$,
+$h=\sqrt n Au$, $m_n=\bar h$, $v_n=n^{-1}\sum(h_i-m_n)^2$.
+In coordinates starting at $u$, the lower column $w$ has squared norm
+$v_n$; the remaining GOE block $G$ is independent of $h$.
+On the common event that the spectrum approaches the semicircle $\rho$
+and lies in $[-2-\eta,2+\eta]$, interlacing gives the same bulk limit
+for $G$. In the probability upper bound replace the common event by
+these necessary restrictions on the minor and the following Schur
+inequality. We then integrate over the eigenbasis of $G$ conditional
+only on $h$ and on the eigenvalues of $G$. Under this conditioning its
+rotation is Haar. With $L=2+2\eta$, the Schur complement requires
+$w^t(L-G)^{-1}w\le L-m_n$. Conditional on the eigenvalues of $G$,
+the coordinates of $w/\sqrt{v_n}$ in that basis have the normalized
+standard normal law. For $y\ge0$ exponentiate the resulting centered
+quadratic test using parameter $y/(1+y(L-m_n)/v_n)$ and integrate
+the independent normal coordinates. After shrinking the windows and
+$\eta$, the cost per coordinate is at least
+\[
+ \tfrac12\left[\int\log(1+y/(2-x))\,d\rho(x)
+                  -\log(1+yd/v)\right].
+\]
+At fixed $\eta$ the test is continuous and bounded on the restricted
+spectrum. The logarithm at the limiting edge is integrable. For
+$1<v/d<2$ differentiation in $y$ and
+$m_{\rm sc}(x)=(x-\sqrt{x^2-4})/2$ give the optimum
+$y=t^2/(1-t)$, $t=v/d-1$. Its value is $F(t)$: its derivative in $t$
+is $t^2/[2(1+t)]$ and the value at zero vanishes. For $v\le d$ use
+$y=0$ and for $v\ge2d$ use monotonicity and the limit from below.
+
+The joint law of $h$ has covariance $I+uu^t$. Relative to $T^{\otimes n}$
+on the positive orthant its density depends only on $\bar h$; its log
+density divided by $n$ at $\bar h=m$ is $\Sigma-\log 2+o(1)$ by
+\eqref{eq:pars}. At margin $-a$ translate all coordinates by $a$;
+the same exponent tends to this value as $a\to0$. Fixed Chernoff tests
+in the two moments of these translated coordinates supply $K_e(v)$
+in addition to the conditional spectral cost. A large variance cutoff
+costs arbitrarily much by a fixed positive quadratic tilt. On the
+remaining compact interval, for each variance select finite tilt
+parameters within the desired slack (a finite trial of arbitrarily large
+value suffices at infinite cost). Their inequalities persist in an
+open neighborhood. A finite subcover permits the windows to be shrunk
+after the $n$ limit. Markov's inequality on the common event gives
+$\overline s\le\max(0,U)$.
+
+For $D\downarrow0$, the covariance of $(H,H^2)$ is positive definite
+by polynomial independence on a half-line. Its Schur complement
+$\chi=\operatorname{Var}(H^2)-\operatorname{Cov}(H,H^2)^2/V>0$
+gives $K_e(V+x)=x^2/(2\chi)+O(x^3)$ by local Legendre inversion.
+Coercivity and the strict minimum of $K_e$ confine the optimizer to
+this chart by compactness. Differentiating the sum in \eqref{eq:sk-U}
+then puts it at $v_*=V-\chi D^2/(2d^3)+O(D^3)$.
+In particular $\Sigma-U=(V/d-1)^3/6+O(D^4)$.
+
+\subsection{A diffuse spectral profile at the cubic cost}
+For a probability measure $\nu$ on $[-2,2]$ write
+$I(\nu)=\tfrac12D_{\rm KL}(\rho\Vert\nu)$; it is
+$-\tfrac12\int\log g\,d\rho$ when $g$ is the density of the
+absolutely continuous part. Let $s=v/d-1>0$, $r=m-v/d$,
+$P(x)=(2-x)(1+r^2-rx)/d$, and $p=s/(s+d)$. For $|r|<1$,
+\[
+ \nu_*=P^{-1}\rho+p\delta_2,\qquad
+ I(\nu_*)=C(m,v)+F(s),\quad
+ C(m,v)=m^2/4+(v-1-\log v)/2.                       \tag{\ref{eq:sk-U}a}
+\]
+Here and below the subscript on $\nu_*$ is at the specified $v$.
+For details, put $z=w+w^{-1}$ with $|w|<1$. The Stieltjes transform
+in the convention $(z-x)^{-1}$ is
+\[
+ \frac{w(1-(1-s)w)}{(1-w)^2(1-rw)}.
+\]
+Its residue at 2 is $p$ and its imaginary boundary value divided by
+that of $w$ is $P^{-1}$. After subtracting the pole its remaining edge
+singularity is integrable of order $(z-2)^{-1/2}$. Its expansion at
+infinity starts with $1/z+m/z^2+(m^2+v)/z^3$. Hence it has the
+claimed mass and moments. Under $x=2\cos\theta$ the full-circle density
+is $(1-\cos2\theta)/(2\pi)$. The cosine series gives
+$\int\log(1+r^2-rx)d\rho=r^2/2$; taking $r\uparrow1$ gives
+$\int\log(2-x)d\rho=1/2$. Thus $I=(1+r^2)/4-\log(d)/2$, yielding
+the identity. Since $P$ is quadratic and $\int P\,d\nu_*=1$,
+any competitor $\nu$ with the same first two moments has
+$2[I(\nu)-I(\nu_*)]=D_{\rm KL}(\rho\Vert P\nu)\ge0$.
+Equality forces the displayed measure since $P$ vanishes only at 2.
+
+For the lower bound put $v=V(e)$. We give an explicit continuous
+taper in place of a finite Jacobi expansion. Fix $0<\kappa\le1$, then
+let $s\downarrow0$. In $P^{-1}$ replace $2-x$ by $2-x+s^8$.
+The loss of mass is $O(s^4)$ by integrating
+$C s^8 t^{-1/2}/(t+s^8)$ in $t=2-x$; the two lost moments have the
+same bound. The increase in its reverse entropy is $O(s^8)$ because
+$\int(2-x)^{-1}d\rho<\infty$. Move the atom $p=O(s)$ to a nonnegative
+continuous bump of mass $p$, supported in $[2-\kappa s^2,2]$, with
+height at most $Cp/(\kappa s^2)^{3/2}$. For instance rescale a fixed
+nonnegative bump supported in the middle half of the layer and
+normalize by its semicircle integral. This preserves mass, changes
+each raw moment by $O(\kappa s^3)$, and can only decrease the cost.
+Choose three fixed continuous interior bumps with disjoint supports close
+to three distinct points. Their mass and two moment columns form an
+invertible matrix by continuity of the Vandermonde determinant.
+Correct the three moments with coefficients $O(s^4+\kappa s^3)$.
+The smoothed background has a uniform positive lower bound, so the
+correction preserves positivity and changes the logarithmic integral by
+$O(s^4+\kappa s^3)$. At each fixed $s,\kappa$ the resulting $g$ is
+bounded and continuous, with precisely the requested moments. Uniformly
+as $s\downarrow0$,
+\begin{equation}\label{eq:sk-taper}
+ 0<g(x)\le C_\kappa/(2-x),\qquad
+ I(g\rho)\le C(m,V)+F(s)+C\kappa s^3+O(s^4).
+\end{equation}
+Indeed the height of the bump times its width is $O(\kappa^{-1/2})$.
+The constant in the cost error is independent of $\kappa$. This order
+of choices keeps a common envelope for each fixed $\kappa$.
+
+\subsection{One weight and its two-point disintegration}
+Work on deterministic typical spectral sets on which the empirical
+law and both endpoints converge uniformly. Such sets have probability
+tending to one by choosing a deterministic tolerance decreasing slowly.
+Extend $g$ continuously and positively to a small surrounding interval.
+At eigenvalues $\lambda_i$ put $g_i=g(\lambda_i)/(n^{-1}\sum_j g(\lambda_j))$.
+For a spin $u$ of unit length write $r_i$ for $\sqrt n$ times its
+eigenbasis coordinate. The law of $r$ is iid standard normal conditioned
+on $\sum r_i^2=n$. Let $W$ be the normalized change to independent
+$N(0,g_i)$ coordinates conditioned on the same sum. Keep the directional
+measure $\sum r_i^2\delta_{\lambda_i}/n$ in a weak neighborhood of $g\rho$.
+It has probability $1-o(1)$ after tilting: for each bounded continuous
+test, tilt its centered weighted sum of squares by a small constant;
+its log normalizer has bounded second derivative per site, and the
+norm density ratio is bounded by the Fourier estimate below. Finitely
+many such tests define a basic weak neighborhood on a compact support.
+On a sufficiently small gate $n^{-1}\log W=I(g\rho)+o_{\rm gate}(1)+o_n(1)$,
+by the Gaussian density ratio and $\int(g^{-1}-1)g\,d\rho=0$.
+
+Conditional on these coordinates, the field residual direction is
+uniform in $u^\perp$ by invariance. For positive small margin $b$
+let $p_1(m_i,v_i)$ be the exact spherical probability of the row cutoff
+at its actual mean and variance. Write $T_i$ for the half-line
+Gaussian tilt on $[b,\infty)$ with these moments and $G_i=N(m_i,v_i)$,
+and $A_i=h(T_i)-\tfrac12\log(2\pi\mathrm e v_i)$ with $h$ differential
+entropy. Existence, uniqueness and continuous variation near the
+critical parameters follow from the positive covariance of the first
+two moments and the implicit function theorem. By the two-statistic
+density argument below, $p_1=\Theta(1)e^{nA_i}$ locally uniformly.
+Assign each spin the weight $W\ind_{\rm gate}\ind_{\min h\ge b}/p_1$,
+zero outside typical spectra. Each weight has expectation $1-o(1)$,
+and is at most $\exp(n[\log2-S_g+o_{\rm gate}(1)+o_n(1)])$ on its
+support, with $S_g=\log2+A_1(m,v,b)-I(g\rho)$.
+At $b=0$, $v=V$, $\log2+A_1-C(m,V)=\Sigma$ by \eqref{eq:pars}.
+Thus $S_g\to\Sigma(e_c)>0$ in the above parameter limits.
+
+Given two spins of overlap $q$, let $W_j$ denote their mixed spectral
+moment of order $j$, $W_0=q$. In their separate aligned gauges let
+$f_1,f_2$ be centered field coordinates and let $\epsilon=\pm1$
+be the site parity with frequencies $\pi_\pm=(1\pm q)/2$. The four
+unsigned constraints fix both means and variances. The three signed
+means of $(f_1,f_2,f_1f_2)$ equal $z=(l_1,l_2,w)$, where
+$l_i=W_1-m_iq$, $w=W_2-(m_1+m_2)W_1+m_1m_2q$.
+These identities are the inner products of the spin and image columns.
+In coordinates $(f_1,\epsilon f_2)$ remove the means on both parity
+blocks. The residual frame at its specified Gram is uniform in their
+orthogonal complement by orthogonal invariance, also after conditioning
+on the spectral data. This agrees with two independent Gaussian row
+columns conditioned on those seven statistics: their joint Gaussian
+density is constant on the appropriate frame.
+
+Let $J_\nu$ be the Legendre cost of these constraints under the two
+centered product marginals, $\nu=G$ or $T$. For $q,z$ near zero the
+conditional probability of both cutoffs divided by the two individual
+probabilities is $\Theta(1)\exp[n(J_G-J_T)]$. Indeed the log density
+ratio between $T^{\otimes n}$ and $G^{\otimes n}$, on the support, is
+exactly $-n(A_1+A_2)$ on the constraints since the marginal log ratios
+are quadratics. Disintegrate the two densities at their seven statistics.
+In the log moment generating function the site vector is
+\[
+ (f_1,f_2,f_1^2-v_1,f_2^2-v_2,\epsilon f_1,\epsilon f_2,
+                                                    \epsilon f_1f_2).
+\]
+Average the two log normalizers with weights $\pi_\pm$. At $q=0$
+the mixed covariance of the unsigned and signed blocks vanishes and
+the signed covariance is $\operatorname{diag}(v_1,v_2,v_1v_2)$ in both
+laws. The unsigned covariance is positive definite by polynomial
+independence. At $z=0$ the minimum is zero for every $q$. Simultaneous
+reversal of $q,z$ leaves the cost invariant, since it exchanges the
+parity blocks. Analytic Legendre inversion consequently gives
+\begin{equation}\label{eq:sk-row}
+ |J_G-J_T|\le C(|q|+|W_1|+|W_2|)^4
+\end{equation}
+uniformly on a compact neighborhood of critical marginal parameters,
+including unequal marginals. The maximizer of the dual attains the
+entropy minimum by the change-of-density identity and positivity of
+relative entropy.
+
+\paragraph{The local density factor.}
+Under the matching exponential tilt the density of the sum at its
+mean is $(2\pi n)^{-7/2}(\det K'')^{-1/2}(1+o(1))$, where $K''$ is
+the per-site mean covariance. We supply the Fourier estimates at both
+ends. At frequency $t$ in block $\epsilon$ the phase has the form
+$a_\epsilon x+b_\epsilon y+c x^2+d' y^2+\epsilon kxy$.
+On each unit frequency sphere at least one block has coefficient norm
+bounded below by an absolute positive constant, by invertibility of the
+combined linear change. On compact annuli a contributing characteristic
+function has modulus uniformly below one, since a polynomial of constant
+phase on an open rectangle is constant. For $R=|t|$ large, if the
+quadratic matrix in that block has norm $\ge R^{1/2}$, integrate in
+its principal eigenvector direction by the second-derivative oscillatory
+bound $O(R^{-1/4})$. Each line intersects the support in an interval,
+and the Gaussian amplitude has bounded variation there with an
+integrable transverse Gaussian envelope. The bound follows directly by
+splitting off the portion where the phase derivative is at most
+$R^{1/4}$ (length $O(R^{-1/4})$), then integrating by parts on each
+remaining interval. Otherwise some linear coefficient has size $c_0R$.
+On the square $|x|,|y|\le R^{1/8}$ the corresponding derivative has
+magnitude at least $c_0R/2$ and is monotone on every coordinate line.
+One integration by parts gives $O(1/R)$, and the discarded tail is
+exponentially small. All envelopes are uniform under the small dual
+tilts since their precisions remain uniformly positive. Both sign blocks
+have rank proportional to $n$, so the product of the characteristic
+functions has an integrable tail bounded by $(C R^{-1/4})^{c_1 n}$
+at large $R$. Near zero the centered logarithm has quadratic part
+$-n t^tK''t/2$ and remainder $O(n|t|^3)$, uniformly. Fourier inversion
+after scaling by $n^{-1/2}$ proves the density assertion by dominated
+convergence. Removing the tilt multiplies by $e^{-nJ_\nu}$. The same
+argument in one dimension with two statistics $f,f^2-v$ gives the
+one-row factor used above.
+
+\paragraph{Fixed-spectrum bin probabilities and Gram normalization.}
+Fix a partition into finitely many intervals of positive semicircle
+masses $b_j$ and null boundaries. For $k=1,2$ orthonormal tags generate
+the Haar frame by right-normalizing an $n\times k$ standard normal array
+by the inverse square root of its column Gram. With $n_j/n\to b_j$,
+unnormalized bin Grams $B_j$ (divided by $n$) have independent densities
+proportional to
+$\det(B_j)^{(n_j-k-1)/2}e^{-n\operatorname{tr}B_j/2}$.
+Stirling applied to the $k$ gamma factors gives rate
+$\tfrac12\sum_j[\operatorname{tr} B_j-k b_j-b_j\log\det(B_j/b_j)]$.
+On compact positive definite sets the log density error is $o(n)$;
+integration on a smaller open ball gives the lower rate. The
+Gaussian-square exponential moment excludes large total trace, and on a
+trace-bounded set a vanishing determinant incurs arbitrarily high cost
+at fixed $b_j>0$ (integrate the same density with half the determinant
+power on a bounded matrix box). For a normalized target $C_j$ summing
+to $I_k$, substitute $B_j=S^{1/2}C_jS^{1/2}$. Minimizing the only
+$S$-dependent term $(\operatorname{tr}S-\log\det S-k)/2$ gives $S=I_k$.
+Thus the normalized cost is $-\frac12\sum_j b_j\log\det(C_j/b_j)$.
+
+On bounded positive definite Grams with eigenvalues above $a>0$
+normalization is uniformly continuous with error $O_a(\|S-S_0\|)$.
+In fact the resolvent identity applied to
+$S^{-1/2}=\pi^{-1}\int_0^\infty t^{-1/2}(S+tI)^{-1}dt$
+bounds its difference by $\|S-S_0\|/(2a^{3/2})$.
+The same estimate applies after subtracting the block means, whose Gram
+correction is polynomial in the means. Thus in Gaussian frame
+coordinates perturbations of size $\epsilon$ enlarge each row half-plane
+by at most $C\epsilon(1+|x|+|y|)$. Pointwise convergence away from
+the finitely many boundary lines and Gaussian domination justify the
+limit for fixed exponential tilts. Alternatively the seven-statistic
+formula above uses the exact target Gram with its own parameters.
+
+Given both marginal gates shrinking to $g\rho$, the limiting mixed
+measure is $h\rho$, $|h|\le g$, $\int h\,d\rho=q$, by positivity of
+each matrix measure. In the orthonormal sum and difference frame the
+two diagonal measures have densities $(g\pm h)/(1\pm q)$ and the mixed
+measure is zero. On nested refining partitions the bin averages of
+those densities converge almost everywhere; concavity of $\log$ and
+Fatou's lemma applied to a bounded upper constant minus the log give the
+limiting entropy upper for probabilities, including infinite costs.
+Therefore, after dividing the expected weighted pair count by $4^n$,
+an upper rate at exact marginal targets and signed moments near zero is
+\begin{equation}\label{eq:sk-raw-haar}
+ H((1+q)/2)-\log2-\tfrac12\log(1-q^2)
+ +\tfrac12\int\log(1-(h/g)^2)\,d\rho+J_G-J_T .
+\end{equation}
+Here $H$ is binary entropy. The two single-state weight normalizers
+cancel the two single spectral costs. Binning uses the real Wishart
+density conditional on deterministic eigenvalues.
+
+Set $L=\int|h|\,d\rho$ and $B_0=\int(h/g)^2d\rho$.
+By \eqref{eq:sk-taper}, splitting at $2-\ell$ gives
+$L\le C_\kappa(\sqrt\ell+\ell^{-1/4}\sqrt{B_0})$.
+Take $\ell=B_0^{2/3}$ to obtain $B_0\ge c_\kappa L^3$.
+The sum of the magnitudes of the three signed moments
+$(q,W_1,W_2)$ is at most $7L$. The first three terms of
+\eqref{eq:sk-raw-haar} have a zero quadratic contribution and are
+$O(q^4)$. The log integral is at most $-B_0/2$. By \eqref{eq:sk-row}
+the entire expression is at most $-c'_\kappa L^3$ when the three
+moments belong to a sufficiently small fixed ball about zero, uniformly
+in $s$. This includes $L$ bounded away from zero with small moments,
+by writing the fourth-power error as one small radius times $O(L^3)$.
+
+\paragraph{A finite cover and the region outside that ball.}
+At a fixed target $g$, every closed annulus of signed moments in this
+local ball has a strict negative upper bound. To pass to fixed open
+marginal gates, work on the compact space of positive matrix measures
+on a bounded spectral interval with fixed total Gram (or compactly
+varying $q$ away from the endpoints). For each exact diagonal-gate
+target in that annulus, choose a finite partition with entropy cost
+near its limiting value, or larger than any prescribed threshold
+in the infinite case. Choose its endpoints outside the countable
+atoms of the limiting measures. Bin masses and the finitely many
+polynomial moments then vary continuously at this target, and the
+finite-bin cost is lower semicontinuous. The continuous local row
+cost and the upper bounds on the marginal weights preserve the
+strict slack in a neighborhood. A finite union of these neighborhoods
+covers all exact-gate targets and also sufficiently tight gates:
+otherwise a sequence of counterexamples would have a cluster point
+in the covered compact set. This argument is uniform on the chosen
+typical spectra by applying the bin calculation to every convergent
+subsequence. The innermost ball can be as small as necessary after
+fixing $g$. No partition grows with $n$ in this argument.
+
+For clarity we give the estimate for raw counts whose spin overlap
+is small but whose signed field moments are outside the local ball.
+It permits us to remove all spectral weights before averaging over
+the GOE there. For equal limiting marginal parameters use
+$l=W_1-mq$, $w=W_2-2mW_1+m^2q$. The raw pair upper at specified
+moments, relative to the two ordinary one-point exponents, is
+\begin{align*}
+ F_0={}&H((1+q)/2)-\log2-\tfrac12\log(1-q^2)
+    +\frac{mql+qw-vq^2}{1-q^2}\\
+     &+\frac{l^2(1+q^2)}{2(1-q^2)^2}-J_T .
+\end{align*}
+Here is a derivation that also deals with perturbations of the two
+marginal moments. Let $G_0$ be the Gram of the two spin columns
+with diagonal 1 and off-diagonal $q$; let $H_0,K_0$ be their Grams
+against their image columns and of their image columns, respectively.
+Thus the diagonals of $H_0,K_0$ are $m_i,m_i^2+v_i$ and the
+off-diagonals are $W_1,W_2$. Set $S=K_0-H_0G_0^{-1}H_0$,
+$B=G_0^{-1/2}SG_0^{-1/2}$, $T_0=G_0^{-1/2}H_0G_0^{-1/2}$.
+In orthonormal spin coordinates $T_0$ is the GOE diagonal block,
+and the remaining two columns are independent Gaussian columns with
+Wishart Gram $B$. They cost
+$\operatorname{tr}T_0^2/4+\operatorname{tr}(B-I-\log B)/2$.
+A reference product Gaussian pair at the required marginal moments pays
+$J_G=-\frac12\log(\det S/(v_1v_2))$ for its block means and centered
+Gram: the quadratic expectations at the pooled target equal the
+original ones. Subtracting the two single raw costs cancels the
+logarithms involving $S$. Besides the spin entropy and $-J_T$, the
+remainder is
+\[
+ -\tfrac12\log\det G_0
+ -\tfrac14(\operatorname{tr}T_0^2-m_1^2-m_2^2)
+ -\tfrac12(\operatorname{tr}B-v_1-v_2).
+\]
+This gives the displayed $F_0$ when the marginals agree. The continuous
+upper applies also on singular residual Grams: before taking rates,
+in the $(n-2)$ residual coordinates the density change from covariance
+$\operatorname{diag}(v_1,v_2)=V_0$ to $G_0$ has log
+$(n-2)\log(\det V_0/\det G_0)/2
+ -n\operatorname{tr}[(G_0^{-1}-V_0^{-1})S]/2$.
+To see the disintegration explicitly, split the top two spin coordinates
+from the residual rows. In the independent Gaussian reference the four
+top coordinates have a nonsingular four-dimensional Gaussian density;
+in the actual GOE three top coordinates parametrize the symmetric
+compressed block. At each such symmetric target, divide the reference
+row-mark subdensity in the four top coordinates by their Gaussian
+density, and multiply by the actual three-coordinate density. The
+Gaussian exponential factors give the mean costs already computed.
+The linear map between top coordinates and four signed-block means
+has condition number bounded for small $|q|$, and converting sums to
+averages changes only powers of $n$. Leave the three residual quadratic
+coordinates in small boxes, using the smooth density ratio in $S$ on
+these boxes. Under the compact Chernoff tilts used next the four-mean
+density is polynomially bounded by Fourier inversion on the four
+linear features, also at symmetric top targets. This reasoning only
+evaluates densities in linear coordinates at the remote targets. It
+gives the same trace upper using
+finite Chernoff trials for $J_T$, without dividing by $\det S$.
+
+If $\alpha_i$ is the untruncated precision of the $i$th tilted row,
+then $\log \E e^{tf_i}\le t^2/(2\alpha_i)$: its variance under each
+linear tilt is at most $1/\alpha_i$, by the truncated normal variance
+formula. The prescribed block means therefore give
+$J_T\ge(\alpha_1 l_1^2+\alpha_2 l_2^2)/(2(1-q^2))$.
+A small tilt in the signed product gives $J_T\ge k w^2$ uniformly
+since the centered product has a Gaussian-square exponential moment
+near zero and $|w|\le\sqrt{v_1v_2}$. Combine the two trials with
+weights $3/4,1/4$; targets are compact, so all multipliers stay bounded.
+At $q=0$ the nonentropy trace contribution is exactly $W_1^2/2$,
+while $\alpha_i>0.8$ near criticality. Expanding the traces (the
+term linear in $q$ vanishes when $W_1=w=0$) and using Young's
+inequality gives
+$F_0\le-k_0(W_1^2+w^2)+Cq^2$.
+This controls a fixed ball's complement with a fixed gap for
+sufficiently small $|q|$. In the normalization of the weighted count
+the two single raw exponents differ from $2S_g$ by
+$o_{s,b,\mathrm{gate}}(1)$, by \eqref{eq:sk-taper}. For overlaps
+bounded away from zero and from $\pm1$ use the critical pair bound in
+Theorem~\ref{th:map}(1). Its continuous fixed trials cover this compact
+set with a strict gap, which persists at close energies. The raw bound
+also holds for full GOE rows: in the orthant-density derivation in
+Section~\ref{sec:pairs} the independent diagonal restores the missing
+$O(1/n)$ diagonal terms; on compact overlaps the limiting Gaussian
+rates and finite dual trials are identical. At either Hamming end use at
+most $2\exp[nH(\epsilon)+o(n)]$ partners per state, with
+$H(\epsilon)<\Sigma(e_c)/2$. In all these raw comparisons the weight
+bound is used \emph{before} dropping the common spectrum condition.
+The resulting bounds hold in the joint disorder average.
+
+\paragraph{Bounded second moment at very small overlap.}
+For fixed $g$, let $X_i,Y_i$ be independent $N(0,g_i)$ variables.
+Consider averages of the five features
+$(X^2,Y^2,XY,\lambda XY,\lambda^2XY)$.
+Their density at $(1,1,q,W_1,W_2)$ is at most
+$C_g n^{5/2}e^{-c_g n|z'|^2}$, $z'=(q,W_1,W_2)$ near zero.
+Tilt the last three coordinates by a small multiple of $z'$;
+the log normalizer per site is $O_g(|\mathrm{tilt}|^2)$ and the
+two-column row covariances remain uniformly positive and bounded.
+A Fourier direction is represented at site $i$ by a quadratic matrix
+with diagonal coefficients $t_1,t_2$ and mixed coefficient
+$t_3+t_4\lambda_i+t_5\lambda_i^2$. Uniformly over unit directions
+a positive fraction of sites have matrix norm bounded below, by
+positivity of the semicircle Gram of $1,x,x^2$ and uniform boundedness.
+The Gaussian determinant formula then bounds the Fourier product at
+radius $R$ by $(1+c_gR^2)^{-c_g n}$. Integration and the Jacobian
+for averages give the asserted density upper. For one column the
+density of its mean square at one is $\Theta_g(\sqrt n)$, by the
+same Fourier determinant bound and a centered quadratic expansion at
+zero with uniform third moment. These bounds justify the norm
+conditioning both here and in the one-spin change of measure.
+
+For the original unit-variance columns the density of the three Gram
+averages at $(1,1,q)$ is at least
+$c n^{3/2}(1-q^2)^{(n-3)/2}$ near zero by the Wishart density.
+Divide the tilted five-statistic density by this original density,
+and multiply by the square of the original-to-tilted one-column norm
+density ratio. This is disintegration of the two separate weights,
+and the last ratio is bounded at fixed $g$. Multiply by the pair-row
+factor in \eqref{eq:sk-row} and by the normalized binomial
+multiplicity. The entropy plus the log Gram factor is $O(q^4)$,
+so the fourth-order terms are absorbed by $c_g|z'|^2/2$ after shrinking
+the ball at this fixed $g$. Integration over $W_1,W_2$ cancels the
+factor $n^{5/2}/n^{3/2}$; the binomial factor leaves
+$C_gn^{-1/2}e^{-c'_gnq^2}$. Its sum over the overlap lattice of
+spacing $2/n$ is bounded. The other regions have strictly negative
+rate. This proves a bounded normalized second moment for the one
+weighted count. The constants may depend on the fixed energy and taper.
+
+Paley--Zygmund supplies positive probability of at least
+$\exp[n(S_g-\varepsilon)]$ distinct states in a smaller energy window
+at a strictly positive margin, using the individual weight bound and
+sufficiently tight gates. The maximum full-GOE diagonal error tends
+to zero in probability, so this lower transfers to hollow disorder
+with a smaller positive slack. The order statistic for the larger
+window in Lemma~\ref{lem:concentration} exceeds a fixed positive
+number with probability bounded below. Its variance tends to zero,
+hence it is positive with probability tending to one. Shrink the
+window and let the auxiliary margin tend to zero at each fixed
+$e,\kappa$; the truncated moment-matched entropy is continuous.
+Equation~\eqref{eq:sk-taper} now gives
+$\Sigma-\underline s\le F(s)+C\kappa s^3+O(s^4)$ for all $e$
+sufficiently close to $e_c$ at that fixed $\kappa$. Divide by $s^3$,
+take the upper limit as $e\downarrow e_c$, then let $\kappa\downarrow0$.
+The spectral upper in \eqref{eq:sk-U} supplies the reverse bound,
+since $s/\delta\to D'(e_c)/v_c$. This proves Theorem~\ref{th:sk-cubic}.
+
+\subsection{Strictness of the scalar upper at a fixed depth}
+\begin{theorem}[Common spectral band, proof and interval certificate]\label{th:sk-strict-U}
+For every $e_c<e\le P_{\rm SK}$ the local upper exponent satisfies
+$\overline s(e)<U(e)$. The inequality is uniform on compact subsets
+of this half-open interval. At $e_c$ both exponents and $U$ equal
+the annealed rate.
+\end{theorem}
+\begin{proof}
+On the stated range, $d<V<2d$, $m>4/\pi$, and
+$\Sigma-F((V/d-1)_+)>.006$. Here $d<V$ is the supercritical
+condition in \eqref{eq:pars}; for the other comparisons write
+$m=t+\phi(t)/\Phi(t)$ and $V=1-m\phi(t)/\Phi(t)$.
+Directed evaluation on 2,800 adjacent rational intervals in
+$[1.08,1.36]$ gives the inequalities and covers $[.672,.7632]$
+in energy since $dm/dt=V>0$. The Parisi trial upper for
+$P_{\rm SK}$ is below $.7632$. Thus $U>0$. At fixed $m$ increasing
+the precision $\alpha$ of the truncated Gaussian from one to infinity
+gives its variance strictly decreasing from $V$ to zero. Its
+derivative is minus half the covariance Schur complement used above;
+its standardized mean $m\sqrt\alpha$ tends to infinity, hence
+its standardized variance tends to one. Therefore $K_e$ is strictly
+convex and exposed throughout $[d,V]$. Convexity on $[0,2d]$ and
+the derivative signs at $d,V$ give a unique optimizer in $(d,V)$.
+The branch $v\ge2d$ costs at least $F(1)>F(V/d-1)$. Its optimizing
+directional law at $v_*$ is uniquely $\nu_*$ from the quadratic
+entropy identity, with $|r|<1$ and $p>0$.
+
+Take the upper eigenspace band $B=[2-\ell,\infty)$ and a smooth
+bounded cosine test of fixed frequency $k$. Conditional on typical
+eigenvalues the band has rank $(\rho(B)+o(1))n$. For fixed tolerance
+$\zeta$ and sufficiently small fixed $\ell$, with probability at
+least $1-e^{-c_en}$ every unit vector $z$ in this band satisfies
+\[
+ \left|n^{-1}\sum_i\cos(k\sqrt n\,z_i)-e^{-k^2/2}\right|<\zeta.
+\]
+Indeed a single Haar vector is iid normal divided by its norm: its
+cosine average and its normalized squared norm have exponential tails
+at fixed tolerance. The functional has Lipschitz constant $|k|$
+in Euclidean distance by Cauchy--Schwarz. A net of radius
+$\zeta/(4|k|)$ costs at most $(1+8|k|/\zeta)^{\dim B}$, which is
+absorbed by the one-vector exponent.
+
+For a tagged spin, write $p_B=\nu(B)$ and
+$h_B=p_B^{-1}\int_B x\,d\nu-m$. Conditional on its spectrum and
+aligned field vector, its normalized projection into the band has
+coordinates, in the aligned gauge and scaled by $\sqrt n$, with
+shifts $\sqrt{p_B}[1+h_B(H_i-m)/v]$ and a uniform spherical
+residual orthogonal to the spin and its row of squared radius
+$n[1-p_B(1+h_B^2/v)]$. This follows by computing its two projections
+and using invariance under their common stabilizer. Projecting an
+independent Gaussian vector away from these two coordinates and
+normalizing gives that residual. In RMS norm per coordinate these
+operations have an exponentially small tail at each fixed tolerance
+by two scalar Gaussian tails and the chi-square bound. The conditional
+cosine average consequently concentrates exponentially about the
+empirical cosine of the shifts times the Gaussian damping factor.
+The field's own empirical shift cosine concentrates at exponential
+speed about its moment-matched truncated Gaussian expectation, paying
+the row exponent $A_1$ in addition: on a small independent normal
+mean-and-variance shell compare its product density to the matched
+truncated normal product. Their log ratio depends only on these moments.
+Normalizing moves the lower cutoff by $O(\epsilon)$ (positive
+coordinate scaling and common translation) and a Lipschitz average
+by $O(\epsilon)$ in RMS. Use the slightly enlarged cutoff to upper-bound
+the event and apply the bounded-variable Chernoff inequality there.
+The shell has probability tending to one and is independent of the
+normalized angular frame. Let the shell error shrink at a fixed
+positive deviation.
+
+At the scalar optimum, as $\ell\to0$, the resulting symmetrized
+coordinate has the candidate law
+\[
+ \sqrt p\,S[1+d(H-m)/v_*]+\sqrt{1-p(1+d^2/v_*)}\,Z ,
+\]
+with $H$ the optimal truncated row, $S$ a fair sign and $Z$ independent
+standard normal. The symmetrized bracket cannot be Gaussian. Its
+one-sided density has a positive jump at its finite cutoff
+$1-dm/v_*$, hence after symmetrization still has a jump if this cutoff
+is nonzero. At zero cutoff, Gaussianity of its symmetrization would
+require a half-normal row, and $v_*=dm=m^2(\pi/2-1)$ forces
+$m=4/\pi$. The Gaussian factor in the characteristic function
+is nonzero, and $p>0$, so the full law differs from standard normal
+at some finite cosine frequency. First take $\zeta$ smaller than
+one eighth of the discrepancy, then choose $\ell$ small for the net
+and to preserve the mismatch. At these fixed choices the target
+$\nu_*$ has zero mass at the lower band endpoint. Weak neighborhoods
+therefore control both band mass and first moment, and the finite
+moment bounds control changes in the shift test.
+
+Inside this neighborhood the common event costs an additional
+positive exponent relative to the one-state count: either the
+empirical field test or its independent residual test deviates
+by a fixed amount. Outside a variance neighborhood of $v_*$ the
+scalar upper has a strict gap by coercivity and uniqueness. Inside
+a sufficiently small variance neighborhood but outside the chosen
+spectral neighborhood, a strict gap follows from compactness and
+lower semicontinuity of $D_{\rm KL}(\rho\Vert\nu)$: a countersequence
+would limit to another minimizer at $v_*$. The angular cost is
+continuous at these interior row moments. The finite-cover argument
+for spectral bins above turns these variational gaps into finite-window
+upper bounds. Applying Markov after summing the single-state estimates
+on the common cosine event gives the strict gap, since $U>0$; slack in
+the cutoffs and the independent diagonal transfers it to hollow SK.
+The local upper is upper semicontinuous by nesting windows, while $U$
+is continuous by uniqueness and compactness. This gives compact
+uniformity. At $e_c$ use $v=V=d$ and Theorem~\ref{th:map}(1).
+\end{proof}
+
+\paragraph{What an explicit shared pair tests [interval certificate].}
+At the fixed depth $.72$, one can also see the obstruction in an
+unweighted family with the optimal one-point marginals at a typical
+fixed spectrum. For $0<q<p$ give both spins the measure $\nu_*$ and
+assign mixed measure $q\delta_2$. The orthonormal sum and difference
+channels have positive measures $(\nu_*\pm q\delta_2)/(1\pm q)$.
+Finite open bin neighborhoods attain the Wishart lower rate derived
+above. Under refinement the edge bin contributes
+$O(\rho(B)|\log\rho(B)|)$, and the regular parts give spectral
+cost minus twice the one-point cost equal to $\log(1-q^2)/2$.
+These open gates specify limiting mass at the spectral edge.
+
+Here is the finite-overlap row trial. Use centered optimal truncated
+rows $X,Y$ with product law; let $Z(X)=\min(X,7)-\E\min(X,7)$,
+$C=\E[XZ(X)]$, $a_0=d/v_*$, and
+$D_0=a_0(Z(X)+Z(Y))+a_0^2Z(X)Z(Y)$.
+Let $W=D_0^2-\E(D_0^2\mid X)-\E(D_0^2\mid Y)+\E D_0^2$,
+$K=\E[XYW]$. In parity block $j=\pm1$ take density
+\[
+ L_j=1+q(j-q)a[Z(X)+Z(Y)]+jq b'Z(X)Z(Y)+q^2W/2,
+ \quad a=\frac d{(1-q^2)C},\quad b'=\frac{d^2-q^2K/2}{C^2}.
+\]
+Its two pooled marginals are unchanged, its three signed moments are
+$(dq,dq,d^2q)$, and the densities are positive at the stated trial.
+Set $D_T=\sum_j\pi_j\E L_j\log L_j$. Relative to twice the one-point
+exponent the attained pair lower is
+\[
+ H((1+q)/2)-\log2-\tfrac12\log(1-q^2)+J_G-D_T.
+\]
+To justify the lower at exact row cutoffs, approximate the optimal
+law by its tilt on $[b,L]$ with the same two moments, sending
+$b\downarrow0,L\uparrow\infty$. The multipliers converge by local
+inversion of the positive-definite moment covariance. At fixed $b,L$
+generate independent rows with the proposed clipped two-block densities.
+Block means, residual Gram, empirical marginals and mean log likelihood
+approach their targets. Their relative-entropy cost against Gaussian
+rows with these block means and target residual covariance is
+$-2A_1+D_T-J_G$ since the Gaussian log density is quadratic.
+On those typical sets, centering and Gram normalization change every
+coordinate by $O_L(\epsilon)$ by the inverse-square-root estimate.
+Strict positivity persists for sufficiently small $\epsilon$, giving
+the stated lower for the exact Haar frame and open marginal gates.
+Small spectral and overlap rounding errors change the required
+shifts and Gram continuously. At a fixed interior data point use the
+same affine correction of the two columns; taking successively tighter
+open windows gives the limiting exponent.
+
+At $q=.001$, $e=.72$, outward arithmetic gives an excess above
+$8.5153\,10^{-14}$. At $.675$ it gives an excess above
+$3.2766\,10^{-14}$ and rejects the threshold $4\,10^{-14}$.
+The checker evaluates the clipped Gaussian moments through degree 40.
+For $u=L_j-1$, $\|u\|_\infty<.09$, the error after degree 20 in
+$(1+u)\log(1+u)-u$ is bounded by
+$\|u\|_\infty^{21}/[20\cdot21(1-\|u\|_\infty)]$.
+An independent tensor quadrature integrates the log directly.
+These are lower bounds on the second-moment excess of this particular
+family. The strict upper for the full count follows from the shared
+band event in Theorem~\ref{th:sk-strict-U}.
+
+\paragraph{Evidence files.}
+The critical overlap tests, directed coefficient enclosure and independent
+row integrals are indexed under \path{evidence/E/active-goal/sharp-edge/},
+\path{evidence/E/active-goal/spectral/} and \path{evidence/F/cubic_check.py} in the
+accompanying evidence. The direct taper and its three moment repairs are
+numerically tested by \path{evidence/K/taper.py}. The fixed-depth band and sharing tests use
+\path{evidence/E/active-goal/band-sectors/variance.py},
+\path{evidence/F/optimizer/witness.py} and \path{evidence/F/optimizer/replay.py}.

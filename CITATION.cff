@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "These are unrefereed research drafts. If you use them, please cite the manuscripts."
+type: software
+title: "Quenched complexity in spherical and SK spin glasses: manuscripts and certificates"
+authors:
+  - family-names: Jang
+    given-names: Byungkun
+license: CC-BY-4.0
+repository-code: "https://github.com/8rulerstar/spherical-complexity"
+references:
+  - type: unpublished
+    title: "A cubic deficit in the quenched complexity of a spherical spin glass"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2026
+    notes: "Research draft, not peer reviewed."
+  - type: unpublished
+    title: "Typical counts of one-spin-flip stable states in the Gaussian Sherrington-Kirkpatrick model"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2026
+    notes: "Version 0.5, research draft, not peer reviewed."

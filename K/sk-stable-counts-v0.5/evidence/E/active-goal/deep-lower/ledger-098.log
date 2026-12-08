@@ -1,0 +1,5 @@
+undecided .89 .89 0.140625 0.14062500002910383 0.6424235447193496 0.6424235447775573
+continuous [0.04,0.98], 50 disjoint interiors; 52 anchor banks
+primary 56641 accepted leaves, 113232 total nodes, excess strictly below -1e-9
+independent polynomial check 379254 nodes, excess strictly negative
+altered target -.001 at q=.89 rejected: (False, 70, 164, 71)

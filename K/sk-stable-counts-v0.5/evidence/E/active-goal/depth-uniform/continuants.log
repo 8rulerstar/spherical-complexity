@@ -1,0 +1,11 @@
+kernel N 4 all i,j and both terminal sites through time N, maximum error 6.661338147750939e-16
+kernel N 7 all i,j and both terminal sites through time N, maximum error 8.881784197001252e-16
+kernel N 12 all i,j and both terminal sites through time N, maximum error 1.1102230246251565e-15
+kernel N 20 all i,j and both terminal sites through time N, maximum error 2.886579864025407e-15
+kernel numerator with opposite sign FAIL 2.297145884671999
+N 8 amplitude 1.0 boundary and bulk HS changes 0.003732971889220664 0.0013775461985815962 gram error 0.0014534993346910544
+N 16 amplitude 1.0 boundary and bulk HS changes 0.007785741302363678 0.0007777049446426613 gram error 0.0005809148349099032
+N 32 amplitude 1.0 boundary and bulk HS changes 0.004786051261244327 0.00037473443590105033 gram error 0.00037507176219040686
+N 64 amplitude 1.0 boundary and bulk HS changes 0.005940973656213688 0.0004944902248711676 gram error 0.0003835808961720161
+N 16 amplitude 98 boundary and bulk HS changes 1.1370665242649503 0.08047765246518411 gram error 1.2158733626716967
+mixed Gram tolerance fails on amplified initial and bulk perturbation

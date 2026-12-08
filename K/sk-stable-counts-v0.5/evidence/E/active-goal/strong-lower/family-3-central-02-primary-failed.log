@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<workspace>/E/active-goal/strong-lower/translations.py", line 78, in <module>
+    if sys.argv[3]=='propose':build(cfg,v)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/E/active-goal/strong-lower/strong.py", line 70, in run
+    cover(F(0),F('.02'),'curvature')
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/E/active-goal/strong-lower/strong.py", line 69, in cover
+    cover(lo,m,kind,depth+1);cover(m,hi,kind,depth+1)
+                             ~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/E/active-goal/strong-lower/strong.py", line 69, in cover
+    cover(lo,m,kind,depth+1);cover(m,hi,kind,depth+1)
+                             ~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/E/active-goal/strong-lower/strong.py", line 69, in cover
+    cover(lo,m,kind,depth+1);cover(m,hi,kind,depth+1)
+                             ~~~~~^^^^^^^^^^^^^^^^^^^
+  [Previous line repeated 14 more times]
+  File "<workspace>/E/active-goal/strong-lower/strong.py", line 68, in cover
+    if depth==17:raise ArithmeticError((lo,hi,label,value))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError: (Fraction(2513, 131072), Fraction(125651, 6553600), 'curvature', [+/- 1.04e-5])

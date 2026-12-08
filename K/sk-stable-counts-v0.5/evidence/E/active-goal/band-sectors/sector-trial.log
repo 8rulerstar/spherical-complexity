@@ -1,0 +1,3 @@
+sector rate [0.0397 +/- 2.10e-5] cube sector capacity [0.44163 +/- 3.40e-6] pair expectation upper [0.48132310513922264362613123214729 +/- 2.22e-33] typical squared upper [0.079379417187936548462499718648549 +/- 3.25e-34]
+same directed trial rejects caps .03967 and .44162
+separate real Gaussian integration 0.03968436058657687 0.4416316771915212

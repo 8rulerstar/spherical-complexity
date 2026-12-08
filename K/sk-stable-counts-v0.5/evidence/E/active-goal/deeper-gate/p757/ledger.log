@@ -1,0 +1,7 @@
+banks 153 single-sign integrals 6946
+independent-early.log nodes 772736
+translated-early.log nodes 241710
+independent-translation.log nodes 772886
+primary nodes 241568 leaves 120835
+undecided .895 .895 0.140625 0.14062500002910383 0.6411886357236654 0.641188635781873
+computed failed margin target -.0005 at q=.895 (False, 82, 183, 71)

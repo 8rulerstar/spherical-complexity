@@ -1,0 +1,88 @@
+\section{Interval certificates and independent checks}\label{sec:certs}
+
+All finite overlap computations in the appendix use \(p=6,\ c=7/10\) and \(b=3/10\). A decimal in an inequality below designates a rational number. Bounds on a transcendental root use enclosing intervals. The accompanying scripts compute with directed real balls (Arb via \texttt{python-flint}); the separate floating-point evaluations are numerical cross-checks.
+
+\subsection{A nonsingular scalar formula}
+
+Set \(x=q^2,\ d_i=c_i(1+x^{i/2})\), and use \(H,L,P,k,T\)
+from the proof of Lemma~\ref{lem:raw}. Put
+\[
+ T=P-x\left(k_2^2/d_2+k_6^2/d_6\right),\qquad
+ l(w)=\int_0^1(1+wt)^{-1}\,dt .
+\]
+By the rank-one inverse formula for \(S_+\),
+\begin{align}
+ R(x;y)&=\frac{\Delta(\sqrt x;y)}{x} \notag\\
+ &=-\frac L2 l(xL)+\frac{y_2^2}{d_2}
+      +\frac{x^2y_6^2}{d_6}
+      -\frac{\big(y_2 k_2/d_2+y_6 k_6/d_6\big)^2}{T}.
+ \label{eq:regular-pair}
+\end{align}
+This representation is regular up to both endpoints. In particular \(l(0)=1\), \(l(w)=\log(1+w)/w\) for \(w\ne0\). Direct substitution at \(x=0\) yields
+\begin{equation}\label{eq:paircenter}
+ R(0;y)=\frac{s}{2(2-s)}\big(a^2-(2-s)^2\big).
+\end{equation}
+At \(a=a_c=23/16\) this vanishes for every \(E\). In particular an attempt to keep an unadjusted maximizing scalar mark with \(a>a_c\) fails the small-overlap comparison. The local pair proof with directional masses uses a different two-point density at these marks.
+
+\begin{proposition}[Certified pair inequalities]\label{prop:paircert}
+For the triples in the following table, \(\Delta(q;y)\le-dq^4\) throughout \(0\le |q|\le1\), with the endpoint interpreted by continuity. In all rows \(a=a_c\).
+\[
+\begin{array}{c|c|c}
+ E&d&\text{dyadic leaves for }x\in[1/1024,1]\\ \hline
+ E_t&.05&264\\
+ 1.60&.008&214\\
+ 1.63&.008&252\\
+ 1.66&.008&453
+\end{array}
+\]
+In addition, \(\Delta(q;y)\le-.002q^4\) on the full rectangle \(E\in[1.64192,1.66854]\), \(0\le |q|\le1\), at the same mark.
+\end{proposition}
+
+\begin{proof}
+The common evaluation of \(R\) is \path{checks/I/pairs/certify.py}.
+On a rational dyadic interval \(X\) it evaluates
+\eqref{eq:regular-pair} by interval operations and requires \(\inf T(X)>0\) before division. For an interval \(W\) containing \(xL\), the decreasing function \(l\) is enclosed by evaluating its two endpoints. Use the analytic value \(1\) when an endpoint is zero. For differentiation the code encloses
+\[
+ l'(w)=-\int_0^1\frac{t}{(1+wt)^2}\,dt,\qquad
+ w\,l'(w)=\frac{1}{1+w}-l(w).
+\]
+For \(W\) close to zero bound \(1+wt\) between \(\min(1,1+\inf W)\) and \(\max(1,1+\sup W)\) for \(0\le t\le1\), then integrate \(t\). On intervals strictly above \(0.01\) the second displayed formula can be used directly.
+
+The input at \(E_t\) is the enclosure of its closed expression in the model parameters. On \(0\le x\le1/1024\) evaluate \(R'(x;y)\) by interval arithmetic on the coefficient and derivative of every term of \eqref{eq:regular-pair}. The strict upper bound \(-d\), together with the exact identity \eqref{eq:paircenter}, gives \(R(x;y)\le-dx\). On \([1/1024,1]\), evaluate \(R(X;y)/X\) directly. Bisect whenever an enclosure fails to establish the desired sign; certify a leaf only when its entire enclosure lies below \(-d\). Exact dyadic endpoints and the assertions on the sorted list of accepted leaves verify that their union covers the interval. The other energies in the table use the same method. See \path{checks/I/pairs/contact.py} and \path{checks/I/quenched/direct_check.py}.
+
+For the rectangular claim, partition the stated energy interval into 32 closed intervals of equal rational length; use each whole energy interval in the preceding procedure. There are 11\,472 accepted overlap leaves away from the Taylor interval. Signed bisection of \(F_E(a_c)\) between \(1.668\) and \(1.670\), with its negative derivative on this branch, encloses \(E_1\) inside the certified rectangle. The left end of the certificate lies strictly below \(E_m\). Raising the requested margin from \(.002\) to \(.06\) fails at \(E=1.66854,\ x=3073/4096\) in the same evaluator. See \path{checks/I/pairs/positive_range.py}.
+\end{proof}
+
+\begin{proposition}[Certified boundary estimates for maxima]\label{prop:facecert}
+With \(y(a),J_*,a_\pm,a_c\) as in Proposition~\ref{prop:maxima-range}, let \(R(x;a)=R(x;y(a))\). On the full overlap interval,
+\[
+  \partial_a^2 R(x;a)>.32,\qquad
+  R(x;a_-)\le-.04(1-x),\qquad R(x;a_c)\le-.018x .
+\]
+The half-line \(a\le(6E-2\sqrt B)/(4g)\) has its annealed maximizer at its endpoint at both roots of \(J_*\).
+\end{proposition}
+
+\begin{proof}
+Differentiating \eqref{eq:regular-pair} along \(y(a)=(ga,(\sqrt B-ga)/3)\) gives
+\[
+ \partial_a^2R=2g^2\left[\frac1{d_2}+\frac{x^2}{9d_6}
+       -\frac{(k_2/d_2-k_6/(3d_6))^2}{T}\right].
+\]
+Nine dyadic leaves certify the asserted convexity. At \(a_-\), determined by the smaller root formula for the exact quadratic \(J_*\), one endpoint is neutral. Substitution of \(q=1\) in the regular expressions gives \(T=B\), \(k^{\mathsf T}D^{-1}y=r/2\), and \(R(1;a_-)=-J_*(a_-)=0\) since \(r=2\sqrt B\).
+On \([63/64,1]\) interval differentiation encloses \(R_x\) above \(.10\) in the sense that its lower bound is greater than \(.10\), using eight leaves. Integration back from \(1\) proves \(R(x;a_-)\le -.10(1-x)\) there. On \([0,63/64]\), evaluating \(R(X;a_-)/(1-X)\) on 262 leaves supplies the upper bound \(-.04\). At \(a_c\), treating the zero of \(R\) at \(x=0\) by the derivative rule in Proposition~\ref{prop:paircert}, 378 leaves suffice on the remaining interval. The same code rejects the proposed stronger convexity bound \(.6\) at \(x=1/4\), where the second derivative lies between \(.5197\) and \(.5198\). It also rejects the slope bound \(.22\) at \(x=127/128\) at the left mark. The interval comparisons are in \path{checks/I/pairs/maxima_branch.py}.
+
+The endpoint derivative of the one-point objective in the free scalar mark decreases along the boundary and remains positive at \(a_+\). To identify this root independently, fix \(r_f=2\sqrt B,\ V=A+B,\ \tau^2=1-A^2/V\), and put
+\[
+ E_b=\frac{A r_f}{V},\qquad
+ I_f=1+\tfrac12\log(B/A)-\frac{r_f^2}{2V}.
+\]
+Indeed \(E=y_2+y_6,\ r=2y_2+6y_6\) form a centered Gaussian pair with covariance, after multiplication by \(N\), equal to
+\(\left(\begin{smallmatrix}1&A\\A&V\end{smallmatrix}\right)\).
+Completing its quadratic cost gives
+\(J_*(a)=I_f-(E(a)-E_b)^2/(2\tau^2)\).
+The upper zero is \(E_+=E_b+\sqrt{2\tau^2I_f}\).
+Directed evaluation of the endpoint derivative at this energy gives the required sign. Equivalently, the zero of that derivative lies above \(1.68997\), while \(E_+<1.68967\). The enclosure and the test distinguishing the annealed and spectral zeros are in \path{checks/I/maxima/certify.py}. The script \path{checks/I/maxima/independent.py} uses separate quadrature of the semicircle log potential and of the tilted-column mean.
+\end{proof}
+
+\paragraph{Numerical cross-checks.}
+\path{checks/I/pairs/independent.py} builds the unreduced covariance of four component values and two planar gradients, without exchange coordinates. It compares its pair-density contribution with \eqref{eq:rawpair} at interior overlaps. \path{checks/I/pairs/branch_independent.py} independently computes \(E_-,E_m,E_1\) and checks 39 overlap values at each endpoint. These tests detect errors in the scalar reduction; the continuum sign conclusions use the interval certificates. The fixed-energy checks, including enclosures for \(F_E(a_c)\), are in \path{checks/I/quenched/direct_check.py}. The additional controls in \path{checks/I/pairs/certify.py} lower the comparison threshold for the three simple marks \(a=1.32,1.40,1.42\); each changed inequality is false already at \(x=1/2\).

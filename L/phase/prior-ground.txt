@@ -1,0 +1,2 @@
+q [0.3799095026263798818468119080346131250 +/- 4.69e-38] dyadic leaves (left, right) 7 69
+Changed coefficient .65 rejected at normalized coordinate 1/8 rescaled bounds [0.00361688491138 +/- 2.84e-15] [0.00502434020781 +/- 2.57e-15]

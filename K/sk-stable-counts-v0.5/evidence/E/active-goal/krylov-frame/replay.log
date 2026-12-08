@@ -1,0 +1,4 @@
+q 0.001 max error over 12 tail levels for both observables: 4.682000798067465e-05
+q 0.0005 max error over 12 tail levels for both observables: 1.1704541890200648e-05
+q 0.00025 max error over 12 tail levels for both observables: 2.9266745683043105e-06
+independent branch under common diagonal tilt 0.024 1.0

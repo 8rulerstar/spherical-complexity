@@ -1,0 +1,110 @@
+parameters -0.12 0.99 0.69 raw excess 6.882240202094048e-05
+conditional Hermite 1 squared normalized drift 0.00022914112841646706
+conditional Hermite 2 squared normalized drift 6.95853509171377e-05
+conditional Hermite 3 squared normalized drift 7.055813496281916e-06
+conditional Hermite 4 squared normalized drift 2.574315596944919e-07
+conditional Hermite 5 squared normalized drift 2.60182167595579e-08
+conditional Hermite 6 squared normalized drift 1.1752747830499758e-09
+conditional Hermite 7 squared normalized drift 1.0566463500399254e-10
+conditional Hermite 8 squared normalized drift 6.118339428499969e-12
+best common signed linear projection cost 0.0004910873707213495 direct 0.0004910873707213488
+optimized A,C,gamma 0.2508185670313135 0.33029846036558974 0.8887947835087613 L2(mean) 0.0004582822568329341 one cost 0.0002578110635526793 both 0.0004906909238499877 conditional second L2 0.00027834140366855077 corr second mean-max 0.03308374952789962
+bin -2.046 -1.4 0.06629 -0.04879 0.03151
+bin -1.4 -0.754 0.18565 -0.00885 0.02117
+bin -0.754 -0.108 0.26504 0.01532 0.00409
+bin -0.108 0.538 0.21968 0.01673 -0.01065
+bin 0.538 1.184 0.1315 0.00362 -0.01785
+bin 1.184 1.829 0.08611 -0.01534 -0.01933
+bin 1.829 2.475 0.02967 -0.03586 -0.01755
+bin 2.475 3.121 0.01208 -0.05353 -0.01493
+bin 3.121 3.767 0.00329 -0.07224 -0.01262
+bin 3.767 4.413 0.0006 -0.09263 -0.01167
+bin 4.413 5.059 8e-05 -0.11635 -0.01171
+parameters -0.12 0.98 0.72 raw excess 0.00018896449318656083
+conditional Hermite 1 squared normalized drift 0.00023962211241592026
+conditional Hermite 2 squared normalized drift 6.636979983115786e-05
+conditional Hermite 3 squared normalized drift 6.205887613776275e-06
+conditional Hermite 4 squared normalized drift 2.1475165011905865e-07
+conditional Hermite 5 squared normalized drift 2.053651133818882e-08
+conditional Hermite 6 squared normalized drift 9.72780309625887e-10
+conditional Hermite 7 squared normalized drift 8.302687439092653e-11
+conditional Hermite 8 squared normalized drift 5.043263102929562e-12
+best common signed linear projection cost 0.0005114249225580433 direct 0.0005114249225580427
+optimized A,C,gamma 0.2431846706680956 0.3596260230332276 0.8890322754749155 L2(mean) 0.0004792442248318405 one cost 0.0002695313983824891 both 0.0005108451454365458 conditional second L2 0.00026547919932463156 corr second mean-max 0.03520573957350936
+bin -2.046 -1.4 0.06629 -0.05223 0.03309
+bin -1.4 -0.754 0.18565 -0.0078 0.02085
+bin -0.754 -0.108 0.26504 0.01682 0.00247
+bin -0.108 0.538 0.21968 0.01604 -0.01141
+bin 0.538 1.184 0.1315 0.00169 -0.01667
+bin 1.184 1.829 0.08611 -0.01641 -0.0165
+bin 1.829 2.475 0.02967 -0.0343 -0.01401
+bin 2.475 3.121 0.01208 -0.04882 -0.01169
+bin 3.121 3.767 0.00329 -0.06428 -0.01048
+bin 3.767 4.413 0.0006 -0.08266 -0.01125
+bin 4.413 5.059 8e-05 -0.10669 -0.01317
+parameters -0.12 1.0 0.1 raw excess 5.707123751049099e-06
+conditional Hermite 1 squared normalized drift 6.096055672704392e-10
+conditional Hermite 2 squared normalized drift 5.512036716409185e-10
+conditional Hermite 3 squared normalized drift 1.6116007256104554e-10
+conditional Hermite 4 squared normalized drift 1.1517664373852168e-11
+conditional Hermite 5 squared normalized drift 6.9348832659739535e-15
+conditional Hermite 6 squared normalized drift 3.2862765657948226e-16
+conditional Hermite 7 squared normalized drift 1.7663451527741964e-19
+conditional Hermite 8 squared normalized drift 6.244576955314586e-21
+best common signed linear projection cost 1.2265585651188678e-09 direct 1.2265585651189259e-09
+optimized A,C,gamma 0.065029938900151 0.042906955366512 0.9939700784364854 L2(mean) 1.2192111345408783e-09 one cost 6.133037407216005e-10 both 1.2265585646774534e-09 conditional second L2 2.2048146865636795e-09 corr second mean-max 0.00045340923069230943
+bin -2.046 -1.4 0.06629 -5e-05 4e-05
+bin -1.4 -0.754 0.18565 -2e-05 4e-05
+bin -0.754 -0.108 0.26504 1e-05 2e-05
+bin -0.108 0.538 0.21968 3e-05 0.0
+bin 0.538 1.184 0.1315 2e-05 -3e-05
+bin 1.184 1.829 0.08611 -0.0 -7e-05
+bin 1.829 2.475 0.02967 -5e-05 -0.00012
+bin 2.475 3.121 0.01208 -0.00014 -0.00017
+bin 3.121 3.767 0.00329 -0.00027 -0.00024
+bin 3.767 4.413 0.0006 -0.00044 -0.00032
+bin 4.413 5.059 8e-05 -0.00065 -0.00039
+parameters -0.118 0.99 0.675 raw excess 5.489912202205627e-05
+conditional Hermite 1 squared normalized drift 0.000220494653690596
+conditional Hermite 2 squared normalized drift 6.977780364524756e-05
+conditional Hermite 3 squared normalized drift 7.340699100237476e-06
+conditional Hermite 4 squared normalized drift 2.755582851335365e-07
+conditional Hermite 5 squared normalized drift 2.8360055862621442e-08
+conditional Hermite 6 squared normalized drift 1.2538491501555541e-09
+conditional Hermite 7 squared normalized drift 1.1520382087705651e-10
+conditional Hermite 8 squared normalized drift 6.487388273595808e-12
+best common signed linear projection cost 0.0004736512589940487 direct 0.00047365125899375093
+optimized A,C,gamma 0.25381122034236 0.31696552247338 0.8890424198396775 L2(mean) 0.000440989307381192 one cost 0.00024801364790935193 both 0.000473340409556427 conditional second L2 0.00027911121458099026 corr second mean-max 0.03180976941026395
+bin -2.046 -1.4 0.06629 -0.04681 0.03047
+bin -1.4 -0.754 0.18565 -0.00914 0.02105
+bin -0.754 -0.108 0.26504 0.0145 0.00475
+bin -0.108 0.538 0.21968 0.01678 -0.01013
+bin 0.538 1.184 0.1315 0.00442 -0.01811
+bin 1.184 1.829 0.08611 -0.01462 -0.02041
+bin 1.829 2.475 0.02967 -0.03606 -0.01913
+bin 2.475 3.121 0.01208 -0.05505 -0.01651
+bin 3.121 3.767 0.00329 -0.07523 -0.01376
+bin 3.767 4.413 0.0006 -0.09664 -0.01201
+bin 4.413 5.059 8e-05 -0.1204 -0.01115
+parameters -0.125739 0.99 0.97 raw excess 0.00026171531567897866
+conditional Hermite 1 squared normalized drift 6.0861669204321175e-05
+conditional Hermite 2 squared normalized drift 1.235974676531706e-06
+conditional Hermite 3 squared normalized drift 7.975972954356777e-09
+conditional Hermite 4 squared normalized drift 1.8095977280747488e-10
+conditional Hermite 5 squared normalized drift 2.882672681766292e-12
+conditional Hermite 6 squared normalized drift 6.445126529387409e-14
+conditional Hermite 7 squared normalized drift 1.2637797327105662e-15
+conditional Hermite 8 squared normalized drift 2.3631776026821798e-17
+best common signed linear projection cost 9.093759697563879e-05 direct 9.093759697563939e-05
+optimized A,C,gamma 0.05041693393831133 0.8614324894545613 0.9650648486750311 L2(mean) 0.00012172333840864235 one cost 6.306484925637913e-05 both 8.674050319537617e-05 conditional second L2 4.943898706126816e-06 corr second mean-max 0.012672067223263103
+bin -2.046 -1.4 0.06629 0.02931 -0.00662
+bin -1.4 -0.754 0.18565 0.00114 -0.00192
+bin -0.754 -0.108 0.26504 -0.00884 0.00054
+bin -0.108 0.538 0.21968 -0.00583 0.00126
+bin 0.538 1.184 0.1315 0.00046 0.00134
+bin 1.184 1.829 0.08611 0.00707 0.00139
+bin 1.829 2.475 0.02967 0.01419 0.0016
+bin 2.475 3.121 0.01208 0.02155 0.00195
+bin 3.121 3.767 0.00329 0.02954 0.00217
+bin 3.767 4.413 0.0006 0.03221 0.0013
+bin 4.413 5.059 8e-05 0.01277 -0.00413

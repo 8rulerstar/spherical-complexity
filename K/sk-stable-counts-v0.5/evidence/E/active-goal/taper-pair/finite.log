@@ -1,0 +1,11 @@
+degree 2 two signed profiles match within 2e-13; shifted nodes rejected
+degree 5 two signed profiles match within 2e-13; shifted nodes rejected
+degree 9 two signed profiles match within 2e-13; shifted nodes rejected
+M 2 s 0.0125 multi-atom channel cost/s^3 3.698105588634418e-05 ODE 3.437609775484808e-05
+M 2 s 0.00625 multi-atom channel cost/s^3 3.566039358543077e-05 ODE 3.437609775484808e-05
+M 2 s 0.003125 multi-atom channel cost/s^3 3.501375731214594e-05 ODE 3.437609775484808e-05
+M 2 s 0.0015625 multi-atom channel cost/s^3 3.469381254756048e-05 ODE 3.437609775484808e-05
+M 4 s 0.0125 multi-atom channel cost/s^3 0.0009300230610394835 ODE 0.0008469322691751213
+M 4 s 0.00625 multi-atom channel cost/s^3 0.0008877461956511267 ODE 0.0008469322691751213
+M 4 s 0.003125 multi-atom channel cost/s^3 0.0008671585474533103 ODE 0.0008469322691751213
+M 4 s 0.0015625 multi-atom channel cost/s^3 0.0008570005076977312 ODE 0.0008469322691751213

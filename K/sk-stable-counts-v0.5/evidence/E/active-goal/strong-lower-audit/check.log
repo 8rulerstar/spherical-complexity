@@ -1,0 +1,4 @@
+one-site linear tilt [1.73167660581226 +/- 6.59e-15] v [0.4960002313399 +/- 8.42e-14] quartic moment [1.84006044762 +/- 6.56e-12] J [0.010292236579 +/- 3.76e-13] central curvature [-0.0039624963727 +/- 7.68e-14]
+central trial .015 [-4.42045e-7 +/- 7.79e-13]
+q=.821 ordinary [-0.000314520885 +/- 7.26e-13] shifted [0.004821300869 +/- 8.07e-13]
+unchanged checker with moved disagreement shift rejects the negative upper

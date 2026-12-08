@@ -1,0 +1,191 @@
+\paragraph{Finite-overlap threshold for the hard variance cap.}
+\ProofTag\ and \Cert.
+Let $J=S_*$ from \eqref{eq:capped-anneal} and define
+$\Delta_e(q)=R_{\rm gate}(e,q)-2J(e)$ for replica windows converging
+separately to the specified energy. There is a threshold
+\[
+ .74564467728126<e_B<.74564467728129,\qquad
+ .747551290263<q_B<.747551290269 .
+\]
+For $e_c\le e<e_B$ the unique maximizing overlap is zero.
+At $e_B$ the maximizing overlaps are $0,\pm q_B$.
+For $e_B<e\le.75$ the maximum is strictly positive after subtracting
+$2J$. On the subcritical interval the cap count has local typical
+exponent $J$. For the unrestricted count the lower bound also holds
+at $e_B$, by using an internal subcritical energy in every open window.
+The punctured supremum below the transition is zero and is unattained.
+
+For $|q|\le .1$ the outward Taylor cover bounds
+$\Delta_e(q)/q^4<-.0000165$ throughout a neighborhood containing the
+subcritical energy range. For $.1\le |q|\le.998$, 6,993 rectangles
+bound the middle comparison below zero up to the contact box.
+At a fixed trial the dependence on $e$ in the normalized objective is
+convex since the quadratic multiplier is nonpositive and $J''<0$.
+Inside the contact box 1,024 parameter enclosures certify a single
+saddle and a single maximum in positive $q$: the profiled $q$ curvature
+is below $-.09520$ and the energy derivative exceeds $.70760$.
+The derivative points inward at the two overlap endpoints.
+Interval bounds at the displayed energy endpoints separate the signs
+of the profiled maximum. A fixed overlap has positive excess up to $.75$.
+The entropy bound handles $.998\le |q|\le1$. The archive directory
+\textnormal{map/} contains the continuous enclosures, saddle conditions,
+independent correlation-integral replay and sign-reversing controls.
+
+\paragraph{Strict variance slack and its entropy cost.} \ProofTag\ and \Cert.
+Write $v_0=2-2e,\ v=v_0-\epsilon$ and let $J_\epsilon$ and
+$\Delta_\epsilon$ use the inner variance cap. The one-state zero
+is $.755957468544166\ldots$, and $J_0(.7575)=-.003353038960396\ldots$.
+The $q^2$ coefficient at zero is
+\[
+ -\frac{\epsilon v(4e+\epsilon)}{2(2e+\epsilon)} .
+\]
+Thus the quadratic term vanishes exactly at the outer cap. We apply the
+bounded second-moment ratio at positive slack. At fixed $e$ the entropy
+loss is $J_0-J_\epsilon=\int_0^\epsilon[-g(e,v_0-u)]\,du$, where $g$
+is the one-state quadratic multiplier relative to the Gaussian row law.
+For each fixed slack below we checked all overlaps and all energies
+of the displayed interval. The last two columns are rounded evaluations
+at the right endpoint.
+\[
+\begin{array}{cccc}
+ e\text{ interval}&\epsilon&J_\epsilon&J_0-J_\epsilon\\ \hline
+ {[.70,.745]}&10^{-2}&.01917705727&.003536728406\\
+ {[.70,.7456]}&10^{-3}&.02117336856&.000346540395\\
+ {[.70,.74564]}&10^{-4}&.02140553990&.000034572680\\
+ {[.74564,.745644]}&10^{-5}&.02142867508&.000003456455\\
+ {[.745644,.74564467]}&10^{-8}&.02143079123&3.4563774\cdot10^{-9}
+\end{array}
+\]
+A sufficient choice for each fixed $.70\le e<e_B$ is
+$0<\epsilon\le\min\{10^{-9},(e_B-e)/2\}$, with loss $<.348\epsilon$.
+For small overlaps the normalized pair upper is at most the displayed
+quadratic term times $q^2$ minus $10^{-5}q^4$. On the remaining
+compact overlap region restriction of both replicas gives
+$\Delta_\epsilon\le\Delta_0+2(J_0-J_\epsilon)$; outside the contact
+rectangle the cap upper is below $-1.1\cdot10^{-9}$.
+In the rectangle the cap upper is at most $-.70760(e_B-e)$ by its
+energy derivative. The direct Hamming bound treats the endpoints.
+The limit $\epsilon\downarrow0$ is taken after the fixed-energy
+positive-slack argument. At $.74564$ an explicit witness at $q=.75336$
+has $\Delta_{.001}>1.58598\cdot10^{-5}$.
+At $.70$ one has $-.04013789950<\Delta_0(.8)<-.04013789948$.
+A separate numerical scan of $1{,}182$ energies and $502$ overlaps
+per energy includes spacing $10^{-9}$ around the contact.
+The supplement \textnormal{correction/} contains both interval
+implementations, a loss table and the scan.
+
+\paragraph{Finite-overlap contact at variance slack $.01$.} \ProofTag\ and \Cert.
+With $\epsilon=.01$ in both $R$ and $J$, the contact energy and its
+positive maximizing overlap satisfy
+\[
+ .74517516427582<e_*<.74517516427588,\qquad
+ .78866946586<q_*<.78866946588 .
+\]
+For $e_c\le e<e_*$ only $q=0$ attains the maximum. At $e_*$ it ties
+with $\pm q_*$. For $e_*<e\le .75$ a nonzero overlap has positive
+excess. In the contact rectangle the profiled energy derivative exceeds
+$.8820$ and the overlap curvature is below $-.1361$. Outside this
+rectangle, the central bound is $\Delta_{.01}<-.0000121q^2$ for
+$0<|q|\le .1$ on the subcritical range, 4,395 rectangles cover the
+middle comparison, and the Hamming bound treats $|q|\ge .998$.
+At $(e,q)=(.75,.83)$, the two excesses are $\Delta_0=.003987672750$
+and $\Delta_{.01}=.005073128311$, rounded to twelve decimal places.
+
+\paragraph{Quartic coefficient at zero overlap.} \ProofTag\ and \Cert.
+Let $F(q,x)$ denote the pair objective before optimizing the block shifts
+and the linear and quadratic multipliers, $x=(z_+,z_-,l,g)$, with
+stationary point $x_0$ at $q=0$. Its stationary tangent is
+$x_1=(a,-a,0,0)$, $a=ev/(2-v)$. Write $y=x_0+qx_1$,
+$H=F_{xx}(0,x_0)$, $B=[q^2]F_x(q,y)$ and $C=[q^4]F(q,y)$.
+The stationary displacement from $y$ is $-H^{-1}Bq^2+O(q^3)$.
+Substituting this into $F$ gives the optimized quartic coefficient
+$\alpha_4=C-\tfrac12 B^{\mathsf T}H^{-1}B$. At $\epsilon=0$ two
+quadrant integrals give $\alpha_4(.70)=-.18221857920036\ldots$ and
+$\alpha_4(.74)=-.04619865271332\ldots$. On the critical shape interval
+$1.08816\le t\le1.87$ the coefficient is below $-.0001$. The bound
+on $\Delta_e(q)/q^4$ above also includes the Taylor remainder.
+
+\paragraph{Pinning the shared cross sum.} \ProofTag\ and \Cert.
+For $|q|<1$, let $L=n\ell$ be the sum of the gauged Gaussian edge
+weights joining the two overlap blocks. For the two realized depths,
+$e_x-e_y=2\ell$ exactly. Given $L$, the fields depend affinely on $L$
+and a Gaussian residual independent of it. For identical depth intervals
+and upper variance caps, the conditional gate probability $F_0(L)$ is
+even by exchange of replicas and log-concave by Pr\'ekopa's theorem
+(Theorem~6, 1973). Indeed the empirical variance is the squared norm
+of the centered field divided by $n$, so its upper gate is convex.
+Writing $\rho$ for the Gaussian density of $L$ gives
+\[
+ \rho(n\ell)F_0(n\ell)\le
+ \rho(0)F_0(0)\exp\{-2n\ell^2/(1-q^2)\}.
+\]
+At fixed window half-width $\eta>0$, $2e>b$ and $v>0$, a strictly
+feasible box of residual fields gives $F_0(n\ell_0)\ge e^{-Cn}$ for
+some $\ell_0>0$. Log-concavity on $|L|\le1$ and Gaussian integration
+then give a lower bound $c n^{-1/2}F_0(0)$ at fixed interior overlap.
+Pinning at zero preserves the rate with $n\to\infty$ before
+$\eta\downarrow0$. Distinct window centers instead enforce
+$|\ell-(e_1-e_2)/2|<\eta$.
+
+For a diagnostic away from the pinned sum, let $\gamma$ tilt the cross
+field $(X-Y)/2$ linearly. At $e=.75$, $|q|=.98$ and $\epsilon=.01$,
+the minority block has weight $.01$. With the symmetric outer tilts
+fixed, $\ell=.003$ requires block mean $.3$. The mean at $\gamma=6$
+is below $.077945$, and the required multiplier lies in
+$(24.002581,24.002586)$. At $\ell=0$ this multiplier is zero.
+The quadratic multiplier $g$ of the pair saddle at this overlap is
+$-.20861922$ to eight decimal places. The proofs and independent
+evaluations are in the contact, overlap, bridge and edge directories of
+the supplement's independent checks.
+
+\paragraph{Field-law restrictions above the threshold.}
+\ProofTag\ and \Cert.
+The same $J(e)$ is a lower bound for the unrestricted count through
+$e=.74574$ after matching the third and fourth marginal moments.
+Prescribing the maximizing marginal law also gives this lower bound.
+The extra continuous interval is certified on $[.74564,.74574]$ with
+9,219 rectangles. In the competing overlap band a quartic test
+$-k((h-2.3)^2-1.82)^2$ reduces the normalized pair upper bound.
+The one-field law attains its original exponent. Using the interior variance slack in the strengthened family and the one-state upper bound on the full capped family gives the typical exponent $J(e)$ for the capped count itself through $.74574$, including $e_B$. One may approximate
+the target by laws supported on a finite interval before applying
+concentration of the empirical tests. The tangent continuation of
+the quartic at a large field permits a $W_2$ gate in the pair
+comparison. At $.748918$ the exact-marginal trial at $q=.83$ already exceeds $2J$ by more than $8.0804\times10^{-7}$. This bounds the infimum of failure depths for each strengthened comparison in $[.74574,.748918]$, without assuming monotonicity. At $.75$ the exact-marginal obstruction above applies to
+all of these tests for the original maximizing law.
+
+A different law at $.75$, with margin $.09$, variance $.5$ and its own
+third and fourth moments, gives
+\[
+  .00325111431818\ \le\ \underline s_0(.75)
+  \ \le\ \overline s_0(.75)\ \le\ .04749237653155 .
+\]
+For a continuous lower bound one can translate both replica fields by
+$c$, increasing the depth by $c/2$ and the margin by $c$ at fixed
+variance. For a block of size $k$ the internal common field has covariance
+$((k-2)I+\mathbf1\mathbf1^{\mathsf T})/n$. Translation by $c$
+changes its log density by a term linear in the field sum and a
+deterministic quadratic term $-nc^2 k/[4(k-1)]$. The cross fields
+remain fixed. H\"older's inequality and the one-state identity
+$J(e+c/2)=J(e)+e^2-(e+c/2)^2$ imply a chord upper bound for the
+normalized log pair count minus $2J$, with an $O(1/n)$ correction
+on compact interior overlaps. The negative central quadratic
+coefficient and Hamming tail complete the comparison. Six overlapping positive-margin intervals,
+each checked at both endpoints, give a positive typical lower bound
+all the way to $.75$. At $.746,.747,.748,.749$ the respective lower
+bounds are $.01983429,.01576976,.01147963,.00716823$.
+The files in \textnormal{refinements/} and \textnormal{translated/}
+give the finite witnesses, limiting arguments and independent replays.
+
+\paragraph{Isolation and the finite-overlap obstruction.} \ProofTag\ and \Cert.
+A tagged-neighbor calculation preserves the annealed rate of isolated
+variance-capped states at $.72,.74,.75$, for respective Hamming radii
+$.000040n,.000022n,.000014n$. At $.75$ literal isolation of a pair
+can also be enforced in the entropy lower bound. Contracting a joint
+field witness at $q=.83$ about its mean gives a positive field margin.
+Conditionally on both complete field vectors, a Gaussian tail bound
+on sparse submatrices rules out any stable neighbor within
+$5\cdot10^{-11}n$ of either anchor at subexponential cost.
+The resulting pair exponent exceeds $2J(.75)$ by $.00050620$.
+This proves failure for this radius. The supplement
+\textnormal{clusters/} gives explicit radius controls and comparisons
+with larger-radius selection rules.

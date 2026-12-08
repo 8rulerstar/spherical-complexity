@@ -1,0 +1,5 @@
+p 0.04 max Gram residual 2.7755575615628914e-17 joint debit/p⁴ 0.018356349985446007 conditional residual mean RMS/p^(3/2) 0.8112017085183566
+p 0.02 max Gram residual 2.5982888321817495e-18 joint debit/p⁴ 0.016482412283211918 conditional residual mean RMS/p^(3/2) 0.8157332247997947
+p 0.01 max Gram residual 1.1102230246251565e-16 joint debit/p⁴ 0.015593568387419219 conditional residual mean RMS/p^(3/2) 0.8183526313123305
+p 0.005 max Gram residual 1.3877787807814457e-17 joint debit/p⁴ 0.015160124135910108 conditional residual mean RMS/p^(3/2) 0.8197547140023356
+critical normalized debit 0.014733958902165235

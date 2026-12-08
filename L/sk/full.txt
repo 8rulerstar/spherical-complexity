@@ -1,0 +1,12 @@
+old geometry export 47.202599 sec Exported 109 reference trees, original counts verified.
+law calibration and hinges 0.782979 sec Certified variance [0.5500499999999999, 0.550050000000001] and 22 clipped expectations.
+trial polynomial input 0.941635 sec 
+compile quadrature 0.531817 sec 
+all tensor integrals 1.908802 sec 2692/2692 enclosed normalizers overlap archived enclosures. 422566 quadrature boxes; max log interval width 7.67386155e-12; wall 1.832876s/5 workers. Shifted first archival normalizer by 1e-5 rejected.
+separate full-domain tree 2.225990 sec Old tree 747961 nodes. Fixed-multiplier alternate tree: 109 slabs, 343659 nodes; 2847 infeasible, 169037 signed leaves.
+Cover wall seconds 1.338220 using 4 workers. Compile 0.823626s.
+Actual omission of slab 73 rejected. shifted cap rejected: UNSIGNED box at 0.9425 0.0875267654 0.7670799230000001 depth 0
+quadratic credit .6 rejected: UNSIGNED box at 0.9425 0.0875267654 0.7670799230000001 depth 0
+all original leaves 0.798957 sec Reference geometry: 747961 nodes; 374035 old leaves independently covered with 1698 supplementary child nodes; 4561 infeasible and 370323 signed final leaves.
+Wall time 0.765181 seconds (4 processes).
+reference geometry SHA256 116f15b7367b877a6f953db3a594fbb5b4f9dc1ba89a9c002e93b8eaeb41d837

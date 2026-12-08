@@ -1,0 +1,19 @@
+Cross-multiplied Schur identities passed; wrong 60 to 59 coefficient failed.
+quartic transition          8 cells,   0.0005s; mutated margin 1/5 rejected x=15/16, residual >= 0.10712166; gap rejected
+quartic 1.60                8 cells,   0.0005s; mutated margin 1/5 rejected x=15/16, residual >= 0.13574668; gap rejected
+quartic 1.63                9 cells,   0.0007s; mutated margin 1/5 rejected x=15/16, residual >= 0.15796739; gap rejected
+quartic 1.66               17 cells,   0.0021s; mutated margin 1/5 rejected x=15/16, residual >= 0.18168876; gap rejected
+rectangle E=1.64192         9 cells,   0.0007s; mutated margin 1/5 rejected x=15/16, residual >= 0.167213; gap rejected
+rectangle E=1.66854        19 cells,   0.0024s; mutated margin 1/5 rejected x=15/16, residual >= 0.18871584; gap rejected
+maxima upper mark          13 cells,   0.0014s; mutated margin 1/5 rejected x=15/16, residual >= 0.1672172; gap rejected
+radial 1.60                36 cells,   0.0046s; mutated margin 1/10 rejected x=15/16, residual >= 0.052012366; gap rejected
+radial 1.63                55 cells,   0.0074s; mutated margin 1/10 rejected x=15/16, residual >= 0.063833482; gap rejected
+radial 1.66               109 cells,   0.0154s; mutated margin 1/10 rejected x=15/16, residual >= 0.084767856; gap rejected
+maxima edge 1.60           39 cells,   0.0050s; mutated margin 1/5 rejected x=15/16, residual >= 0.15001025; gap rejected
+maxima edge 1.63           74 cells,   0.0102s; mutated margin 1/5 rejected x=15/16, residual >= 0.16305214; gap rejected
+maxima mark curvature       8 cells,   0.0001s; mutated margin 3/5 rejected x=97/256, residual >= 0.0018649731; gap rejected
+left mark x<=.5             8 cells,   0.0005s; mutated margin 1 rejected x=15/32, residual >= 0.66705094; gap rejected
+left mark derivative        8 cells,   0.0006s; mutated margin 11/50 rejected x=1023/1024, residual >= 0.050069345; gap rejected
+left mark x>=.5            16 cells,   0.0017s; mutated margin 1 rejected x=31/32, residual >= 0.82313176; gap rejected
+zero marks                  8 cells,   0.0004s; mutated margin 3/5 rejected x=15/16, residual >= 0.018740607; gap rejected
+PASS 17 inequalities, 444 closed cells; 17 shifted-coefficient and 17 omission controls rejected; 0.059s including controls.

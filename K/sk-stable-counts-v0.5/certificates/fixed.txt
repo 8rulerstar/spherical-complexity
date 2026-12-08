@@ -1,0 +1,31 @@
+
+[E/active-goal/strong-lower-audit/check.py]
+one-site linear tilt [1.73167660581226 +/- 6.59e-15] v [0.4960002313399 +/- 8.42e-14] quartic moment [1.84006044762 +/- 6.56e-12] J [0.010292236579 +/- 3.76e-13] central curvature [-0.0039624963727 +/- 7.68e-14]
+central trial .015 [-4.42045e-7 +/- 7.79e-13]
+q=.821 ordinary [-0.000314520885 +/- 7.26e-13] shifted [0.004821300869 +/- 8.07e-13]
+unchanged checker with moved disagreement shift rejects the negative upper
+
+[E/active-goal/strong-lower-audit/tiles.py]
+primary full range Counter({'quartic': 512, 'curvature': 256, 'quadratic': 23}) weakened cover with one quartic cell removed fails
+replay full range Counter({'quartic': 520, 'curvature': 256, 'quadratic': 22}) weakened cover with one quartic cell removed fails
+extra Arb evaluator 2182 leaves on 768 input intervals
+
+[E/active-goal/band-upper/verify.py .75]
+common band bad-event exponent upper [-2.3767750561463547344937684727824e-6 +/- 2.69e-38] increased cutoff rejected
+same bound at shifted claim .00029 FAIL [0.00026742689811996775417934807439384 +/- 2.69e-36]
+covered rational volume 17/40000 leaves 123618 nodes 247235 least certified local loss [0.00025000004957595818135948325452913 +/- 3.20e-36]
+certified decrement [0.00025000000000000000000000000000000 +/- 2.17e-37] fixed-depth .75 upper [0.041752494586929583263306591119301 +/- 4.18e-34]
+
+[E/active-goal/band-upper/replay.py .75]
+quadrature saddle u, v 0.3209430426008618 0.6604715213004309 common bad-event rate -2.376775056168502e-06
+band mean shift 0.495 best sampled variance, mass 0.6530341012350163 0.3280486615546731 rate 0.00027075565793303305
+band mean shift 0.4975 best sampled variance, mass 0.6530423651266453 0.3289702282803868 rate 0.00026909336468839177
+band mean shift 0.5 best sampled variance, mass 0.6530506424324038 0.32990798125974363 rate 0.00026740232291375604
+same mutated threshold evaluated at witness 0.0002674268981197365
+
+[E/active-goal/e758-frame/shape-proof/single.py]
+25 43 v [0.55005000000 +/- 1.42e-12] J [0.00260388867 +/- 3.03e-12] root [0.24359201774 +/- 3.29e-12] edge slack [0.00145200000 +/- 1.42e-12] F4 [3.2581365893 +/- 7.71e-11]
+22 56 v [0.55005000000 +/- 1.42e-12] J [0.00260388867 +/- 3.03e-12] root [0.24359201774 +/- 3.29e-12] edge slack [0.00145200000 +/- 1.42e-12] F4 [3.2581365893 +/- 7.71e-11]
+
+[E/active-goal/e758-frame/shape-proof/validation.py translated-independent]
+translated-independent 109 slabs 747961 nodes pending []

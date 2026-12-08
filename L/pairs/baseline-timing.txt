@@ -1,0 +1,6 @@
+pairs/certify.py 0.0712
+pairs/contact.py 0.0796
+pairs/maxima_branch.py 0.0734
+pairs/positive_range.py 0.3071
+quenched/direct_check.py 0.4061
+maxima/shallow.py 0.6881

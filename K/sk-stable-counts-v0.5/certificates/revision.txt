@@ -1,0 +1,17 @@
+
+[K/taper.py]
+s=.02 kappa=.1 excess/s^3 at 45 digits 0.021085325904; angle check 0.021085325923
+s=.02 kappa=.01 excess/s^3 at 45 digits 0.002323882605; angle check 0.002323882607
+s=.01 kappa=.1 excess/s^3 at 45 digits 0.020727889546; angle check 0.020727889127
+s=.01 kappa=.01 excess/s^3 at 45 digits 0.002287121875; angle check 0.002287121936
+
+[K/depths.py]
+e=.75 independent J=0.010292236578744 inside (Decimal('0.010292236578624'), Decimal('0.010292236579376')); computed floor .01029223657 PASS, shifted floor .01029223660 FAIL.
+e=.758 independent J=0.002603888671005 inside (Decimal('0.00260388866697'), Decimal('0.00260388867303')); computed floor .00260388866 PASS, shifted floor .00260388868 FAIL.
+e=.7578 independent J=0.002907048671005 inside (Decimal('0.00290704866697'), Decimal('0.00290704867303')); computed floor .00290704866 PASS, shifted floor .00290704868 FAIL.
+[0.74,0.75] positive endpoint rate > 0.00284909684; archived lower 0.0028490968451405888.
+[0.75,0.7528] positive endpoint rate > 0.00032815985; archived lower 0.0003281598587008403.
+[0.7528,0.755] positive endpoint rate > 0.00148055824; archived lower 0.0014805582475257.
+[0.755,0.757] positive endpoint rate > 0.00110389831; archived lower 0.0011038983119080.
+[0.757,0.7578] positive endpoint rate > 0.00167852327; archived lower 0.00167852327535.
+Closed-interval chain PASS; deleting [.7528,.755] produces a gap (FAIL).

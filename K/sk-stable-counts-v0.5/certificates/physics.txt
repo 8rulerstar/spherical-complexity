@@ -1,0 +1,27 @@
+
+[G/verify.py]
+replica-action/constants.py passed
+tail/check.py passed
+tail/cube_trial.py passed
+dcl/landau.py passed
+bounds/independent.py passed
+bounds/saddle.py sub passed
+bounds/saddle.py super passed
+bounds/saddle.py rs passed
+bounds/saddle.py endpoint passed
+matched orders; critical and finite-depth controls passed
+
+[G/bray/graph_four.py]
+Exact finite traces for n=2..7, non-Rademacher single site; halved four-cycle rejected.
+m1/q 0.62707212647033590330115820683429145813500728649899 m1/delta 4.2282009962932198809117619936871367023099875097565
+RS−1RSB normalized by delta^5 64.386911400453863157995006511090465409002922945275
+delta 2.43899849e-7 observed 64.38745718776542543384 breakpoint over q 0.627073257379329
+delta 2.4390041e-9 observed 64.38691685834305999815 breakpoint over q 0.627072137779618
+
+[G/bray/landau.py]
+finite-n sign trace n=2,...,8 and perturbed triangle weight checked
+block defect -A**3*(x - 1)/(12*(x - 2)**2) RS A**3/48
+Gaussian outer shear and all polynomial constants agree (DCL F3).
+ec 0.672132975880877864861079792021519783761184914016915160557425955 vc 0.655734048238244270277840415956960432477630171966169678885148091
+RS cubic using soft-eigenvalue derivative 14.4060970328743897560186353666600629555756954156157794135578597
+half-line moments and exact triangle 14.4060970328743897560186353666600629555756954156157794135578597

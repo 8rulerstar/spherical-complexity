@@ -1,0 +1,1 @@
+2692/2692 enclosed normalizers overlap archived enclosures. 422566 quadrature boxes; max log interval width 7.67386155e-12; wall 1.832876s/5 workers. Shifted first archival normalizer by 1e-5 rejected.

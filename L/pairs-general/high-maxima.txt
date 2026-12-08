@@ -1,0 +1,4 @@
+false floor rejected (Fraction(31, 2), Fraction(1, 200))
+closed k,r rectangle, accepted cells 114 largest H/x upper -2.669847395813437e-07
+tail exponential bound, rational check True
+Elapsed 0.09762291697552428

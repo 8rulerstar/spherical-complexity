@@ -1,0 +1,2 @@
+replay False t boxes 1214 quartic residual upper -2.7511362524217312e-05 loss/eps upper 0.3471274511207285
+shifted curvature <= -0.00001 rejected at eps=1e-6 [-1.16004334852e-6 +/- 4.35e-18] boundary second derivative [+/- 3.08e-18]

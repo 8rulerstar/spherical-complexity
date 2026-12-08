@@ -1,0 +1,9 @@
+square-root constant: [1.2825498301618640955440363596710064114672606676 +/- 3.85e-47]
+upper at P-1e-6: [0.0012825498301618640955440363596710064114672606676 +/- 4.10e-50] threshold .00128255 accepted, .00128254 rejected
+variance alternating enclosure: [0.82246700362906678772139771778028736771982917 +/- 4.99e-45] [0.82246706320461838732793694479584594004892762 +/- 5.64e-45] separate quadrature 0.8224670334241132
+two spins: J 0.05 noise scale 1 logZ 1.3875438406335163 perturbed upper 1.388751695105 passes True
+two spins: J 0.05 noise scale 0.85 logZ 1.3875438406335163 perturbed upper 1.181232098387 passes False
+two spins: J 0.7 noise scale 1 logZ 1.6135645904783962 perturbed upper 1.745202596954 passes True
+two spins: J 0.7 noise scale 0.85 logZ 1.6135645904783962 perturbed upper 1.574891430481 passes False
+two spins: J 2.0 noise scale 1 logZ 2.711297108477755 perturbed upper 3.000327435911 passes True
+two spins: J 2.0 noise scale 0.85 logZ 2.711297108477755 perturbed upper 2.850068663701 passes True

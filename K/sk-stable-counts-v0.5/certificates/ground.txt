@@ -1,0 +1,22 @@
+
+[E/active-goal/ground-lower/martingale_cert.py 192 114 9]
+panels 25 last [5.440216473e-5 +/- 9.10e-15]
+panels 50 last [0.0002560316149 +/- 5.14e-14]
+panels 75 last [0.000739550710 +/- 1.23e-13]
+panels 100 last [0.001864719442 +/- 2.60e-13]
+panels 125 last [0.004508207806 +/- 8.74e-13]
+panels 150 last [0.004117951747 +/- 7.05e-13]
+panels 175 last [0.005804546228 +/- 9.49e-13]
+panels 200 last [0.007032047431 +/- 7.98e-13]
+panels 225 last [0.005658186186 +/- 8.30e-13]
+computed .76308 lower on truncated estimator rejected
+enclosed contribution 0 1 [0.763073169 +/- 5.29e-10]
+
+[E/active-goal/ground-lower/lower_martingale.py]
+0 0.7627597635017802
+0.2 0.7628734248743099
+0.4 0.7629692789724735
+0.6 0.7630382861712154
+0.8 0.7630714237908722
+1.0 0.7630612289091815
+0.8562192894083326 0.7630731904002129

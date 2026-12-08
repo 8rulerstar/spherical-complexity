@@ -1,0 +1,4 @@
+q=.8 e=.70, replay False Delta [-0.040137899489 +/- 3.02e-13] shifted upper -.04014 FAIL
+contact, replay False dDelta/de [0.717407110 +/- 1.26e-10] dDelta/depsilon [0.0166789949 +/- 3.98e-11] de_B/depsilon [-0.0232489958 +/- 4.18e-11]
+q=.8 e=.70, replay True Delta [-0.040137899489 +/- 2.86e-13] shifted upper -.04014 FAIL
+contact, replay True dDelta/de [0.717407110 +/- 1.26e-10] dDelta/depsilon [0.0166789949 +/- 3.98e-11] de_B/depsilon [-0.0232489958 +/- 4.18e-11]

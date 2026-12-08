@@ -1,0 +1,6 @@
+certified field budget [1.2580200000000000000000000000000000000 +/- 2.26e-38] error coefficient [166.48249600000000000000000000000000000 +/- 2.95e-36]
+debit per p lower [0.95999968923092431494467308458610684787 +/- 6.63e-39] shifted .97 fails on same test
+real binary entropy beta 0.0 debit per p 0.9999997258031252
+real binary entropy beta 0.7 debit per p 1.0559999999147407
+real binary entropy beta 5.24 debit per p 1.4192
+real binary entropy beta 14.208793822 debit per p 2.136703505759999

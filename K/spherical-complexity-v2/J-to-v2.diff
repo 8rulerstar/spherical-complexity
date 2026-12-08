@@ -1,0 +1,673 @@
+--- a/README.md
++++ b/README.md
+@@ -40,4 +40,10 @@
+ | Lower and upper bounds at energies \(1.60,1.63,1.66\) | [Spectral upper](sections/spectral.tex), [weighted lower](sections/weighted.tex) | [Upper enclosures](checks/H/numbers/certify.py), [direct upper integration](checks/H/numbers/independent.py), [lower certificates and quadrature](checks/I/quenched/direct_check.py), [independent pair covariance](checks/I/pairs/independent.py) |
+ | Ground depth and windows with guaranteed critical points | [Ground energy](sections/phase.tex), [existence argument](sections/existence.tex) | [Directed ground calculation](checks/H/ground/certify_ground.py), [independent ground calculation](checks/H/ground/independent_ground.py), [index fractions](checks/H/existence/indices.py) |
+ 
+-The archive includes the complete TeX sections in `sections/`, the bibliography in [references.tex](references.tex), and the archived programs in `checks/H/` and `checks/I/`. For the cited literature the standalone package supplies a source index and identifiers for optional PDF verification. The [title options](title-options.md) and [AI disclosure draft](ai-disclosure.md) are editorial files for the author.
++The archive includes the complete TeX sections in `sections/`, the bibliography in [references.tex](references.tex), and the archived programs in `checks/H/` and `checks/I/`. The source index links to the primary publications. The manuscript ends with a statement on the status of the draft and the use of AI tools.
++
++## Revision checks
++
++[Ground-profile proof](sections/ground-variation.tex) establishes the global variational inequality on the whole open interval between the join and the endpoint. The [Arb certificate](checks/K/ground_variation.py) verifies a negative upper envelope with 76 covering boxes and an explicit counterexample to a strengthened envelope. The [independent quadrature](checks/K/ground_independent.py) solves both stationarity equations and evaluates the endpoint limits. Run both directly with `python3 -B checks/K/verify.py`.
++
++The [parameter criterion](sections/phase.tex) derives its envelope derivative by a two-sided variational comparison and treats every degree from 17 onward by elementary inequalities. The [two-point bound](sections/pairs.tex) tracks the polynomial cutoff even for unequal marks. The [weighted counts](sections/weighted.tex) use a coefficient change of variables for global derivative marks and give the fixed-partition error estimates. The [one-point section](sections/spectral.tex) proves the polynomial count bound by perturbing isolated complex roots. At energies 1.60 and 1.63 the typical maxima exponent equals the annealed exponent. Its strict separation through the ground depth is on the interval from the maxima onset (excluded) to the ground depth (included). The higher endpoint 1.689663718285871469… is the upper zero of the annealed maxima profile.
+--- /dev/null
++++ b/checks/K/ground_independent.py
+@@ -0,0 +1,46 @@
++"""Independent multiprecision integral equations and direct dual quadrature."""
++import mpmath as mp
++
++mp.mp.dps = 65
++real = mp.mpf
++
++
++def xi(x):
++    return real(".7")*x*x + real(".3")*x**6
++
++
++def profile(q, d):
++    value = 1/mp.sqrt(mp.diff(xi, q, 2))
++    return lambda t: value+(d-value)*(t-q)/(1-q)
++
++
++def moments(q, d):
++    phi = profile(q, d)
++    def residual(t):
++        return mp.diff(xi,t,2)-1/phi(t)**2
++    return (mp.quad(residual,[q,1]),mp.quad(lambda t:(t-q)*residual(t),[q,1]))
++
++
++q, d = mp.findroot(moments,(real(".38"),real(".29")),tol=real("1e-60"))
++assert abs(q-real(".379909502626379881846811908034613125")) < real("2e-37")
++phi = profile(q, d)
++def residual(t):
++    return mp.diff(xi,t,2)-1/phi(t)**2
++
++def quotient(y):
++    x = q+y*(1-q)
++    if y == 0:
++        return mp.diff(residual,q)/(6*(1-q)**2)
++    if y == 1:
++        return residual(1)/(2*(1-q)**3)
++    return mp.quad(lambda t:(t-x)*residual(t),[x,1])/((x-q)**3*(1-x)**2)
++
++values = [quotient(real(i)/40) for i in range(41)]
++assert max(values)<real("-.4") and quotient(real(1)/8)>real("-.65")
++ground = (mp.quad(lambda t:mp.sqrt(mp.diff(xi,t,2)),[0,q])
++          +mp.quad(lambda t:(mp.diff(xi,t,2)*phi(t)+1/phi(t))/2,[q,1]))
++assert abs(ground-real("1.687151134834022924888964632020140052848")) < real("1e-39")
++print("Integral equations:",mp.nstr(q,38),mp.nstr(d,37))
++print("Endpoint ratios:",*(mp.nstr(v,18) for v in (values[0],values[-1])))
++print("Maximum over 41 numerical probes:",mp.nstr(max(values),18))
++print("Ground depth",mp.nstr(ground,38))
+--- /dev/null
++++ b/checks/K/ground_variation.py
+@@ -0,0 +1,123 @@
++"""Uniform sign of the dual residual, including both endpoint limits (Arb)."""
++from fractions import Fraction
++from flint import arb, ctx
++
++ctx.prec = 224
++
++
++def real(value):
++    rational = Fraction(value)
++    return arb(rational.numerator) / rational.denominator
++
++
++def box(left, right):
++    return real(left).union(real(right))
++
++
++def xi(t):
++    return (7*t**2 + 3*t**6)/10
++
++
++def slope(t):
++    return (7*t + 9*t**5)/5
++
++
++def curvature(t):
++    return real("1.4") + 9*t**4
++
++
++def profile(q):
++    height = curvature(q).rsqrt()
++    terminal = (1-q)/((real('3.2')-slope(q))*height)
++    return terminal, (height-terminal)/(1-q)
++
++
++def contact(q):
++    d, l = profile(q)
++    height = d + l*(1-q)
++    return 1-xi(q)-(1-q)*slope(q)-((height/d).log()+d/height-1)/l**2
++
++
++def root_box():
++    left, right = Fraction(37,100), Fraction(39,100)
++    positive_left = contact(real(left)) > 0
++    assert contact(real(left))*contact(real(right)) < 0
++    for _ in range(160):
++        mid = (left+right)/2
++        value = contact(real(mid))
++        assert value > 0 or value < 0
++        if (value > 0) == positive_left:
++            left = mid
++        else:
++            right = mid
++    assert contact(real(left))*contact(real(right)) < 0
++    return box(left, right)
++
++
++def weights(panels):
++    table = []
++    for j in range(panels):
++        a, b = Fraction(j, panels), Fraction(j+1, panels)
++        # Integrals of (1-t)^2/2 and of t on each panel.
++        left_weight = ((1-a)**3-(1-b)**3)/6
++        right_weight = (b*b-a*a)/2
++        table.append((box(a,b), real(left_weight), real(right_weight)))
++    return table
++
++
++def signed_residual(q, x, side, target, table):
++    d, l = profile(q)
++    total = arb(0)
++    if side == "left":
++        for t, w, _ in table:
++            s = q+(x-q)*t
++            total += w*(36*s**3-2*l/(d+l*(1-s))**3)
++        return total+target*(1-x)**2
++    for t, _, w in table:
++        s = 1-(1-x)*(1-t)
++        total += w*(curvature(s)-1/(d+l*(1-s))**2)
++    return total+target*(x-q)**3
++
++
++def verify(q, target, table):
++    partition = []
++    def visit(left, right, side):
++        x = q+(1-q)*box(left,right)
++        value = signed_residual(q,x,side,target,table)
++        if value < 0:
++            partition.append((left,right,side))
++            return
++        mid = (left+right)/2
++        point = signed_residual(q,q+(1-q)*real(mid),side,target,table)
++        if point > 0:
++            raise ValueError((mid, point))
++        if right-left < Fraction(1,2**18):
++            raise ArithmeticError((left,right,value))
++        visit(left,mid,side)
++        visit(mid,right,side)
++    visit(Fraction(0), Fraction(1,2), "left")
++    visit(Fraction(1,2), Fraction(1), "right")
++    assert partition[0][0] == 0 and partition[-1][1] == 1
++    assert all(a[1]==b[0] for a,b in zip(partition,partition[1:]))
++    return [sum(s==side for _,_,s in partition) for side in ("left","right")]
++
++
++if __name__ == "__main__":
++    q = root_box()
++    d,l = profile(q)
++    assert q > real(".37990950262637988") and q < real(".37990950262637989")
++    assert d>0 and l>18*q**3/curvature(q)**(real("1.5"))
++    assert 9*q**4 < real("1.4")
++    table = weights(256)
++    leaves = verify(q,real(".4"),table)
++    print("q",q.str(37),"dyadic leaves (left, right)",*leaves)
++    assert leaves == [7,69]
++    try:
++        verify(q,real(".65"),table)
++    except ValueError as err:
++        mid, lower = err.args[0]
++        assert 0 < mid < 1 and lower > 0
++        print("Changed coefficient .65 rejected at normalized coordinate",mid,
++              "rescaled bounds",lower.lower().str(12),lower.upper().str(12))
++    else:
++        raise AssertionError("The modified inequality was accepted.")
+--- /dev/null
++++ b/checks/K/verify.py
+@@ -0,0 +1,11 @@
++"""Replay the ground-profile certificate and its independent numerical counterpart."""
++from pathlib import Path
++import subprocess
++import sys
++
++if not __debug__ or sys.flags.optimize:
++    raise RuntimeError("Assertions must be enabled.")
++here = Path(__file__).resolve().parent
++for name in ("ground_variation.py","ground_independent.py"):
++    subprocess.run([sys.executable,"-B",str(here/name)],cwd=here,check=True)
++print("Both revision checks passed.",flush=True)
+--- a/references.tex
++++ b/references.tex
+@@ -2,6 +2,8 @@
+ 
+ \bibitem{ABA} A. Auffinger and G. Ben Arous, Complexity of random smooth functions on the high-dimensional sphere, \emph{Ann. Probab.} \textbf{41} (2013), 4214--4247. \href{https://doi.org/10.1214/13-AOP862}{doi:10.1214/13-AOP862}.
+ 
++\bibitem{AGC} A. Annibale, G. Gualdi, and A. Cavagna, Coexistence of supersymmetric and supersymmetry-breaking states in spherical spin-glasses, \emph{J. Phys. A} \textbf{37} (2004), 11311. \href{https://doi.org/10.1088/0305-4470/37/47/001}{doi:10.1088/0305-4470/37/47/001}.
++
+ \bibitem{AZ} A. Auffinger and Y. Zhou, The spherical \(p+s\) spin glass at zero temperature, \emph{Comm. Math. Phys.} \textbf{406} (2025), article 314. \href{https://doi.org/10.1007/s00220-025-05487-z}{doi:10.1007/s00220-025-05487-z}.
+ 
+ \bibitem{AW} J.-M. Aza\"is and M. Wschebor, \emph{Level Sets and Extrema of Random Processes and Fields}, Wiley, 2009, Chapter 6, pp.~160--183. \href{https://doi.org/10.1002/9780470434642.ch6}{Rice formulas for random fields}.
+@@ -12,16 +14,30 @@
+ 
+ \bibitem{Borell} C. Borell, The Brunn--Minkowski inequality in Gauss space, \emph{Invent. Math.} \textbf{30} (1975), 207--216. \href{https://doi.org/10.1007/BF01425510}{doi:10.1007/BF01425510}.
+ 
++\bibitem{Boursier} J. Boursier, The Legendre structure of the TAP complexity for the Ising spin glass, \href{https://arxiv.org/abs/2604.20660}{arXiv:2604.20660} (2026).
++
+ \bibitem{CS} W.-K. Chen and A. Sen, Parisi formula, disorder chaos and fluctuation for the ground state energy in the spherical mixed \(p\)-spin models, \emph{Comm. Math. Phys.} \textbf{350} (2017), 129--173. \href{https://doi.org/10.1007/s00220-016-2808-3}{doi:10.1007/s00220-016-2808-3}.
+ 
++\bibitem{CL} A. Crisanti and L. Leuzzi, Spherical \(2+p\) spin-glass model: An analytically solvable model with a glass-to-glass transition, \emph{Phys. Rev. B} \textbf{73} (2006), 014412. \href{https://doi.org/10.1103/PhysRevB.73.014412}{doi:10.1103/PhysRevB.73.014412}.
++
+ \bibitem{Hatcher} A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Author's edition}.
+ 
++\bibitem{HS} B. Huang and M. Sellke, A constructive proof of the spherical Parisi formula, \href{https://arxiv.org/abs/2311.15495}{arXiv:2311.15495} (2023).
++
+ \bibitem{KD} J. Kent-Dobias, When is the average number of saddle points typical?, \emph{EPL} \textbf{143} (2023), 61003. \href{https://doi.org/10.1209/0295-5075/acf521}{doi:10.1209/0295-5075/acf521}.
+ 
++\bibitem{KDK} J. Kent-Dobias and J. Kurchan, How to count in hierarchical landscapes: a full solution to mean-field complexity, \emph{Phys. Rev. E} \textbf{107} (2023), 064111. \href{https://doi.org/10.1103/PhysRevE.107.064111}{doi:10.1103/PhysRevE.107.064111}.
++
++\bibitem{LLR} B. Lacroix-A-Chez-Toine, P. Le Doussal, and V. Ros, Typical number and stability of equilibria in large non-reciprocal complex systems, \href{https://arxiv.org/abs/2611.08324}{arXiv:2611.08324} (2026).
++
+ \bibitem{MW} B. McKenna and Q. Wu, A simple approach to the complexity of mean field Ising spin glasses, \href{https://arxiv.org/abs/2611.08374}{arXiv:2611.08374} (2026).
+ 
+ \bibitem{Milnor} J. Milnor, \emph{Morse Theory}, Annals of Mathematics Studies 51, Princeton University Press, 1963.
+ 
++\bibitem{Sellke} M. Sellke, On marginal stability in low temperature spherical spin glasses, \emph{Comm. Math. Phys.} \textbf{406} (2025), 227. \href{https://doi.org/10.1007/s00220-025-05410-6}{doi:10.1007/s00220-025-05410-6}.
++
++\bibitem{Subag17} E. Subag, The complexity of spherical \(p\)-spin models: a second moment approach, \emph{Ann. Probab.} \textbf{45} (2017), 3385--3450. \href{https://doi.org/10.1214/16-AOP1139}{doi:10.1214/16-AOP1139}.
++
+ \bibitem{Survey} E. Subag, Geometry of spherical spin glasses, \href{https://arxiv.org/abs/2601.15966}{arXiv:2601.15966} (2026), \emph{Proceedings of the International Congress of Mathematicians 2026}, Vol.~6. \href{https://doi.org/10.1137/25M1806557}{doi:10.1137/25M1806557}.
+ 
+ \bibitem{SubagHess} E. Subag, Following the ground states of full-RSB spherical spin glasses, \emph{Comm. Pure Appl. Math.} \textbf{74} (2021), 1021--1044. \href{https://doi.org/10.1002/cpa.21922}{doi:10.1002/cpa.21922}. \href{https://arxiv.org/abs/1812.04588}{arXiv:1812.04588}.
+--- a/reproduce.py
++++ b/reproduce.py
+@@ -15,6 +15,7 @@
+ ROOT = Path(__file__).resolve().parent
+ BUILD = ROOT / "build"
+ GROUPS = {"H": "All seven checks and the above-ground comparison passed.",
++          "K": "Both revision checks passed.",
+           "I": "All 14 checks passed."}
+ TABLES = ("H/numbers/certified-points.csv", "H/edge/limits.csv",
+           "I/phase/boundaries.tsv", "I/phase/parisi-check.tsv")
+@@ -32,7 +33,7 @@
+             raise ValueError(f"Hash mismatch: {name}")
+         entries.add(name)
+     must_include = {"spherical-complexity.tex", "spherical-complexity.pdf",
+-                    "reproduce.sh", "reproduce.py", "checks/H/verify.py", "checks/I/verify.py"}
++                    "reproduce.sh", "reproduce.py", "checks/H/verify.py", "checks/I/verify.py", "checks/K/verify.py"}
+     if not must_include <= entries:
+         raise ValueError("The manuscript or a replay entry point is missing from the manifest.")
+     print(f"{len(entries)} archived SHA-256 hashes verified.", flush=True)
+@@ -102,7 +103,7 @@
+     main = "spherical-complexity.tex"
+     env = dict(os.environ, SOURCE_DATE_EPOCH="1796688000", FORCE_SOURCE_DATE="1", TZ="UTC")
+     if shutil.which("tectonic"):
+-        cache = BUILD / "tex-cache"
++        cache = Path(env.get("TECTONIC_CACHE_DIR", BUILD / "tex-cache"))
+         cache.mkdir(exist_ok=True)
+         env["TECTONIC_CACHE_DIR"] = str(cache)
+         args = ["tectonic", "--untrusted", "--keep-logs", "-o", str(BUILD), main]
+--- /dev/null
++++ b/sections/ground-variation.tex
+@@ -0,0 +1,80 @@
++\subsection{A continuum certificate for the Parisi minimizer}
++Write \(q=u_0\), \(d=d_0\), and let \(\phi=\xi''{}^{-1/2}\) on
++\([0,q]\), continued by \(d+l(1-x)\) on \([q,1]\). We prove its
++global optimality in the Chen--Sen variational principle directly.
++For \(r(x)=\xi''(x)-\phi(x)^{-2}\), define the integrated residual
++\[
++ g(x)=\int_x^1(t-x)r(t)\,dt.
++\]
++The definition of \(d\) gives \(\int_q^1r=0\), since the integral of
++the reciprocal squared line is \((1-q)/(d H_0)\).
++The scalar contact equation gives \(\int_q^1(1-t)r(t)\,dt=0\).
++Together with \(r(q)=0\) these identities give
++\(g(q)=g'(q)=g''(q)=0\), and \(g=g'=0\) on \([0,q]\).
++At the right endpoint \(g(1)=g'(1)=0\).
++
++\begin{lemma}[Dual certificate for the representative ground state]\label{lem:parisi-dual}
++For \(q<x<1\) the exact profile satisfies
++\[
++ g(x)\le -\tfrac25(x-q)^3(1-x)^2 .
++\]
++It uniquely minimizes the zero-temperature functional.
++\end{lemma}
++\evnote{\textsc{Proof and interval certification.}
++\file{checks/K/ground_variation.py}. Independent numerical integration:
++\file{checks/K/ground_independent.py}.}
++\begin{proof}
++Bisection with strict signs in the original scalar contact equation,
++starting at the rational endpoints \(.37,.39\), encloses a root in
++\((.37990950262637988,.37990950262637989)\). Continuity and strict signs
++suffice here even before uniqueness has been established.
++For that exact root the left branch is positive and nonincreasing,
++with second derivative
++\[
++ -54x^2(7/5-9x^4)/(7/5+9x^4)^{5/2}.
++\]
++The certificate gives \(9q^4<7/5\), \(d>0\), and
++\(l>18q^3/\xi''(q)^{3/2}\). Thus \(\phi\) is positive, nonincreasing
++and concave across the joining point.
++
++Here is the entire interval test. Use \(y=(x-q)/(1-q)\).
++From the endpoint identities and Taylor's integral remainder,
++\begin{align*}
++ \frac{g(x)}{(x-q)^3}&=\int_0^1\frac{(1-t)^2}{2}
++                 r'(q+(x-q)t)\,dt &&(0\le y\le1/2),\\
++ \frac{g(x)}{(1-x)^2}&=\int_0^1 t\, r(1-(1-x)(1-t))\,dt
++                 &&(1/2\le y\le1).
++\end{align*}
++Endpoint ratios here mean their continuous one-sided limits.
++On the linear part \(r=7/5+9x^4-\phi^{-2}\) and
++\(r'=36x^3-2l\phi^{-3}\). Divide the integration variable \(t\) into
++256 equal closed panels. Over each panel and an entire dyadic box in
++\(y\), evaluate \(r'\) or \(r\) by ball arithmetic, and multiply by
++the exact integral of its nonnegative polynomial weight. Summing gives
++an enclosure for the whole box. Add \((2/5)(1-x)^2\) on the left or
++\((2/5)(x-q)^3\) on the right, and retain the box if its upper endpoint
++is negative. Otherwise bisect. All operations enclose the uncertainty in
++\(q\), which was retained after 160 bisections. The 224-bit run accepts
++7 and 69 boxes, respectively, and verifies adjacent endpoints and full
++coverage. Changing \(2/5\) to \(13/20\) in the same evaluator gives a
++positive rescaled residual at \(y=1/8\), enclosed between \(.00361\)
++and \(.00503\). Numerical quadrature of the two stationarity
++equations and both endpoint limits appears in the independent program.
++
++For the variational conclusion, write every admissible competitor
++as \(\psi(x)=\psi(0)-\int_{[0,x]}(x-t)\,d\mu_\psi(t)\), where the
++nonnegative curvature measure includes the initial descending slope as
++an atom at zero. This follows by integrating its right derivative.
++Fubini applies since \(r\) is bounded and
++\(\int_{[0,1)}(1-t)\,d\mu_\psi(t)=\psi(0)-\psi(1)<\infty\).
++The measure for \(\phi\) is supported on \([0,q]\), including its
++possible atom at the join. Therefore, using \(\int_0^1 r=0\),
++\[
++ \int_0^1 r(\psi-\phi)
++ =-\int g\,d\mu_\psi+\int g\,d\mu_\phi\ge0 .
++\]
++The derivative of \(z\mapsto\xi''(x)z+1/z\) at \(\phi(x)\) is
++\(r(x)\). Its strict convexity gives global minimality and equality
++only for the same continuous function. This proves the representative
++ground-state calculation independently of the classification citation.
++\end{proof}
+--- a/sections/pairs.tex
++++ b/sections/pairs.tex
+@@ -59,7 +59,17 @@
+ With \(T=P-xk^{\mathsf T}D^{-1}k\), we have \(T(1)=B>0\).
+ The six-dimensional planar joint Gaussian is nondegenerate at each pair of distinct projective points. Indeed a quadratic form prescribes the two quadratic values, and the homogeneous sextics on their plane prescribe the two sextic values and both additional planar derivatives. In an affine projective chart containing both points, specifying the value and derivative at two points gives the four ordinary Hermite interpolation conditions, with invertible changes from chart to tangent jet coordinates. Cubic polynomials already interpolate these data and homogenize to degree six in this chart. Positivity in the interior and \(T(1)>0\) give a bounded inverse for \(S_+\) on the closed interval. Thus replacing \(\bar y\) by \(y\) in the retained cost changes it by \(O(\epsilon)\), uniformly in \(q\).
+ 
+-The determinant of the planar joint covariance is a polynomial in \(q\): entries involving one planar derivative and one value contain one factor \(\sqrt{1-q^2}\), and permutation products use an even number of such entries. The other entries are polynomials. Interior nondegeneracy implies zeros of at most finite order at the endpoints. Its density prefactor is polynomial in \(N\) under \(1-q^2\ge N^{-\ell}\). The angular measure of two independent uniform directions has \(q\)-density proportional to \((1-q^2)^{(N-3)/2}\) with subexponential normalizer. After multiplication by the common-direction gradient densities, the ratio to the independent-gradient normalizers is, up to polynomial factors, \((1+xL)^{-N/2}\). In particular neither of the two singular factors has been estimated separately near \(q=1\).
++The determinant of the planar joint covariance is a polynomial in \(q\): entries involving one planar derivative and one value contain one factor \(\sqrt{1-q^2}\), and permutation products use an even number of such entries. The other entries are polynomials. Interior nondegeneracy implies zeros of at most finite order at the endpoints. Each polynomial entry has degree at most six, counting a factor
++\(\sqrt{1-q^2}\) as degree one. The determinant thus has degree at most
++36. Dividing out its zero at \(q=1\) to its exact order leaves a
++continuous positive function bounded away from zero on \([0,1]\).
++Consequently its inverse square root is at most
++\(C(1-q^2)^{-18}\). With the six normalized jet coordinates included
++its density prefactor is \(O(N^{3+18\ell})\) on the cutoff domain. The angular measure of two independent uniform directions has \(q\)-density proportional to \((1-q^2)^{(N-3)/2}\) with subexponential normalizer. After multiplication by the common-direction gradient densities, the ratio to the independent-gradient normalizers is, up to polynomial factors, \((1+xL)^{-N/2}\). Explicitly, combining the two powers of \(1-x\) leaves
++\((1-x)^{-1/2}(1+xL)^{-(N-2)/2}\). The extra factor
++\((1-x)^{-1/2}(1+xL)\) relative to the claimed exponential rate is
++\(O(N^{\ell/2})\), uniformly including the last polynomially close
++overlaps. The same estimates apply after reversing the second direction.
+ 
+ For the Hessians, remove the distinguished planar tangent row and column at each point. After subtracting the radial shifts, the resulting matrices have the form \(C_i-r(y^{(i)})I\), where each \(C_i\) has marginal GOE covariance \(B/N\) and is independent of the conditioned jets. This follows by differentiating the component covariances twice in common transverse directions: in any covariance with a value or a single derivative, a transverse factor must contract against one of the two directions, giving zero. No independence of \(C_1,C_2\) is needed. For fixed \(\alpha>0\), normalized traces of \(t\mapsto\log\max(\alpha,|t-r|)\) deviate from their semicircle means by any fixed tolerance with probability \(O(e^{-c_\alpha N^2})\), uniformly for \(r\) in a fixed compact set after enlarging \(N\). Indeed Hoffman--Wielandt and the Gaussian entry scale give Lipschitz constant \(O(1/(\alpha N))\) in independent standard normal coordinates. The expected traces converge by the semicircle law and uniform second moments. A finite net gives uniformity in \(r\).
+ Under the \(C^3\) gate the Hessians have norm bounded by \(K_0\). Interlacing of a matrix with its principal minor changes the normalized clipped log trace by at most its total variation on this compact spectral range times \(O(1/N)\). On the exceptional event the determinant product is bounded by \(\max(1,K_0)^{2N}\). Taking \(\alpha\downarrow0\) introduces a uniform error at most \(2\alpha\) times the maximum semicircle density for each determinant. Alternatively the upper determinant gates imply their exponential bound pointwise. The two potentials at the true shifts differ from those at \(r(y)\) by \(O(\epsilon)\), since the semicircle logarithmic potential is Lipschitz. Inserting these estimates into the marked two-point Kac--Rice formula on off-diagonal charts gives the claim, with the sphere areas and the single gradient normalizers as in \(J\). This proves the analytic reduction implemented in \path{checks/I/pairs/certify.py}.
+--- a/sections/phase.tex
++++ b/sections/phase.tex
+@@ -166,8 +166,20 @@
+ smoothly: the equation defining \(z\) has strictly negative derivative
+ on the left, as follows from its representation
+ \(\int_0^1(1-x)/(1+zx)\,dx\). Stationarity in the line parameters
+-therefore gives the right derivative
++also yields a direct envelope argument. Put
++\(d_p(x)=(p-1)x^{p-2}\) and write \(\phi_u\) for the minimizing line
++on the closed one-step side. The implicit scalar equation above and the
++normalization by \(\sqrt{2c}\) give \(\phi_{W+h}\to\phi_W\) uniformly
++as \(h\downarrow0\). Indeed the root depends continuously on \(A\), the
++line scale is explicit, and rescaling the covariance multiplies the line
++by a continuous positive scalar. Evaluating each affine-in-\(u\)
++functional at the other optimizer gives, for \(h>0\),
+ \[
++ \tfrac12\int_0^1 d_p\phi_{W+h}\le
++ \frac{G(W+h)-G(W)}h\le\tfrac12\int_0^1 d_p\phi_W.
++\]
++The squeeze gives the right derivative
++\[
+  G'_+(W)=\tfrac12\int_0^1 (p-1)x^{p-2}\phi_W(x)\,dx
+        =(1+W/p)/[2(1+W)].
+ \]
+@@ -180,8 +192,12 @@
+    \left[\frac1p+\frac{p-2}{2p(1+u)(1+W)}\right]
+    -\sqrt W\frac{1+W/p}{1+W}.
+ \]
+-For \(p\ge17\), direct substitution gives
+-\(T_p(2p)>\tfrac12\log(1+2p)-7/4>0\), so \(W>2p\).
++For every \(p\ge17\), the rational term of \(T_p(2p)\) is
++\((p+7p^2)/(1+2p)^2<7/4\).
++Also \(e<11/4\) by summing its series through order three and bounding
++the tail by \(5/96\), while \(11^7<35^2 4^7\).
++Thus \(\log(1+2p)\ge\log35>7/2\), whence \(T_p(2p)>0\) and
++\(W>2p\). This estimate applies unchanged for all \(p\ge100\).
+ Dropping the positive second term in the brackets gives
+ \(pQ_p>\sqrt u-(p-1)\sqrt W/(1+W)>0\), because
+ \(\sqrt u\ge\sqrt{p-3}>\sqrt{p/2}>p/\sqrt W\).
+@@ -266,14 +282,16 @@
+ The minimizing \(\phi\) equals \(\xi''(x)^{-1/2}\) up to \(u_0\)
+ and \(d_0+l(1-x)\) after \(u_0\).
+ The last stationarity condition, equivalently the interior root in
+-\cite[Lemma~22 and Eqs.~(47)--(48)]{AZ}, is
++\cite[Lemma~22 and Eqs.~(47)--(48), published CMP numbering]{AZ}, is
+ \[
+  \xi(1)-\xi(u_0)-(1-u_0)\xi'(u_0)
+     =\{\log(H_0/d_0)+d_0/H_0-1\}/l^2 .
+ \]
+ Indeed it equates the integrals of \((1-x)\xi''(x)\) and
+-\((1-x)/\phi(x)^2\) on the linear portion. By uniqueness of the interior
+-root, signed bisection there encloses \(u_0=0.37990950262637988\ldots\).
++\((1-x)/\phi(x)^2\) on the linear portion. Lemma~22 of the published article states
++uniqueness of the interior zero of \(h_2^2\) in the 1-FRSB parameter
++range. The directed test in Lemma~\ref{lem:parisi-dual} also verifies
++global optimality without this uniqueness input. Signed bisection encloses \(u_0=0.37990950262637988\ldots\).
+ Substitution into the functional gives
+ \[
+  \begin{aligned}
+--- a/sections/spectral.tex
++++ b/sections/spectral.tex
+@@ -157,13 +157,30 @@
+ Finally \(\mathbb P(\mathcal A_L^c)\to0\) at each \(L>2\).
+ Markov's inequality applied to \({\bf1}_{\mathcal A_L} Z_N\) gives the
+ high-probability bound and the emptiness assertion when its exponent
+-is negative. The polynomial Lagrange multiplier equations consist of
+-\(N\) equations of degree at most \(p-1\) and the quadratic sphere
+-equation. At a Morse critical point the bordered Jacobian is nonsingular
+-because the tangent Hessian is invertible and the normal is nonzero.
+-B\'ezout's bound for isolated roots gives \(Z_N\le 2(p-1)^N\) almost surely.
+-This supplies uniform boundedness of the normalized regularized logarithms
+-and the same bound in expectation.
++is negative. For clarity, let \(f\) be the ambient polynomial on the unit sphere.
++Over \(\mathbb C^{N+1}\) consider
++\(\partial_i f(u)-\lambda u_i=0\) for \(1\le i\le N\)
++and \(u^{\mathsf T}u=1\). At a real critical point the kernel of the
++bordered Jacobian consists of pairs \((w,t)\) satisfying
++\[
++ (\nabla^2 f-\lambda I)w=tu,\qquad u^{\mathsf T}w=0 .
++\]
++Projection onto the tangent space and the Morse property force \(w=0\);
++hence \(t=0\). The same matrix is invertible over \(\mathbb C\).
++The Morse roots on the compact real sphere are isolated and finite,
++and the multiplier at each root is unique. Choose disjoint complex
++neighborhoods of these regular roots. By the implicit function theorem,
++each neighborhood retains a solution under sufficiently small coefficient
++perturbations. Choose a generic such perturbation within the degree
++bounds \(p-1,\ldots,p-1,2\) (here \(p\ge3\)). Its homogenizations
++meet properly in projective \((N+1)\)-space. The classical projective
++B\'ezout theorem bounds the number of perturbed solutions by
++\(2(p-1)^N\), counting multiplicities and solutions at infinity.
++This bounds the original real count even if the original complex
++equations have extra components. Consequently
++\(0\le N^{-1}\log(1+Z_N)\le\log(p-1)+N^{-1}\log3\) almost surely.
++The local high-probability bounds therefore also hold for the expected
++normalized regularized logarithm.
+ \end{proof}
+ 
+ \noindent\textit{Evidence: analytic proof.} Numerical specializations and
+--- a/sections/weighted.tex
++++ b/sections/weighted.tex
+@@ -86,14 +86,29 @@
+ \]
+ Here the linear term in the log density cancels by \(\sum z_i=0\);
+ the remainder is \(O_l((1+\max_i|z_i|)^3/\sqrt N)\) on compact sets.
+-Thus no conditioning on a zero-volume shell is needed.
++More explicitly, for fixed bins \(\min p_i\ge\frac12\min\rho_i\)
++eventually. Stirling's remainder for each log Gamma is bounded by
++\(1/(6Np_i)\); the remaining log prefactors in the shell rate are
++\(O_l((1+\log N+\max_i|\log s_i|)/N)\). On the relative shell,
++\(|\log(s_i/\nu_i)|\le-\log(1-\beta)\). A relative simplex
++ball of fixed positive volume lies inside that shell. Its log volume
++divided by \(N\) tends to zero. These bounds permit the successive
++limits \(N\to\infty\) at fixed bins and tolerance, then shrinking the
++tolerance, and refining the bins. For a prescribed accuracy one may
++equivalently choose a finite partition and a positive tolerance before
++taking the volume limit.
+ 
+ On nested partitions of vanishing mesh the bin means
+ \(\nu_i/\rho_i\) converge to \(f\) almost everywhere and in \(L^1\)
+ by martingale convergence. They are uniformly integrable and bounded
+ below by the same positive constant at this fixed target.
+-Since \(\log^+ y\le y\), their log integrals converge to
+-\(\int\log f\,d\rho\). The two moments \(a_u,u^\top M^2u\) differ
++If \(m_f=\inf f>0\), the logarithm is
++\(m_f^{-1}\)-Lipschitz on \([m_f,\infty)\), so convergence in
++\(L^1\) also gives convergence of the log integrals.
++For clarity the bin averages converge in \(L^1\) by first approximating
++\(f\) in \(L^1(\rho)\) by a continuous function: averaging
++contracts \(L^1\) and the oscillation of the continuous approximant
++over each bin tends uniformly to zero. The two moments \(a_u,u^\top M^2u\) differ
+ from those of \(f\rho\) by \(O(\beta+\max_i|I_i|+d_N)\) uniformly
+ on the shell, using the oscillation of \(x,x^2\) on each bin.
+ 
+@@ -131,11 +146,36 @@
+ prescribed jet. Add the two constructions and homogenize to degree six;
+ the chart section and the smooth projective coordinates also act
+ invertibly on first jets. The Gaussian coefficients span this polynomial
+-space. One may first apply the weighted identities to bounded continuous
+-functions of the coefficients, jets and chart variables on compact sets
+-away from the two diagonals. Equality of the resulting finite measures,
+-then exhaustion and monotone convergence, allow the nonnegative Borel
+-marks above. Coincident and antipodal pairs are treated separately.
++space. We give a direct justification for the global derivative mark.
++At fixed quadratic matrix let \(T\) be the standard normal vector of
++pure coefficients. In a sphere chart the equation for the coordinate
++gradient is \(c(u)+B(u)T=0\). The coefficient matrix has full row
++rank. On a neighborhood where a square minor \(B_1(u)\) is invertible,
++split \(T=(s,t)\). For fixed \(t\) the incidence equation reads
++\(s=S_t(u)=-B_1(u)^{-1}(c(u)+B_2(u)t)\). The change-of-variables
++formula with multiplicities for this smooth map gives the expected sum
++over roots after integrating \(s\) with its Gaussian density.
++At each root differentiation gives
++\[
++ |\det D_uS_t|=|\det B_1|^{-1}|\det D_u(c+B T)|.
++\]
++Apply this identity to any nonnegative measurable weight in
++\((u,s,t)\), and then integrate in \(t\) by Tonelli.
++The Gaussian density at \((S_t(u),t)\) times \(|\det B_1|^{-1}dt\)
++is precisely the zero-gradient density times the conditional
++coefficient law. The coordinate Jacobians convert the residual
++Jacobian determinant into the intrinsic Hessian determinant against
++sphere area. The same argument on a product chart uses the two
++gradients jointly and a block-diagonal spatial Jacobian. Countably
++many neighborhoods with invertible minors suffice, with a disjoint
++measurable refinement to count each root once. Exhausting the region
++away from the two diagonals by compact subsets gives the nonnegative
++integral by monotone convergence. Singular preimages contribute on a
++null set of coefficient values by Sard's theorem. In particular,
++the norm \(\|F\|_{C^3}\), a continuous function of the coefficients on
++the compact sphere, and all reciprocal-determinant gates are measurable
++weights in this identity. Coincident and antipodal pairs are treated
++separately.
+ 
+ Under the one-point conditional law given \(F(u)=z,\nabla F(u)=0,M\),
+ \(\nabla^2F(u)=T_u-(pz-ha_u)I\). Here \(T_u\) is the tangent
+@@ -293,8 +333,14 @@
+ sufficiently small for that margin to persist relative to \(2J\).
+ Then choose mesh, shell tolerance, energy interval and determinant
+ tolerance small enough to preserve it and obtain \eqref{eq:w-size}
+-with \(2\omega\) smaller than the residual margin. This proves that
+-the remote contribution is \(o(1)\). The first-moment normalization
++with \(2\omega\) smaller than the residual margin.
++In detail, if \(m_0=-\max_{q_0\le|q|\le1}\Delta(q;y_*)>0\),
++choose the trial target and widths so that the marked raw upper is
++at most \(2F_{E_*}(a_*)-3m_0/4\),
++\(2|J-F_{E_*}(a_*)|<m_0/4\), and \(2\omega<m_0/4\).
++Then the exponent of the remote weighted contribution is at most
++\(-m_0/4\). Its bound therefore holds after averaging over the common
++spectral event, with no additional conditioned pair estimate. The first-moment normalization
+ used conditional densities; this last comparison has already eliminated
+ all density denominators by the individual weight bound.
+ 
+--- a/sources/README.md
++++ b/sources/README.md
+@@ -1,14 +1,14 @@
+ # Primary sources and their use in the manuscript
+ 
+-The theorem and equation locators below identify the version checked. The working directory contains three arXiv PDFs. The shareable source package contains their retrieval links and the separate PDF checksum list in this directory. The calculations run independently of these optional files. The remaining entries link to the article, book, or authors' manuscript. This directory documents the scope of the citations and makes no claim about exhaustive coverage of the literature.
++The source links identify the editions used. The current manuscript and its certificate suites are independent of local paper downloads.
+ 
+-## Archived papers
++## Primary preprints
+ 
+ | Paper and local file | Passages and scope |
+ |---|---|
+-| McKenna and Wu, [local PDF](mckenna-wu.pdf), [arXiv:2611.08374v1](https://arxiv.org/abs/2611.08374v1) | Remark 3.6, printed p. 15, discusses the difficulty of rigorously computing a spherical quenched complexity that differs from the annealed value. The paper's model-specific computations concern Ising spin glasses. The remark supplies historical context. |
+-| Subag, [local PDF](subag-survey.pdf), [arXiv:2601.15966v1](https://arxiv.org/abs/2601.15966v1), [ICM proceedings, vol. 6](https://doi.org/10.1137/25M1806557) | Section 3.1 surveys annealed and quenched counts. Theorems 3.1 and 3.2 give an annealed formula and a pure-model quenched result, respectively. The section distinguishes energy constraints from radial-derivative constraints and discusses mixed-model results. |
+-| Kent-Dobias, [local PDF](kent-dobias.pdf), [arXiv:2306.12752v1](https://arxiv.org/abs/2306.12752v1), [published article](https://doi.org/10.1209/0295-5075/acf521) | Equations (2) to (4) introduce counts at fixed energy and stability and their replica computation. Figure 2 illustrates a 3+5 mixture. This physics prediction gives a qualitative comparison for correlated stationary points. |
++| McKenna and Wu, [arXiv:2611.08374v1](https://arxiv.org/abs/2611.08374v1) | Remark 3.6, printed p. 15, discusses the difficulty of rigorously computing a spherical quenched complexity that differs from the annealed value. The paper's model-specific computations concern Ising spin glasses. The remark supplies historical context. |
++| Subag, [arXiv:2601.15966v1](https://arxiv.org/abs/2601.15966v1), [ICM proceedings, vol. 6](https://doi.org/10.1137/25M1806557) | Section 3.1 surveys annealed and quenched counts. Theorems 3.1 and 3.2 give an annealed formula and a pure-model quenched result, respectively. The section distinguishes energy constraints from radial-derivative constraints and discusses mixed-model results. |
++| Kent-Dobias, [arXiv:2306.12752v1](https://arxiv.org/abs/2306.12752v1), [published article](https://doi.org/10.1209/0295-5075/acf521) | Equations (2) to (4) introduce counts at fixed energy and stability and their replica computation. Figure 2 illustrates a 3+5 mixture. This physics prediction gives a qualitative comparison for correlated stationary points. |
+ 
+ ## Complexity and the ground state
+ 
+@@ -16,7 +16,7 @@
+ |---|---|
+ | Auffinger and Ben Arous, [published paper](https://doi.org/10.1214/13-AOP862), [author manuscript](https://arxiv.org/pdf/1110.5872) | Theorems 1.1 and 1.4 give the annealed exponential rates at fixed index and for the total energy-restricted count. The symmetry in law under changing the sign of the Hamiltonian exchanges minima and maxima. |
+ | Chen and Sen, [published paper](https://doi.org/10.1007/s00220-016-2808-3), [author manuscript](https://arxiv.org/pdf/1512.08492) | Theorem 1 is the zero-temperature Parisi variational principle for the spherical ground-state energy. It concerns the maximal energy of a sample. |
+-| Auffinger and Zhou, [published paper](https://doi.org/10.1007/s00220-025-05487-z) | Use the journal numbering. Equation (3) defines the scalar equation for the 1-RSB boundary. Theorem 1(1) classifies 2+3, and Theorem 1(2)(a) to (c) classifies the three zero-temperature branches for 2+s with s at least 4. Lemma 22 and equations (47) and (48) enter the representative 1-FRSB evaluation. The energy-dependent count in this manuscript is a separate observable. |
++| Auffinger and Zhou, [published paper](https://doi.org/10.1007/s00220-025-05487-z) | Use the journal numbering. Equation (3) defines the scalar equation for the 1-RSB boundary. Theorem 1(1) classifies 2+3, and Theorem 1(2)(a) to (c) classifies the three zero-temperature branches for 2+s with s at least 4. Lemma 22 and equations (47) and (48) enter the representative 1-FRSB evaluation. The publisher HTML locates Lemma 22 in the 2+s discussion immediately after Lemma 21. Its hypothesis is the open 1-FRSB sector and its conclusion concerns the unique interior zero of the scalar function. In this revision a direct dual variational certificate proves optimality of the representative profile. |
+ | Belius and Schmidt, [arXiv:2207.14361v1](https://arxiv.org/pdf/2207.14361v1) | Theorem 1.1 proves exponential matching of the two moments for local maxima with radial derivative in shrinking windows about a point in the stated range. Energy is integrated out. Theorem 3.1 treats the overlap comparison in their proof. |
+ | Ben Arous, Subag and Zeitouni, [published paper](https://doi.org/10.1002/cpa.21875), [author manuscript](https://arxiv.org/pdf/1804.10573) | Condition M and Lemma 9 concern deep critical points with energy and radial-derivative marks in the perturbative regime. Proposition 31 provides mixtures near a pure model satisfying Condition M. |
+ | Subag and Zeitouni, [published paper](https://doi.org/10.1063/5.0070582), [author manuscript](https://arxiv.org/pdf/2109.03163) | Theorem 1 and Corollary 2 treat pure spherical models with p at least 32. For thresholds above the bottom, Corollary 2 identifies the limit in probability of the normalized logarithm of the cumulative count. |
+--- a/spherical-complexity.tex
++++ b/spherical-complexity.tex
+@@ -17,7 +17,7 @@
+ \newcommand{\file}[1]{\path{#1}}
+ \title[Quenched complexity in spherical mixtures]{A cubic deficit in the quenched complexity of a spherical spin glass}
+ \author{Byungkun Jang}
+-\date{December 8, 2026. Research draft.}
++\date{December 8, 2026. Revised research draft.}
+ \subjclass[2020]{Primary 82B44; Secondary 60G60, 60B20}
+ \keywords{spherical spin glass, quenched complexity, critical points, Kac--Rice formula, spectral conditioning}
+ \hypersetup{pdftitle={A cubic deficit in the quenched complexity of a spherical spin glass},pdfauthor={Byungkun Jang}}
+@@ -42,10 +42,12 @@
+ 
+ The expected number of stationary points near an energy can grow exponentially even when a typical sample has none at that energy. The ground state gives a direct test of this phenomenon. A more discriminating question is whether typical samples already have exponentially many stationary points in a given window, yet the expectation still overestimates their number by an exponential factor. We give such a window for local maxima of a spherical mixed spin glass and identify the order at which the discrepancy begins for the count of all critical points.
+ 
+-Auffinger and Ben Arous \cite{ABA} computed annealed complexity at fixed energy in spherical mixtures and described regimes with different low-energy critical landscapes. Subag's survey \cite[Section~3.1]{Survey} reviews the second-moment approach to typical counts in pure models and related perturbative results for mixtures; see also \cite{BSZ,SZ}. Belius and Schmidt \cite[Theorem~1.1]{BS} match exponential moments for local maxima at a prescribed radial derivative. A mixed Hamiltonian has two distinct scalar marks, its energy and its radial derivative. Controlling one mark while integrating the other does not in general give the fixed-energy count.
++Auffinger and Ben Arous \cite{ABA} computed annealed complexity at fixed energy in spherical mixtures and described regimes with different low-energy critical landscapes. For the pure model, Subag \cite{Subag17} obtained second-moment asymptotics for the number of critical points below a given energy. His survey \cite[Section~3.1]{Survey} reviews the second-moment approach to typical counts in pure models and related perturbative results for mixtures; see also \cite{BSZ,SZ}. Belius and Schmidt \cite[Theorem~1.1]{BS} match exponential moments for local maxima at a prescribed radial derivative. A mixed Hamiltonian has two distinct scalar marks, its energy and its radial derivative. Controlling one mark while integrating the other does not in general give the fixed-energy count.
+ 
+-McKenna and Wu \cite[Remark~3.6]{MW} discuss the difficulty of computing quenched complexity when it differs from the annealed value, in the course of comparing discrete and continuous spin glasses. Kent-Dobias \cite[eqs.~(2)--(4), Fig.~2]{KD} gives a replica prediction for correlated stationary points at fixed energy and stability; the example in Fig.~2 has a \(3+5\) covariance. Here a quadratic component supplies a common random matrix, and conditioning on its typical spectrum leads to a test that can be analyzed directly. The ground-state comparison uses the zero-temperature variational principle of Chen and Sen \cite{CS} and the phase classification of Auffinger and Zhou \cite{AZ}. The coincidence of parameter boundaries below concerns the spectral test; a fixed-energy quenched formula for every mixture would require a further lower bound.
++McKenna and Wu \cite[Remark~3.6]{MW} discuss the difficulty of computing quenched complexity when it differs from the annealed value, in the course of comparing discrete and continuous spin glasses. Kent-Dobias and Kurchan \cite[Sec.~VII.B]{KDK} predicted a transition from replica symmetry to full replica symmetry breaking (RS to FRSB) in the complexity at fixed energy and stability. Kent-Dobias \cite[Eq.~(14)]{KD} gives the transition line explicitly for mixtures with a quadratic component. The thresholds \(E_t\) for all critical points and \(E_m\) for local maxima occur where the respective annealed optimizers meet this line. For \(0.7q^2+0.3q^6\) we prove that the typical count separates from the annealed count at these energies (computed by us from \cite[Eq.~(14)]{KD}; the papers do not print them), compute the cubic deficits, and give an interval where the typical maximum count is exponentially large. Sellke \cite{Sellke} notes that, except for 1RSB and topologically trivial models, the annealed Kac--Rice predictions are incorrect and do not suffice to understand the behavior near the ground state. Huang and Sellke \cite{HS} use a truncated second moment argument on overlap intervals with finite replica symmetry breaking. Our contribution is a rigorous separation between typical and annealed counts at energies strictly above the ground state, its cubic coefficient, and the criterion \(c>c_*(p)\). Our proof uses the spectrum of the quadratic disorder. Crisanti and Leuzzi \cite{CL} described the equilibrium phases of spherical \(2+p\) mixtures. In our numerical comparison, \(c_*(p)\) agrees with the zero-temperature limit of their 1RSB instability line. The ground-state comparison uses the zero-temperature variational principle of Chen and Sen \cite{CS} and the phase classification of Auffinger and Zhou \cite{AZ}. The coincidence of parameter boundaries below concerns the spectral test; a fixed-energy quenched formula for every mixture would require a further lower bound.
+ 
++Related stability calculations concern metastable TAP free-energy states in a perturbed spherical model \cite{AGC} and equilibria of non-gradient Gaussian dynamics \cite{LLR}. For Ising TAP complexity with a general mixed covariance, Boursier \cite{Boursier} proves an annealed lower bound and states the quenched complexity as a conjecture.
++
+ \subsection{Conventions}
+ Write \(S_N=\{\sigma\in\mathbb R^N:\|\sigma\|^2=N\}\), and take
+ \[
+@@ -79,7 +81,7 @@
+ The cutoff \(c_*(p)\) equals the boundary of the one-step replica-symmetry-breaking (1RSB) ground-state phase.
+ \end{theorem}
+ \evnote{\textsc{Proof and interval certificate.} Sections~\ref{sec:spectral} and \ref{sec:phase}; \file{checks/I/phase/certify.py}. Independent numerical checks: \file{checks/I/phase/independent.py}.}
+-The theorem locates the loss detected by the quadratic spectrum in the general family. Positivity of the typical exponent requires a lower estimate for the same observable. Figure~\ref{fig:map} displays the criterion.
++To compare Theorem~\ref{thm:phase} with the replica prediction, use covariance \(f=\xi\) and signed stability \(\mu=ha-pE\) at positive energy. Substituting \(f(1)=1\), \(f'(1)=A\), \(f''(1)=B\) and \(f''(0)=2c\) in \cite[Eq.~(14)]{KD} gives \(\mu=h(2-s)-pE\), equivalently \(a=2-s\).\footnote{The prediction is derived in \cite[Sec.~VII.B]{KDK}. In the denominator of the energy-independent term, Eq.~(68) there prints \(f''(0)^{-1/2}\), while \cite[Eq.~(14)]{KD} prints \(f''(0)^{1/2}\). The substitution here uses the latter expression.} The unrestricted annealed optimizer \(a_0(E)\) crosses this line at \(E_t\). For maxima the optimizer is \(\min\{a_0(E),(pE-2\sqrt B)/h\}\), giving the crossing at \(E_m\). Figure~\ref{fig:map} shows when the unrestricted crossing occurs below the ground-state depth.
+ 
+ \begin{theorem}[Cubic deficit for the total count]\label{thm:cubic}
+ For \(\xi(q)=0.7q^2+0.3q^6\) one has \(E_t=1.5579424386796993\ldots\) and
+@@ -110,7 +112,10 @@
+ \end{theorem}
+ \evnote{\textsc{Proof and interval certificate.} Lemma~\ref{lem:raw}, Section~\ref{sec:weighted}, \file{checks/I/pairs/maxima_branch.py}, \file{checks/I/pairs/positive_range.py}, \file{checks/I/maxima/certify.py}.}
+ 
+-The ground depth is \(P=1.68715113483402292488\ldots\). For \(P<E<E_{\rm a,m}\) a sufficiently short fixed window is empty with high probability simply by ground-state convergence, although the annealed maximum count has positive exponent. The open interval \((E_m,E_1)\) in the theorem lies strictly below \(P\). The endpoint \(E_1\) is the end of the positive lower bound supplied by one chosen Rayleigh quotient. Positivity of the local maximum count exponent throughout \([E_1,P]\) remains undetermined. At \(P\) the global maximum supplies existence in every fixed neighborhood.
++The subground separation intervals up to and including the ground depth
++are \((E_t,P]\) for the total count and \((E_m,P]\) for maxima.
++Here \(E_{\rm a,m}=1.689663718285871469\ldots\) is the positive
++upper zero of the \emph{annealed maximum count}. The ground depth is \(P=1.68715113483402292488\ldots\). For \(P<E<E_{\rm a,m}\) a sufficiently short fixed window is empty with high probability simply by ground-state convergence, although the annealed maximum count has positive exponent. The open interval \((E_m,E_1)\) in the theorem lies strictly below \(P\). The endpoint \(E_1\) is the end of the positive lower bound supplied by one chosen Rayleigh quotient. Positivity of the local maximum count exponent throughout \([E_1,P]\) remains undetermined. At \(P\) the global maximum supplies existence in every fixed neighborhood.
+ 
+ \begin{theorem}[Bounds at three depths]\label{thm:points}
+ In the \(2+6\) example the lower entries in Table~\ref{tab:three} bound \(\underline S_T\) from below, and the upper entries bound \(\overline S_T\) from above, with the exact unrounded values defined by the formulas in the caption. The typical local maximum exponents at \(1.60\) and \(1.63\) exist and equal their respective annealed exponents.
+@@ -140,11 +145,24 @@
+ 
+ \input{sections/spectral}
+ \input{sections/phase}
++\input{sections/ground-variation}
+ \input{sections/pairs}
+ \input{sections/weighted}
+ \input{sections/existence}
+ \appendix
+ \input{sections/certificates}
+ \input{sections/reproduction}
++\section*{Status of this draft and use of AI tools}
++This is a research draft that has not been peer reviewed. The author used
++AI assistants (OpenAI Codex and Anthropic Claude) in developing this work.
++They helped derive and examine candidate proofs, draft the mathematical
++exposition, write and test the interval-arithmetic certificates and the
++independent numerical implementations, check references, and assemble
++the manuscript and the reproducibility package. The proofs have so far
++been checked only with AI assistance; no independent human expert has
++reviewed them yet. The certificates and numerical comparisons can be
++rerun with the accompanying package. Extensions to further mixtures are
++in preparation.
++
+ \input{references}
+ \end{document}

@@ -1,0 +1,7 @@
+e .74492 q .79 epsilon 0 excess [-0.0008040637876 +/- 6.04e-14]
+e .74492 q .79 epsilon .01 excess [-0.0002298990485 +/- 7.20e-14]
+e .74531 q .79 epsilon 0 excess [-0.0004557167412 +/- 5.39e-14]
+e .74531 q .79 epsilon .01 excess [0.0001212161418 +/- 5.02e-14]
+e .75 q .83 epsilon 0 excess [0.0039876727500 +/- 6.57e-14]
+e .75 q .83 epsilon .01 excess [0.0050731283106 +/- 6.81e-14]
+control strict upper .00398703 at e=.75, q=.83, epsilon=0 FAIL [0.0039876727500 +/- 6.57e-14]

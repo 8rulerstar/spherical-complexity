@@ -1,0 +1,16 @@
+{
+  "boxes": 556,
+  "largest_enclosed_upper": [
+    "-0.00000028534986233",
+    "-0.00000028534986232"
+  ],
+  "mutant_witness_at_a_t_and_value": [
+    "10",
+    "1/200",
+    [
+      "0.00021230179847",
+      "0.00021230179848"
+    ]
+  ],
+  "omitted_rectangle": "rejected"
+}

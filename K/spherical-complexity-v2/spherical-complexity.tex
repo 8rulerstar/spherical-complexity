@@ -1,0 +1,168 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,graphicx,url}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\evnote}[1]{\par\smallskip\noindent{\footnotesize #1\par}\smallskip}
+\newcommand{\file}[1]{\path{#1}}
+\title[Quenched complexity in spherical mixtures]{A cubic deficit in the quenched complexity of a spherical spin glass}
+\author{Byungkun Jang}
+\date{December 8, 2026. Revised research draft.}
+\subjclass[2020]{Primary 82B44; Secondary 60G60, 60B20}
+\keywords{spherical spin glass, quenched complexity, critical points, Kac--Rice formula, spectral conditioning}
+\hypersetup{pdftitle={A cubic deficit in the quenched complexity of a spherical spin glass},pdfauthor={Byungkun Jang}}
+\allowdisplaybreaks[2]
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{abstract}
+We study the exponential count of critical points at a prescribed energy in a spherical Gaussian field with covariance mixture \(cq^2+(1-c)q^p\).
+For \(\xi(q)=0.7q^2+0.3q^6\), the typical and annealed exponents agree up to energy \(E_t=1.5579424386\ldots\).
+At \(E_t+\delta\), their difference is \(0.7356148809\ldots\,\delta^3+o(\delta^3)\) as \(\delta\downarrow0\), for both the lower and the upper local typical exponent.
+There is also an open interval on which local maxima are exponentially numerous with high probability and their typical exponent is strictly below the annealed one.
+The upper bound retains the typical spectral edge of the quadratic disorder in a Kac--Rice integral.
+The lower bound prescribes directional masses in its eigenspaces and normalizes a weighted count by its one-point density and Hessian determinant.
+For general \(2+p\) mixtures we identify when this spectral condition yields separation below the ground-state depth. Its parameter boundary coincides with the boundary of the one-step replica-symmetry-breaking ground-state phase.
+\end{abstract}
+\maketitle
+
+\section{The energy-dependent count}\label{sec:introduction}
+
+The expected number of stationary points near an energy can grow exponentially even when a typical sample has none at that energy. The ground state gives a direct test of this phenomenon. A more discriminating question is whether typical samples already have exponentially many stationary points in a given window, yet the expectation still overestimates their number by an exponential factor. We give such a window for local maxima of a spherical mixed spin glass and identify the order at which the discrepancy begins for the count of all critical points.
+
+Auffinger and Ben Arous \cite{ABA} computed annealed complexity at fixed energy in spherical mixtures and described regimes with different low-energy critical landscapes. For the pure model, Subag \cite{Subag17} obtained second-moment asymptotics for the number of critical points below a given energy. His survey \cite[Section~3.1]{Survey} reviews the second-moment approach to typical counts in pure models and related perturbative results for mixtures; see also \cite{BSZ,SZ}. Belius and Schmidt \cite[Theorem~1.1]{BS} match exponential moments for local maxima at a prescribed radial derivative. A mixed Hamiltonian has two distinct scalar marks, its energy and its radial derivative. Controlling one mark while integrating the other does not in general give the fixed-energy count.
+
+McKenna and Wu \cite[Remark~3.6]{MW} discuss the difficulty of computing quenched complexity when it differs from the annealed value, in the course of comparing discrete and continuous spin glasses. Kent-Dobias and Kurchan \cite[Sec.~VII.B]{KDK} predicted a transition from replica symmetry to full replica symmetry breaking (RS to FRSB) in the complexity at fixed energy and stability. Kent-Dobias \cite[Eq.~(14)]{KD} gives the transition line explicitly for mixtures with a quadratic component. The thresholds \(E_t\) for all critical points and \(E_m\) for local maxima occur where the respective annealed optimizers meet this line. For \(0.7q^2+0.3q^6\) we prove that the typical count separates from the annealed count at these energies (computed by us from \cite[Eq.~(14)]{KD}; the papers do not print them), compute the cubic deficits, and give an interval where the typical maximum count is exponentially large. Sellke \cite{Sellke} notes that, except for 1RSB and topologically trivial models, the annealed Kac--Rice predictions are incorrect and do not suffice to understand the behavior near the ground state. Huang and Sellke \cite{HS} use a truncated second moment argument on overlap intervals with finite replica symmetry breaking. Our contribution is a rigorous separation between typical and annealed counts at energies strictly above the ground state, its cubic coefficient, and the criterion \(c>c_*(p)\). Our proof uses the spectrum of the quadratic disorder. Crisanti and Leuzzi \cite{CL} described the equilibrium phases of spherical \(2+p\) mixtures. In our numerical comparison, \(c_*(p)\) agrees with the zero-temperature limit of their 1RSB instability line. The ground-state comparison uses the zero-temperature variational principle of Chen and Sen \cite{CS} and the phase classification of Auffinger and Zhou \cite{AZ}. The coincidence of parameter boundaries below concerns the spectral test; a fixed-energy quenched formula for every mixture would require a further lower bound.
+
+Related stability calculations concern metastable TAP free-energy states in a perturbed spherical model \cite{AGC} and equilibria of non-gradient Gaussian dynamics \cite{LLR}. For Ising TAP complexity with a general mixed covariance, Boursier \cite{Boursier} proves an annealed lower bound and states the quenched complexity as a conjecture.
+
+\subsection{Conventions}
+Write \(S_N=\{\sigma\in\mathbb R^N:\|\sigma\|^2=N\}\), and take
+\[
+ \mathbb E H_N(\sigma)H_N(\tau)=N\xi(\sigma\cdot\tau/N),
+ \qquad \xi(q)=cq^2+(1-c)q^p,\quad 0<c<1,\quad p\in\mathbb Z,\ p\ge3.
+\]
+The energy variable is \(E=H_N/N\); increasing positive \(E\) moves toward the upper extremum. We call \(P=\lim_N\max_{S_N}H_N/N\) the ground-state depth. Reflection in the disorder exchanges upper and lower extrema in law. On the unit sphere set \(u=\sigma/\sqrt N\), \(f_N(u)=H_N(\sqrt N u)/N\). The quadratic part of \(f_N\) is \(g u^\top M u\) with \(g=\sqrt{c/2}\), where \(M\) is GOE with independent entries on and above the diagonal of variances \(2/N\) on and \(1/N\) above it. The pure \(p\)-part is independent of \(M\). This scaling gives the limiting spectrum of \(M\) on \([-2,2]\).
+
+For \(T=\mathrm{all}\) or \(\mathrm{max}\), let \(Z_{N,T}(E,\eta)\) count critical points of the indicated type with energy density in \((E-\eta,E+\eta)\); count points on the full sphere. Put \(X_{N,T}=N^{-1}\log(1+Z_{N,T})\), and suppress \(T\) when considering all critical points. We use the following local, high-probability exponents:
+\begin{align*}
+ \underline S_T(E)&=\lim_{\eta\downarrow0}
+       \sup\{x:\mathbb P(X_{N,T}(E,\eta)\ge x)\longrightarrow1\},\\
+ \overline S_T(E)&=\lim_{\eta\downarrow0}
+       \inf\{x:\mathbb P(X_{N,T}(E,\eta)\le x)\longrightarrow1\}.
+\end{align*}
+Window monotonicity gives the outer limits. At positive exponents the regularization by \(1\) does not change the answer. The annealed exponent is the local rate of \(\mathbb E Z_{N,T}\), without the regularization, and may be negative. We denote it by \(\Sigma_T(E)\).
+Statements for both typical exponents also sandwich the corresponding lower and upper limits of \(\mathbb E X_{N,T}\). Indeed the field is almost surely Morse: the tangent gradient varies surjectively with the quadratic matrix entries, so parametric transversality applies. An isolated constrained critical point and its Lagrange multiplier form a nonsingular root of the polynomial system of \(N\) gradient equations and the sphere equation. The affine B\'ezout bound gives \(Z_{N,\rm all}\le2(p-1)^N\) almost surely, yielding uniform boundedness of \(X_{N,T}\).
+
+\subsection{Main results}
+For convenience set \(b=1-c,\ h=(p-2)g,\ A=\xi'(1),\ B=\xi''(1),\ s=pb/A\).
+At a given direction write \(a=u^\top M u\). The unique annealed maximizing mark for all critical points is \(a_0(E)\), determined in Section~\ref{sec:spectral}. The spectral onset \(E_t\) is the positive solution of \(a_0(E_t)=2-s\). A depth is called subground if \(0<E<P\).
+
+\begin{theorem}[Parameter region for spectral separation]\label{thm:phase}
+For \(p=3\) one has \(E_t>P\). For \(p\ge4\), let \(W_p>p-3\) be the unique positive root of
+\[
+ \frac12\log(1+W_p)=\frac{2W_p+3W_p^2+2W_p^3/p}{4(1+W_p)^2},
+ \qquad c_*(p)=\frac{p}{p+2W_p}.
+\]
+Then \(E_t<P\) exactly for \(c>c_*(p)\), with equality at \(c=c_*(p)\).
+In this region \(\overline S(E)<\Sigma_{\rm all}(E)\) for \(E_t<E\le P\).
+The cutoff \(c_*(p)\) equals the boundary of the one-step replica-symmetry-breaking (1RSB) ground-state phase.
+\end{theorem}
+\evnote{\textsc{Proof and interval certificate.} Sections~\ref{sec:spectral} and \ref{sec:phase}; \file{checks/I/phase/certify.py}. Independent numerical checks: \file{checks/I/phase/independent.py}.}
+To compare Theorem~\ref{thm:phase} with the replica prediction, use covariance \(f=\xi\) and signed stability \(\mu=ha-pE\) at positive energy. Substituting \(f(1)=1\), \(f'(1)=A\), \(f''(1)=B\) and \(f''(0)=2c\) in \cite[Eq.~(14)]{KD} gives \(\mu=h(2-s)-pE\), equivalently \(a=2-s\).\footnote{The prediction is derived in \cite[Sec.~VII.B]{KDK}. In the denominator of the energy-independent term, Eq.~(68) there prints \(f''(0)^{-1/2}\), while \cite[Eq.~(14)]{KD} prints \(f''(0)^{1/2}\). The substitution here uses the latter expression.} The unrestricted annealed optimizer \(a_0(E)\) crosses this line at \(E_t\). For maxima the optimizer is \(\min\{a_0(E),(pE-2\sqrt B)/h\}\), giving the crossing at \(E_m\). Figure~\ref{fig:map} shows when the unrestricted crossing occurs below the ground-state depth.
+
+\begin{theorem}[Cubic deficit for the total count]\label{thm:cubic}
+For \(\xi(q)=0.7q^2+0.3q^6\) one has \(E_t=1.5579424386796993\ldots\) and
+\(\underline S(E)=\overline S(E)=\Sigma_{\rm all}(E)>0\) for \(0\le E\le E_t\).
+For \(S=\underline S\) and \(S=\overline S\), separately,
+\[
+ \lim_{\delta\downarrow0}
+ \frac{\Sigma_{\rm all}(E_t+\delta)-S(E_t+\delta)}{\delta^3}
+ =\frac{a_0'(E_t+)^3}{6s^3}=0.73561488093389135798\ldots .
+\]
+\end{theorem}
+\evnote{\textsc{Proof and interval certificate.} Section~\ref{sec:weighted} and Lemma~\ref{lem:raw}; \file{checks/I/pairs/contact.py}, \file{checks/H/numbers/certify.py}. Numerical evaluation of the angular law: \file{checks/I/quenched/smear_check.py}.}
+The volume limit precedes the local window limit, and both precede \(\delta\downarrow0\). The theorem does not require existence of a single typical exponent at a fixed positive \(\delta\).
+
+\begin{theorem}[Local maxima in the same mixture]\label{thm:maxima}
+The three endpoints used below are
+\begin{gather*}
+ E_m=1.641925345653519824\ldots,\qquad E_1=1.66853514848300932384\ldots,\\
+ E_{\rm a,m}=1.689663718285871469\ldots .
+\end{gather*}
+For \(E_m<E<E_1\),
+\[
+ 0<\underline S_{\rm max}(E)\le\overline S_{\rm max}(E)<\Sigma_{\rm max}(E).
+\]
+The set of positive depths at which \(\overline S_{\rm max}(E)<\Sigma_{\rm max}(E)\) is exactly \((E_m,E_{\rm a,m})\).
+On \(1.34553919872064134\ldots<E\le E_m\) both typical exponents equal the positive annealed exponent.
+At \(E=E_m+\delta\) the deficit has coefficient \((p/(hs))^3/6=15.26345602895945\ldots\) for each typical exponent as in Theorem~\ref{thm:cubic}.
+\end{theorem}
+\evnote{\textsc{Proof and interval certificate.} Lemma~\ref{lem:raw}, Section~\ref{sec:weighted}, \file{checks/I/pairs/maxima_branch.py}, \file{checks/I/pairs/positive_range.py}, \file{checks/I/maxima/certify.py}.}
+
+The subground separation intervals up to and including the ground depth
+are \((E_t,P]\) for the total count and \((E_m,P]\) for maxima.
+Here \(E_{\rm a,m}=1.689663718285871469\ldots\) is the positive
+upper zero of the \emph{annealed maximum count}. The ground depth is \(P=1.68715113483402292488\ldots\). For \(P<E<E_{\rm a,m}\) a sufficiently short fixed window is empty with high probability simply by ground-state convergence, although the annealed maximum count has positive exponent. The open interval \((E_m,E_1)\) in the theorem lies strictly below \(P\). The endpoint \(E_1\) is the end of the positive lower bound supplied by one chosen Rayleigh quotient. Positivity of the local maximum count exponent throughout \([E_1,P]\) remains undetermined. At \(P\) the global maximum supplies existence in every fixed neighborhood.
+
+\begin{theorem}[Bounds at three depths]\label{thm:points}
+In the \(2+6\) example the lower entries in Table~\ref{tab:three} bound \(\underline S_T\) from below, and the upper entries bound \(\overline S_T\) from above, with the exact unrounded values defined by the formulas in the caption. The typical local maximum exponents at \(1.60\) and \(1.63\) exist and equal their respective annealed exponents.
+\end{theorem}
+\begin{table}[htbp]\centering\small
+\caption{Typical complexity bounds. Displayed values are rounded. The total lower is \(F_E(23/16)\); each upper is the corresponding spectral supremum \(U_T(E)\) in Section~\ref{sec:spectral}. The maximum lower is \(\Sigma_{\rm max}(E)\) in the first two rows and \(F_E(23/16)\) in the third.}\label{tab:three}
+\begin{tabular}{@{}r@{\quad}rr@{\quad}rr@{}}
+\hline
+&\multicolumn{2}{c}{All critical points}&\multicolumn{2}{c}{Local maxima}\\
+\(E\)&Lower&Upper&Lower&Upper\\ \hline
+1.60&.059834919891&.060835728224&.046175038954&.046175038954\\
+1.63&.037796150545&.040636885134&.034348073201&.034348073201\\
+1.66&.010193548470&.019833875303&.010193548470&.018782229333\\ \hline
+\end{tabular}
+\end{table}
+At \(E=1.66\) the annealed exponent is \(0.020510984409\ldots\) for all critical points and \(0.018878250304\ldots\) for maxima. Thus both classes have a positive typical lower bound and a strict deficit in the same energy window.
+
+\evnote{\textsc{Proof and interval certificate.} Section~\ref{sec:weighted}; \file{checks/I/quenched/direct_check.py}, \file{checks/H/numbers/certify.py}. Independent direct Gaussian calculation: \file{checks/I/pairs/independent.py}.}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\linewidth]{figures/phase-map.png}
+\caption{All-critical-point spectral onset for integer degrees \(3\le p\le30\). The two colored bands have \(E_t<P\); their common border is contact with the edge of the Hessian semicircle. The black line marks the distinct equilibrium boundary between 1-FRSB and full replica symmetry breaking.}\label{fig:map}
+\end{figure}
+
+\subsection{How the bounds meet}
+At a single critical point, the Hessian and the spectral restriction share a GOE block. Integrating the independent off-diagonal column in the Schur complement leaves a scalar cost. At the onset this cost and its first two derivatives vanish. Matching its cubic term requires constructing typical samples with many critical points near the annealed maximizing mark. For this lower estimate we fix the quadratic spectrum, prescribe the squared lengths of a direction in spectral bins, and count zeros of the total gradient with a positive weight. The weighting cancels the two Hessian determinants in the central part of the two-point formula. Away from zero overlap a separate calculation at the transition gives a strict gap up to the diagonal. The two estimates use the same weighted count. Section~\ref{sec:existence} gives a linear saddle count in fixed windows below \(L_\xi<P\). Beyond the exponential lower ranges this argument leaves positivity of the exponent undetermined.
+
+\input{sections/spectral}
+\input{sections/phase}
+\input{sections/ground-variation}
+\input{sections/pairs}
+\input{sections/weighted}
+\input{sections/existence}
+\appendix
+\input{sections/certificates}
+\input{sections/reproduction}
+\section*{Status of this draft and use of AI tools}
+This is a research draft that has not been peer reviewed. The author used
+AI assistants (OpenAI Codex and Anthropic Claude) in developing this work.
+They helped derive and examine candidate proofs, draft the mathematical
+exposition, write and test the interval-arithmetic certificates and the
+independent numerical implementations, check references, and assemble
+the manuscript and the reproducibility package. The proofs have so far
+been checked only with AI assistance; no independent human expert has
+reviewed them yet. The certificates and numerical comparisons can be
+rerun with the accompanying package. Extensions to further mixtures are
+in preparation.
+
+\input{references}
+\end{document}

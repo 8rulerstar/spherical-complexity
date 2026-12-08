@@ -1,0 +1,52 @@
+"""Independent floating profile for one upper spectral band at depth .75."""
+from math import log,pi,sqrt,exp,sin
+import numpy as np
+from scipy.optimize import brentq
+from scipy.special import ndtr
+from scipy.integrate import quad
+
+import sys
+depth=float(sys.argv[1]) if len(sys.argv)==2 else .75
+m,d=2*depth,2*(1-depth)
+def mean(t):
+    return t+exp(-t*t/2)/sqrt(2*pi)/ndtr(t)
+def shape(u):
+    a=1+u*u/(1+u)/d
+    t=brentq(lambda t:mean(t)-m*sqrt(a),0,3)
+    return a,t,(1-mean(t)*(mean(t)-t))/a
+u=brentq(lambda u:d*(1+u)-shape(u)[2],0,.6)
+a,t,v0=shape(u)
+p0=u/(u+d)
+def characteristic(p,db,v,k):
+    omega=k*np.sqrt(p)*db/v/sqrt(a)
+    phase=k*np.sqrt(p)*(1-db*m/v)+omega*t
+    cr=1-p*(1+db*db/v)
+    return np.exp(-(k*k*cr+omega**2)/2)*np.real(np.exp(1j*phase)*ndtr(t+1j*omega)/ndtr(t))
+def brownian(b,k):
+    beta=2*b**1.5/(3*pi)
+    rr=np.linspace(.00005,.001,50)
+    return min(k*x+sqrt(2*beta*log(1+2/x)) for x in rr)
+def replay(b,k):
+    p=np.linspace(.03,.75,600); vv=np.linspace(v0-.025,v0+.025,101)[:,None]
+    r=m-vv/d; pv=1-d/(1-r); A=d/(1-r)**2
+    reg= d/( (1-r)**2+r*b)*sqrt(4-b)*sqrt(b)/pi
+    varF=2*A**2/(pi*sqrt(b))
+    z=np.maximum(pv+reg-p,0)
+    spectral=np.zeros(z.shape)
+    for rho in np.linspace(.05,.97,45):
+        th=rho*b/A
+        spec=.5*(th*z-th*th*varF*(-rho-np.log(1-rho))/rho**2)
+        spectral=np.maximum(spectral,spec)
+    common=brownian(b,k)
+    vals=[characteristic(p,db,vv,k) for db in (d,d-b)]
+    mismatch=np.maximum(0,exp(-k*k/2)-np.maximum(*vals)-common)
+    row=mismatch**2/2
+    dis=vv/d-1
+    f=lambda x:(np.log1p(x)-x+x*x/2)/2
+    vc=f(dis)-f(u)-(dis-u)*u*u/(2*(1+u))
+    tot=vc+spectral+row
+    idx=np.unravel_index(np.argmin(tot),tot.shape)
+    return (tot[idx],b,k,float(vv[idx[0],0]),p[idx[1]],common)
+if __name__=='__main__':
+    for b in (.0005,.001,.0015,.002,.0025,.003,.004,.005,.0075,.01):
+        print(max(replay(b,k) for k in (1.7,2.,2.25,2.5,2.75,3.,3.5,4.)))

@@ -1,0 +1,9 @@
+# Calculation record, KST 2026-12-08
+
+- 01:12 [구간산술 인증] The center and the correlated quartic panels closed for the Gaussian-truncated targets at margins .075 and .06, giving .00503346647 and .00672065494 at depth .75. The displaced-shift controls returned positive.
+- 01:17 [구간산술 인증] The altered quartic one-state target at margin .001 gave \(J>.01029223657\). The full fixed-slope central derivative and the noncentral tensor integration covered every overlap.
+- 01:19 [구간산술 인증] The distinct precision-matrix, scalar-Arb evaluator covered all 768 nonquadratic primary inputs at .75 in 2182 leaves. The two full covers used 791 and 798 panels. A half-line Laguerre computation independently recovered the same one-state pressure and variance.
+- 01:24 [구간산술 인증] The translated .75 target reached .7505. Two other moment laws with terminal endpoints .752 and .7522 passed the full overlap checks. At high correlation the original four-bin integration order had insufficient complex Cauchy slack. Increasing the order there certified the remaining panels.
+- 01:32 [구간산술 인증] Additional laws reached .7526 and .7528. At .7526 the attempted central interval out to .02 included positive curvature for the fixed-slope trial. Shortening that test to .01 and using the optimized dual after .01 gave a complete cover. At .7528 Hamming entropy alone was insufficient at .9997. Independent mismatch savings in the high-overlap half-tilt supplied the missing strict inequality.
+- 01:34 [수치만] Independent half-line calculations verified all nine added endpoint exponents and checked every correlated quartic-panel midpoint. The translated copy of the .75 target still had a positive trial near \(q=.86\) at depth .7507 with each individual bounded extra probe tested. This observation bounds the performance of those dual choices.
+- 01:35 [구간산술 인증] The second terminal implementation at .7528 used a closed normal antiderivative and a 121-cell cover, with a strict positive mutant.

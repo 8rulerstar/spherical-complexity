@@ -1,0 +1,10 @@
+M=2 s=0.04 envelope=7.12772171 discrepancy=7.5e-13 root_pivots=(8.757e-10,-8.757e-10)
+M=2 s=0.02 envelope=7.08665453 discrepancy=2.5e-12 root_pivots=(5.474e-11,-5.474e-11)
+M=2 s=0.01 envelope=7.06650324 discrepancy=6.5e-12 root_pivots=(3.421e-12,-3.421e-12)
+M=5 s=0.04 envelope=24.02746374 discrepancy=1.3e-11 root_pivots=(1.251e-11,-1.251e-11)
+M=5 s=0.02 envelope=23.94058315 discrepancy=3.3e-11 root_pivots=(7.823e-13,-7.823e-13)
+M=5 s=0.01 envelope=23.89657758 discrepancy=8.1e-11 root_pivots=(4.891e-14,-4.891e-14)
+M=8 s=0.04 envelope=51.04239510 discrepancy=6e-11 root_pivots=(1.083e-12,-1.083e-12)
+M=8 s=0.02 envelope=50.89865692 discrepancy=1.4e-10 root_pivots=(6.774e-14,-6.774e-14)
+M=8 s=0.01 envelope=50.80406528 discrepancy=4.2e-10 root_pivots=(4.235e-15,-4.235e-15)
+9 two-evaluator comparisons, 9 reversed-detuning exterior witnesses

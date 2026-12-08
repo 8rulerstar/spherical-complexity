@@ -1,0 +1,5 @@
+center replay .01 .70 .745 630
+center replay .001 .70 .7456 1904
+center replay .0001 .70 .74564 2258
+center replay .00001 .74564 .745644 1
+center replay .00000001 .745644 .74564467 1

@@ -1,0 +1,34 @@
+# An eight-moment pair comparison
+
+[증명] At \(e=.7578,\ m=2e\), use the density on \([.005,5.25]\) proportional to \(\exp[-(x-e)^2/2+\sum_{j=1}^6c_j t^j]\), \(t=(x-m)/.7\). Choose \(c_1\) by \(E t=0\); the remaining coefficients are \(-.0662724148545,.0555771,-.033772,.00923232,-.000894866\). Impose thin global moment gates through degree eight and a Rayleigh gate at \(a=-.125739\). The compact support makes all the tests bounded. For the approximate empirical cutoffs one can use continuous tests on this compact interval and send all tolerances to zero after the size limit.
+
+[구간산술 인증] Two Gauss integrations give the single-state exponent within \(5\cdot10^{-12}\) of .00167852328, centered variance within \(1.4\cdot10^{-12}\) of .544702, and product-local \(q^2\) coefficient within \(7\cdot10^{-13}\) of \(-.000231339271\). The variable upper and lower energy cutoffs can be translated keeping \(t\) fixed. Then \(J(e')=J(.7578)+.7578^2-e'^2\) with the same \(a\). [Law](law.json) · [Directed integrator](single.py) · [Values](single.log)
+
+[증명] Write \(U=(X-m)/\sqrt v\), \(f=(1-q)/2\) and \(A=E[sU]\) as in the [two-coordinate representation](../../deep-lower/PROOF.md). Include the 22 bounded clipped functions \((t-k)_+\), \(k\in\{-2,-1.75,\ldots,3.25\}\), with empirical integrals fixed in shrinking windows about their one-law values \(C_k\). This has zero cost under the one-site tilt. Since \(Et=0\), the other hinge has expectation \(E(k-t)_+=C_k+k\). The disagreement block has mass \(f\), whence
+\[
+ -\frac{1.4}{\sqrt v}(kf+C_k)\ \le A\le\
+ \frac{1.4}{\sqrt v}(C_k+k-k f).
+\]
+This follows by bounding \(E[t1_{\{s=-\}}]\) above and below after subtracting \(k\), then using \(A=-2E[U1_{\{s=-\}}]\). The directed integral table uses upper bounds on \(C_k\), which relax both tests. Each call integrates the polynomial exponential on \([m+.7k,L]\), where this hinge is linear. This restriction removes the need to use divergent or very steep entropy trials for impossible macrostates. It also remains valid under translation of the centered field law. [Hinge calculator](clipped.py) · [Directed upper table](clipped.txt)
+
+[증명] Each entropy plane uses eight common unsigned raw moment multipliers plus the two signed multipliers for \(A,C\). The search uses weighted orthogonal coordinates for numerical conditioning, then converts its trial to a decimal polynomial in the actual raw powers. The directed verifier reads those decimal coefficients independently. It integrates a symmetric kernel of the form \(\exp[P(t_x)+P(t_y)+d\,t_xt_y]\) with \(\deg P\le8\). On each rectangle Cauchy's derivative estimate and the positive-weight Gauss rule yield the same sign enclosure as in the [quartic calculation](../../deep-lower/MIDDLE.md). Here all higher polynomial Taylor remainders are computed from their finite arrays of coefficients. A dyadic refinement may instead discard a rectangle using its outward exponential supremum times area. Each accepted estimate retains its rigorous contribution to the total error. The shift guiding that subdivision controls work only; the final logarithmic balls are directly enclosed and their radii checked. [Plane search](planes.py) · [Directed expectation](plane_integrals.py) · [Adaptive integration](adaptive.py)
+
+[증명] The master macro test starts every certified slab from \([-1,1]^2\) in \(A,C\). The exclusions are the two-vector Gram conditions, the individual block means and the clipped tests above. For each remaining box the test bounds the explicit \(B_0+\Gamma\) minus a valid entropy plane. Candidate planes may be fitted at a previously undecided point, polished numerically, then directly integrated before inclusion. Every accepted leaf signs the full rectangle, regardless of which plane or optimizer supplied the trial. The alternate verifier clears denominators by a nonnegative expression and uses a different polynomial bound and subdivision rule. Degenerate cases retain either the unconditional bound on \(\Gamma\) or a strict nonzero numerator at the singular point. [Directed macro test](global_box.py) · [Fitted planes](rescue.py) · [Independent polynomial test](recheck.py)
+
+The initial uncut proposal banks include unused trials for which the uniform error bound was too wide. Several optional steep banks were stopped after other banks covered their parameter ranges. Only banks with a complete certified log-integral table named in the selected slab records can enter the signed conclusion.
+
+[구간산술 인증] The 120 selected slabs cover \( .01\le |q|\le .994\) without an interior gap. The direct test accepts 256,266 leaves, visiting 512,412 nodes. The cleared-denominator formulation visits 1,538,986 nodes. The translated test covers the same slab endpoints uniformly for \(e'\in[.757,.7578]\), visiting 512,476 nodes in the direct calculation and 1,539,016 in the polynomial calculation. All four were rerun from the selected bank files with cache reads disabled. The list uses 147 banks with 4,552 signed log integrals. Independently calibrated scalar and tensor quadrature differ from the directed intervals by at most \(1.96\cdot10^{-8}\). At \(q=.746\) changing the primary upper threshold from \(-10^{-10}\) to \(-.0005\) makes that same checker return a computed undecided box. This tests the selectivity of that checker. [Selected slabs](selected.txt) · [Ledger](ledger.log) · [Direct replay](fresh-direct.log) · [Independent replay](fresh-polynomial.log) · [Translated primary](fresh-translation.log) · [Translated independent](fresh-poly-translation.log) · [Integral comparison](selected-integrals.log) · [Altered threshold](control.log)
+
+[증명 / 구간산술 인증] Combining this middle comparison with the central and terminal estimates gives the raw exponential count lower \(J(.7578)+.7578^2-e'^2\) for every \(.757\le e'\le .7578\). All auxiliary one-body moment and histogram gates are jointly typical under the single-site tilt. Each pair argument can keep the finite subset of these gates it uses. The smallest translated field is .0034, allowing the positive-margin amplification. [Center](../../polynomial-center/) · [Terminal and translation](../../second-tail/PROOF.md) · [Amplification](../../deep-center/AMPLIFICATION.md)
+
+Run with Python, NumPy, SciPy and python-flint from this directory. The selected text file pins the 120 slabs. Each tile log gives its bank names. Numerically fitted multipliers are decimal inputs to outward integration. The fresh option reruns every selected box from its complete bank files.
+
+    python -B single.py
+    python -B clipped.py
+    python -B check_integrals.py
+    python -B control.py
+    python -B replay_all.py direct --fresh
+    python -B replay_all.py polynomial --fresh
+    python -B replay_all.py translation --fresh
+    python -B replay_all.py poly-translation --fresh
+

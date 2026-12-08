@@ -1,0 +1,25 @@
+
+[E/map/contact.py]
+local boxes 1024 energy derivative lower 0.7076099707722528 q Hessian upper -0.09520345631361193 boundary derivatives [0.00032 +/- 7.24e-6] [-0.00033 +/- 8.97e-6]
+profile bracket .74564467728126 [-8e-15 +/- 4.78e-16] [-8e-15 +/- 4.78e-16] q gradient [-4.2e-14 +/- 5.78e-16]
+profile bracket .74564467728129 [1.3e-14 +/- 4.86e-16] [1.3e-14 +/- 4.86e-16] q gradient [7.3e-14 +/- 7.74e-16]
+contact q in (.747551290263,.747551290269), gradient inward lower bounds [2.497824430417903505978874361237846411330e-13 +/- 1.82e-54] [2.182431689767172262208260041684184761691e-13 +/- 8.81e-54]
+fixed q 373775645133/500000000000 positive branch 32 energy derivative lower 0.6839602565781769
+control shifted Hessian upper -.14 FAIL: [-0.1297567369092 +/- 7.08e-14]
+
+[E/map/alternate.py]
+middle 6993 verified subintervals 6993 widest upper -4.57601658862422e-09 partition e strips 65
+Hamming margin J/2-H(.001) 3360664879/5000000000 [0.054780392591406288957916 +/- 5.20e-25]
+Hamming margin J/2-H(.001) 74564469/100000000 [0.002808122276268953368921 +/- 2.60e-25]
+contact 1024 32 sup dq2 -0.09520345631361193 inf de 0.6839602565781769
+contact sign 37282233864063/50000000000000 [-8e-15 +/- 4.63e-16]
+contact sign 74564467728129/100000000000000 [1.3e-14 +/- 4.71e-16]
+contact q endpoint 747551290263/1000000000000 inward derivative lower [2.52214940560072666361600411166762807130919e-13 +/- 5.48e-57]
+contact q endpoint 747551290269/1000000000000 inward derivative lower [2.20675666587643770590478079026852205378973e-13 +/- 3.89e-55]
+control extend middle to .74564469 at .747551290266: FAIL, true excess [9.124506e-9 +/- 4.99e-16] upper [9.12450629328033482265121377672092525981439e-9 +/- 2.42e-51]
+control false q curvature -.14: FAIL, true curvature [-0.1297567369092 +/- 6.53e-14]
+
+[E/map/center/recheck.py]
+142-bit correlation integral; order 12; 7 remainder intervals; accepted t intervals 5029
+FAIL true pair excess <= -0.000001 at e=.74, q=.001; lower= [-5.2000035333372000041285757396869821e-7 +/- 2.67e-42]
+FAIL J second derivative <= -30 at t=1.8; computed= [-15.8904993182536049300836216074715703509 +/- 4.43e-38]

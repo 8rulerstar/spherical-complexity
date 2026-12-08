@@ -1,0 +1,3 @@
+142-bit correlation integral; order 12; 7 remainder intervals; accepted t intervals 5029
+FAIL true pair excess <= -0.000001 at e=.74, q=.001; lower= [-5.2000035333372000041285757396869821e-7 +/- 2.67e-42]
+FAIL J second derivative <= -30 at t=1.8; computed= [-15.8904993182536049300836216074715703509 +/- 4.43e-38]

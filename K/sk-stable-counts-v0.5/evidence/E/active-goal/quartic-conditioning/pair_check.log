@@ -1,0 +1,13 @@
+theta 0.25 mass 0.024 raw/p^4 0.0001313911341813191 limit at those row moments 0.00013141924855575443 row cumulant ratio 1.0039001917298718 target 1.00390625 net marginal cost coefficient 0.00013101160905215625
+theta 0.25 mass 0.012 raw/p^4 0.00012314460452012978 limit at those row moments 0.00012315181870166815 row cumulant ratio 1.0039047813100026 target 1.00390625 net marginal cost coefficient 0.00012305921238513207
+theta 0.25 mass 0.006 raw/p^4 0.0001191000602677229 limit at those row moments 0.0001191019321817195 row cumulant ratio 1.0039058889049373 target 1.00390625 net marginal cost coefficient 0.00011907991254040545
+theta 0.25 mass 0.003 raw/p^4 0.00011709707113086874 limit at those row moments 0.00011709831550368968 row cumulant ratio 1.003906160507855 target 1.00390625 net marginal cost coefficient 0.00011709295006165701
+theta 0.5 mass 0.024 raw/p^4 0.0021009081571783128 limit at those row moments 0.002102707976892071 row cumulant ratio 1.0624031290206108 target 1.0625 net marginal cost coefficient 0.0020961901498346217
+theta 0.5 mass 0.012 raw/p^4 0.001969967398586776 limit at those row moments 0.0019704290992266903 row cumulant ratio 1.0624765016012698 target 1.0625 net marginal cost coefficient 0.0019689474538944277
+theta 0.5 mass 0.006 raw/p^4 0.0019055140479845513 limit at those row moments 0.001905630914907512 row cumulant ratio 1.0624942220789455 target 1.0625 net marginal cost coefficient 0.001905278577146001
+theta 0.5 mass 0.003 raw/p^4 0.0018735427227258075 limit at those row moments 0.001873573048059035 row cumulant ratio 1.062498568042705 target 1.0625 net marginal cost coefficient 0.0018734871960658858
+theta 0.75 mass 0.024 raw/p^4 0.010624448222556582 limit at those row moments 0.01064495913301611 row cumulant ratio 1.3159163757610934 target 1.31640625 net marginal cost coefficient 0.010612003267055907
+theta 0.75 mass 0.012 raw/p^4 0.009970037709773378 limit at those row moments 0.009975297314835119 row cumulant ratio 1.3162872962664256 target 1.31640625 net marginal cost coefficient 0.009967797176976864
+theta 0.75 mass 0.006 raw/p^4 0.009645925642547102 limit at those row moments 0.00964725650671928 row cumulant ratio 1.316376996021676 target 1.31640625 net marginal cost coefficient 0.009645472613405572
+theta 0.75 mass 0.003 raw/p^4 0.009484630502029072 limit at those row moments 0.009484963555798864 row cumulant ratio 1.316399000039619 target 1.31640625 net marginal cost coefficient 0.00948452889042399
+Rational tensor tests pass, replacing theta^4 by theta^2 rejects each altered contraction.

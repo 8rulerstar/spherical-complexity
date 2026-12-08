@@ -1,0 +1,4 @@
+base energies 1001 superposed contact energies 181 q nodes 502 all three lists include endpoints
+e=.70 strictly negative sampled positive overlaps 501 delta(.8) -0.04013789948909008
+contact mesh 0.74564467700 0.7475512836157873 -2.0178547721627638e-10
+contact mesh 0.74564467800 0.7475513113272154 5.156211013712664e-10

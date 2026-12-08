@@ -1,0 +1,12 @@
+[구간산술 인증] .001 central half derivative at zero [-0.00049883377748168 +/- 2.08e-18] entropy [0.001680072489177433191658 +/- 6.87e-25] endpoint .9997
+[구간산술 인증] .001 center leaves 512 maximum displayed upper -0.00017295312807937764 tested 1023
+[구간산술 인증] .001 middle leaves 901 maximum displayed upper -1.6400047402296908e-10 tested 1305
+FAIL, perturbed dual gaussian shift still certifies negativity at .779: [0.00436892850350972 +/- 6.64e-18] baseline [-0.00028382479407462 +/- 3.61e-18]
+[구간산술 인증] .0025 central half derivative at zero [-0.00124271526622296 +/- 2.68e-18] entropy [0.001190753531599031448512 +/- 3.95e-25] endpoint .9998
+[구간산술 인증] .0025 center leaves 256 maximum displayed upper -0.0009223090108106509 tested 511
+[구간산술 인증] .0025 middle leaves 791 maximum displayed upper -2.6067379190582957e-09 tested 1084
+FAIL, perturbed dual gaussian shift still certifies negativity at .779: [0.00445984358491987 +/- 4.39e-18] baseline [-0.00021099655738423 +/- 2.32e-18]
+[구간산술 인증] .0001 central half derivative at zero [-4.998833377775e-5 +/- 2.79e-18] entropy [0.002849096845140589328683 +/- 6.73e-25] endpoint .9994
+[구간산술 인증] .0001 center leaves 1024 maximum displayed upper -2.2011875139982603e-05 tested 2047
+[구간산술 인증] .0001 middle leaves 2275 maximum displayed upper -2.579180071447916e-13 tested 4050
+FAIL, perturbed dual gaussian shift still certifies negativity at .779: [0.00461098854402582 +/- 5.18e-18] baseline [-3.909821953911e-5 +/- 5.70e-18]

@@ -1,0 +1,18 @@
+4 all (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3))]
+4 max (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3))]
+5 all (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3)), (-1, (1, 2, 1))]
+5 max (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3)), (-1, (1, 2, 1))]
+6 all (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3))]
+6 max (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3))]
+7 all (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3)), (-1, (1, 2, 1))]
+7 max (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3)), (-1, (1, 2, 1))]
+8 all (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3))]
+8 max (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3))]
+9 all (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3)), (-1, (1, 2, 1))]
+9 max (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3)), (-1, (1, 2, 1))]
+10 all (sign,(cells, zero, one multiplicities)) [(1, (2, 2, 3))]
+10 max (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3))]
+11 all (sign,(cells, zero, one multiplicities)) [(1, (5, 2, 3)), (-1, (1, 2, 1))]
+11 max (sign,(cells, zero, one multiplicities)) [(1, (1, 2, 3)), (-1, (1, 2, 1))]
+Extending the negativity claim to p=12 rejected: (12, 1, 'all', Fraction(3, 4), Fraction(1, 1))
+Elapsed 0.04114595794817433

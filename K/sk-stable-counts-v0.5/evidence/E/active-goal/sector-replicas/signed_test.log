@@ -1,0 +1,5 @@
+predicted signed test / p^(3/2) [-0.38968086120566231239 +/- 5.35e-21]
+delta .0001 outward ratio [-0.3899520031320047522961 +/- 2.28e-23] half-line -0.389952003132004752296109 error [0.00027114192634243991 +/- 5.42e-21]
+delta .00001 outward ratio [-0.38970798137261436297 +/- 7.48e-21] half-line -0.38970798137261436296534 error [2.712016695205058e-5 +/- 8.99e-21]
+delta .000001 outward ratio [-0.389683573282082697 +/- 4.36e-19] half-line -0.389683573282082697364852 error [2.712076420385e-6 +/- 9.69e-20]
+dropping the cap smoothing changes the predicted ratio by more than .1

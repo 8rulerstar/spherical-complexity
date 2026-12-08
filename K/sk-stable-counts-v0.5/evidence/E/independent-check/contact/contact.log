@@ -1,0 +1,7 @@
+rectangle 512 inf de 0.8820922561451681 sup dqq -0.1384347999869373 edge slopes [0.00059 +/- 7.42e-6] [-0.00054 +/- 7.51e-6]
+profile root endpoint 37258758213791/50000000000000 value [-2.6e-14 +/- 3.45e-16] strong-concavity upper [-2.6e-14 +/- 3.45e-16]
+profile root endpoint 18629379106897/25000000000000 value [2.8e-14 +/- 6.86e-16] strong-concavity upper [2.8e-14 +/- 6.86e-16]
+q endpoint 39433473293/50000000000 inward derivative lower [1.7950221807195738718770948430731655074460e-12 +/- 2.57e-54]
+q endpoint 19716736647/25000000000 inward derivative lower [2.0859525472316217653143092224485933636979e-12 +/- 4.57e-54]
+positive fixed q 0.78866946587 through .75 64 inf de 0.8757288402480449 initial excess [1.4062331e-8 +/- 4.79e-16]
+shifted q curvature bound -.4 FAIL [-0.2267231013308 +/- 6.70e-14]

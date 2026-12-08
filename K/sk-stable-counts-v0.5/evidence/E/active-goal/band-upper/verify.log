@@ -1,0 +1,4 @@
+common band bad-event exponent upper [-2.3767750561463547344937684727824e-6 +/- 2.69e-38] increased cutoff rejected
+same bound at shifted claim .00029 FAIL [0.00026742689811996775417934807439384 +/- 2.69e-36]
+covered rational volume 17/40000 leaves 11588 nodes 23175 least certified local loss [0.00022000211892770333439333149074863 +/- 1.37e-36]
+certified decrement [0.00022000000000000000000000000000000 +/- 8.56e-38] fixed-depth .75 upper [0.041782494586929583263306591119301 +/- 3.90e-34]

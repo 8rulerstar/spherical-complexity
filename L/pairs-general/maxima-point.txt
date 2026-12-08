@@ -1,0 +1,4 @@
+z 4949/1250000 valid overlap cells 1 changed .01 rejected at x 0
+z 1981/500000 valid overlap cells 1 changed .01 rejected at x 0
+original energy 1.4165234656587466 1.4165274208792211 uniform point lower 3.9562293925555536e-07
+Elapsed 0.021527875040192157

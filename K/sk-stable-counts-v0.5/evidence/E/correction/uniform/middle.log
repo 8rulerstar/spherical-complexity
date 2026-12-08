@@ -1,0 +1,4 @@
+Owen replay 6997 subrectangles, largest strict cap upper -1.3717959368865479e-09
+verified 6993 compact boxes, largest hard-cap upper: -4.57601658862422e-09
+contact boxes 1024 profile slope lower 0.7076099707722528
+extend strict negative comparison to .74564469: FAIL, actual pair excess [9.124506e-9 +/- 5.14e-16]

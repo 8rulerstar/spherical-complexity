@@ -1,0 +1,3 @@
+primary full range Counter({'quartic': 512, 'curvature': 256, 'quadratic': 23}) weakened cover with one quartic cell removed fails
+replay full range Counter({'quartic': 520, 'curvature': 256, 'quadratic': 22}) weakened cover with one quartic cell removed fails
+extra Arb evaluator 2182 leaves on 768 input intervals

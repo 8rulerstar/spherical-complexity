@@ -1,0 +1,3 @@
+outer 352 {'outside': 2, 'entropy': 112, 'plane': 66} largest accepted entropy plane -1.1466110193823184e-05
+homogeneous 409 {'accept': 161, 'outside': 46} upper -7.772061150840787e-05
+shift norm to 1.015: exact saddle violates the central comparison [0.0028709403 +/- 6.20e-11]

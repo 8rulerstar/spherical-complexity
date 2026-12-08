@@ -1,0 +1,2 @@
+Reference geometry: 747961 nodes; 374035 old leaves independently covered with 1698 supplementary child nodes; 4561 infeasible and 370323 signed final leaves.
+Wall time 0.765181 seconds (4 processes).

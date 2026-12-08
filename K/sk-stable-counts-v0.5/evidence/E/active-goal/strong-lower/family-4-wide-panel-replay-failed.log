@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<workspace>/E/active-goal/strong-lower/translations.py", line 79, in <module>
+    else:strong.run(sys.argv[3]=='replay',cfg)
+         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/E/active-goal/strong-lower/strong.py", line 74, in run
+    cuts=[F(i,500) for i in range(int(center_end*500),500)]
+                                    ^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/E/active-goal/strong-lower/strong.py", line 64, in cover
+    tr=trial(m,True)
+    
+  File "<workspace>/E/active-goal/strong-lower/strong.py", line 41, in quart
+    lp,mean,*vv=approx(btxt,r,z,ll,gg,kk,n,p,der);ww=(1+r)/2
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/E/active-goal/strong-lower/enclosure.py", line 87, in approx
+    den=integ(val);a=integ(val*x);assert den>0
+                                         ^^^^^
+AssertionError

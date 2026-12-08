@@ -1,0 +1,7 @@
+table,observable,reported,computed,abs_difference
+I,annealed depth at zero,0.79067,0.7906684049974494,1.5950025505917509e-06
+I,two-group 1RSB depth at zero,0.7652,0.7652035408256721,3.540825672110337e-06
+I,"Parisi depth, external reference",0.76317,,
+II,two-group 1RSB depth at zero,0.765203540763,0.7652035408256721,6.267208974009009e-11
+II,replica parameter y at zero,4.01330096717,4.013301401907201,4.347372009050332e-07
+II,overlap difference 1-q at zero,0.1247234066,0.12472339338132865,1.3218671351955535e-08

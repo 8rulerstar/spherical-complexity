@@ -1,0 +1,16 @@
+jobs 0 / 2183 accepted 20
+jobs 150 / 2183 accepted 289
+jobs 300 / 2183 accepted 509
+jobs 450 / 2183 accepted 739
+jobs 600 / 2183 accepted 1072
+jobs 750 / 2183 accepted 1339
+jobs 900 / 2183 accepted 1623
+jobs 1050 / 2183 accepted 2068
+jobs 1200 / 2183 accepted 2402
+jobs 1350 / 2183 accepted 2746
+jobs 1500 / 2183 accepted 3342
+jobs 1650 / 2183 accepted 3891
+jobs 1800 / 2183 accepted 4463
+jobs 1950 / 2183 accepted 5194
+jobs 2100 / 2183 accepted 6723
+PASS middle rectangles 6993 largest upper -5.089722593424682e-11 exact rational area 165033798129/2500000000000

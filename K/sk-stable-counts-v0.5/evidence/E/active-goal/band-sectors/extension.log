@@ -1,0 +1,18 @@
+depth slab 379/500 1213/1600 leaves 225 area 17/200
+depth slab 1213/1600 3033/4000 leaves 222 area 17/200
+depth slab 3033/4000 6067/8000 leaves 213 area 17/200
+depth slab 6067/8000 1517/2000 leaves 206 area 17/200
+depth slab 1517/2000 6069/8000 leaves 205 area 17/200
+depth slab 6069/8000 607/800 leaves 204 area 17/200
+depth slab 607/800 6071/8000 leaves 198 area 17/200
+depth slab 6071/8000 759/1000 leaves 195 area 17/200
+depth slab 759/1000 6073/8000 leaves 189 area 17/200
+depth slab 6073/8000 3037/4000 leaves 184 area 17/200
+depth slab 3037/4000 243/320 leaves 182 area 17/200
+depth slab 243/320 1519/2000 leaves 180 area 17/200
+depth slab 1519/2000 6077/8000 leaves 178 area 17/200
+depth slab 6077/8000 3039/4000 leaves 175 area 17/200
+depth slab 3039/4000 6079/8000 leaves 170 area 17/200
+depth slab 6079/8000 19/25 leaves 168 area 17/200
+shifted .0006 fails at .758 [0.00035796749151211453658049556511469 +/- 3.91e-36]
+certified continuous .758 through .760 16 slabs 3094 leaves

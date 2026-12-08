@@ -1,0 +1,314 @@
+\section{The threshold and the ground-state comparison}\label{sec:phase}
+
+Let \(a_0(E)\) maximize \(F_E\) without constraints. The transition satisfies
+\(a_0(E_t)=a_c\). Denote the ground energy by
+\[ P=\lim_N N^{-1}\max_{\|\sigma\|=\sqrt N}H_N(\sigma). \]
+With
+\(u=p(1-c)/(2c)\) and \(V=1+(p-1)u\), introduce
+\begin{align*}
+ f_o(u)&=\frac{1+3u/2+u^2/p}{1+u},\\
+ f_m(u)&=\frac{2\sqrt V+(p-2)(2+u)/(2(1+u))}{p},\\
+ f_i(u)&=\frac{(2+u)[1+(p+2)u/2+2(p-1)u^2/p]}{(1+u)(2+pu)} .
+\end{align*}
+The subscript \(m\) in \(f_m\) refers to the maximum-index constraint.
+
+\begin{proposition}\label{prop:ground-class}
+The thresholds for all critical points and for local maxima, respectively, are
+\begin{equation}\label{eq:thresholds}
+ (E_t,E_t^{\max})=\sqrt{2c}
+ \begin{cases}
+ (f_i(u),f_m(u)),&0<u<p-3,\\
+ (f_o(u),f_o(u)),&u\ge p-3 .
+ \end{cases}
+\end{equation}
+For \(p=3\), \(P<E_t\). For every integer \(p\ge4\) let \(W_p>p-3\)
+be the unique positive zero of
+\begin{equation}\label{eq:boundary-t}
+ T_p(u)=\tfrac12\log(1+u)-\frac{2u+3u^2+2u^3/p}{4(1+u)^2},
+ \qquad c_*(p)=\frac{p}{p+2W_p}.
+\end{equation}
+Both thresholds lie strictly below \(P\) exactly when \(c>c_*(p)\).
+Both coincide with \(P\) at \(c=c_*(p)\), and exceed it for \(c<c_*(p)\).
+In the subground case the regularized upper typical exponent is strictly
+smaller than the annealed exponent for \(E_t<E\le P\) for all critical
+points, and for \(E_t^{\max}<E\le P\) for maxima.
+\end{proposition}
+
+\subsection{The one-variable optimization}
+The semicircle score is \(\Omega'(x)=x/2\) on \([-2,2]\) and
+\((x-\sqrt{x^2-4})/2\) for \(x>2\), continued oddly. Its derivative is
+bounded above by \(1/2\) in the integrated sense through both edges.
+At fixed \(E\), \(F_E\) is strongly concave with modulus
+\[
+ H=\frac1{2b}-\frac{h^2}{2B}>0.
+\]
+Indeed in the independent variables \(a,y=E-ga\) the Gaussian contribution
+has negative Hessian \(D=\operatorname{diag}(1/2,1/b)\), and the Hessian
+upper from the log potential is
+\((2g,p)^{\mathsf T}(2g,p)/(2B)\). Its only nonzero eigenvalue relative to
+\(D\) is \((A+B)/(2B)<1\). Joint strong concavity follows; optimizing
+on \(a\) leaves a strongly concave annealed profile in \(E\).
+This profile for the unrestricted index is even and strictly decreases on
+the positive axis. With \(x=(pE-ha_0)/\sqrt B\), stationarity and
+increasing differences give
+\[
+ a_0=2gE-2bh\,\Omega'(x)/\sqrt B,\qquad
+ \partial_E\partial_aF_E\ge g/b-hp/(2B)>0.
+\]
+Thus \(a_0(0)=0\); \(a_0\) increases strictly and tends to infinity
+since the score is bounded. Exactly one \(E_t\) attains \(a_c\).
+At fixed \(E>E_t\) the common spectral cost is positive at the
+unique annealed maximizer. Strict loss after reoptimization follows by
+coercivity and upper semicontinuity.
+
+To solve at contact, substitute \(a_c\) into stationarity:
+\(x=a_c A/(2g\sqrt B)+p(p-2)b\,\Omega'(x)/B\).
+The increasing left side after subtracting the score term vanishes at
+\(x=0\), so the solution is positive. On \(x\ge2\), put \(m=\Omega'(x)\),
+\(x=m+m^{-1}\). For \(y=\sqrt B/m\) the equation becomes
+\(y+A/y=a_c A/(2g)\). Its two roots are \(2g,A/(2g)\);
+only the latter can exceed or equal \(\sqrt B\), since \(B>4g^2\).
+It gives \(m=\sqrt V/(1+u)\le1\) precisely when \(u\ge p-3\).
+Substitution gives \(E_t=\sqrt{2c}f_o(u)\). Otherwise substitute
+\(\Omega'(x)=x/2\) to obtain \(E_t=\sqrt{2c}f_i(u)\).
+The maximum constraint gives optimizer
+\(\min(a_0(E),(pE-2\sqrt B)/h)\). Its threshold is therefore
+\(\max(E_t,[2\sqrt B+ha_c]/p)\), giving \eqref{eq:thresholds}.
+
+The spectral loss can be expanded without differentiating the curvature
+at the determinant edge. Let \(D_E=a_0(E)-a_c>0\). A tangent lower bound
+on convex \(K\), the strong-concavity upper on \(F_E\), and evaluation at
+\(a_0\) give
+\[
+ K(a_0)-K'(a_0)^2/(2H)
+ \ \le\ \sup F_E-\sup(F_E-K)\ \le\ K(a_0)
+\]
+when \(a_0<2\). Here \(K'(a_0)=O(D_E^2)\). With \(S_+=a_0'(E_t+)\),
+the unrestricted index gives
+\begin{equation}\label{eq:spectral-cubic}
+ \begin{aligned}
+ \Sigma_{\rm ann}(E)-U(E)
+ &=\frac{D_E^3}{6s^3}+O(D_E^4)\\
+ &=\frac{S_+^3}{6s^3}(E-E_t)^3+O((E-E_t)^4).
+ \end{aligned}
+\end{equation}
+Explicitly, writing \(j=2bh^2/B\) and \(m=\sqrt V/(1+u)\),
+\[
+ S_+=\begin{cases}
+ (g/b-hp/(2B))/H,&u<p-3,\\
+ 2g-2bhA/[B(1-j-m^{-2})],&u\ge p-3.
+ \end{cases}
+\]
+In fact on the outer branch stationarity gives
+\(E=\sqrt B[m^{-1}+(1-j)m]/A\) and
+\(a_0=2gE-2bhm/\sqrt B\). The derivative \(dE/dm\) is strictly
+negative up to \(m=1\). At double contact \(u=p-3\), the branch \(a_0\) is analytic from the right and its right derivative is \(p/h\). For \(u<p-3\) the annealed and penalized
+maximum-specific optima stay at the constraint face across \(E_t^{\max}\):
+the left derivative in \(a\) of \(F_E\) is positive there, and
+\(K'(a_c)=0\). The corresponding spectral cubic coefficient is
+\((p/h)^3/(6s^3)\). For \(u\ge p-3\) the exterior optimum on the positive
+side already satisfies the maximum constraint, and subtracting the
+nondecreasing \(K\) can only decrease the optimal \(a\).
+
+\subsection{Which thresholds precede the ground depth?}
+\begin{proof}[Proof of the ground-state assertions in Proposition~\ref{prop:ground-class}]
+Normalize the depth by \(\sqrt{2c}\), so the covariance is
+\(x^2/2+u x^p/p\). Write \(G(u)=P/\sqrt{2c}\),
+\(V_u(x)=1+(p-1)u x^{p-2}\). By \cite[Theorem~1]{CS},
+\[
+ G(u)=\tfrac12\inf_\phi\int_0^1 \big(V_u(x)\phi(x)+\phi(x)^{-1}\big)\,dx
+ \ \ge\ L(u):=\int_0^1\sqrt{V_u(x)}\,dx .
+\]
+The admissible functions have the representation
+\(\phi(t)=L_0-\int_0^t\alpha(x)\,dx\), with \(\alpha\) nonnegative,
+nondecreasing and integrable, and \(L_0>\int_0^1\alpha\).
+The inequality is pointwise arithmetic--geometric mean.
+The ground-state variational theorem applies to the general mixture,
+including odd \(p\).
+
+On the exterior branch, inserting \(m=\sqrt V/(1+u)\) and
+\(\Omega(m+m^{-1})=m^2/2-\log m\) into \(F_{E_t}(a_c)\) gives \(T_p(u)\).
+Now \(T_p(0)=0\), \(T_p(u)\to-\infty\) at infinity, and
+\[
+ T'_p(u)=u^2(p-3-u)/[2p(1+u)^3].
+\]
+For \(p=3\) it is negative at all \(u>0\), and for \(p\ge4\) there is
+exactly one positive root \(W=W_p>p-3\). If \(T_p(u)<0\) on this
+branch the strict decrease of the annealed profile on \(E>0\) forces
+\(P<E_t\): every fixed window about \(P\) contains the maximum with
+probability tending to one and therefore has nonnegative local annealed
+rate at its center.
+
+In the original normalization \(\xi(1)=1\), optimizing the Parisi
+functional over lines
+\(\phi(t)=\Delta[1+z(1-t)]\) gives
+\[
+ ((1+z)\log(1+z)-z)/z^2=1/A,\qquad
+ \Delta=[A(1+z)]^{-1/2}.
+\]
+Indeed before optimizing the objective is
+\(\{\Delta(A+z)+\log(1+z)/(z\Delta)\}/2\).
+The \(2+p\) classification and its proof in
+\cite[Theorem~1(2), Eq.~(3)]{AZ} give the precise one-step criterion
+\(2cz\le p(1-c)\). With \(A=2p(1+u)/(p+2u)\), equality is
+\(T_p(u)=0\); the one-step side is \(u\ge W\).
+At \(W\) the normalized minimizing function is
+\(\phi_W(x)=[1+W(1-x)]/(1+W)\).
+Stationarity under multiplication of \(\phi_W\) by a positive constant
+makes the integrals of \(V_W\phi_W\) and \(1/\phi_W\) equal.
+Integrating the former gives \(G(W)=f_o(W)\).
+
+For \(p-3\le u<W\) we also use a lower support line.
+Realize the normalized Hamiltonian as the sum of a quadratic field
+and \(\sqrt u\) times an independent fixed pure field. Its maximum is
+convex in \(\sqrt u\), and passing to the deterministic ground preserves
+convexity. On the one-step side the two optimal line parameters vary
+smoothly: the equation defining \(z\) has strictly negative derivative
+on the left, as follows from its representation
+\(\int_0^1(1-x)/(1+zx)\,dx\). Stationarity in the line parameters
+also yields a direct envelope argument. Put
+\(d_p(x)=(p-1)x^{p-2}\) and write \(\phi_u\) for the minimizing line
+on the closed one-step side. The implicit scalar equation above and the
+normalization by \(\sqrt{2c}\) give \(\phi_{W+h}\to\phi_W\) uniformly
+as \(h\downarrow0\). Indeed the root depends continuously on \(A\), the
+line scale is explicit, and rescaling the covariance multiplies the line
+by a continuous positive scalar. Evaluating each affine-in-\(u\)
+functional at the other optimizer gives, for \(h>0\),
+\[
+ \tfrac12\int_0^1 d_p\phi_{W+h}\le
+ \frac{G(W+h)-G(W)}h\le\tfrac12\int_0^1 d_p\phi_W.
+\]
+The squeeze gives the right derivative
+\[
+ G'_+(W)=\tfrac12\int_0^1 (p-1)x^{p-2}\phi_W(x)\,dx
+       =(1+W/p)/[2(1+W)].
+\]
+The convex support line in \(\sqrt u\) then bounds \(G(u)\) below by
+\(f_o(W)+(\sqrt u-\sqrt W)\sqrt W(1+W/p)/(1+W)\).
+Its difference from \(f_o(u)\) factors as \((\sqrt W-\sqrt u)Q_p(u,W)\),
+where
+\[
+ Q_p(u,W)=(\sqrt W+\sqrt u)
+   \left[\frac1p+\frac{p-2}{2p(1+u)(1+W)}\right]
+   -\sqrt W\frac{1+W/p}{1+W}.
+\]
+For every \(p\ge17\), the rational term of \(T_p(2p)\) is
+\((p+7p^2)/(1+2p)^2<7/4\).
+Also \(e<11/4\) by summing its series through order three and bounding
+the tail by \(5/96\), while \(11^7<35^2 4^7\).
+Thus \(\log(1+2p)\ge\log35>7/2\), whence \(T_p(2p)>0\) and
+\(W>2p\). This estimate applies unchanged for all \(p\ge100\).
+Dropping the positive second term in the brackets gives
+\(pQ_p>\sqrt u-(p-1)\sqrt W/(1+W)>0\), because
+\(\sqrt u\ge\sqrt{p-3}>\sqrt{p/2}>p/\sqrt W\).
+
+For \(4\le p\le16\) the following finite inequality, on the entire
+exterior interval, is used:
+\begin{equation}\label{eq:phase-cert}
+ \max\{Q_p(u,W),\,L(u)-f_o(u)\}>0,\qquad p-3\le u\le W.
+\end{equation}
+Its directed certificate is \path{checks/I/phase/certify.py}.
+Here are the details needed to interpret the calculation. Signed bisection
+encloses \(W\) by dyadic endpoints, starting at \(p-3\) and doubling
+the upper trial until \(T_p<0\). For boxes up to the outer dyadic
+endpoint, either evaluate \(Q_p\) over the whole box or compare
+\(f_o\) on the box with a lower on \(L\) at its left endpoint \(u_\ell\).
+For the latter partition \([0,1]\) into \(\max(40,p)\) equal cells
+\([a,d]\). Interpolate the chord of the concave function
+\(y\mapsto\sqrt{1+(p-1)u_\ell y}\) between \(a^{p-2}\) and \(d^{p-2}\).
+Evaluate its integral using the exact cell mean of \(y=x^{p-2}\),
+\((d^{p-1}-a^{p-1})/[(p-1)(d-a)]\). Every chord sum is a lower bound.
+If neither strict inequality is certified, bisect the box in \(u\).
+The recursion returns only when one strict test holds on every leaf;
+it aborts if the permitted resolution is exceeded. All real evaluations
+use outward-rounded balls. The same computation is supplied for degrees
+through 99 and independently checks the inner branch there. With the
+right-hand side raised to \(0.20\), the same verifier rejects a box in
+the control run. This proves the exterior comparison for the remaining
+finite range by \eqref{eq:phase-cert} and the two lower bounds on \(G\).
+
+For \(0<u\le p-3\) we prove the stronger inequality \(L(u)>f_m(u)\).
+Set \(k=p-2\), \(J(u)=\int_0^1(1+(k+1)ut^k)^{-1/2}\,dt\), and
+\(j_0(u)=(2+u)/(2(1+u))\). Integration by parts yields
+\(pL=2\sqrt V+kJ\). Integrating the derivative in \(t\) of
+\(t(1+(k+1)ut^k)^{-1/2}\) yields \(J+kuJ'=1/\sqrt V\).
+For \(x=\sqrt V\), direct factorization gives
+\[
+ \frac1x-j_0-kuj'_0
+  =\frac{(x-1)^2(k-x)(x^2+kx+2k)}{2x(x^2+k)^2}.
+\]
+This is positive for \(1<x<k\), and \(J(0)-j_0(0)=0\).
+Multiplying the differential equation for \(J-j_0\) by
+\(u^{1/k-1}/k\) and integrating from zero gives \(J>j_0\) on
+\(0<u\le p-3\), with strictness at the upper endpoint by integration.
+It follows that \(G\ge L>f_m\ge f_i\) on this range.
+
+For the unrestricted count, \(U(P)\ge0\) by the high-probability
+presence of the global maximum in every fixed neighborhood of \(P\).
+If \(P>E_t\) strict raw loss at \(P\) yields
+\(\Sigma_{\rm ann}(P)>0\); monotonicity and Proposition~\ref{prop:marked}
+give the claimed strict regularized separation all the way to \(P\).
+For maxima, denote their annealed profile by \(\Sigma_{\rm ann,max}\).
+It is concave by joint concavity on the allowed half-plane. At fixed
+radial shift \(r=2\sqrt B\), the maximal one-point exponent over energies
+is attained at \(E_0=2A\sqrt B/(A+B)\), and equals
+\(\log\sqrt{B/A}-(B-A)/(B+A)>0\). Indeed the radial variance in
+\(N\)-scaled units is \(A+B\), and its covariance with energy is \(A\).
+At this optimizing energy the mean quadratic mark conditional on the
+radial shift is \(8g\sqrt B/(A+B)\). It is strictly below \(a_c\) since
+\[
+ \frac{4\sqrt V}{2+pu}<\frac{2+u}{1+u},
+ \qquad 2+pu=1+u+V\ge2\sqrt{(1+u)V}.
+\]
+Thus \(E_0<\sqrt{2c}f_m\le E_t^{\max}\).
+As above \(U_{\max}(P)\ge0\), so
+\(\Sigma_{\rm ann,max}(P)>0\) whenever \(P>E_t^{\max}\).
+Concavity proves positivity between \(E_0\) and \(P\); applying the strict
+spectral loss proves the asserted comparison. These comparisons alone leave
+positivity of the local quenched count undetermined.
+\end{proof}
+
+\subsection{The ground depth in the representative mixture}
+For \(p=6,c=0.7\), \(z=2.24381100132745\ldots\) and
+\(2cz>6(1-c)\). This mixture falls on the 1-FRSB branch of
+\cite[Theorem~1(2b)]{AZ}, since \(0.7<15/16\), the other phase boundary.
+For completeness its ground evaluation is as follows. Let
+\(u_0\in(0,1)\) be the contact point and put
+\[
+ H_0=\xi''(u_0)^{-1/2},\quad
+ d_0=\frac{1-u_0}{[\xi'(1)-\xi'(u_0)]H_0},\quad
+ l=(H_0-d_0)/(1-u_0).
+\]
+The minimizing \(\phi\) equals \(\xi''(x)^{-1/2}\) up to \(u_0\)
+and \(d_0+l(1-x)\) after \(u_0\).
+The last stationarity condition, equivalently the interior root in
+\cite[Lemma~22 and Eqs.~(47)--(48), published CMP numbering]{AZ}, is
+\[
+ \xi(1)-\xi(u_0)-(1-u_0)\xi'(u_0)
+    =\{\log(H_0/d_0)+d_0/H_0-1\}/l^2 .
+\]
+Indeed it equates the integrals of \((1-x)\xi''(x)\) and
+\((1-x)/\phi(x)^2\) on the linear portion. Lemma~22 of the published article states
+uniqueness of the interior zero of \(h_2^2\) in the 1-FRSB parameter
+range. The directed test in Lemma~\ref{lem:parisi-dual} also verifies
+global optimality without this uniqueness input. Signed bisection encloses \(u_0=0.37990950262637988\ldots\).
+Substitution into the functional gives
+\[
+ \begin{aligned}
+ P={}&\int_0^{u_0}\sqrt{\xi''(x)}\,dx+
+ \tfrac12\big[\xi'(1)d_0-\xi'(u_0)H_0\big]\\
+ &+\tfrac12\big[l(\xi(1)-\xi(u_0))+\log(H_0/d_0)/l\big].
+ \end{aligned}
+\]
+Directed quadrature gives \(1.68715113483402292<P<1.68715113483402293\).
+Every sufficiently small fixed window at \(E>P\) is therefore empty with
+probability tending to one.
+
+\noindent\textit{Evidence: analytic proof and interval certification.}
+The scripts for this section are
+\begin{itemize}
+ \item \path{checks/I/phase/certify.py} (exterior comparisons),
+ \item \path{checks/H/ground/certify_ground.py} (ground energy enclosure),
+ \item \path{checks/I/phase/independent.py} (phase cross-check), and
+ \item \path{checks/H/ground/independent_ground.py} (ground energy cross-check).
+\end{itemize}

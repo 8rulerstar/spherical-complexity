@@ -1,0 +1,17 @@
+direct Gaussian integral agrees on 5 stability pressure ratios
+depth windows and cap (0.7, 0.7, 0.03, 0.59)
+L 0.0 conditional full hard gate 4.60666726112e-05
+L 0.02 conditional full hard gate 3.75975953673e-05
+L 0.04 conditional full hard gate 2.95644287706e-05
+L 0.06 conditional full hard gate 2.18756917453e-05
+L 0.08 conditional full hard gate 1.44427779661e-05
+L 0.1 conditional full hard gate 7.17922619148e-06
+L 0.121 conditional full hard gate 0
+depth windows and cap (0.71, 0.69, 0.001, 0.5)
+L 0.0 conditional full hard gate 0
+L 0.02 conditional full hard gate 0
+L 0.04 conditional full hard gate 1.31235685025e-06
+L 0.06 conditional full hard gate 0
+L 0.08 conditional full hard gate 0
+L 0.1 conditional full hard gate 0
+L 0.121 conditional full hard gate 0

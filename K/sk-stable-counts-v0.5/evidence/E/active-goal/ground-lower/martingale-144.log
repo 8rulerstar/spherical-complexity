@@ -1,0 +1,10 @@
+panels 25 last [0.000133645949 +/- 6.66e-13]
+panels 50 last [0.00070434133 +/- 1.67e-12]
+panels 75 last [0.00247154589 +/- 6.91e-12]
+panels 100 last [0.0030576773 +/- 5.04e-11]
+panels 125 last [0.0053099108 +/- 3.43e-11]
+panels 150 last [0.0082736866 +/- 2.85e-11]
+panels 175 last [0.0045375445 +/- 3.02e-11]
+panels 200 last [0.0038569922 +/- 4.69e-11]
+computed .76308 lower on truncated estimator rejected
+enclosed contribution 0 1 [0.76307317 +/- 3.10e-9]

@@ -1,0 +1,4 @@
+outer 380 {'outside': 2, 'entropy': 117, 'plane': 75} largest accepted entropy plane -0.00012420945423219425
+homogeneous 681 {'accept': 251, 'outside': 92} upper -1.2274491905107558e-05
+mean enclosure [1.516 +/- 1.01e-4] central coefficient [-0.0005 +/- 6.68e-5]
+shift norm to 1.015: exact saddle violates the central comparison [0.0115 +/- 7.33e-5]

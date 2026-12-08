@@ -1,0 +1,5 @@
+middle, tail replay .01 .70 .745 2047 e strips 19
+middle, tail replay .001 .70 .7456 4006 e strips 38
+middle, tail replay .0001 .70 .74564 5115 e strips 48
+middle, tail replay .00001 .74564 .745644 483 e strips 1
+middle, tail replay .00000001 .745644 .74564467 577 e strips 1

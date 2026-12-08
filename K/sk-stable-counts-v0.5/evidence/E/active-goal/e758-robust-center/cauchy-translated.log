@@ -1,0 +1,4 @@
+independent complex radius .5 bound [0.4736 +/- 5.40e-5] nodes 717 Counter({'accept': 278, 'outside': 83}) upper -7.353553399203323e-06
+independent factored pressure nodes 428 Counter({'info': 113, 'plane': 98, 'outside': 7}) upper -4.790619833426696e-05
+mean enclosure [1.516 +/- 4.01e-4] central coefficient [+/- 8.55e-4]
+altered unit bond has positive central saddle [0.008 +/- 4.92e-4]

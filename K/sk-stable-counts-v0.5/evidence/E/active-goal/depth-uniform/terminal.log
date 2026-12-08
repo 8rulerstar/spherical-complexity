@@ -1,0 +1,9 @@
+arbitrary real symmetric trace and terminal dual agreement 2.220446049250313e-16
+arbitrary complex symmetric trace and terminal dual agreement 5.260217073397259e-15
+N 8 amplitude 1 scaled norms f, dual-e, terminal coordinate, sum 0.0049758070363681755 0.0049220170172939075 0.002386125198066161 0.002394227122411954
+N 16 amplitude 1 scaled norms f, dual-e, terminal coordinate, sum 0.008347991472907783 0.007752795388112732 0.0009236441125495585 0.0009768519427040866
+N 32 amplitude 1 scaled norms f, dual-e, terminal coordinate, sum 0.003649596125577702 0.0033203427896709744 0.00694583349376924 0.006944630135128329
+N 64 amplitude 1 scaled norms f, dual-e, terminal coordinate, sum 0.006308095803793693 0.006198686542406619 0.006010589467260085 0.005974164335728281
+N 96 amplitude 1 scaled norms f, dual-e, terminal coordinate, sum 0.009693341635306633 0.009595497136683619 0.006433630472282683 0.00649374503988354
+N 16 amplitude 80 scaled norms f, dual-e, terminal coordinate, sum 0.6664578011638613 0.637291876584527 0.07905055751122195 0.28355649936343774
+amplified perturbation fails the unchanged Gram criterion

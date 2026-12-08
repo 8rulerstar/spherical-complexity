@@ -1,0 +1,34 @@
+"""Continue the quartic and six-moment gated laws in depth under strictly negative central curvature."""
+from pathlib import Path
+import sys
+import numpy as np
+from scipy.optimize import minimize
+from higher import evaluate as E6
+sys.path.insert(0,str(Path(__file__).absolute().parent.parent/'deep-lower'))
+from rayleigh import evaluate as E4
+from higher8 import evaluate as E8
+mode=sys.argv[1];f=E8 if mode=='eight' else (E6 if mode=='six' else E4)
+par=np.array([.0527,.55089,.08322,-.01485,.0049,0.,0.])
+ds=np.array([.025,.01,.01,.003,.008,.002,.0003])
+if mode=='four':par=par[:5];ds=ds[:5]
+z=np.zeros(len(par));pmin=np.array([.001,.46,.025,-.07,.00003,-.025,-.004])[:len(par)];pmax=np.array([.16,.64,.14,-.002,.10,.025,.004])[:len(par)]
+bounds=list(zip((pmin-par)/ds,(pmax-par)/ds))
+qs=np.array([.31,.53,.64,.715,.78,.842,.90,.94,.965])
+for e in (.757,.7574,.7577,.758):
+    cache={}
+    def get(z):
+        key=tuple(z)
+        if key in cache:return cache[key]
+        p=par+ds*z;b,v,c3,c4,ep=p[:5]
+        a=1-v/(2-2*e)-ep
+        try:
+            ex={} if mode=='four' else {'shape5':p[5],'shape6':p[6]}
+            J,r=f(e,b,v,c3,c4,a,qs,**ex)
+            R=np.array([rr[0] for rr in r])
+            if not all(np.isfinite(R)):raise ValueError()
+            val=(J*100,-100*(R+3e-6))
+        except (ValueError,AssertionError):val=(-10,np.zeros(len(qs))-1)
+        cache[key]=val;return val
+    ans=minimize(lambda z:-get(z)[0],z,jac=None,method='SLSQP',bounds=bounds,constraints=({'type':'ineq','fun':lambda z:get(z)[1]},),options={'maxiter':75,'ftol':2e-8,'eps':2e-5})
+    z=ans.x;p=par+ds*z;a=1-p[1]/(2-2*e)-p[4]
+    print(mode,e,len(cache),ans.success,repr(list(p)),a,'scaled J,slacks',get(z),flush=True)

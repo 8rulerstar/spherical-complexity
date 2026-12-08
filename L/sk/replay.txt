@@ -1,0 +1,4 @@
+Old tree 747961 nodes. Fixed-multiplier alternate tree: 109 slabs, 343659 nodes; 2847 infeasible, 169037 signed leaves.
+Cover wall seconds 1.338220 using 4 workers. Compile 0.823626s.
+Actual omission of slab 73 rejected. shifted cap rejected: UNSIGNED box at 0.9425 0.0875267654 0.7670799230000001 depth 0
+quadratic credit .6 rejected: UNSIGNED box at 0.9425 0.0875267654 0.7670799230000001 depth 0

@@ -1,0 +1,10 @@
+# Work record, Korea Standard Time
+
+- 2026-12-08 00:03 [수치만] Compared the third and fourth raw moments of the quadratic pair saddle against the prescribed single law. A nonnegative quartic test centered at 2.3 produced a negative correction near the positive-overlap peak.
+- 00:06 [구간산술 인증] Bounded the perturbed shift optimization by strong concavity, the quadratic Gaussian row's eighth moment and a denominator lower bound. Certified three zero-margin slices with recomputed, displaced-shift controls. The positive mgf of a quartic would diverge, so the integrable trial uses a negative coefficient.
+- 00:08 [구간산술 인증] At e=.75 obtained all-overlap certificates for margins .09025 and .09 with degree-four gates. The latter attained .003251114318184186386243 as a lower bound.
+- 00:12 [구간산술 인증] Fixed the independent generating-function implementation at zero correlation by multiplying a ball crossing zero by itself. A generic Arb real power had returned an undefined ball there. All five slice replays subsequently passed.
+- 00:14 [구간산술 인증] A uniform central bound needed energy subdivision in addition to overlap subdivision. With both axes available the 9,219-rectangle dissection covered [.74564,.74574] and all overlaps. Compared the same q=.83 feasible witness and enclosing upper bounds at e=.72,.74,.75.
+- 00:15 [구간산술 인증] The generating-function replay covered the slab with 14,706 accepted subrectangles. Independent scalar integration of the entropy recovered all three q=.83 trial rates.
+- 00:18 [증명] Wrote the bounded-support amplification for raw higher moments, the tangent-truncated quartic for full-law pair upper bounds, and the conditional fourth-moment law of large numbers for the positive witness at .75. The transition between .74574 and .75 for the original one-site law remains undetermined.
+- 00:20 [구간산술 인증] Transporting the 128-bin rational coupling to e=.748918 gives a positive q=.83 excess for both strengthened prescriptions, independently confirmed by entropy quadrature. At the same energy, shifting only the agreement-block Gaussian mean by .01 sends the score below zero.

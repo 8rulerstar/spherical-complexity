@@ -1,0 +1,2 @@
+[구간산술 인증] Simpson normal integral, 17 independent brackets; all stricter published-primitive enclosures contained.
+[구간산술 인증] transition ['0.67213297581364450046136972900904449856', '0.6721329759481103977347562769412837627'] end ['0.71872846600412277983570767105708475032', '0.71872846610912336548163076342489604369'] FAIL shifted feasibility and endpoint > .718729

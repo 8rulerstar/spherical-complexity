@@ -1,0 +1,9 @@
+# Cluster calculations, Korea time
+
+* 2026-12-08 00:03 [증명] Read the existing cap and bridge arguments. Identified the distinction between existence of a close stable neighbor at fixed disorder and an ordered-pair count with both energies gated. Treat the neighbor as unrestricted in energy.
+* 00:05 [증명] Derived the signed-support isolation estimate for a positive-margin anchor, and the exact Gaussian representation of the agreement rows for a zero-margin weighted anchor after dropping minority rows.
+* 00:09 [구간산술 인증] Bounded the lost row integral on a Gaussian wedge. Enlarging the Hamming radius to .00015 reverses the test at all three energies. The gain dominates the binomial multiplicity only for small radii.
+* 00:12 [구간산술 인증] A trial overlap panel reached an inconclusive Gaussian CDF enclosure. Retried through bisection on nonfinite values. Four positive-margin subfamilies passed with 823, 784, 924 and 869 central/middle leaves.
+* 00:14 [수치만] Direct integration of the field density and a separate root computation reproduced the reported one-state rates and signed-support radii. Read the SK and random-CSP precedents. Semantic Scholar returned HTTP 429.
+* 00:16 [구간산술 인증] Tested regression under both full fields and a contracted two-replica witness at q=.83. Margin .002 was too costly for this witness. Margin .001 yields excess above .00050620, also after excluding all stable neighbors at distance at most 5e-11 n. Increasing the radius invalidates this regression test. Next work would need a three-configuration probability estimate at the larger radii.
+* 00:20 [증명] Wrote the isolated-pair regression and the tagged-neighbor bound with both quantifiers and gate order in PROOF.md. Replayed both directed witness and direct transformed-bin quadrature, obtaining .0005062073481. Added checks at the slightly relaxed margins required by concentration.

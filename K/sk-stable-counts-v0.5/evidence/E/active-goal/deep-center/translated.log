@@ -1,0 +1,3 @@
+outer macro square 548 {'outside': 8, 'entropy': 125, 'plane': 145} worst strict plane -1.8031736243520167e-05
+homogeneous center 88969 {'accepted': 41337, 'outside': 3150} worst upper -0.00010005616946564697
+no-Rayleigh curvature witness [0.02564441114 +/- 2.51e-12] negative comparison rejected

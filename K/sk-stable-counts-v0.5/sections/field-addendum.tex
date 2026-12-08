@@ -1,0 +1,79 @@
+\section{Lower bounds beyond the overlap boundary}\label{sec:field-gate}
+Use the two limits of Theorem~\ref{th:map}. Write
+$\underline s_b(e)\ge L$ if for every $\epsilon>0$,
+$\lim_{\eta\downarrow0}\limsup_n\PP(Y_{n,\eta}<L-\epsilon)=0$.
+This definition is meaningful also when no local typical value has been established.
+
+\paragraph{Monotonicity in the margin.} \ProofTag.
+Fix $e>0$. Suppose $b_*\ge0$, $e>b_*/2$,
+$D(e,b_*)=0$, and $\Sigma_{b_*}(e)>0$. Then
+\begin{equation}\label{eq:monotone-lower}
+       \underline s_0(e)\ \ge\ \Sigma_{b_*}(e).
+\end{equation}
+Indeed, at every $n$ and for the same energy window $I$ there is an inclusion
+$X_n(b_*,I)\le X_n(0,I)$. Part (1) of Theorem~\ref{th:map} at $b_*$
+bounds the lower tail of $n^{-1}\log(1+X_n(b_*,I))$. Apply the inclusion
+before either limit. The corresponding lower bound on the two-limit
+expectations follows from nonnegativity. To compute the row, solve
+$V(t)=2-2e$ and set $b_*=2e-t-s(t)$. Since $V'=s''>0$, the solution
+is unique on its range. The positive branch goes from $e_c$ to the
+intersection $\Sigma_{b_*}(e)=0$. The latter point supplies the lower
+bound zero directly. Some outward-rounded lower bounds are
+\[
+\begin{array}{c|rrrr}
+ e & .68 & .69 & .70 & .71 \\\hline
+ \underline s_0(e)\ \ge & .1055 & .0795 & .0527 & .0249
+\end{array}
+\]
+The supplement gives both endpoints of each enclosure.
+
+\paragraph{A family with a cap on the field variance.} \ProofTag.
+At fixed mean $m=2e$, restrict to nonnegative fields of empirical
+variance at most $v_0=2-2e$, with vanishing tolerance in the two
+moment gates. In the exact finite-$n$ Gaussian law the field vector
+at one spin configuration has covariance
+$C_n=\alpha I+\mathbf1\mathbf1^{\mathsf T}/n$, $\alpha=1-2/n$.
+Its determinant is $\alpha^{n-1}(1+\alpha)$. The quadratic exponent
+per site is $-\widehat v/(2\alpha)-\widehat m^2/[2(1+\alpha)]$.
+Consequently for a site density $\mu$ with variance $v$ at the target
+mean write
+\[
+ S(\mu)=\log2-\tfrac12\log(2\pi)+H(\mu)-v/2-e^2 .
+\]
+The annealed exponent of the gate is $\max S(\mu)$ over these laws.
+Here is a direct argument. Use
+$\nu(dx)=Z^{-1}\mathbf1_{\{x\ge0\}}\exp(\ell x-a x^2/2)\,dx$,
+where $a\ge1$ and $\ell$ give the target mean and
+$(a-1)(v_\nu-v_0)=0$ with $v_\nu\le v_0$.
+At fixed $a$ the derivative of the mean in $\ell$ is $v_\nu>0$.
+At fixed mean the derivative of the variance in $a$ is minus one half
+the residual variance of $X^2$ after linear regression on $1,X$.
+It is negative, and $v_\nu\le1/a$ tends to zero. This gives existence
+and uniqueness, with $a=1$ when the cap is slack.
+Subtracting scores gives exactly
+$-D_{\mathrm{KL}}(\mu\Vert\nu)+(a-1)(v_\mu-v_\nu)/2\le0$.
+Dividing the Gaussian density by $\nu^{\otimes n}$ on the gate,
+the coefficient of the sample variance in the log ratio is
+$(a-1)/2+O(1/n)$. Its sign bounds the expectation from above by
+$\exp(n[S(\nu)+O(\eta)+o(1)])$ after the spin multiplicity is inserted.
+For the lower bound the product law $\nu^{\otimes n}$ satisfies the
+gates with positive tolerance with probability tending to one, and
+its empirical log density converges to $-H(\nu)$. These arguments
+also justify the order of the limits.
+
+When $D(e,0)>0$ the variance cap is active. Choose $t$ by
+$u(t)^2v_0=m^2V(t)$ and set $a=u(t)^2/m^2$, $\ell=\sqrt a\,t$.
+The optimized annealed exponent is
+\begin{equation}\label{eq:capped-anneal}
+ S_*(e)=\log(2\Phi(t))-\tfrac12\log a+(1-t s(t)-v_0)/2-e^2 .
+\end{equation}
+It gives $.10796589,.09601321,.06737888,.03243940$ at
+$e=.69,.70,.72,.74$, respectively (rounded \Num).
+The zero lies in $(.75595746854416,.75595746854418)$ \Cert.
+Indeed $S_*'(e)=\{1-2e^2+e-a(2-e)\}/e<0$ on the active range
+$0<e<1$. Optimality over all densities applies to the specified cap.
+A second-moment comparison still depends on the whole tilted density.
+
+\input{sections/pair-addendum}
+\input{sections/boundary-addendum}
+

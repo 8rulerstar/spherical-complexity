@@ -1,0 +1,26 @@
+depth slab 151/200 6041/8000 leaves 561 area 17/200
+depth slab 6041/8000 3021/4000 leaves 536 area 17/200
+depth slab 3021/4000 6043/8000 leaves 512 area 17/200
+depth slab 6043/8000 1511/2000 leaves 478 area 17/200
+depth slab 1511/2000 1209/1600 leaves 445 area 17/200
+depth slab 1209/1600 3023/4000 leaves 424 area 17/200
+depth slab 3023/4000 6047/8000 leaves 409 area 17/200
+depth slab 6047/8000 189/250 leaves 395 area 17/200
+depth slab 189/250 6049/8000 leaves 385 area 17/200
+depth slab 6049/8000 121/160 leaves 370 area 17/200
+depth slab 121/160 6051/8000 leaves 364 area 17/200
+depth slab 6051/8000 1513/2000 leaves 345 area 17/200
+depth slab 1513/2000 6053/8000 leaves 334 area 17/200
+depth slab 6053/8000 3027/4000 leaves 313 area 17/200
+depth slab 3027/4000 1211/1600 leaves 295 area 17/200
+depth slab 1211/1600 757/1000 leaves 283 area 17/200
+depth slab 757/1000 6057/8000 leaves 276 area 17/200
+depth slab 6057/8000 3029/4000 leaves 269 area 17/200
+depth slab 3029/4000 6059/8000 leaves 265 area 17/200
+depth slab 6059/8000 303/400 leaves 262 area 17/200
+depth slab 303/400 6061/8000 leaves 251 area 17/200
+depth slab 6061/8000 3031/4000 leaves 244 area 17/200
+depth slab 3031/4000 6063/8000 leaves 240 area 17/200
+depth slab 6063/8000 379/500 leaves 231 area 17/200
+shifted .0005 lower comparison fails on same evaluator [0.00029908830659582188980476294550237 +/- 3.52e-36]
+complete 24 slabs, leaves 8487 decrement [0.00018000000000000000000000000000000 +/- 3.59e-38]

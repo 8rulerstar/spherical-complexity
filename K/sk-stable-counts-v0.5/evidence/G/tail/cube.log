@@ -1,0 +1,3 @@
+denominator 220 calculated upper [0.004089725123358899034 +/- 4.48e-22]
+denominator 440 calculated upper [0.003767906579501035493 +/- 3.52e-22]
+both computed caps pass .006 and fail .003

@@ -1,0 +1,2 @@
+conditional mean L2 lower [0.0004577668122 +/- 7.15e-14] sum signal [0.00098839664 +/- 3.98e-12] projected angular variance upper [0.000988396637 +/- 2.38e-13] angular cost lower [0.00049419832 +/- 2.58e-12]
+same monitor at .00045, .00060: True False

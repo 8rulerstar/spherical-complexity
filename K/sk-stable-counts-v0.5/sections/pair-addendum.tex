@@ -1,0 +1,205 @@
+\paragraph{Where the pair argument applies.} \ProofTag.
+For $W(x)=\mathbf1_{\{x\ge b\}}\exp(\tau x-\kappa x^2/2)$ with
+$\kappa\ge0$, write $J(a,\rho)=\log\E W(U_1)W(U_2)$,
+where the Gaussian pair has both means $a$, unit coordinate
+variances and correlation $\rho$. The two blocks of Lemma~\ref{lem:pair}
+have limiting functions $-a^2/2+w_\rho J(a,\rho)$.
+Indeed the shared-row bridge integrand in that proof becomes
+\[
+ f(v)=\E_I\,\mathbf1_{\{I\ge b+|v|\}}
+           \exp(2\tau I-\kappa I^2-\kappa v^2).
+\]
+It remains even and log-concave, including in the location of the internal
+Gaussian $I$. On compact parameter sets the row variances stay positive,
+the common-shift objective has Hessian at most $-1$, and the bridge and
+Gaussian integral comparisons in Lemma~\ref{lem:pair} still apply.
+At a zero-overlap one-state saddle of mean $2e$ and variance $v$,
+the shift is $e$. The Gaussian score differentiations in
+\eqref{eq:curv} give the coefficient
+$v[4e^2-(2-v)^2]/[2(2-v)]$ of $q^2$.
+Thus the cap gives zero curvature at equality. A strict variance slack
+can make the curvature negative.
+
+More precisely there is $\epsilon>0$ such that at
+$e_c<e<e_c+\epsilon$ the unrestricted count admits the lower bound
+$S_*(e)$. To see this, gate both the empirical mean and the empirical
+second moment in closed intervals of arbitrarily small positive width.
+The product law in the preceding paragraph gives the canonical
+one-state exponent and a bounded-factor Laplace estimate on a fixed gate:
+at its saddle an open neighborhood of shifts still has its two conditional
+row moments strictly inside the gate, and the product law satisfies it
+with probability tending uniformly to one there.
+Use the linear trial $\tau(q)=\tau(0)/(1+q^2)$ and hold $\kappa$ fixed.
+Changing $\tau$ on the gate is paid for at the target mean, with an error
+bounded by a constant times the gate width times $|\tau(q)-\tau(0)|$.
+At the base point $(e,b,\kappa)=(e_c,0,0)$ the axis certificate bounds
+the fourth coefficient from above by $-.02860249$. The trial block
+maximum has an even analytic expansion after summing the two signs,
+with coefficients continuous in the parameters. The negative fourth
+coefficient persists in a neighborhood. Choose the variance strictly
+below $2-2e$, sufficiently close to it that the parameters remain in
+this neighborhood. The negative quadratic term then absorbs the
+$O(\eta q^2)$ gate error for sufficiently small fixed $\eta$.
+Even Taylor remainders are uniform on a smaller parameter neighborhood.
+Away from zero and the two ends the original strict trial gaps
+persist on compact sets; a finite cover allows different linear tilts.
+At the ends the Hamming entropy tends to zero while the one-state
+exponent is positive. The two-moment gates bound the partner's weight
+there by its target weight times $\exp(O(n\eta))$.
+The sum of the resulting pair estimates is
+$O((\E Z)^2)$ since the comparison near zero has a negative quadratic
+term and the prefactor is $O(n^{-1/2})$ per overlap. The resulting
+positive probability of an exponential count is enough: take $b>0$
+arbitrarily small, with a gate strictly inside the energy window,
+then discard the variance gate and apply Lemma~\ref{lem:concentration}.
+Letting the variance and margin slacks vanish proves the stated
+unrestricted lower bound. The continuity argument supplies no
+numerical right endpoint.
+
+The same perturbation at a fixed positive-margin point of the $D=0$
+curve with positive exponent strictly improves \eqref{eq:monotone-lower}
+at that energy. At this point the upper-boundary certificate gives
+a fourth coefficient at most $-.00070209$. Keep the target mean and
+variance, and move the support boundary $b$ slightly down. The capped
+single-state exponent increases to linear order in $-db$:
+the boundary derivative of its dual value is $-\nu(b)$, the
+normalized density at the lower endpoint. At the reference the
+multiplier of the variance constraint vanishes. The fixed-mean
+unweighted variance grows under this displacement since $V'(t)>0$
+and $u'(t)>0$; hence the nearby capped optimizer has $\kappa>0$.
+Strict variance slack and the preceding compactness and amplification
+argument yield a strict improvement, whose size can depend on $e$.
+
+For the capped count itself, add the statistic
+$\sqrt{v_0}-\|P h(x)\|_2/\sqrt n$ to the minimum of slacks in the
+order statistic of Lemma~\ref{lem:concentration}, where
+$P=I-\mathbf1\mathbf1^{\mathsf T}/n$. Its gradient norm in the
+independent Gaussian variables is at most $\sqrt{2/n}$, since the
+field map has squared operator norm at most two. In the gradient
+argument of that lemma, split the active branch into the active
+row and the diffuse energy or norm branch. The row retains the same
+symmetry and derivative bounds, while the diffuse branch has squared
+norm $O(1/n)$. The variance of the order statistic still tends to zero.
+Take a slightly smaller cap and a positive margin when establishing
+the positive-probability gate, to leave slack for amplification.
+The annealed upper then gives equality with $S_*$ for the capped count
+in the stated right neighborhood of $e_c$.
+
+A strictly positive lower bound also holds at $e_\times$ and on some
+right neighborhood of it. Here the reference one-state entropy is zero.
+For the near-diagonal comparison let $\delta=(1-|q|)/2$ and use the
+trial $(\tau,k)=(\lambda/2,\kappa/2)$ in place of the one-state
+coefficients $(\lambda,\kappa)$. In the majority block the local factor is
+$\exp(\lambda U-\kappa(U^2+C^2)/2)\mathbf1_{\{U\ge b+|C|\}}$,
+where $C\sim N(0,\delta)$ is independent of $U\sim N(z,1-\delta)$.
+At shifts in a compact neighborhood of the maximizers, replacing
+$1-\delta$ by 1 costs $O(\delta)$ in the one-state integral.
+Restricting to $\sqrt\delta\le|C|\le2\sqrt\delta$ removes the interval
+$b\le U<b+\sqrt\delta$, of weighted mass at least $c\sqrt\delta$.
+Shift maximizers stay in a common compact by Gaussian decay.
+The minority block contributes at most $O(\delta)$ by dropping its
+constraints; the overlap entropy is $o(\sqrt\delta)$. After undoing
+the target moment tilts the pair exponent is therefore at most
+$s-c'\sqrt\delta$, uniformly near the reference with $\kappa\ge0$.
+Decreasing $b$ at fixed moments gives positive $s$ as above. Use
+strict variance slack, then continuity in $e$ at this interior choice
+and concentration. For each fixed positive $s$, at finite $n$ one may
+use the Hamming bound on a sufficiently small terminal interval.
+The supplemental proof gives the choices in this order. It supplies
+no numerical radius reaching $.72$.
+
+\paragraph{Explicit energies.} \ProofTag\ and \Cert.
+For each of $e=.69,.70,.72,.74$ the capped count has local typical
+value exactly $S_*(e)$; the unrestricted count has the same lower bound.
+The outward-rounded cover uses the same two block expectations and
+the concavity estimate $\sup_a f(a)\le f(z)+f'(z)^2/2$ in each block.
+In the central interval $|q|\le.10$ use trials
+$\tau(q)=\lambda+\lambda_2 q^2$, $g(q)=-\kappa/2+g_2q^2\le0$
+for the potential $\tau(q)h+g(q)h^2$, and shifts
+$z_\pm=e\pm evq/(2-v)+z_2q^2$. Let $U(q)$ denote the resulting
+two-block upper trial after undoing both moment tilts.
+Its odd coefficients at zero vanish by symmetry. Its constant is
+$2S_*$ and its quadratic coefficient is zero exactly:
+the moments match the derivatives in both external tilts at zero,
+the shift trials have the exact maximizing slopes, and $2e+v-2=0$.
+The squared-gradient correction is $O(q^4)$.
+Arb enclosures of $U^{(4)}/4!$ over respectively $114,126,148,315$
+subintervals of $[0,.1]$ are strictly negative. The cap at zero
+is therefore handled by a quartic comparison.
+On $[.10,.998]$ the upper function is enclosed by a center value
+and interval derivative, using $451,455,464,496$ subintervals.
+At larger absolute overlap one has $H(.001)< S_*/2$ in all four cases.
+The supplement \textnormal{lower/exact/} supplies the trials and boxes.
+The strict quartic and compact margins persist for a small positive
+hard margin and a slightly decreased variance.
+The latter makes the quadratic term strictly negative, absorbing
+the $O(\eta q^2)$ change of both external tilts on fixed gates.
+The positive-probability and concentration argument above then
+applies, followed by removal of both slacks.
+
+There is also an explicit positive lower bound at $e=.75$. Take fields above $.093$ with variance $.4999$ and mean $1.5$. The one-state exponent exceeds $.00284909684514$. For margin $.10$ and variance $.499$ one already gets $.00168007248917$.
+The quadratic coefficient is strictly negative; certified central,
+intermediate and Hamming bounds give a global pair comparison.
+The strictly positive margin leaves slack for amplification at margin
+zero. The finite inputs and a perturbed comparison are provided in
+\textnormal{pair-law/positive/}.
+
+\paragraph{Competing pairs.} \Cert.
+Finite-overlap checks are needed away from these perturbative regimes.
+For the hard mean and variance gate (with no further restriction on the
+empirical law), explicit two-block trial densities give the lower bounds
+\[
+\begin{array}{ccr}
+e&q& R_{\rm gate}(q)-2S_*(e)\ \ge\\ \hline
+.7457&.75& .00003914\\
+.747&.81& .00095168\\
+.750&.83& .00398703
+\end{array}
+\]
+The supplemental directory \textnormal{pair/} gives the densities, interval
+integrals, outward bounds, and deliberately tightened gate checks.
+These are lower bounds on the pair exponent. An independent check below treats the narrower empirical-law gate. In particular the positive excess
+does not give an upper bound on the quenched count. 
+
+\paragraph{A prescribed marginal field law.} \Cert.
+At $e=.75,\ q=.83$, let $\mu$ be the maximizing distribution in
+\eqref{eq:capped-anneal}. Require the entire field law of each replica
+to lie in a shrinking $W_2$ neighborhood of $\mu$. These neighborhoods
+control all bounded continuous tests and the second moment. There is an
+explicit witness for which
+\[
+ R_\mu(.83)-2S_*(.75)>.00114858.
+\]
+Split $\mu$ into 128 equiprobable quantile bins. In a block of fraction
+$w_\rho$ let the pair density in a bin rectangle be a constant times
+the product of the two conditional bin densities. Two symmetric
+rational mass arrays have block sums $183/200,17/200$ and combined row
+and column sums $1/128$. Thus both global marginals are exactly $\mu$
+at the level of trial laws. The arrays need not have the same marginal
+law separately within each agreement block.
+
+More explicitly write $\pi_\rho$ for the normalized block pair law
+and $G_{\rho,z}$ for the bivariate Gaussian at common shift $z$.
+The entropy trial for the pair exponent is
+\[
+ \log2+H(w_q)-\sum_{\rho=q,-q}
+ \left\{z_\rho^2/2+w_\rho D_{\mathrm{KL}}
+             (\pi_\rho\Vert G_{\rho,z_\rho})\right\}.
+\]
+The certificate evaluates this trial directly. The shared cross-row
+total in the Gaussian block representation does not incur exponential
+cost: at each block the trial is exchange-symmetric and the cross
+coordinate $(X_1-X_2)/2$ has zero mean, positive variance, and bounded
+density with Gaussian tails. Conditioning its sum to a bounded common
+value costs only a subexponential factor. For example reserve a
+vanishing fraction of rows to absorb typical sum fluctuations,
+requiring the remaining reserve variables in a fixed rectangle of
+positive density, with shrinking intervals of polynomial width. Choosing
+$\lceil n^{3/4}\rceil$ reserve variables costs $\exp[-o(n)]$, and typical
+bulk fluctuations in the sum are $o(n^{3/4})$. The other row averages
+and the entropy change by $o(1)$. For each fixed gate apply this trial
+before shrinking the gate. The supplemental directory
+\textnormal{pair-law/} includes the exact mass arrays and the
+outward quadrature. This comparison obstructs the direct bounded
+second-moment argument at that energy even with the optimizing marginal
+law prescribed.

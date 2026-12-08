@@ -1,0 +1,12 @@
+{
+  "ground": {
+    "seconds_including_startup": 0.2105100829503499,
+    "program": "checks/K/ground_variation.py",
+    "program_sha256": "16f25f8ee90093fd687d733306dd4ccba89c83ffac7bd6dc76a4ae79ee86bd6a"
+  },
+  "phase": {
+    "seconds_including_startup": 0.45990308304317296,
+    "program": "checks/I/phase/certify.py",
+    "program_sha256": "dfe4c954d64f56c3a95c0bbd98f7cc0002b37e70e584cd08afc8714dd6871db2"
+  }
+}

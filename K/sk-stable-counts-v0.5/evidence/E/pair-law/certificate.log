@@ -1,0 +1,6 @@
+Exact support and integer constraints accepted: 128 bins; 3276800000000000 total mass units
+FAIL, deliberate one-unit transfer across marginal bins, detected by integer row test
+Single rate: Interval(lower=Decimal('0.012588707433245492288448148486493503181463'), upper=Decimal('0.012588707433245492685021493984409815551125'))
+Exact-marginal excess for this trial: Interval(lower=Decimal('0.001148586558837840285068754915781445465028'), upper=Decimal('0.001148588162230100332370310650710847159597'))
+FAIL, same gap exceeds 0.0012: True
+FAIL, same trial with agreement shift larger by .04 still has positive excess: Interval(lower=Decimal('-0.0004506985095607338184555030510242804023000'), upper=Decimal('-0.0004506969036328991705091871382765621065422'))

@@ -1,0 +1,13 @@
+[구간산술 인증] 0.69 0.5 weighted excess in [0.00003861101632961, 0.00003861112763048] PASS, tightened control FAIL
+[구간산술 인증] 0.7 0.5 weighted excess in [0.0005404739297197, 0.0005404740528446] PASS, tightened control FAIL
+[구간산술 인증] 0.72 0.5 weighted excess in [0.001943497015375, 0.001943497168750] PASS, tightened control FAIL
+[구간산술 인증] 0.74 0.5 weighted excess in [0.003613052204969, 0.003613052402411] PASS, tightened control FAIL
+[구간산술 인증] 0.69 0.5 hard-negative excess in [-0.009356771175673, -0.009356553086137] PASS, tightened control FAIL
+[구간산술 인증] 0.7 0.5 hard-negative excess in [-0.007721753249666, -0.007721446968299] PASS, tightened control FAIL
+[구간산술 인증] 0.72 0.5 hard-negative excess in [-0.004477072162432, -0.004476578172915] PASS, tightened control FAIL
+[구간산술 인증] 0.74 0.5 hard-negative excess in [-0.001370396396249, -0.001369697943886] PASS, tightened control FAIL
+[구간산술 인증] 0.74564 0.74755 hard-negative excess in [-0.000003422941064984, -0.000003348573538205] PASS, tightened control FAIL
+[구간산술 인증] 0.74565 0.74755 hard excess in [0.000003751071715532, 0.000003825450832725] PASS, tightened control FAIL
+[구간산술 인증] 0.7457 0.75 hard excess in [0.00003914349618190, 0.00003982364772118] PASS, tightened control FAIL
+[구간산술 인증] 0.747 0.81 hard excess in [0.0009516858294690, 0.0009523216470205] PASS, tightened control FAIL
+[구간산술 인증] 0.75 0.83 hard excess in [0.003987038218345, 0.003987680142906] PASS, tightened control FAIL

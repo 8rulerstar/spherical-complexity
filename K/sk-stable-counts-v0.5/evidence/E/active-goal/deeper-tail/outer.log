@@ -1,0 +1,3 @@
+positive f through .00001: entropy, minimum conditional unaligned field [0.00012512920464953561670089457 +/- 4.24e-30] [0.054806173184357512443119752800 +/- 2.85e-31]
+remaining rational endpoints 1/100000 3/500 leaves 3196 primary max -1.0000970583609483e-05 alternate max -4.845870452989871e-05
+tightened bound -.0015 on same estimator fails, fixed witness [-0.00050272924699106906989940381053 +/- 2.02e-34] [-0.00039788044373276786809364368980 +/- 1.18e-33]

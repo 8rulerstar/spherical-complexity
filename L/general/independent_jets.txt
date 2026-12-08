@@ -1,0 +1,9 @@
+p 4 u 1 q -.78 maxima upper energy; direct Delta/q^4 -0.00707187141504337
+p 5 u .5 q -.78 maxima upper energy; direct Delta/q^4 -1.06408642823293
+p 5 u 3.25 q -.78 maxima upper energy; direct Delta/q^4 -10.5348763715376
+p 6 u 5.25 q -.78 maxima upper energy; direct Delta/q^4 -0.0698037014627475
+p 7 u 7.75 q -.78 maxima upper energy; direct Delta/q^4 -5.62577252423137
+p 17 u 46.25 q -.78 maxima upper energy; direct Delta/q^4 -0.941582991007952
+p 99 u 461 q -.78 maxima upper energy; direct Delta/q^4 -0.753759477326993
+p 100 u 467 q -.78 maxima upper energy; direct Delta/q^4 -0.753781014782977
+Numerical only: 128 direct comparisons, max absolute difference 4.173602514e-41

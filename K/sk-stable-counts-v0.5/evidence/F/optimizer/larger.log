@@ -1,0 +1,5 @@
+depth .675 q .01 clip 5 order 16 pair excess in 3.2361823559e-10 3.2361823561e-10
+depth .72 q .025 clip 5 order 16 pair excess in 3.30071527e-8 3.30071534e-8
+depth .72 q .05 clip 5 order 16 pair excess in 5.15286e-7 5.15593e-7
+Mutated lower bound 3e-6 rejected by the entire interval for the same trial.
+depth .72 q .075 clip 5 order 16 pair excess in 1.21941e-6 2.92451e-6

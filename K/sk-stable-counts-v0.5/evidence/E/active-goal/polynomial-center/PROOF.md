@@ -1,0 +1,17 @@
+# Central overlap for the sextic field density
+
+[증명] Use the centered sextic profile in [the .7578 one-site and middle comparison](../deeper-gate/polynomial/PROOF.md), with positive support \([.005,5.25]\) at the upper energy and Rayleigh target \(-.125739\). For \(0\le q\le.01\) the excess is strictly negative off \(q=A=C=0\), including when the mean moves from 1.514 to 1.5156 and the centered field distribution stays fixed. For the homogeneous center use the completed-square expression and strict tensor remainder from [the .757 derivation](../deeper-center/PROOF.md) with the updated law. The integration of its moments bounds the errors for this law directly. The additional clipped-field, histogram and fifth-to-eighth-moment restrictions in the middle and terminal bounds can be dropped for this upper. They have zero additional single-state rate on the original law. All cutoffs have positive margin even after translating the field downward by .0016. The repair estimate applies after the auxiliary gates are discarded. [Gaussian amplification](../deep-center/AMPLIFICATION.md)
+
+[구간산술 인증] The homogeneous inner calculation visits 1,173 nodes including the five normalized coordinate faces. The outer macro comparison visits 352 nodes. The positive value above .0335 when the Rayleigh gate is removed rejects the altered comparison. Run the following command here with python-flint; it uses directed Gaussian integrations and signed rational boxes.
+    
+    python3 -B cover.py inner outer translated onepercent control
+
+[구간산술 인증] The small-overlap test and [its output](onepercent.log) are separate from the global middle and terminal covers. The terminal result at the right endpoint uses the [conditional histogram upper](../second-tail/PROOF.md). To use a translated interval also requires bounds on the translations in the middle and in the terminal. 
+
+## Consequence for the actual count
+
+[증명] [구간산술 인증] For every \(e\in[.757,.7578]\),
+\[
+           \underline s(e)\ge .00167852327535+.7578^2-e^2 .
+\]
+The underlying one-state rate is in \(.00167852328\pm4.65\cdot10^{-12}\), giving a lower greater than .00289036327 at .757. Near zero overlap use the signed center above. The [120-slab ledger](../deeper-gate/polynomial/ledger.log) covers \([.01,.994]\) for the high endpoint; the [translated direct](../deeper-gate/polynomial/verify-translation.log) and [cleared-polynomial](../deeper-gate/polynomial/verify-poly-translation.log) replays use 512,476 and 1,539,016 nodes. Finally the [conditional partner estimate](../second-tail/PROOF.md) on \([.994,1]\) and its [translation control](../second-tail/translation.log) apply throughout the interval. Spin reversal covers the negative overlaps. The one-state law fixes centered moments and clipped tests in shrinking windows and restricts the aligned fields to a positive compact interval. These same constraints are present for each partner; the terminal proof may discard constraints. The single law may additionally be gated by a sufficiently small neighborhood of its empirical distribution, as required for terminal bin probabilities. These extra restrictions have zero exponential cost under the single tilted product. The full second-moment exponent is at most twice the single-state exponent, permitting Paley-Zygmund at probability \(\exp[-o(n)]\). The [positive-margin repair proof](../deep-center/AMPLIFICATION.md) gives the stated typical lower after dropping the auxiliary gates. At exactly .758 the distinct two-bond candidate still requires an independent middle-overlap comparison.

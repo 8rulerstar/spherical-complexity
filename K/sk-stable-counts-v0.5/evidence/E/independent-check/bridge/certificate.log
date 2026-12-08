@@ -1,0 +1,6 @@
+FAIL displaced density maximum at L=.04 versus L=0; log ratio [Decimal('-0.0920922014822822310287334038324586398065788'), Decimal('-0.0920922014822822310287334038324586397995472')]
+FAIL unequal centers have mode at zero: F(0)=0; F(.04) >= 1.58656763291511109497507816942936427459937E-16
+FAIL Gaussian reference Legendre stationary point in [-6,6] at |q|=.98, ell=.07; residual(6) -53/5000 root 700/99
+gauge identity checked 4 2 -4
+gauge identity checked 400 396 29
+gauge identity checked 400 4 -3

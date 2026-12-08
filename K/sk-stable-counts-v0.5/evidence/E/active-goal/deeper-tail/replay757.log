@@ -1,0 +1,2 @@
+.757 independent full-domain upper 0.0010349646312604356 verified tiling 7605 cells
+same enhanced test at shifted threshold .00060 fails: [0.00070806221908238903680623261069 +/- 2.65e-33] [0.00084222440528506916073550282554 +/- 3.69e-33]

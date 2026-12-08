@@ -1,0 +1,10 @@
+{
+  "old geometry export": 47.20259929198073,
+  "law calibration and hinges": 0.7829785000067204,
+  "trial polynomial input": 0.9416354999993928,
+  "compile quadrature": 0.5318166249780916,
+  "all tensor integrals": 1.9088017080212012,
+  "separate full-domain tree": 2.225989875034429,
+  "all original leaves": 0.7989566249889322,
+  "wall": 54.39345495798625
+}

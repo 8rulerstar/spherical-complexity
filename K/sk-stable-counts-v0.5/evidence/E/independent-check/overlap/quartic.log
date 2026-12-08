@@ -1,0 +1,6 @@
+Owen integral quartic coefficient upper -0.00010322284409388278 shape panels 92543
+e .70 optimized q^4 coefficient [-0.182218579200360 +/- 4.67e-16]
+e .74 optimized q^4 coefficient [-0.0461986527133163 +/- 5.83e-17]
+mutated assertion alpha <= -.1 rejected
+e .74564467728 optimized q^4 coefficient [-0.0303640311302768 +/- 8.27e-17]
+critical energy coefficient of q squared in the pair variance multiplier [-0.3 +/- 0.0670]

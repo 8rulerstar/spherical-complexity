@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<workspace>/E/active-goal/e758-frame/shape-proof/plane_integrals.py", line 80, in <module>
+    if __name__=='__main__':main(sys.argv[1:])
+                            ~~~~^^^^^^^^^^^^^^
+  File "<workspace>/E/active-goal/e758-frame/shape-proof/plane_integrals.py", line 71, in main
+    z,count=kernel(cp,d,(b-m)/scale,(L-m)/scale,guide)
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/E/active-goal/e758-frame/shape-proof/adaptive.py", line 30, in kernel
+    if count>500000:raise ArithmeticError('adaptive cell budget')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError: adaptive cell budget

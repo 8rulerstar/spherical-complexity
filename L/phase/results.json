@@ -1,0 +1,70 @@
+{
+  "ground": {
+    "seconds": 0.024478333012666553,
+    "q": [
+      "0.3799095026263798818468119080346131",
+      "0.3799095026263798818468119080346132"
+    ],
+    "normal": {
+      "roots_per_half": [
+        1,
+        1
+      ],
+      "bernstein_signs": [
+        "0",
+        "-",
+        "-",
+        "-",
+        "+",
+        "+",
+        "-"
+      ]
+    },
+    "changed_coefficient": {
+      "witness_y": "1/8",
+      "residual": [
+        "0.00000201197214677376",
+        "0.00000201197214677377"
+      ]
+    },
+    "omitted_half": "incomplete parameter interval",
+    "wall_seconds_including_startup": 0.049416499969083816
+  },
+  "degree": {
+    "p3": "T_3 strictly negative for positive u",
+    "degrees": 96,
+    "seconds": 1.2962379169766791,
+    "normal_seconds": 1.2745324589777738,
+    "midpoint_boxes": 8,
+    "support_boxes": 196,
+    "changed_threshold": [
+      "1",
+      [
+        "-0.0060867470743",
+        "-0.0060867470742"
+      ],
+      [
+        "0.0052035157984",
+        "0.0052035157985"
+      ]
+    ],
+    "omitted_p4_second_half": "rejected with nonempty partial cover",
+    "wall_seconds_including_startup": 1.3282727079931647
+  },
+  "agreement": {
+    "ground_contact_intersection": true,
+    "degree_intersections": 96
+  },
+  "previous": {
+    "ground": {
+      "seconds_including_startup": 0.2105100829503499,
+      "program": "checks/K/ground_variation.py",
+      "program_sha256": "16f25f8ee90093fd687d733306dd4ccba89c83ffac7bd6dc76a4ae79ee86bd6a"
+    },
+    "phase": {
+      "seconds_including_startup": 0.45990308304317296,
+      "program": "checks/I/phase/certify.py",
+      "program_sha256": "dfe4c954d64f56c3a95c0bbd98f7cc0002b37e70e584cd08afc8714dd6871db2"
+    }
+  }
+}

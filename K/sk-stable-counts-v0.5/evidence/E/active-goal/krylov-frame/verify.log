@@ -1,0 +1,2 @@
+exact degree-bounded rational polynomial grid: 36 equalities PASS
+altered sign of every odd coefficient FAIL at (v,s)= 1/8 1/9
