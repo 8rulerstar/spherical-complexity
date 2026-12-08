@@ -1,0 +1,188 @@
+\section{The one-point calculation with a common spectral event}\label{sec:spectral}
+
+Write \(u=\sigma/\sqrt N\), \(e=H_N(\sigma)/N\), and \(a=u^\mathsf{T}Mu\).
+We work with off-diagonal GOE variance \(1/N\) and diagonal variance \(2/N\).
+Let \(\rho(dx)=\sqrt{4-x^2}\,{\bf1}_{[-2,2]}(x)\,dx/(2\pi)\). Put
+\[
+ \begin{aligned}
+ b&=1-c,   &g&=\sqrt{c/2},   &h&=(p-2)g,\\
+ A&=2c+pb, &B&=2c+p(p-1)b,   &s&=pb/A .
+ \end{aligned}
+\]
+For \(r=pE-ha\) write \(\Omega(x)=\int\log|x-y|\rho(dy)\) and
+\begin{equation}\label{eq:onepoint}
+ F_E(a)=\tfrac12[1+\log(B/A)]+\Omega(r/\sqrt B)
+             -a^2/4-(E-ga)^2/(2b).
+\end{equation}
+The allowed domains for \(r\) are \(\mathbb R\) for all critical points,
+\([2\sqrt B,\infty)\) for maxima and \((-\infty,-2\sqrt B]\) for minima.
+In a supremum over \(a\) below we impose the domain appropriate to the count.
+Define \(a_c=2-s\), and set
+\begin{equation}\label{eq:penalty}
+ K(a)=
+ \begin{cases}
+ 0,&a\le a_c,\\
+ \tfrac12[-\log(1-z)-z-z^2/2],\quad z=(a-a_c)/s,&a_c<a<2,\\
+ +\infty,& a\ge2 .
+ \end{cases}
+\end{equation}
+
+\begin{proposition}\label{prop:marked}
+The annealed local rate for each count is \(\sup_a F_E(a)\). Let
+\(U(E)=\sup_a [F_E(a)-K(a)]\) for that count. The local upper
+rate in probability of \(N^{-1}\log(1+Z_N)\) is at most \(\max(0,U(E))\);
+the same bound holds for the upper local expected normalized logarithm.
+If \(U(E)<0\), all sufficiently narrow fixed windows about \(E\)
+are empty with probability tending to one.
+\end{proposition}
+
+\begin{proof}
+Use the physical sphere of radius \(\sqrt N\) and fix the north pole.
+In tangent and normal coordinates the quadratic matrix has the block form
+\(
+ M=\left(\begin{smallmatrix}G&z\\ z^\mathsf{T}&a\end{smallmatrix}\right).
+\)
+The block, column and scalar are independent. The column has covariance \(I/N\)
+and \(a\) has variance \(2/N\). At the pole the value, tangent gradient and
+ambient tangent Hessian of the homogeneous pure field are independent:
+differentiating \(Nb(\sigma\cdot\tau/N)^p\) gives zero cross-covariances,
+and their respective variances are \(Nb,pbI\) and tangent GOE
+scale \(p(p-1)b/N\). Thus \(e-ga\) has law \(\mathcal N(0,b/N)\).
+The total gradient is \(2g\sqrt N\,z+\nabla_T H_p\) with covariance \(AI\).
+Regression at gradient zero gives \(z\sim\mathcal N(0,sI/N)\),
+independent of \(G,a\), the pure field value at the marked point, and the pure ambient tangent Hessian \(W_p\).
+Euler's identity gives the spherical Hessian \(W-rI\), where
+\(W=2gG+W_p\) has marginal GOE scale \(B/N\).
+In particular \(W\) contains the same minor \(G\) that enters the spectral event.
+
+Fix \(L=2+\eta>2\) and \(\mathcal A_L=\{\lambda_{\max}(M)\le L\}\).
+Apply the marked Rice formula to the pure field with its deterministic
+quadratic mean at fixed \(M\), then integrate in \(M\)
+\cite[Ch.~6, Theorems 6.2 and 6.4]{AW}. The tangent gradient has positive
+density, and the independent pure Hessian has a smooth GOE density.
+Polynomial smoothness and the nonsingularity of the gradient jets in
+a chart give almost sure nondegeneracy of critical points (apply
+parametric transversality to the Gaussian coefficients).
+Equivalently the local marked formula follows by approximating bounded
+jet marks and disintegrating; the boundaries of index marks are singular
+Hessians of zero conditional probability. Orthogonal invariance makes
+the result a single-point integral. Its scalar density is proportional to
+\(\exp[-N(a^2/4+(e-ga)^2/(2b))]\,de\,da\) with polynomial normalizer.
+Sphere area times the zero-gradient density has exponential rate
+\((1-\log A)/2\) by Stirling's formula.
+The remaining joint expectation is
+\[
+ \mathbb E\big[|\det(W-rI)|\,{\bf1}_{\rm index}\,
+       {\bf1}_{\mathcal A_L}\mid a,e,\nabla_T H_N=0\big].
+\]
+
+Conditional on \(G,W_p\), the Schur complement restricts the column to
+\(z^\mathsf T(LI-G)^{-1}z\le L-a\), and requires \(\lambda_{\max}(G)<L\)
+up to null sets. Gaussian integration bounds the probability by
+\[
+ {\bf1}_{\{\lambda_{\max}(G)<L\}}\exp\left\{Nt(L-a)
+ -\tfrac12\sum_i\log\left(1+\frac{2st}{L-\lambda_i(G)}\right)\right\},
+ \qquad t\ge0.
+\]
+For the determinant replace \(\log|x-r|\) above by
+\(\log\max(\alpha,|x-r|)\). In the Schur sum replace \(L-x\) by
+\(\max(\eta/2,L-x)\), producing a lower bound on the sum with the same
+limiting semicircle integral. Both tests are Lipschitz. For an \(m=N-1\)
+dimensional GOE of scale \(D/N\), a normalized trace of a Lipschitz test has
+Lipschitz constant at most \({\rm Lip}\sqrt{2D/(mN)}\) in independent
+standard normal coordinates by Hoffman--Wielandt. Fixed deviations have
+probability at most \(2e^{-c_0N^2}\), and the means converge to the
+semicircle integrals by the semicircle law and bounded second moments.
+A finite net gives uniformity on compact shift ranges. Both estimates hold
+simultaneously by a union bound. For a maximum, if \(r\le2\sqrt B-\epsilon\)
+a nonnegative Lipschitz test supported above \(2\sqrt B-\epsilon\) detects
+positive bulk mass inconsistent with \(W-rI\le0\); the analogous lower-edge
+test applies to a minimum.
+
+On bounded shift ranges \(\mathbb E|\det(W-rI)|^2\le e^{C N}\), since
+\[
+ |\det(W-rI)|^2
+ \le [2\,{\rm tr}(W^2)/m+2r^2]^m,\qquad
+ {\rm tr}(W^2)\ \stackrel{\rm law}=\ (2B/N)\chi^2_{m(m+1)/2}.
+\]
+The chi-square moment formula gives the displayed bound. Thus
+Cauchy--Schwarz eliminates the union of exceptional spectra, despite the
+shared block. For unbounded \(a\) and bounded energies the same estimate
+gives at most \(\exp[N(C+\log(1+|a|))]\) for the expected absolute
+determinant, dominated by the quadratic scalar cost.
+Removing the log cutoff changes its semicircle integral by at most
+\(2\alpha\|\rho_B\|_\infty\), where \(\rho_B\) is the semicircle density
+of variance \(B\). These observations give the integral upper, at fixed
+\(L\), with the one-point penalty
+\[
+ K_L(a)=\sup_{t\ge0}\left[
+ \tfrac12\int\log\big(1+2st/(L-x)\big)\rho(dx)-t(L-a)\right].
+\]
+To justify the parameter optimization take finitely many nonnegative
+rational \(t\)'s, applying their joint trace bounds. Shrink the windows
+at fixed compact scalar cutoff and close the index domains by
+\(\epsilon\downarrow0\). Increase the finite multiplier sets to all
+nonnegative rationals and take \(L\downarrow2\). Monotone convergence
+gives the \(L=2\) integral for each \(t\); the edge logarithm is integrable.
+On a compact parameter set, suprema of a decreasing sequence of
+upper semicontinuous functions converge to the supremum of its limit,
+by compactness of nested superlevel sets. This justifies taking the
+supremum over \(a\) in the indicated order. The derivative in \(t\)
+of the limiting objective is \(s m(2+2st)-(2-a)\), where
+\(m(x)=(x-\sqrt{x^2-4})/2\). In the active case set
+\(d=(2-a)/s\in(0,1)\); then \(2st=d+d^{-1}-2\).
+Integrating in \(a\) from \(a_c\) yields \eqref{eq:penalty}.
+For \(a\ge2\) the supremum is infinite.
+
+Without the spectral event the same argument gives \(F_E\) as the
+one-point upper. For its matching lower bound average the determinant
+over a fixed small interval of \(a\)'s about any prescribed scalar, and
+take a small energy subinterval inside the counting window. The Gaussian
+density exceeds its minimum on this rectangle. At fixed energy, averaging
+in \(a\) averages \(r=pe-ha\) uniformly on a nondegenerate interval.
+Jensen bounds the averaged absolute determinant below by the exponential
+of its averaged logarithm. Integrating the kernel \(\log|\lambda-r|\)
+in \(r\) makes it continuous and bounded on bounded spectral sets.
+On a joint typical GOE norm and empirical-measure event the average
+converges to the corresponding average log potential, uniformly for
+energies in the compact rectangle (use continuity in the endpoints
+of the averaging interval). Shrinking the rectangle gives \(F_E(a)\).
+For maxima begin with \(r>2\sqrt B\) and restrict to \(\|W\|<r\)
+with fixed positive slack. This event has probability tending to one
+and enforces the index. Approximate \(r=2\sqrt B\) from above at fixed
+energy by varying \(a\). Minima follow by the opposite edge.
+This derivation also permits extra arbitrarily small open windows
+about both component energies. Compare \cite[Theorems 1.1 and 1.4]{ABA}.
+
+Finally \(\mathbb P(\mathcal A_L^c)\to0\) at each \(L>2\).
+Markov's inequality applied to \({\bf1}_{\mathcal A_L} Z_N\) gives the
+high-probability bound and the emptiness assertion when its exponent
+is negative. For clarity, let \(f\) be the ambient polynomial on the unit sphere.
+Over \(\mathbb C^{N+1}\) consider
+\(\partial_i f(u)-\lambda u_i=0\) for \(1\le i\le N\)
+and \(u^{\mathsf T}u=1\). At a real critical point the kernel of the
+bordered Jacobian consists of pairs \((w,t)\) satisfying
+\[
+ (\nabla^2 f-\lambda I)w=tu,\qquad u^{\mathsf T}w=0 .
+\]
+Projection onto the tangent space and the Morse property force \(w=0\);
+hence \(t=0\). The same matrix is invertible over \(\mathbb C\).
+The Morse roots on the compact real sphere are isolated and finite,
+and the multiplier at each root is unique. Choose disjoint complex
+neighborhoods of these regular roots. By the implicit function theorem,
+each neighborhood retains a solution under sufficiently small coefficient
+perturbations. Choose a generic such perturbation within the degree
+bounds \(p-1,\ldots,p-1,2\) (here \(p\ge3\)). Its homogenizations
+meet properly in projective \((N+1)\)-space. The classical projective
+B\'ezout theorem bounds the number of perturbed solutions by
+\(2(p-1)^N\), counting multiplicities and solutions at infinity.
+This bounds the original real count even if the original complex
+equations have extra components. Consequently
+\(0\le N^{-1}\log(1+Z_N)\le\log(p-1)+N^{-1}\log3\) almost surely.
+The local high-probability bounds therefore also hold for the expected
+normalized regularized logarithm.
+\end{proof}
+
+\noindent\textit{Evidence: analytic proof.} Numerical specializations and
+direct integrations are checked by \path{checks/H/numbers/certify.py}
+and \path{checks/H/numbers/independent.py}.

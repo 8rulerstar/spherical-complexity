@@ -1,0 +1,326 @@
+\section{A lower bound of order six at spectral contact}\label{sec:sixth-lower}
+
+We prove the lower estimate in Theorem~\ref{thm:fixed-sixth}.
+Write \(p=6,\ b=3/10,\ g=\sqrt{7/20},\ h=4g,\ s=9/16\),
+\(\delta=E-E_t>0\), and \(R_c=E_t+ga_c-4g\). We count critical
+points of all indices. The argument gives
+\begin{equation}\label{eq:sixth-lower-target}
+ S_-(E)\ \ge\ U(E)-\frac{R_c^2}{2b}
+   \left(\frac{a_0'(E_t)}{s^2}\right)^6\delta^6-o(\delta^6)
+ \qquad(\delta\downarrow0).
+\end{equation}
+Here \(a_0\) is the free one-point optimizer. At each fixed \(\delta\)
+we give a high-probability bound in every fixed open interval about
+\(E\). Thus the volume limit precedes the local energy-window limit,
+and both precede the limit in \eqref{eq:sixth-lower-target}.
+
+\subsection{Smearing the endpoint mass and revealing a wider band}
+
+Let \(a=a_*(E)\) maximize the spectral objective defining \(U\).
+Set \(d=2-a,\ k=7d/9,\ \alpha=1-d/(1-k)\). Its optimal directional
+measure is \(f_*\rho+\alpha\delta_2\), with
+\[
+ f_*(x)=\frac{d}{(2-x)(1+k^2-kx)}.
+\]
+The penalized scalar score differs from the free score by
+\(O((a-a_c)^2)\); the free objective has strictly negative second
+derivative at contact. Therefore \(a-a_c=a_0'(E_t)\delta+O(\delta^2)\).
+Since \(1-7s/9=s\), differentiation of \(\alpha\) gives
+\(\alpha=a_0'(E_t)\delta/s^2+O(\delta^2)\), with positive linear
+coefficient. Put
+\[
+ \ell=\delta^{26/5},\quad \eta=\delta^{41/10},\quad
+ W=[2-\ell,2],\quad V=[2-\eta,2],\quad
+ f=f_*+\alpha\,{\bf1}_W/\rho(W).
+\]
+The mean and second moment change by at most \(\alpha\ell\) and
+\(4\alpha\ell\). The logarithmic entropy increases, and the remaining
+terms of \eqref{eq:w-rate} are Lipschitz in those moments near
+contact. Consequently \(J_E(f)\ge U(E)-O(\alpha\ell)=U(E)-o(\delta^6)\).
+The mass in \(V\) is \(m=\alpha+O(\sqrt\eta)\), by the uniform bound
+\(f_*(x)\le C/(2-x)\).
+
+Condition on a matrix \(M\) in the typical quantile event of
+Section~\ref{sec:weighted}. Use a fixed spectral partition containing
+the two cuts, with eigenvalues beyond the endpoints assigned to the
+outermost bins. Denote the spectral projector on the wider band by
+\(P\), and its dimension fraction in the limit by \(r=\rho(V)\asymp
+\eta^{3/2}\). In the scaled ordered Gaussian tensor representing the
+pure field, reveal the entire restriction \(G\) to
+\((P\mathbb R^N)^{\otimes6}\). Its orthogonal complement is
+independent. Six unit-vector nets of mesh \(1/12\), with at most
+\(25^{6\operatorname{rank}P}\) tuples, give
+\(\|G\|_{\rm multilinear}\le C\sqrt r\) with probability tending to
+one at fixed \(\eta\): each evaluation has variance at most \(b/N\)
+and the multilinear extension costs a factor two. Write \(T_G=C\sqrt r\).
+All shell estimates below are uniform on these two typical events.
+At fixed \(\delta\) the shell tolerances and mesh may be made small
+enough for errors in rates to be arbitrarily small.
+
+\subsection{Cost of the conditional first jet}
+
+Write \(a_u=u^\top Mu,\ m_u=\|Pu\|^2\), and let \(z\) denote the
+whitened pure value and tangent-gradient target at a root of energy \(E'\):
+\[
+ z=((E'-ga_u)/\sqrt b,\ L_u/\sqrt{pb}),\qquad
+ L_u=-2g(M-a_u I)u .
+\]
+In the coefficient Hilbert space the unconditioned first-jet isometry is
+\(J_u(t,l)=tu^{\otimes p}+\sqrt p\,\operatorname{Sym}
+(l\otimes u^{\otimes(p-1)})\), \(l\perp u\). Removing the revealed
+tensor changes the whitened covariance from \(I/N\) to
+\((I-D)/N\), \(D=J_u^*P^{\otimes p}J_u\),
+\(0\le D\le C m_u^{p-1}I\). The frozen contribution \(d_G\) to the
+whitened jet has norm \(O(T_G m_u^{(p-1)/2})\), and
+\(|z^\top d_G|\le C T_G m_u^{p/2}\), since
+\(\|P L_u\|\le C\sqrt{m_u}\).
+For \(z_V=Pu/\sqrt{m_u}\) and \(x_V=z_V^\top Mz_V\),
+\[
+ z^\top D z=\frac{m_u^p}{b}\left[(E'+ga_u-2gx_V)^2+
+       \frac{4g^2}{p}\|(M-x_V I)z_V\|^2\right].
+\]
+Indeed, in \(P^{\otimes p}J_u z\) the longitudinal tensor is orthogonal
+to the symmetrized tensor with one transverse factor, whose squared
+norm has a factor \(1/p\). The last squared norm above is
+\(O(\eta^2)+o_N(1)\). In the Gaussian quadratic cost use
+\((I-D)^{-1}=I+D+D^2(I-D)^{-1}\); the last term at \(z\) contributes
+\(O(\|D\|z^\top Dz)\). Terms involving \(d_G\) are bounded by
+\(C(T_Gm_u^{p/2}+\|d_G\|^2+\|D\|\|d_G\|)\).
+The factor \(\det(I-D)^{-1/2}\) increases the density.
+In the local shell and energy limits, \(m_u=m+o(1)\),
+\(x_V=2+O(\eta)+o(1)\). Since \(T_Gm^{3}=O(\delta^{243/40})\),
+the conditional density loses at most
+\(N[\alpha^6 R_c^2/(2b)+o(\delta^6)]\) in its log.
+
+\subsection{Conditional determinant and root weights}
+
+At fixed \(M,G\) and root jet the intrinsic Hessian is the tangent
+compression of \(2gM\) plus the ambient pure tangent Hessian, shifted
+by \(-(pE'-ha_u)I\). Its compression to \(u^\perp\cap\ker P\) has
+the usual GOE part: these Hessian features are orthogonal both to the
+root jet and to all tensors supported on the band. Couple a full
+reference tangent GOE plus \(2gM\) to share this block. Interlacing
+bounds the difference of normalized spectral traces of a
+bounded-variation test by twice its variation times
+\(\operatorname{rank}P/(N-1)\). The reference bulk has the semicircle
+law of variance \(B\), by the ordered-eigenvalue comparison in
+Section~\ref{sec:weighted}.
+
+There is uniform lower control on the smallest singular value.
+For a symmetric tangent matrix \(T\) the Hessian isometry is
+\(J_2T=\sqrt{\binom p2}\operatorname{Sym}
+(u^{\otimes(p-2)}\otimes T)\); its different tangent placements
+are orthogonal. We have \(J_2^*J_u=0\) and
+\(\|P^{\otimes p}J_2\|\le C m_u^{(p-2)/2}\) in Frobenius norm.
+The Schur complement after freezing and fixing the root jet retains
+at least
+\[
+ 1-Cm_u^{p-2}
+   -\|J_2^*P^{\otimes p}J_u\|^2\|(I-D)^{-1}\|\ \ge\ 1/2
+\]
+of ordinary GOE covariance. Split off this independent Gaussian part.
+The uniform Wegner bound \cite[Theorem~1, (1.8)]{APSS}, conditional
+on the other part and shift, gives
+\(\mathbb E\#\{\lambda_i\in I\}\le CN|I|\).
+Thus the probability of an absolute eigenvalue below \(N^{-3}\) is
+\(O(N^{-2})\), and clipping the normalized log at \(\zeta\) changes
+its expectation by \(O(\zeta)\), by integrating the same inequality.
+A fixed sufficiently large upper cutoff has negligible cost: the
+scaled conditional mean tensor is bounded in operator norm by
+Gaussian regression, and six nets give an exponential upper tail for
+the centered tensor as above. This also bounds the \(C^3\) norm of
+the full field by a fixed constant with probability tending to one.
+
+For fixed positive lower and upper cutoffs, the normalized trace
+concentrates by the Gaussian Lipschitz inequality and
+Hoffman--Wielandt, since the conditional Hessian covariance is bounded
+above by the ordinary GOE covariance. Letting an auxiliary lower
+cutoff go to zero after \(N\to\infty\) shows concentration within
+every fixed tolerance about the expectation of the true normalized
+log determinant. To compare that expectation with
+\(\Omega_B(pE'-ha_u)\), take \(\zeta=\delta^8\) in the compression
+estimate. The clipped log has variation \(O(1+|\log\zeta|)\) and the
+semicircle has bounded density. The resulting deterministic error is
+\[
+ O\big(\eta^{3/2}(1+|\log\delta|)+\delta^8\big)+o_N(1)
+        =o(\delta^6)+o_N(1).
+\]
+Choose the determinant tolerance larger than this error by an
+arbitrarily small fixed slack. Together with the minimum singular
+value and \(C^3\) cutoffs this gives one-point acceptance \(1-o_N(1)\).
+
+Use the weight of Section~\ref{sec:weighted}, with the root density
+now conditional on \emph{both} \(M,G\). Explicitly the numerator is
+a uniform energy density on a short interval; the denominator is the
+Haar shell probability, total sphere area, conditional energy-gradient
+density and absolute Hessian determinant, multiplied together.
+Weights vanish off either typical event. The shell-volume
+calculation in Section~\ref{sec:weighted} applies because at fixed
+\(\delta\), \(f\in L^1(\rho)\) has a positive lower bound. The
+Dirichlet shell rate tends to \(\frac12\int\log f\,d\rho\) on
+refinement. Conditional Rice cancellation and the preceding gates
+give \(\mathbb E Y=1-o_N(1)\) for the sum \(Y\) of the weights, and
+each accepted weight is bounded by
+\begin{equation}\label{eq:sixth-lower-weight}
+ \exp\{-N[U(E)-\alpha^6 R_c^2/(2b)-o(\delta^6)-\omega]\},
+\end{equation}
+where \(\omega>0\) is arbitrarily small at fixed \(\delta\).
+The measurable-mark Rice argument in Section~\ref{sec:weighted}
+works under the residual Gaussian law. To check two-jet full rank
+away from coincident projective points, choose a linear factor
+annihilating \(\operatorname{ran}P\) and nonzero at both points;
+both have nonzero exterior projections. In a common affine chart
+two arbitrary first jets can be interpolated by degree-three
+polynomials, multiplying an affine first-jet interpolant at each
+point by the square of a linear form vanishing at the other.
+Homogenize to degree five, then multiply by the selected linear
+factor. These degree-six polynomials vanish identically on
+\(\operatorname{ran}P\) and span the two first jets, since
+multiplication by a nonvanishing factor acts invertibly on first jets.
+
+\subsection{Pairs sharing endpoint mass or continuous edge mass}
+
+Let \(u_1=u,u_2=v\), \(u_i'=Pu_i,\ q=u^\top v,\ x=u^\top Pv\),
+and \(m_i=\|u_i'\|^2\). Euler's identity identifies the ambient
+gradient of a homogeneous pure field with its value and tangent
+gradient by an invertible linear change at each direction. Its
+Jacobian cancels in the joint-to-product density ratio. Differentiating
+the residual pure covariance \(b(q^6-x^6)/N\), the two diagonal
+blocks and the cross block, with the common \(1/N\) suppressed, are
+\begin{align*}
+ B_i&=6b[I+5u_i u_i^\top-m_i^5P-5m_i^4u_i'(u_i')^\top],\\
+ C_{12}&=6b[q^5I-x^5P+5(q^4 v u^\top-x^4 v'(u')^\top)] .
+\end{align*}
+The target is \(h_i=6(E_i-ga_i)u_i-2g(M-a_i I)u_i-\nabla G(u_i')\).
+In particular \(C_{12}\) still has eigenvalue \(6bq^5\) on common
+transverse exterior directions when \(x=q\). Also \(q=0\) need not
+force \(x=0\).
+
+Let \(e_i=B_i^{-1}h_i\). The norms of these vectors and inverses
+are bounded, since \(B_i/(6b)\succeq(1-6m_i^5)I\).
+Projecting \(B_ie_i=h_i\) onto the band and its complement gives
+\(e_i^\perp\in\operatorname{span}(u_i^\perp,Mu_i^\perp)\)
+and \(Pe_i\in\operatorname{span}(u_i',Mu_i')+\{d_i\}\), where
+\(u_i^\perp=(I-P)u_i\), the coefficients are bounded, and
+\(\|d_i\|\le C\sqrt r\,\alpha^{5/2}\). In fact the rank-one terms
+point along the corresponding projected \(u_i\); the scalar
+diagonal factors before inversion are \(6b\) and \(6b(1-m_i^5)\).
+
+For each spectral bin \(I\), put \(w_I=\|u_I\|\|v_I\|\) and let
+\(t_I\) be the length of the projection of the unit direction of
+\(v_I\) onto \(\operatorname{span}(u_I,Mu_I,M^2u_I)\). Then
+\(|u_I^\top M^jv_I|\le3^jw_It_I\), \(0\le j\le2\).
+Define
+\[
+ X=\sum_{I\subset V}w_It_I,\qquad
+ Z=\sum_{I\not\subset V}w_It_I,\qquad T=X+Z,\qquad
+ \varepsilon_0=C(\sqrt r\,\alpha^3+r\alpha^5).
+\]
+Thus \(|x|\le X,\ |q-x|\le Z\). The exterior cross inner products
+between either of \((e_1,u)\) and either of \((e_2,v)\) are bounded
+by \(CZ\); the interior ones are bounded by \(C(X+\varepsilon_0)\).
+For the errors in the latter use
+\(C\sqrt\alpha(\|d_1\|+\|d_2\|)+\|d_1\|\|d_2\|\).
+
+Let \(R_{12}\) be the Gaussian joint-jet density divided by the
+two conditional one-jet densities. For sufficiently small
+\(|q|+|x|\), \(H=B_1^{-1/2}C_{12}B_2^{-1/2}\) has norm at most
+\(C(|q|+|x|)^4<1/2\). If \(K\) is the symmetric block matrix with
+off-diagonal \(H,H^\top\) and zero diagonal, then
+\((I+K)^{-1}=I-K+K^2(I+K)^{-1}\succeq I-K\). Thus the quadratic
+gain per spin is at most \(e_1^\top C_{12}e_2\), and the log
+determinant gain per spin is bounded by
+\(-\log\det(I-H^\top H)/(2N)\le C(|q|+|x|)^8\).
+In the identity part of \(C_{12}\), use
+\(|q^j-x^j|\le j ZT^{j-1}\); the contraction is bounded by
+\(C[ZT^5+ZT^4(X+\varepsilon_0)]\). In its rank-one part, two
+interior factors have coefficient \(q^4-x^4\); every remaining
+product has at least one exterior contraction. Their total is
+bounded by \(C[ZT^3(X+\varepsilon_0)^2+ZT^4(T+\varepsilon_0)]\).
+It follows that
+\begin{equation}\label{eq:sixth-lower-pair}
+ N^{-1}\log R_{12}\le C[T^8+ZT^3(T+\varepsilon_0)^2].
+\end{equation}
+Independently, bounded targets and the covariance norm give the
+crude upper \(C(|q|+|x|)^4\) on the same range.
+
+Let \(L^2=\sum_I\rho(I)t_I^2\) and
+\(D_\ell=\alpha\min(1,L/\ell^{3/4})\). View the \(t_I\)'s as a
+step function. Relative shell tolerances bound \(w_I\) by a fixed
+near-unit multiple of \(\int_I f\,d\rho\). Splitting the background
+at \(2-x=L^{4/3}\) uses \(t_I\le1\) inside and Cauchy--Schwarz
+outside; indeed \(\int_{2-x<h}f_*\,d\rho\le C\sqrt h\) and
+\(\int_{2-x>h} f_*^2\,d\rho\le C/\sqrt h\). The added mass in \(W\)
+contributes at most \(C D_\ell\). Hence
+\[
+ Z\le C\min(L^{2/3},\eta^{-1/4}L),\qquad
+ T\le C(L^{2/3}+D_\ell).
+\]
+For \(0<L\le L_0\), after dividing \eqref{eq:sixth-lower-pair}
+by \(L^2\), the three controlling terms have bounds
+\[
+\begin{array}{c|l}
+ T^8/L^2&C(L_0^{10/3}+\alpha^8\ell^{-3/2})\\
+ ZT^5/L^2&C(L_0^2+\eta^{-1/4}\alpha^5\ell^{-3/4})\\
+ \varepsilon_0^2ZT^3/L^2&
+ C\varepsilon_0^2(L_0^{2/3}+\eta^{-1/4}\alpha^3\ell^{-3/4}).
+\end{array}
+\]
+For example \(\min(1,L/\ell^{3/4})^5/L\le\ell^{-3/4}\).
+The mixed term \(2\varepsilon_0ZT^4\) is bounded by the sum of
+the last two numerators. The three band terms are respectively
+\(O(\delta^{1/5}), O(\delta^{3/40}), O(\delta^{409/40})\).
+Choose \(L_0\) small, then an overlap threshold \(q_0>0\) small
+relative to \(L_0\), both independent of \(\delta\). For sufficiently
+small \(\delta\) the displays give \(N^{-1}\log R_{12}\le L^2/8\)
+on \(L\le L_0\). For \(L>L_0,\ |q|\le q_0\), the crude bound
+and \(|x|\le C\alpha\) give the same inequality. This covers the
+possibility that large interior and exterior projections cancel in \(q\).
+
+At fixed bins, conditional on the two sets of bin masses and \(u\),
+the independent directions of \(v_I\) are Haar. If the projection
+rank is \(k_I\le3\) in a bin of dimension \(n_I\), its radial density
+is proportional to \(t_I^{k_I-1}(1-t_I^2)^{(n_I-k_I-2)/2}\);
+a zero rank contributes a point mass at zero. The normalizations are
+polynomial in \(N\) for fixed bins. Since \(n_I/N\to\rho(I)>0\),
+their joint density is bounded by \(N^{O(\#I)}e^{-NL^2/4}\).
+The region \(L>N^{-1/3},\ |q|\le q_0\) now contributes \(o_N(1)\).
+For \(L\le N^{-1/3}\) we have \(T,Z=O_{\rm bins}(L)\), so
+\eqref{eq:sixth-lower-pair} is \(O_{\rm bins}(L^4)\), even for
+nonzero \(G\). There \(R_{12}\le1+o_N(1)\); integrate against the
+original probability measure. After Rice cancellation, dropping
+the pair acceptance gates gives this upper bound for the entire
+small-overlap contribution.
+
+\subsection{Remote pairs and the typical count}
+
+The complementary overlaps require an unconditional estimate. Apply
+\eqref{eq:sixth-lower-weight} to both weights before averaging in
+\(M,G\). Retain the component energy marks, the two upper determinant
+bounds and the distance cutoff, and discard the other restrictions.
+As in Section~\ref{sec:weighted}, the \(N^{-3}\) singular-value
+and fixed \(C^3\) cutoffs enforce angular separation at least
+\(cN^{-3}\) from the diagonal and antipodal diagonal for distinct
+projective roots, by Taylor expansion of the parallel-transported
+gradient. The remaining raw integral is therefore subject to
+Lemma~\ref{lem:raw}. Its endpoint estimate allows separate component
+energies at the two roots and applies up to this polynomial cutoff.
+At the contact marks Proposition~\ref{prop:paircert} gives the
+uniform margin \(-.05q_0^4\) for \(q_0\le |q|\le1\). The component
+marks tend to contact, the tolerance of the upper determinant gate
+vanishes, and the exponent in \eqref{eq:sixth-lower-weight} tends
+to the positive one-point rate at contact. Thus the margin persists
+by the endpoint-uniform comparison in Lemma~\ref{lem:raw}, first for
+small \(\delta\) and then for sufficiently small fixed windows and
+\(\omega\). This proves exponential decay of the remote weighted
+integral. Identical and antipodal copies together contribute at most
+twice the maximum individual weight times \(\mathbb EY\).
+
+We have \(\mathbb E Y^2\le1+o_N(1)\) and \(\mathbb EY\to1\) after
+averaging over both common environments. Hence \(Y\ge1/2\) with
+probability tending to one. Dividing by the individual weight bound,
+then shrinking the auxiliary errors at each fixed \(\delta\), proves
+\eqref{eq:sixth-lower-target}. The local upper and lower exponents in probability in
+Theorem~\ref{thm:fixed-sixth} consequently have the same sixth-order
+difference from \(U\). The argument supplies no fixed-energy identity
+between those exponents.

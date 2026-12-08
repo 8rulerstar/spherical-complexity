@@ -1,0 +1,32 @@
+\section{Energy windows with an existence bound}\label{sec:existence}
+
+For even \(p\), antipodal symmetry supplies a separate lower estimate that remains informative when the exponential lower bound runs out. Write \(L_\xi=\int_0^1\sqrt{\xi''(t)}\,dt\).
+\begin{proposition}\label{prop:exist}
+For every fixed open interval \(I\) intersecting \((-L_\xi,L_\xi)\), there is a constant \(c_I>0\) such that, with probability tending to one, the interval contains the energies of at least \(c_I N\) distinct antipodal pairs of saddles. For \(p=6,c=0.7\), \(L_\xi=1.68689144805850782\ldots\). This bound alone leaves positivity of the quenched exponent undetermined.
+\end{proposition}
+\evnote{\textsc{Proof.} The Morse index argument below gives the count. \textsc{Interval certificate:} \file{checks/H/existence/indices.py} evaluates \(L_\xi\) and representative index fractions by independent integrals.}
+\begin{proof}
+Write \(F_j(u)=H_j(\sqrt N u)/N\), extending the two fields to homogeneous polynomials. On \(X=\mathbb{RP}^{N-1}\) set \(f_t=tF_2+t^{p/2}F_p\) for \(0\le t\le1\). With coefficients in \(\mathbb F_2\), the projective cellular chain complex has one generator in every degree and zero boundary maps \cite[Example~2.42]{Hatcher}. For \(0\le k<N\) let \(c_k(t)\) be the infimum of levels where sublevel homology has nonzero image in \(H_k(X;\mathbb F_2)\). Sublevel inclusion under a uniform perturbation gives
+\(\lvert c_k(t)-c_k(t')\rvert\le\|f_t-f_{t'}\|_\infty\). Thus the selectors are Lipschitz at fixed \(N\) and \(c_k(0)=0\).
+
+For fixed \(t>0\) the projective field is almost surely Morse with distinct critical values. To see the Morse property, condition on the pure part and vary the symmetric quadratic coefficients \(D\). The map \(D\mapsto (I-uu^\top)Du\) is surjective onto \(u^\perp\). Thus the incidence set where the differential vanishes is smooth; its projection to parameter space is regular precisely at nondegenerate critical points. Apply Sard's theorem and absolute continuity of the coefficients. In a neighborhood of any Morse parameter there are finitely many smooth branches of critical points. For distinct projective points \(u,v\), the difference of their values has derivative proportional to \(uu^\top-vv^\top\) in the quadratic parameters. Its zero set has measure zero locally, and a countable cover suffices. Fubini gives the stated properties for almost every \(t\) in almost every sample, and the same properties hold separately at the endpoint \(t=1\).
+
+At a simple critical value of index \(j\) the relative homology of adjoining sublevels is supported in degree \(j\) by the cell attachment theorem \cite[Theorems~3.1--3.2]{Milnor}. For \(j\ne k\) the lower \(H_k\) surjects onto the upper one, and its image in the ambient \(H_k(X)\) cannot increase. Thus the selector reaches the value of an index-\(k\) critical point. Continuity of the selector and separation of critical values identify the same smooth branch locally in the radius parameter. At almost every \(t>0\) stationarity and homogeneity give
+\[
+ c'_k(t)=\partial_t f_t(u)=R_t(u)/(2t),
+ \qquad R_t(u)=u\cdot\nabla_{\mathbb R^N} f_t(u).
+\]
+
+Let \(P_u=I-uu^\top\), and compress \(P_u\nabla^2_{\mathbb R^N}f_t(u)P_u\) to the tangent space, dividing by \(t\sqrt{\xi''(t)}\). For fixed \(t,u\) this is a GOE block of off-diagonal variance \(1/N\): differentiating \(N^{-1}\sum_{j=2,p}c_j t^j(u\cdot v)^j\) twice in each variable in tangent directions leaves the two pair contractions with coefficient \(t^2\xi''(t)/N\). The normalized matrix extends to \(t=0\) since \(\xi''(t)\ge2c>0\) and \(t^{p/2-1}\) has bounded derivative. Uniformly over \(u,t\), its eigenvalues of ranks \(k,k+1\) with \(k/(N-1)\) in a compact subinterval of \((0,1)\) are within \(o_{\mathbb P}(1)\) of the semicircle quantile \(x_{k/(N-1)}\). We give the uniformity argument since the chosen direction depends on the field.
+
+Each scaled Gaussian coefficient tensor has bounded multilinear operator norm with probability \(1-e^{-c_0N}\), by testing fixed sufficiently fine sphere nets in each argument, using variance \(O(1/N)\) and then telescoping. On this event the normalized matrices, padded with a zero in the normal direction, are Lipschitz in \(u,t\) with a dimension-independent constant. At a fixed \(u,t\) the empirical mean of a bounded Lipschitz test function has Gaussian Lipschitz constant \(O(1/N)\) by Hoffman--Wielandt, and its expectation tends to the semicircle integral. A deviation of fixed size thus has probability at most \(2e^{-c_1N^2}\). A finite family of piecewise linear cutoffs approximates the indicators of half-lines on a fine fixed grid about the support. Test them on an \(\epsilon\)-net for the sphere times \([0,1]\) of size \(\exp(O_\epsilon(N))\). Extend to all parameters using the matrix Lipschitz bound; the added zero eigenvalue changes distribution functions by at most \(1/N\). Continuity of the limiting distribution and strict increase within the support give the uniform interior quantile conclusion by letting the mesh and cutoff errors decrease. Uniform Hessian estimates in spherical glasses are also used in \cite[Lemma~3]{SubagHess}.
+
+The covariant Hessian subtracts \(R_t I\) from the tangent compression. At index \(k\), \(R_t/(t\sqrt{\xi''(t)})\) lies between the two consecutive normalized eigenvalues above. Integrating the derivative identity yields
+\[
+ \sup_{k/(N-1)\in K}\left|c_k(1)-\tfrac12 L_\xi x_{k/(N-1)}\right|
+ \longrightarrow0\quad\text{in probability}
+\]
+for every compact \(K\subset(0,1)\). Choose a compact interval of positive length in index fraction whose image lies strictly inside \(I\). Its indices are distinct and belong to the bulk; each supplies a different projective saddle and hence an antipodal pair.
+\end{proof}
+
+In the representative mixture, Theorem~\ref{thm:maxima} supplies positive exponential counts below \(E_1\) near the maximum-count transition. On \([E_1,L_\xi)\) the preceding argument still supplies actual critical points, while positivity of the local exponential count is unproved here. It gives no existence assertion for local maxima in each of those windows.

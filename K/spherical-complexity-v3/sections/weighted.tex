@@ -1,0 +1,544 @@
+\section{A high probability lower bound in the Hessian bulk}\label{sec:weighted}
+
+In this section \(p=6,\ c=7/10\), and \(\rho\) is the semicircle law on
+\([-2,2]\). Write \(F(u)=H_N(\sqrt N u)/N\) on the unit sphere,
+\(a_u=u^\top Mu\), and \(v_u=u^\top M^2u-a_u^2\). All derivatives in
+this section use the unit sphere metric. Let
+\(\Omega_B(r)=\int\log|\sqrt B x-r|\,d\rho(x)\).
+A density \(f\) relative to \(\rho\) prescribes how a direction
+distributes its squared length over the eigenspaces of \(M\). Write
+\(m=\int xf\,d\rho,\ v=\int x^2f\,d\rho-m^2\), and define
+\begin{equation}\label{eq:w-rate}
+ J_E(f)=\frac{1-\log(pb)}{2}+\Omega_B(pE-hm)
+       -\frac{(E-gm)^2}{2b}-\frac{2c\,v}{2pb}
+       +\frac12\int\log f\,d\rho .
+\end{equation}
+We use the equal-mark excess \(\Delta(q;y)\) of Lemma~\ref{lem:raw},
+where \(y=(ga,E-ga)\). Its value at \(|q|=1\) denotes the
+continuous extension of the off-diagonal exponent.
+
+\begin{lemma}[Directional lower bound]\label{lem:weighted-lower}
+Consider target energies and densities \((E_\tau,f_\tau)\) with
+\(\int f_\tau\,d\rho=1\), where \(\tau\downarrow0\).
+Each density is bounded below by a positive constant, which may depend
+on \(\tau\), and \(f_\tau(x)\le C/(2-x)\) with a common \(C\).
+Suppose that
+\[
+ (E_\tau,m_\tau,J_{E_\tau}(f_\tau))
+   \longrightarrow (E_*,a_*,F_{E_*}(a_*)),\qquad F_{E_*}(a_*)>0,
+\]
+and that \(\Delta(q;(ga_*,E_*-ga_*))<0\) for \(0<|q|\le1\).
+For all sufficiently small \(\tau\), any fixed open interval \(I\)
+containing \(E_\tau\) and any \(\epsilon>0\) satisfy
+\[
+ \mathbb P\left\{\#\{u:\nabla F(u)=0,\ F(u)\in I\}
+           \ge \exp[N(J_{E_\tau}(f_\tau)-\epsilon)]\right\}\longrightarrow1 .
+\]
+If \(pE_\tau-hm_\tau>2\sqrt B\) the same conclusion holds for local
+maxima at this target. The slack may tend to zero with \(\tau\).
+The assertions include a constant family satisfying the hypotheses.
+\end{lemma}
+
+\noindent\emph{Evidence: proof.} The interval inputs needed in the
+applications below are given separately.
+
+\begin{proof}
+First fix one target and write \(E,f,J\) for its data. Let
+\(\mathcal M_N\) be a typical set of quadratic matrices on which the
+ordered eigenvalues lie within \(d_N\) of semicircle quantiles at ranks
+\((i-1/2)/N\), with \(d_N\downarrow0\). Such a deterministic \(d_N\)
+exists. Indeed the semicircle law implies convergence of the empirical
+distribution at a finite mesh of quantiles, the semicircle quantile
+function is uniformly continuous on \([0,1]\), and the two extremes
+converge to the endpoints. Refining the mesh after taking \(N\) large
+gives convergence in probability of the largest quantile discrepancy.
+
+\smallskip\noindent\emph{Spherical shell volume and its prefactor.}
+Partition \([-2,2]\) into \(l\) intervals \(I_i\) of positive masses
+\(\rho_i=\rho(I_i)\); assign exterior eigenvalues to the adjacent end
+interval. Let \(P_i\) denote the spectral projections, \(n_i\) their
+ranks and \(\nu_i=\int_{I_i}f\,d\rho\). On \(\mathcal M_N\),
+\(p_i=n_i/N\to\rho_i\) uniformly in \(M\) for any fixed partition.
+For \(0<\beta<1/2\) use the shell
+\(\mathcal A=\{|\|P_i u\|^2-\nu_i|<\beta\nu_i,\ i\le l\}\), with
+probability \(P_N(M)\) under normalized sphere measure. A unit direction
+is a standard Gaussian vector divided by its norm. In its independent
+blocks the squared norms are independent \(\chi^2_{n_i}\) variables.
+Changing from these variables to their sum and normalized masses
+\(s_i\), and integrating out the sum, gives the density on the simplex
+\[
+ \frac{\Gamma(N/2)}{\prod_i\Gamma(n_i/2)}
+ \prod_{i=1}^l s_i^{n_i/2-1}\,ds_1\cdots ds_{l-1}.
+\]
+Stirling's formula gives log density divided by \(N\) equal to
+\(\frac12\sum p_i\log(s_i/p_i)+o(1)\), uniformly on compact subsets of
+the open simplex. Upper bound the shell integral by its volume times
+the supremum. For the lower bound integrate over a fixed relative ball
+centered at \(\nu\) of sufficiently small positive radius. Shrinking
+the ball and \(\beta\) yields the rate
+\(\frac12\sum\rho_i\log(\nu_i/\rho_i)\), uniformly on \(\mathcal M_N\).
+The local Gaussian scaling follows from the same density: put
+\(s_i=p_i+z_i/\sqrt N\), \(\sum z_i=0\). Including the Jacobian in the
+\(l-1\) free coordinates gives, uniformly for \(z\) in compact sets,
+\[
+ \frac{\exp[-\sum_i z_i^2/(4p_i)]}
+ {(4\pi)^{(l-1)/2}\sqrt{\prod_i p_i}}\,(1+o(1)).
+\]
+Here the linear term in the log density cancels by \(\sum z_i=0\);
+the remainder is \(O_l((1+\max_i|z_i|)^3/\sqrt N)\) on compact sets.
+More explicitly, for fixed bins \(\min p_i\ge\frac12\min\rho_i\)
+eventually. Stirling's remainder for each log Gamma is bounded by
+\(1/(6Np_i)\); the remaining log prefactors in the shell rate are
+\(O_l((1+\log N+\max_i|\log s_i|)/N)\). On the relative shell,
+\(|\log(s_i/\nu_i)|\le-\log(1-\beta)\). A relative simplex
+ball of fixed positive volume lies inside that shell. Its log volume
+divided by \(N\) tends to zero. These bounds permit the successive
+limits \(N\to\infty\) at fixed bins and tolerance, then shrinking the
+tolerance, and refining the bins. For a prescribed accuracy one may
+equivalently choose a finite partition and a positive tolerance before
+taking the volume limit.
+
+On nested partitions of vanishing mesh the bin means
+\(\nu_i/\rho_i\) converge to \(f\) almost everywhere and in \(L^1\)
+by martingale convergence. They are uniformly integrable and bounded
+below by the same positive constant at this fixed target.
+If \(m_f=\inf f>0\), the logarithm is
+\(m_f^{-1}\)-Lipschitz on \([m_f,\infty)\), so convergence in
+\(L^1\) also gives convergence of the log integrals.
+For clarity the bin averages converge in \(L^1\) by first approximating
+\(f\) in \(L^1(\rho)\) by a continuous function: averaging
+contracts \(L^1\) and the oscillation of the continuous approximant
+over each bin tends uniformly to zero. The two moments \(a_u,u^\top M^2u\) differ
+from those of \(f\rho\) by \(O(\beta+\max_i|I_i|+d_N)\) uniformly
+on the shell, using the oscillation of \(x,x^2\) on each bin.
+
+\smallskip\noindent\emph{The normalized weighted count.}
+Condition on \(M\). Denote the joint Lebesgue density of \(F(u),\nabla F(u)\)
+in an orthonormal tangent frame by \(D_u(z,\ell)\); let \(V_N\) be the
+area of the unit sphere. Choose a uniform Lebesgue density \(\mu\) on a
+short interval about \(E\) contained in \(I\). At an accepted critical
+point assign weight
+\[
+ w(u)=\frac{\mu(F(u))}
+ {P_N(M)V_N D_u(F(u),0)|\det\nabla^2F(u)|}.
+\]
+Set all weights to zero off \(\mathcal M_N\) and outside the shell and
+energy interval. Accept only roots for which
+\begin{align}
+ \left|N^{-1}\log|\det\nabla^2F(u)|-\Omega_B(pF(u)-ha_u)\right|
+       &\le \gamma,\label{eq:w-det}\\
+ \min_i|\lambda_i(\nabla^2F(u))|\ge N^{-3},\qquad
+                  \|F\|_{C^3}&\le K_0 .\nonumber
+\end{align}
+The derivative bound uses operator norms; \(K_0\) is a sufficiently
+large fixed constant. Impose negative definiteness as an extra mark
+when counting maxima. Write \(Y=\sum w(u)\).
+
+We apply the weighted and factorial Rice formulas
+\cite[Theorems 6.3 and 6.4]{AW} in sphere charts. The one-point
+gradient is nondegenerate and the conditional Hessian has a density.
+The joint first jets of the pure field at distinct projective points
+are nondegenerate as well. In an affine chart containing both points,
+polynomials of degree at most six prescribe their two first jets:
+multiply an affine polynomial with arbitrary first jet at one point
+by the square of an affine form vanishing at the other and nonzero at
+the former. Multiplication by this square acts invertibly on the
+prescribed jet. Add the two constructions and homogenize to degree six;
+the chart section and the smooth projective coordinates also act
+invertibly on first jets. The Gaussian coefficients span this polynomial
+space. We give a direct justification for the global derivative mark.
+At fixed quadratic matrix let \(T\) be the standard normal vector of
+pure coefficients. In a sphere chart the equation for the coordinate
+gradient is \(c(u)+B(u)T=0\). The coefficient matrix has full row
+rank. On a neighborhood where a square minor \(B_1(u)\) is invertible,
+split \(T=(s,t)\). For fixed \(t\) the incidence equation reads
+\(s=S_t(u)=-B_1(u)^{-1}(c(u)+B_2(u)t)\). The change-of-variables
+formula with multiplicities for this smooth map gives the expected sum
+over roots after integrating \(s\) with its Gaussian density.
+At each root differentiation gives
+\[
+ |\det D_uS_t|=|\det B_1|^{-1}|\det D_u(c+B T)|.
+\]
+Apply this identity to any nonnegative measurable weight in
+\((u,s,t)\), and then integrate in \(t\) by Tonelli.
+The Gaussian density at \((S_t(u),t)\) times \(|\det B_1|^{-1}dt\)
+is precisely the zero-gradient density times the conditional
+coefficient law. The coordinate Jacobians convert the residual
+Jacobian determinant into the intrinsic Hessian determinant against
+sphere area. The same argument on a product chart uses the two
+gradients jointly and a block-diagonal spatial Jacobian. Countably
+many neighborhoods with invertible minors suffice, with a disjoint
+measurable refinement to count each root once. Exhausting the region
+away from the two diagonals by compact subsets gives the nonnegative
+integral by monotone convergence. Singular preimages contribute on a
+null set of coefficient values by Sard's theorem. In particular,
+the norm \(\|F\|_{C^3}\), a continuous function of the coefficients on
+the compact sphere, and all reciprocal-determinant gates are measurable
+weights in this identity. Coincident and antipodal pairs are treated
+separately.
+
+Under the one-point conditional law given \(F(u)=z,\nabla F(u)=0,M\),
+\(\nabla^2F(u)=T_u-(pz-ha_u)I\). Here \(T_u\) is the tangent
+compression of \(2gM\) plus an independent tangent GOE of variance
+\(p(p-1)b/N\). Differentiating the homogeneous covariance in tangent
+directions shows that the ambient pure tangent-tangent Hessian is
+independent of the pure value and gradient. Euler's identity gives the
+shift. Uniformly for \(M\in\mathcal M_N\) and deterministic \(u\), the
+empirical law of \(T_u\) converges in probability to the semicircle of
+variance \(B\) and \(\|T_u\|\le 2\sqrt B+o_{\mathbb P}(1)\).
+To see the uniformity, add an independent full GOE and compress
+afterwards. In the sorted basis of \(M\), replace its eigenvalues by
+the ordered eigenvalues of an independent GOE. The operator norm of
+the change is \(o_{\mathbb P}(1)\), uniformly. The full sum before
+compression has the same spectral law as a sum of independent GOEs,
+since the added GOE is orthogonally invariant. Weyl's bound and the
+one-eigenvalue interlacing bound for compression give the claims.
+
+For fixed \(\zeta>0\), empirical averages of
+\(\log\max(\zeta,|x-r|)\) are thus typical uniformly for bounded shifts
+\(r\), by a finite mesh in \(r\) and the high probability norm bound.
+For each deterministic spectrum of \(T_u\), the excess of that average
+over the true log average, further integrated in \(z\) against \(\mu\),
+is bounded by \(2\zeta\|\mu\|_\infty/p\). This follows from
+\(\int_{-\zeta}^{\zeta}\log(\zeta/|y|)\,dy=2\zeta\) and the slope
+\(p\) of \(r=pz-ha_u\). The matrix law here is independent of \(z\).
+The clipped limiting potential tends uniformly to \(\Omega_B\) by the
+bounded semicircle density. Markov's inequality followed by
+\(\zeta\downarrow0\) shows that \eqref{eq:w-det} holds with probability
+\(1-o(1)\) in this \(\mu\)-average. The same integration bounds the
+probability that any singular value is below \(N^{-3}\) by
+\(2N^{-2}\|\mu\|_\infty/p\). If \(pE-hm>2\sqrt B\), choose the
+mesh and the widths smaller than the strict slack. Then all Hessian
+eigenvalues are negative with probability tending to one.
+
+For the derivative mark, realize the pure field by independent ordered
+standard Gaussian tensor entries multiplied by \(\sqrt{b/N}\).
+Conditioning on its value and first derivatives makes its centered
+coefficient covariance an orthogonal projection, and its coefficient mean
+has norm equal to the Mahalanobis norm of the observations, \(O(\sqrt N)\).
+Indeed the unscaled energy and tangent-gradient target magnitudes are
+bounded, and their one-point variances are \(b/N\) and \(pb/N\).
+A centered multilinear contraction in unit arguments consequently has
+variance at most \(b/N\) after scaling. Take an \(\varepsilon\)-net
+in each argument with \(p\varepsilon<1/2\); their product has
+at most \(\exp(C_pN)\) elements. Gaussian tails at a sufficiently
+large fixed threshold and the multilinear telescoping bound (error
+at most \(p\varepsilon\) times the tensor norm) bound the operator
+norm with probability \(1-e^{-c_0N}\). Scaled mean and quadratic
+tensor have bounded norms. Tangent derivatives through order three on
+the unit sphere are bounded by a degree-dependent multiple of these
+norms. This proves that a single \(K_0\) suffices on compact mark ranges.
+
+The one-point Rice integral is an average of these acceptance
+probabilities over \(\mu\) and uniform directions on the shell. Thus
+\(\mathbb EY=1-o(1)\). For any prescribed error \(\omega>0\) the choices
+above also ensure
+\begin{equation}\label{eq:w-size}
+               w(u)\le\exp[-N(J-\omega)] .
+\end{equation}
+In fact \(V_N=2\pi^{N/2}/\Gamma(N/2)\), and upon multiplying by the
+zero-mean gradient density normalizer \((N/(2\pi pb))^{(N-1)/2}\)
+their combined exponent is \((1-\log(pb))/2\). Conditional gradient
+and energy targets for the pure field are \(-2gP_{u^\perp}Mu\)
+and \(z-ga_u\); their quadratic costs sum to
+\(2c\,v_u/(2pb)+(z-ga_u)^2/(2b)\). The energy normalizer is polynomial.
+The shell probability and \eqref{eq:w-det} supply the two remaining
+terms in \eqref{eq:w-rate}.
+
+\smallskip\noindent\emph{The central pair integral.}
+For distinct non-antipodal \(u,v\), two-point Rice cancels both absolute
+determinants against the weights. For an upper bound drop the remaining
+derivative marks. After the two shell and energy normalizations, the
+integrand relative to independent shell directions and two independent
+\(\mu\)-energies is bounded by the joint conditional Gaussian
+value-gradient density divided by the product of its marginals.
+At fixed \(M\) only the pure \(p\)-field is random. With \(q=u\cdot v\),
+whiten the jets at the two points. The value-value cross covariance
+is \(q^p\). Each cross value-gradient block has norm at most
+\(\sqrt p\,|q|^{p-1}\). The cross gradient block is \(q^{p-1}\)
+times the change of tangent frames plus a rank-one matrix of norm at
+most \((p-1)|q|^{p-2}\), by differentiation of \(b(u\cdot v)^p/N\).
+Thus the full joint covariance is \(I+\mathcal E\) with
+\(\|\mathcal E\|\le C_1|q|^4\) for \(p=6\). The squared norm of
+the whitened targets is \(O(N)\). For a sufficiently small fixed
+overlap, \(\|(I+\mathcal E)^{-1}-I\|\le2\|\mathcal E\|\) and
+\(|\log\det(I+\mathcal E)|\le4N\|\mathcal E\|\). The density ratio is
+therefore at most \(\exp(C_2N|q|^4)\), uniformly in shells and bin
+counts. This bound keeps the normalization to relative error \(o(1)\)
+when \(N|q|^4=o(1)\).
+
+Conditional on the two vectors of bin masses \(t_i,t_i'\),
+\(q=\sum_i\sqrt{t_it_i'}X_i\) with independent \(X_i\), each the
+first coordinate of a uniform unit vector in \(\mathbb R^{n_i}\).
+Its density is proportional to \((1-X_i^2)^{(n_i-3)/2}\), with
+normalizer \(\Gamma(n_i/2)/[\sqrt\pi\,\Gamma((n_i-1)/2)]\).
+Its even moment of order \(2j\) is
+\((2j-1)!!/[n_i(n_i+2)\cdots(n_i+2j-2)]\); hence its moment generating
+function is at most \(\exp(\lambda^2/(2n_i))\). For fixed bins this
+gives \(\mathbb P(|q|>z)\le2e^{-c_fNz^2}\), since
+\(\sum t_it_i'/n_i=O_f(1/N)\), uniformly on the shell.
+Choose \(r_f>0\) with \(C_2r_f^2<c_f/2\). On
+\(|q|\le N^{-1/3}\) the density ratio is at most \(1+o(1)\).
+On \(N^{-1/3}<|q|\le r_f\) integrate the tail against the derivative of
+\(\exp(C_2Nz^4)\), including the lower endpoint term. The result is
+bounded by a polynomial times \(\exp(-c_fN^{1/3}/2)\).
+The combined central contribution is at most \(1+o(1)\).
+
+To handle degenerating profiles the next radius must be independent
+of the bins and \(\tau\). Write \(X(x)=X_i\) on \(I_i\) and
+\(L^2=\int X^2\,d\rho\). On the shell,
+\[
+ |q|\le(1+\beta)\int f|X|\,d\rho
+       \le C_3(\ell^{1/2}+\ell^{-1/4}L)
+       \le C_4 L^{2/3}.
+\]
+For the middle inequality split at \(2-\ell\), bound \(|X|\le1\)
+above the cut, and use Cauchy--Schwarz below it; the density envelope
+and semicircle give the stated powers. Take \(\ell=L^{4/3}\) when
+\(L>0\). For a fixed partition, eventually
+\((n_i-3)/N\ge\rho_i/2\) in every bin. The product of the \(X_i\)
+densities is at most \(N^{O(l)}\exp(-NL^2/4)\). Multiplication by
+the ratio of jet densities gives a bound by
+\(N^{O(l)}\exp[N(C_2q^4-c_1|q|^3)]\), where \(c_1>0\) depends only
+on the common envelope. Choose \(q_0>0\) with \(C_2q_0<c_1/2\),
+within the range of the jet estimate. Reduce \(r_f\) if necessary.
+Integrating over \(r_f\le|q|\le q_0\) costs at most the volume \(2^l\)
+times an exponentially decaying bound. The radius \(r_f\) may be
+chosen after all other parameters.
+
+\smallskip\noindent\emph{Remote and coincident pairs.}
+For two different accepted critical points at angular distance
+\(\theta\le1\), parallel-transport the gradient along their shortest
+geodesic. Its leading difference has norm at least \(N^{-3}\theta\)
+at the initial point, and its remainder is at most \(K_0\theta^2/2\).
+Thus distinct points are at least a constant times \(N^{-3}\) apart.
+Evenness yields the same separation from the antipodal diagonal,
+apart from the identical antipodal copy. Diagonal and antipodal
+terms together are bounded by \(2e^{-N(J-\omega)}\mathbb EY\).
+
+For \(|q|\ge q_0,\ 1-q^2\ge N^{-7}\), apply \eqref{eq:w-size}
+pointwise before averaging in \(M\). This bounds the off-diagonal
+contribution by \(e^{-2N(J-\omega)}\) times an \emph{unconditional}
+pair expectation. Retain the two upper determinant bounds
+\eqref{eq:w-det}, the component-energy windows induced by the shell,
+and the distance cutoff, and drop all other marks. By
+Lemma~\ref{lem:raw}, the upper exponent at the reference marks is
+\(2F_{E_*}(a_*)+\max_{q_0\le |q|\le1}\Delta(q;y_*)\);
+perturbing the two marks and the determinant tolerance changes this
+upper bound by a quantity tending uniformly to zero. The endpoint
+uniformity here uses the polynomial distance cutoff and the
+exchange-symmetric part of the Gaussian cost; the two original energies
+may vary independently. Continuity and the strict reference inequality
+give a positive margin. Having fixed \(q_0\), first make \(\tau\)
+sufficiently small for that margin to persist relative to \(2J\).
+Then choose mesh, shell tolerance, energy interval and determinant
+tolerance small enough to preserve it and obtain \eqref{eq:w-size}
+with \(2\omega\) smaller than the residual margin.
+In detail, if \(m_0=-\max_{q_0\le|q|\le1}\Delta(q;y_*)>0\),
+choose the trial target and widths so that the marked raw upper is
+at most \(2F_{E_*}(a_*)-3m_0/4\),
+\(2|J-F_{E_*}(a_*)|<m_0/4\), and \(2\omega<m_0/4\).
+Then the exponent of the remote weighted contribution is at most
+\(-m_0/4\). Its bound therefore holds after averaging over the common
+spectral event, with no additional conditioned pair estimate. The first-moment normalization
+used conditional densities; this last comparison has already eliminated
+all density denominators by the individual weight bound.
+
+Altogether \(\mathbb EY^2\le1+o(1)\), so \(Y\to1\) in \(L^2\).
+On \(Y\ge1/2\), \eqref{eq:w-size} yields the claimed number of points;
+\(\omega\) may be taken arbitrarily small at this fixed target.
+\end{proof}
+
+\subsection{A profile near spectral contact}
+Let \(m_c=2-s=23/16\) and
+\[
+ C_0(m,v)=m^2/4+(v-1-\log v)/2 .
+\]
+In \eqref{eq:w-rate}, substituting \(v=s\) and angular entropy
+\(-C_0(m,s)\) gives \(F_E(m)\), since \(2c/A=1-s\).
+
+\begin{lemma}[Endpoint profile]\label{lem:edge-profile}
+Let \(m\downarrow m_c\) from above and set \(d=2-m,\ t=s/d-1\).
+For each \(0<\kappa\le1\) there are densities \(f=f_{m,\kappa}\)
+bounded below by a positive constant with
+\(f(x)\le C_\kappa/(2-x)\) uniformly in \(m\) near \(m_c\).
+Their means are strictly below \(m\); their means and variances differ
+from \(m,s\) by at most \(C\kappa t^3\).
+For \(E\) in a fixed compact neighborhood of either representative
+transition,
+\begin{equation}\label{eq:w-profile-cost}
+ J_E(f)\ge F_E(m)-t^3/6-C\kappa t^3-O(t^4),
+\end{equation}
+where \(C\) and the last error bound are independent of \(\kappa\).
+For fixed \(\kappa\) the difference \(J_E(f)-F_E(m)\) tends to zero.
+\end{lemma}
+
+\noindent\emph{Evidence: proof.} Independent angular integration is in
+\path{checks/I/quenched/smear_check.py}.
+
+\begin{proof}
+Put \(k=m-1-t,\ \alpha=t/(1-k)\); for the indicated neighborhood
+\(0<k<1\) stays bounded away from 1. The measure
+\[
+             f_0(x)\rho(dx)+\alpha\delta_2,\qquad
+ f_0(x)=\frac{d}{(2-x)(1+k^2-kx)}
+\]
+has mass one, mean \(m\) and variance \(s\). Indeed, for \(X\) off
+the support write \(X=z+1/z\) with \(|z|<1\). Its Stieltjes transform,
+in the convention \(G(X)=\int(X-x)^{-1}\,d\nu(x)\), is
+\[
+ G(X)=\frac{z[1-(1-t)z]}{(1-z)^2(1-kz)}
+     =\frac{\alpha}{X-2}+(1-\alpha)\frac{z}{(1-z)(1-kz)} .
+\]
+For example, on the cut the imaginary part of the second term divided
+by that of \(z\) is \(f_0\), using \(d=(1-\alpha)(1-k)\).
+The remaining singularity at 2 after subtraction of the pole is
+\(O(|X-2|^{-1/2})\), so contour inversion gives the specified
+absolutely continuous part and atom. At infinity the series starts
+\(X^{-1}+mX^{-2}+(m^2+s)X^{-3}\), proving the moment identities.
+The same formulas hold at \(t=0\), where the atom vanishes.
+
+Under \(x=2\cos\theta\) the full-circle representation of \(\rho\)
+has weight \((1-\cos2\theta)/(2\pi)\). Integrating the Fourier
+series of \(\log|1-ke^{i\theta}|^2\) yields \(k^2/2\). Taking
+\(k\uparrow1\) gives \(\int\log(2-x)\,d\rho=1/2\): the radial
+logarithms are dominated in absolute value near zero by
+\(C+2|\log|\theta||\). Hence
+\begin{align*}
+ -\tfrac12\int\log f_0\,d\rho
+ &=\tfrac{1+k^2}{4}-\tfrac12\log d\\
+ &=C_0(m,s)+\tfrac14t^2-\tfrac12t+\tfrac12\log(1+t)\\
+ &=C_0(m,s)+t^3/6+O(t^4).
+\end{align*}
+Replace the atom by the same mass of normalized \(\rho\) on
+\(D=[2-\ell,2]\), \(\ell=\kappa t^2\), so that
+\(f=f_0+\alpha{\bf1}_D/\rho(D)\).
+This strictly decreases the mean for \(t>0\); its displacement
+is at most \(\alpha\ell\), and the second raw moment changes by at
+most \(4\alpha\ell\). The variance bound follows since both means
+are bounded. Here \(\alpha=O(t)\) with an absolute local constant.
+The entropy integral can only increase. The other terms in
+\eqref{eq:w-rate} are Lipschitz in the moments locally, since the
+semicircle log potential has bounded derivative. This gives
+\eqref{eq:w-profile-cost}. Further,
+\(\rho(D)\asymp\ell^{3/2}\), so that the added density times \(2-x\)
+is at most \(C\alpha/\sqrt{\ell}\le C/\sqrt{\kappa}\).
+The background \(f_0\) is bounded below uniformly and has the claimed
+envelope. The increase of its log integral is at most
+\(\rho(D)\log(1+C\alpha/\rho(D))=o(1)\) at each fixed \(\kappa\).
+\end{proof}
+
+\begin{proposition}[Sharp positive-side coefficient]\label{prop:weighted-cubic}
+For all critical points in the representative mixture, the local
+high probability lower and upper exponents each have deficit
+\[
+ \frac{S^3}{6s^3}(E-E_t)^3+o((E-E_t)^3),\qquad
+ S=\frac{2gB-pbh}{B-bh^2},\quad E_t=m_c/S .
+\]
+For positive-energy local maxima the analogous coefficient is
+\((p/h)^3/(6s^3)\) at \(E_m=(2\sqrt B+hm_c)/p\).
+\end{proposition}
+
+\noindent\emph{Evidence: proof and interval certification.}
+The two reference overlap bounds are in
+\path{checks/I/pairs/contact.py} and
+\path{checks/I/pairs/maxima_branch.py}.
+
+\begin{proof}
+For the all-index case the annealed saddle is in the interior of the
+determinant bulk near \(E_t\). There
+\(\Omega_B(r)=\frac12\log B+r^2/(4B)-1/2\).
+Solving \(\partial_a F_E(a)=0\) gives \(m=SE\) and global strict
+concavity makes it the maximizer. For \(E=E_t+\delta\),
+\[
+ t=\frac{m+s-2}{2-m}=\frac{S}{s}\delta+O(\delta^2).
+\]
+The reference pair excess at \((E_t,m_c)\) is at most
+\(-0.05q^4\) by Proposition~\ref{prop:paircert}; the reference
+one-point rate exceeds \(0.088\). Lemma~\ref{lem:edge-profile}
+ensures all hypotheses of Lemma~\ref{lem:weighted-lower} along this
+family with \(\kappa\) fixed. Consequently the typical lower exponent
+is at least the right side of \eqref{eq:w-profile-cost} for \(\delta\)
+sufficiently small depending on \(\kappa\).
+After division by \(\delta^3\), take \(\delta\downarrow0\), then
+\(\kappa\downarrow0\). This gives the upper bound \(S^3/(6s^3)\)
+on the normalized deficit for the lower exponent, hence also for the
+upper exponent. The Schur upper estimate gives the opposite bound:
+writing \(D=m+s-2=S\delta\), the loss of its first-moment exponent
+is \(D^3/(6s^3)+O(D^4)\).
+
+For maxima near \(E_m\) the annealed maximizer lies on the face
+\(m=(pE-2\sqrt B)/h\). Indeed \(\partial_a F_{E_m}(m_c)>0\), and
+\(\partial_a K(m_c)=0\), so that both one-point optima remain on
+that face locally. At \((E_m,m_c)\) the reference excess is bounded
+by \(-0.018q^4\) by Proposition~\ref{prop:facecert}, and the
+one-point rate is positive. At \(E=E_m+\delta\) apply
+Lemma~\ref{lem:edge-profile} to this face mark. The smeared law has
+mean strictly below \(m\), hence its radial shift strictly exceeds
+\(2\sqrt B\). For each fixed \(\delta,\kappa>0\), however small,
+the local maximum version of Lemma~\ref{lem:weighted-lower} applies
+once the bins and energy widths resolve this slack. The previous
+argument now has \(D=(p/h)\delta\). The Schur loss on the face is
+\(K(m)=D^3/(6s^3)+O(D^4)\), supplying the matching bound.
+\end{proof}
+
+\begin{proposition}[Shallow energies and three fixed-depth lower bounds]
+\label{prop:weighted-shallow}
+For \(0\le E\le E_t\) the local lower and upper high probability
+exponents of all critical points equal \(\Sigma_{\rm ann}(E)\).
+At each \(E=1.60,1.63,1.66\) the local lower exponent is at least
+\(F_E(m_c)\).
+\end{proposition}
+
+\noindent\emph{Evidence: proof and interval certification.}
+The three all-overlap bounds and one-point values are evaluated in
+\path{checks/I/quenched/direct_check.py}; the angular law below
+contact is tested in \path{checks/I/maxima/shallow.py}.
+
+\begin{proof}
+The saddle \(m=SE\) is in the determinant bulk for \(0\le E\le E_t\),
+since its shift is linear and \(0<r(E_t,m_c)<2\sqrt B\). For
+\(0\le m\le m_c\) use \(z+z^{-1}=X,\ |z|<1\) and define
+\[
+ P_m(z)=1-mz+(1-s)z^2,\qquad
+ G_m(X)=(X-m-sz)^{-1}=z/P_m(z).
+\]
+Expansion at infinity gives mean \(m\) and variance \(s\).
+There is no pole in the disk: nonreal conjugate roots of \(P_m\)
+have product \(1/(1-s)>1\); real roots are positive, have this
+same product and \(P_m(1)\ge0\). At \(m=m_c\) the root at 1 is
+simple and yields only an inverse square root singularity in \(X\).
+The cut inversion therefore gives an atomless probability with density
+\(f_m(2\cos\theta)=s/|P_m(e^{i\theta})|^2\) relative to \(\rho\).
+It is bounded below, and bounded above for \(m<m_c\). At \(m_c\)
+it is the edge profile \(f_0\) of Lemma~\ref{lem:edge-profile}
+with \(t=0\). The constant term of \(\log P_m\) is zero and its
+quadratic coefficient is \(1-s-m^2/2\). Integrating the Fourier
+series with the semicircle weight gives
+\(-\frac12\int\log f_m\,d\rho=C_0(m,s)\). At contact factor out
+\(1-z\) and take the integrable radial log limit used above.
+Thus \(J_E(f_m)=F_E(m)=\Sigma_{\rm ann}(E)>0\); positivity
+follows also from the decreasing optimized quadratic and the positive
+contact rate.
+
+Writing \(y=(gm,E-gm)\), we have \(y=(E/E_t)y_*\) with
+\(y_*=(gm_c,E_t-gm_c)\).
+The value-density term of \(\Delta\) is quadratic in \(y\);
+the remainder is
+\[
+ L(q)=\tfrac12\log\frac{1-q^2}{1-(\xi'(q)/A)^2}.
+\]
+Since \(|\xi'(q)|/A<|q|\) for \(0<|q|<1\) and
+\(L(1)=\frac12\log(A/B)<0\), the interpolation
+\[
+ \Delta(q;y)=(1-(E/E_t)^2)L(q)+(E/E_t)^2\Delta(q;y_*)
+\]
+has the required strict off-zero gap. Use
+Lemma~\ref{lem:weighted-lower} as a constant family at the fixed
+\(E,m\), followed by the annealed Markov upper.
+At the three fixed deeper energies use instead \(m=m_c\) and the
+atomless contact law, for which \(J_E(f_{m_c})=F_E(m_c)>0\).
+The certified excess at each of these scalar marks is at most
+\(-0.008q^4\). This proves the asserted lower bounds by the
+same constant-family application.
+\end{proof}

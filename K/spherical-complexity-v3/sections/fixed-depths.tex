@@ -1,0 +1,173 @@
+\section{Certified bounds at three fixed energies}\label{sec:fixed-depths}
+
+The contact asymptotics do not specify their radius of validity. We prove
+part (4) of Theorem~\ref{thm:fixed-sixth} with separate fixed-energy
+inequalities. In the lower estimate the four layers specify a direction
+law. In the upper estimate 23, 22 or 19 nested subspaces specify scalar
+observations on a single field. Neither integer is a replica breakpoint count.
+
+\subsection{Four angular layers for the lower bound}
+Write \(y=2-x\) and \(t=\sqrt y\). Use the following density with respect
+to the standard semicircle \(\rho\):
+\[
+ f(x)=\frac{(1-\alpha)(1-k)}{y((1-k)^2+ky)}
+      +\alpha\sum_{j=1}^3\frac{w_j{\bf1}_{t\le T_j}}{\rho(t\le T_j)},
+ \qquad\sum_j w_j=1.
+\]
+All three cut radii are positive and distinct. The three rational trials
+are specified by the four-layer rows of \file{checks/Q/lower_trials.json}.
+The background after removing the factor \(1-\alpha\) has mass one, mean
+\(1+k\) and variance \(1-k\) by the semicircle transform. Thus
+\eqref{eq:w-rate} gives the one-point rate \(J=J_E(f)\). The change of
+variables \(d\rho=t^2\sqrt{4-t^2}\,dt/\pi\) makes each additional
+cap integral finite at zero. The four-layer rates exceed the lower
+endpoints printed in Table~\ref{tab:three}.
+
+For the two-point estimate let \(X\) be the signed cosine in each
+spectral bin, viewed as a piecewise constant function. In the limit of
+equal shell masses the total overlap is \(q=\int fX\,d\rho\). We may
+take \(q\ge0\) by antipodal symmetry. Put
+\[
+ a=\int xf\,d\rho,\quad R=E+ga-4g,\quad J_i=\int y^ifX\,d\rho,\quad
+ M_1^2=\int(yf)^2\,d\rho .
+\]
+Write \(c_1=4gR/b,\ c_2=4g^2/(6b),\ c_3=5c_2\); all three trials
+have \(R>0\). For completeness the linear part of the two-jet
+Gaussian gain has the following form. The self covariance for the
+ambient gradient, scaled by \(N\), is \(6b(I+5uu^\top)\).
+Solving the one-point regression at \(u\) gives an inverse-weighted
+target \(d_u=[(RI+2g(2I-M))u]/(6b)\).
+The cross block is \(6b(q^5 I+5q^4vu^\top)\).
+Expanding \(d_u^\top C d_v\) gives
+\[
+  (R^2/b)q^6+q^5(c_1J_1+c_2J_2)+c_3 q^4 J_1^2 .
+\]
+Indeed the first product contributes \(q^5(R^2q+4gR J_1+4g^2J_2)/(6b)\),
+and the rank-one term contributes \(5q^4(Rq+2gJ_1)^2/(6b)\).
+Whitening the two self blocks, the inverse identity
+\((I+D)^{-1}=I-D+D(I+D)^{-1}D\) shows that the remaining Gaussian
+quadratic term is nonpositive. The determinant contributes
+\(-\frac12\log(1-q^{10})\) per spin on the common orthogonal complement,
+with only finitely many other directions on compact subsets of \(|q|<1\).
+The angular entropy is \(\frac12\int\log(1-X^2)\,d\rho\).
+The term \(J_2\) is signed even though \(y^2\ge0\).
+
+For \(\Lambda=1/2-c_3 M_1^2q^4>0\) and any \(\gamma\ge0\), use
+\(J_1^2\le M_1^2\int X^2d\rho\) and introduce the multiplier for
+\(\int fX\,d\rho=q\). The resulting pair excess is bounded above by
+\begin{align*}
+ &-\tfrac12\log(1-q^{10})+(R^2/b)q^6-\gamma q\\
+ &\hspace{15mm}+\int\psi_\Lambda\big(f[\gamma+q^5(c_1y+c_2y^2)]\big)\,d\rho,\\
+ &\psi_\lambda(h)=\sup_{|z|<1}\{hz+\lambda\log(1-z^2)\}.
+\end{align*}
+The scalar supremum is attained at \(h/(\lambda+\sqrt{\lambda^2+h^2})\).
+It is increasing in nonnegative \(h\) and decreasing in \(\lambda\).
+On each overlap interval \([l,u]\) substitute \(u\) in the positive
+terms of this last bound and use \(-\gamma l\). The integration mesh
+contains every density jump. For the omitted interval \(0<t<2^{-30}\)
+one uses \(\psi_\lambda(h)\le h\) and integrates the density envelope.
+The proposed multipliers are converted to exact dyadics before testing.
+
+Let \(r\) denote the cutoff for the raw-pair estimate of
+Lemma~\ref{lem:raw}. The verified covers are
+\[
+\begin{array}{c|c|rr}
+ E&r& [1/512,r]\text{ cells} & [r^2,1]\text{ cells in }q^2\\\hline
+ 1.60&.36219&38&342\\1.63&.46998&69&405\\1.66&.50718&72&553
+\end{array}
+\]
+The upper bound on the middle range is below \(-10^{-17}\).
+On the remote range the certificate bounds
+\(\Delta(q;(ga,E-ga))+2(F_E(a)-J)\) by \(-10^{-6}\), including the
+endpoint continuation. The factor two is the cost of using the individual
+weight ceiling twice in the unconditioned pair integral.
+For \(0<q\le1/512\), put \(L^2=\int X^2\,d\rho\). The bound
+\(f\le C/y\), split at \(y=L^{4/3}\), gives \(q\le C' L^{2/3}\);
+also \(|J_1|\le M_1L\) and \(|J_2|\le4M_1L\).
+Substitution before the entropy term bounds the gain by \(0.49 L^2\)
+for each trial. For a fixed positive overlap the mesh and shell errors
+in the signed moments tend to zero by uniform continuity of
+\(1,x,x^2\). At overlaps vanishing with \(N\) use the
+partition-independent small radius and then the fixed-bin Gaussian
+core from Section~\ref{sec:weighted}. The endpoint, diagonal and
+antipodal estimates there complete the weighted second moment.
+This proves \(S_-\ge J\). The directed bounds and their failing
+strengthened remote margins are in \file{checks/Q/lower_cert.py}.
+
+\subsection{Nested spectral projections for the upper bound}
+Let \(a_*\) maximize \(F_E-K\), let
+\(\beta=7/9\), and express the reciprocal density in the depth coordinate as \(Q_a(2-y)=y(q_a+\beta y)\), where
+\(q_a=(1-\beta(2-a))^2/(2-a)\).
+At fixed active \(a\) the optimizing law is
+\(\rho/Q_a+\alpha(a)\delta_2\), as in Section~\ref{sec:sixth-upper}.
+For a trial law \(\nu=f\rho+\nu_s\) let \(L\ge0\) denote its loss at
+that fixed mark. The logarithmic tangent identity reads
+\(2L=\int Q_a\,d\nu-1-\int\log(Q_af)\,d\rho\).
+
+Use positive widths \(\ell_i\) and multipliers \(\theta_i\) in
+\file{checks/R/upper_trials.csv}. The maxima of the sixth-degree field
+in these finitely many subspaces are simultaneously below
+\(\tau_i+o_{\mathbb P}(1)\), with
+\(\tau_i=1.958666\sqrt{2b/(3\pi)}\,\ell_i^{3/4}\).
+Indeed a rank-\(n_i\) subspace rescales the unit-variance pure-six
+maximum by \(\sqrt{b n_i/N}\), and
+\(\rho(y\le\ell_i)\le 2\ell_i^{3/2}/(3\pi)\).
+The pure-six constant satisfies \(P_6<1.958666\) by
+\cite[Theorems~2.5 and 2.12]{ABAC} and the sign test in
+\file{checks/Q/pure_cap.py}. Impose any small fixed slack before the
+volume limit. At the normalized projection of a candidate root onto each
+subspace, the conditional field mean is bounded below by
+\(R m_i^3\), where \(m_i=\nu(y\le\ell_i)\) and \(R=E+ga-4g\).
+The scaled variance of the weighted sum is at most \(b(\sum_i\theta_i)^2\)
+by Cauchy--Schwarz and Gaussian regression. The exponential Markov
+inequality gives a loss in addition to \(L\) of at least
+\[
+ \sum_i\theta_i(Rm_i^3-\tau_i)-\tfrac b2(\textstyle\sum_i\theta_i)^2.
+\]
+The determinant is bounded on this event by the clipped trace argument
+in Section~\ref{sec:sixth-upper}.
+
+Here are details of how the minimization over directions is certified.
+Split \([a_*-.004,a_*+.004]\) into 2000 cells. Outside this range the
+curvature modulus \(C_a=1/2+g^2/b-(4g)^2/(2B)\) gives a larger loss
+than each decrement below. In a cell take \(R\) at the left endpoint,
+put \(t_0=\sum_i\theta_i\), and let \(m>0\) be the trial anchor.
+Use \(m_i^3\ge3m^2m_i-2m^3\). With
+\(D_0=6Rm^2t_0\), \(\lambda(x)=6Rm^2\sum_{\ell_i<2-x}\theta_i\)
+and \(H=Q_a-\lambda>0\) for \(y>0\), one has
+\[
+ 2L+6Rm^2\sum_i\theta_i m_i
+  =D_0+\int\log(1-\lambda/Q_a)\,d\rho+2L_H,
+ \quad 2L_H=\int H\,d\nu-1-\int\log(Hf)\,d\rho\ge0 .
+\]
+The last inequality includes a nonnegative contribution from singular
+mass. At a cut use the indicator on the same side in both terms; a limit
+from either side is covered by giving the cut two endpoints. For the
+linear part, \(\int_{2-\ell_i}^{2}\rho(dx)/Q_a(x)\) written in the \(y\)
+coordinate is at least
+\(\sqrt{\ell_i(4-\ell_i)}/[\pi(q_a+\beta\ell_i)]\).
+For the remaining logarithmic tail expand in \(\lambda/Q_a\). On each
+interval starting at \(\ell_i\) use \(Q_a\ge q_a y\) and
+\(d\rho\le \sqrt y\,dy/\pi\), integrate powers 2 through 12, and
+bound powers from 13 onwards by the thirteenth power times
+\((1-\sup\lambda/Q_a)^{-1}\). All cell checks have
+\(\sup\lambda/Q_a<1\). Adding \(C_a\operatorname{dist}(a_*,\text{cell})^2/2\)
+gives certified decrements from \(U\) of
+\[
+ 1.86750\,10^{-8},\qquad 4.70364\,10^{-7},\qquad 3.42253\,10^{-6}
+\]
+at the three depths. The scalar estimates alone suffice at the precision
+printed: the scalar cell minima already exceed these values, and the two bulk gradient gates add a further decrement of at least \(10^{-54}\) (\file{supplement/R/upper.md}), far below the last printed digit. Directed evaluation of \(U\) followed by upward rounding proves
+the upper column of Table~\ref{tab:three}. The fixed-cell and adaptive
+calculations are \file{checks/R/upper_cert.py} and
+\file{checks/R/upper_independent.py}.
+
+\paragraph{Replica comparison.}
+We evaluate the continuous stationary branch of the action in
+\cite[Eq.~(54), Secs.~VII--VIII]{KDK} for \(f=\xi\), using negative
+energy \(-E\) and imposing stationarity in the radial shift to count all
+indices. The published examples include \(3+16\) and \(2+4\).
+The \(2+6\) entries in Table~\ref{tab:three} come from our numerical
+evaluation. They lie inside the three outward intervals. Certification
+of a finite-step stationary action does not control the error of the
+continuous extrapolation or prove selection of that branch.

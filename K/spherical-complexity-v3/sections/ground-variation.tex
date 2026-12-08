@@ -1,0 +1,80 @@
+\subsection{A continuum certificate for the Parisi minimizer}
+Write \(q=u_0\), \(d=d_0\), and let \(\phi=\xi''{}^{-1/2}\) on
+\([0,q]\), continued by \(d+l(1-x)\) on \([q,1]\). We prove its
+global optimality in the Chen--Sen variational principle directly.
+For \(r(x)=\xi''(x)-\phi(x)^{-2}\), define the integrated residual
+\[
+ g(x)=\int_x^1(t-x)r(t)\,dt.
+\]
+The definition of \(d\) gives \(\int_q^1r=0\), since the integral of
+the reciprocal squared line is \((1-q)/(d H_0)\).
+The scalar contact equation gives \(\int_q^1(1-t)r(t)\,dt=0\).
+Together with \(r(q)=0\) these identities give
+\(g(q)=g'(q)=g''(q)=0\), and \(g=g'=0\) on \([0,q]\).
+At the right endpoint \(g(1)=g'(1)=0\).
+
+\begin{lemma}[Dual certificate for the representative ground state]\label{lem:parisi-dual}
+For \(q<x<1\) the exact profile satisfies
+\[
+ g(x)\le -\tfrac25(x-q)^3(1-x)^2 .
+\]
+It uniquely minimizes the zero-temperature functional.
+\end{lemma}
+\evnote{\textsc{Proof and interval certification.}
+\file{checks/K/ground_variation.py}. Independent numerical integration:
+\file{checks/K/ground_independent.py}.}
+\begin{proof}
+Bisection with strict signs in the original scalar contact equation,
+starting at the rational endpoints \(.37,.39\), encloses a root in
+\((.37990950262637988,.37990950262637989)\). Continuity and strict signs
+suffice here even before uniqueness has been established.
+For that exact root the left branch is positive and nonincreasing,
+with second derivative
+\[
+ -54x^2(7/5-9x^4)/(7/5+9x^4)^{5/2}.
+\]
+The certificate gives \(9q^4<7/5\), \(d>0\), and
+\(l>18q^3/\xi''(q)^{3/2}\). Thus \(\phi\) is positive, nonincreasing
+and concave across the joining point.
+
+Here is the entire interval test. Use \(y=(x-q)/(1-q)\).
+From the endpoint identities and Taylor's integral remainder,
+\begin{align*}
+ \frac{g(x)}{(x-q)^3}&=\int_0^1\frac{(1-t)^2}{2}
+                 r'(q+(x-q)t)\,dt &&(0\le y\le1/2),\\
+ \frac{g(x)}{(1-x)^2}&=\int_0^1 t\, r(1-(1-x)(1-t))\,dt
+                 &&(1/2\le y\le1).
+\end{align*}
+Endpoint ratios here mean their continuous one-sided limits.
+On the linear part \(r=7/5+9x^4-\phi^{-2}\) and
+\(r'=36x^3-2l\phi^{-3}\). Divide the integration variable \(t\) into
+256 equal closed panels. Over each panel and an entire dyadic box in
+\(y\), evaluate \(r'\) or \(r\) by ball arithmetic, and multiply by
+the exact integral of its nonnegative polynomial weight. Summing gives
+an enclosure for the whole box. Add \((2/5)(1-x)^2\) on the left or
+\((2/5)(x-q)^3\) on the right, and retain the box if its upper endpoint
+is negative. Otherwise bisect. All operations enclose the uncertainty in
+\(q\), which was retained after 160 bisections. The 224-bit run accepts
+7 and 69 boxes, respectively, and verifies adjacent endpoints and full
+coverage. Changing \(2/5\) to \(13/20\) in the same evaluator gives a
+positive rescaled residual at \(y=1/8\), enclosed between \(.00361\)
+and \(.00503\). Numerical quadrature of the two stationarity
+equations and both endpoint limits appears in the independent program.
+
+For the variational conclusion, write every admissible competitor
+as \(\psi(x)=\psi(0)-\int_{[0,x]}(x-t)\,d\mu_\psi(t)\), where the
+nonnegative curvature measure includes the initial descending slope as
+an atom at zero. This follows by integrating its right derivative.
+Fubini applies since \(r\) is bounded and
+\(\int_{[0,1)}(1-t)\,d\mu_\psi(t)=\psi(0)-\psi(1)<\infty\).
+The measure for \(\phi\) is supported on \([0,q]\), including its
+possible atom at the join. Therefore, using \(\int_0^1 r=0\),
+\[
+ \int_0^1 r(\psi-\phi)
+ =-\int g\,d\mu_\psi+\int g\,d\mu_\phi\ge0 .
+\]
+The derivative of \(z\mapsto\xi''(x)z+1/z\) at \(\phi(x)\) is
+\(r(x)\). Its strict convexity gives global minimality and equality
+only for the same continuous function. This proves the representative
+ground-state calculation independently of the classification citation.
+\end{proof}

@@ -1,0 +1,341 @@
+\section{A pure-field test beyond the spectral upper bound}\label{sec:sixth-upper}
+
+We prove the upper-bound part of Theorem~\ref{thm:fixed-sixth}.
+Throughout this section \(p=6\), \(b=3/10\), \(g=\sqrt{7/20}\),
+\(h=4g\), \(A=16/5\), \(B=52/5\), \(s=9/16\), and
+\(\beta=(1-s)/s\). On the unit sphere the field is
+\(f_N(u)=g u^\top M u+X(u)\), where the independent centered
+field \(X\) has covariance \(b(u^\top z)^6/N\). All counts in the
+upper bound include every index. Write
+\(\Omega_B(r)=\tfrac12\log B+\Omega(r/\sqrt B)\).
+Fixing the quadratic matrix leaves a random function on its upper
+spectral subspaces. We will constrain the same function for every
+candidate critical point in the sample.
+
+\subsection{A directional loss at a typical quadratic matrix}
+Take matrices whose eigenvalues, including their extremes, are
+uniformly \(o(1)\) from semicircle quantiles. These sets can be
+chosen with probability tending to one. Let
+\(\nu=\sum_i |\langle u,e_i\rangle|^2\delta_{\lambda_i}\) denote
+the spectral measure of a direction, \(a=\int x\,d\nu\) its mean,
+and \(v=\int(x-a)^2\,d\nu\) its variance. The fixed-matrix
+one-point upper at a limiting measure is
+\begin{equation}\label{eq:sixth-direction}
+ J_E(\nu)=\tfrac12(1-\log(6b))+\Omega_B(6E-ha)
+ -(E-ga)^2/(2b)-\beta v/2-\tfrac12 D(\rho\Vert\nu).
+\end{equation}
+Here \(D\) is relative entropy. For a fixed spectral partition
+the mass vector of a uniform spherical direction has Dirichlet
+parameters equal to half the ranks. The density and Stirling's
+formula give the upper rate \(-\frac12\sum_i\rho_i
+\log(\rho_i/\nu_i)\). Vanishing mass in a bin with positive
+limiting rank fraction costs an arbitrarily large rate.
+Refinement increases this entropy to \(D(\rho\Vert\nu)\),
+including when \(\nu\) has a singular part. A partition boundary
+used to test a band is kept tagged on both sides, so a singular
+limiting mass keeps its band membership. The semicircle gives no
+mass to either copy of the cut. Compactness on this split interval
+permits successive refinement in the upper bound. The value density
+at the pole costs \((E-ga)^2/(2b)\). The tangent Gaussian gradient
+has target \(-2g(M-aI)u\) and costs \(2g^2v/(6b)=\beta v/2\).
+
+We give the determinant justification since the extra pure-field
+event is correlated with it. At fixed \(M,u\) and root value and
+gradient the ambient tangent Hessian is an independent pure GOE
+plus \(2g\) times the tangent compression of \(M\). The spherical
+shift is \(-(6E-ha)I\). For a fixed lower clipping of the logarithm,
+the normalized trace has Gaussian concentration at speed \(N^2\)
+by Hoffman--Wielandt. Its mean converges to the clipped integral
+against the semicircle of variance \(B\), uniformly in the pole.
+Indeed interlacing puts every ordered eigenvalue of the compression
+within \(o(1)\) of a semicircle quantile. In its eigenbasis replace
+these eigenvalues by those of an independent GOE. Orthogonal
+invariance of the pure GOE turns the sum into a GOE of variance
+scale \(B/N\) in law, and the Lipschitz test and bounded second
+moments give \(o(1)\) error in its mean. The squared determinant
+has expectation at most \(e^{CN}\) uniformly at bounded radial
+shifts by the trace-of-squares estimate of Proposition~\ref{prop:marked}.
+Cauchy--Schwarz absorbs the exceptional clipped-trace event even
+in an integral with an extra indicator. On its complement use the
+determinant upper pointwise, retaining the full probability exponent
+of that indicator. Removing the clipping gives \eqref{eq:sixth-direction}.
+The marked Rice formula follows by disintegration in the Gaussian
+coefficients at fixed \(M\) using the chartwise incidence formula of
+Section~\ref{sec:weighted}. The gradient density is nonsingular.
+
+For \(a_c=2-s<a<2\), put \(d=2-a\), \(k=\beta d\) and
+\[
+ Q_a(x)=(2-x)(1+k^2-kx)/d,\qquad
+ \alpha(a)=1-d/(1-k).
+\]
+The optimizer at this mean is \(\nu_a=\rho/Q_a+\alpha(a)\delta_2\).
+In fact the semicircle transform gives
+\(\int Q_a^{-1}\,d\rho=d/(1-k)\),
+\(\int(2-x)Q_a^{-1}\,d\rho=d\), and
+\(\int(2-x)^2 Q_a^{-1}\,d\rho=d(2-k)\).
+The two logarithmic integrals are
+\(\int\log(2-x)\,d\rho=1/2\) and
+\(\int\log(1+k^2-kx)\,d\rho=k^2/2\), by integrating the same
+transform (\(0<k<1\)). Substitution gives
+\(J_E(\nu_a)=F_E(a)-K(a)\) of
+\eqref{eq:onepoint} and \eqref{eq:penalty}. For any competitor of
+this mean with density \(w=d\nu_{\rm ac}/d\rho\), subtracting
+\eqref{eq:sixth-direction} gives
+\begin{equation}\label{eq:sixth-angular}
+ 2L:=2[J_E(\nu_a)-J_E(\nu)]
+ =\int Q_a\,d\nu-1-\int\log(Q_a w)\,d\rho .
+\end{equation}
+The quadratic coefficient of \(Q_a\) is \(\beta\).
+The right side integrates \(Q_aw-1-\log(Q_aw)\) against \(\rho\)
+and adds \(\int Q_a\,d\nu_{\rm sing}\). Equality requires
+\(w=1/Q_a\) and the singular mass to be at \(2\).
+
+The all-index scalar upper \(U(E)=\sup_a(F_E(a)-K(a))\) has a
+unique maximizing mark \(a_*(E)\). The negative curvature in \(a\) is
+at least \(c_a=1/2+g^2/b-h^2/(2B)>0\), since
+\(\Omega_B''\le1/(2B)\) in the distributional sense. The
+\(E\)-derivative of \(\partial_aF_E(a_c)\) is at least
+\(g/b-6h/(2B)>0\) in the same integrated sense. It follows from
+\(a_*(E_t)=a_c\) that \(a_c<a_*(E)<2\) for \(E>E_t\).
+The marked integral proof of Proposition~\ref{prop:marked} applies
+also with \(a\) restricted to a closed set. Thus away from a
+neighborhood of \(a_*\) a positive scalar loss is already available.
+Finally \(U>0\) throughout \([E_t,P]\). For this last assertion
+write \((y_2,y_6)=(ga,E-ga)\). The upper quadratic curvature of
+the log potential in these coordinates is bounded by
+\((A+B)/(2B)<1\) times the quadratic form
+\(dy_2^2/c+dy_6^2/b\), since \(6E-ha=2y_2+6y_6\).
+The other terms in \(F_E\) contribute the negative of this form.
+Maximizing the resulting jointly concave objective after subtracting
+the convex \(K\) preserves concavity in \(E\). At contact,
+\(U(E_t)=\Sigma_{\rm all}(E_t)>0\). At \(P\) the single trial
+\(F_P(31/20)-K(31/20)>0.0001059\) suffices.
+
+\subsection{Uniformly constraining the pure field on an edge subspace}
+Fix a width \(\ell>0\), let \(V\) be the span above \(2-\ell\),
+and write \(m=\|P_Vu\|^2\). The event
+\(\mathcal G=\{\sup_{z\in V,\|z\|=1}|X(z)|\le\tau\}\)
+has conditional failure probability at most
+\[
+ 2\exp\{6\dim(V)\log25-N\tau^2/(8b)\}.
+\]
+Represent the restriction by a six-linear Gaussian tensor with
+entry variance \(b/N\) before symmetrization. At fixed unit
+arguments the contraction has variance \(b/N\). Taking a
+\(1/12\)-net in each argument and expanding one argument at a
+time loses at most half the multilinear norm. Also
+\(\dim(V)/N\to\rho([2-\ell,2])\le2\ell^{3/2}/(3\pi)\).
+
+For \(m>0\) set \(z=P_Vu/\sqrt m\) and \(x_V=z^\top Mz\).
+The regression on the pure value and intrinsic gradient of \(X\)
+at \(u\), with \(f_N(u)=E\) and \(\nabla f_N(u)=0\), gives
+\[
+ \mu=\mathbb E[X(z)\mid M,\text{root jet}]
+       =m^3(E+ga-2gx_V),\qquad
+ N\Var(X(z)\mid M,\text{root jet})\le b .
+\]
+Indeed the value term is \(m^3(E-ga)\), and the gradient term is
+\(-2g m^{5/2}\langle z,(M-aI)u\rangle\).
+The common event consequently costs at least
+\( [m^3(E+ga-4g)-\tau]_+^2/(2b)\) in the limiting rate.
+We use zero cost at \(m=0\).
+
+For any \(E_t<E\le P\) take a compact neighborhood of \(a_*(E)\)
+in the active interval. On a sufficiently small such neighborhood
+\(\alpha\ge\alpha_0>0\) and \(E+ga-4g\ge R_0>0\), since
+\(R_t:=E_t+ga_c-4g>0.0419\). Choose
+\(0<\tau<R_0(\alpha_0/2)^3\), then choose \(\ell\) small
+enough for \(\mathcal G\) to be typical. For
+\(T=\{x<2-\ell\}\) and \(0<\lambda<\inf_T Q_a\), substituting
+\(Q_a-\lambda{\bf1}_T\) in the nonnegative entropy expression
+underlying \eqref{eq:sixth-angular} gives
+\begin{equation}\label{eq:sixth-dual}
+ 2L\ \ge\ \lambda(1-m)+\int_T\log(1-\lambda/Q_a)\,d\rho .
+\end{equation}
+If \(r=\lambda/\inf_TQ_a\), the right side is at least
+\(\lambda[1-m-(1-\alpha)/(1-r)]\). Choose the same \(\lambda>0\)
+on the compact neighborhood, small enough that \(r<\alpha_0/4\).
+This gives a positive loss for \(m\le\alpha_0/2\). The scalar
+tail supplies a positive loss for \(m\ge\alpha_0/2\).
+Together with the exterior mark loss and \(U(E)>0\), these estimates
+survive sufficiently small energy windows. Markov's inequality for
+the count times the one common indicator, followed by the limit in
+window width, proves \(\overline S(E)<U(E)\).
+
+\subsection{The coefficient at the onset}
+Take \(E=E_t+\delta\), \(\ell=\delta^{9/2}\) and
+\(\tau=\delta^{13/4}\). The net entropy per spin is
+\(O(\delta^{27/4})\), while the pure-field tail rate has order
+\(\delta^{13/2}\). Thus \(\mathcal G\) is typical for each
+sufficiently small fixed \(\delta\), and \(\tau=o(\delta^3)\).
+The contact lies strictly within the determinant bulk.
+The unpenalized maximizer there is affine with slope
+\[
+ j=a'_0(E_t)=\frac{g/b-6h/(2B)}{c_a}.
+\]
+The active penalty has \(K'(a)=O((a-a_c)^2)\).
+Stationarity and strong concavity give
+\(a_*(E)=a_c+j\delta+O(\delta^2)\).
+
+Fix any constant larger than \(C_6=R_t^2(j/s^2)^6/(2b)\).
+It suffices to consider candidates with total loss from \(U\)
+at most this constant times \(\delta^6\). Strong concavity and
+\eqref{eq:sixth-angular} give \(a=a_*+O(\delta^3)\) and
+\(L=O(\delta^6)\). Here \(Q_a\asymp 2-x\) uniformly. In
+\eqref{eq:sixth-dual}, use \(\lambda=c_0\ell\) with \(c_0>0\)
+small enough that \(r\le1/2\), and bound the integrated Taylor
+remainder by
+\[
+ C\lambda^2\int_T(2-x)^{-2}\,d\rho=O(\ell^{3/2}).
+\]
+Since \(\int_T Q_a^{-1}\,d\rho\le1-\alpha\), this yields
+\(m\ge\alpha-O(\delta^6/\ell+\sqrt\ell)=\alpha-o(\delta)\).
+Differentiating the formula for \(\alpha\) gives
+\(\alpha'(a_c)=s^{-2}\), so \(m\ge(j/s^2)\delta-o(\delta)\).
+The scalar tail now proves
+\begin{equation}\label{eq:sixth-one-sided}
+ \liminf_{\delta\downarrow0}
+ \frac{U(E_t+\delta)-\overline S(E_t+\delta)}{\delta^6}
+ \ge C_6=1.80351099841409\ldots .
+\end{equation}
+Indeed \(j=(170/109)g\), \(E_t=a_c/j\), and \(R_t=(135/1904)g\),
+which gives the rational coefficient in \eqref{eq:sixth-main}.
+The volume and local-window limits precede \(\delta\downarrow0\).
+The opposite bound in Theorem~\ref{thm:fixed-sixth} requires a
+construction of critical points.
+\evnote{\textsc{Proof and interval certificate.}
+The contact margin and coefficient are checked in
+\file{checks/O/edge_cert.py} and \file{checks/O/edge_rational.py}.
+The ground trial in the positivity argument is evaluated across
+the ground-energy enclosure by \file{checks/O/spectral_grid.py}.}
+
+\subsection{The ground endpoint}
+The minimizing Chen--Sen profile \(\phi\) of
+Lemma~\ref{lem:parisi-dual} has
+\(0.29439<\phi(1)<0.29440<1/\sqrt B\).
+Thus the mixture is even and lacks full RSB endpoint behavior in
+the sense of \cite[eq.~(1.11)]{Sellke}. Sellke's Proposition~1.2,
+Theorem~1.3 and Corollary~1.5 imply that, for every sufficiently
+small fixed \(w>0\), with probability tending to one the components
+of \(\{f_N\ge P-w\}\) are separated by a fixed positive distance
+in unit coordinates, and each contains exactly one critical point,
+a local maximum. The separation is uniform in \(w\).
+In the projective sphere this gives \(|u_i^\top u_j|\le r_0<1\)
+for distinct antipodal pairs of these points, since both signs
+are critical points of the same even Hamiltonian.
+
+Suppose the number of pairs above \(P-w\) is at least
+\(\exp(Ns_0)\) with probability bounded from zero along a
+subsequence, for some \(s_0>0\). Select that many representatives
+measurably, rounding down, and let \(G\) be an independent copy
+of \(f_N\). Conditionally on the selected points the increments
+of \(G\) have variance at least \(2D_0/N\), where
+\(D_0=1-\xi(r_0)>0\). Sudakov--Fernique comparison with
+independent normals of variance \(D_0/N\) bounds their expected
+maximum below by \(\sqrt{2D_0s_0}-o(1)\). Gaussian concentration
+preserves this lower bound in probability with arbitrary fixed
+slack. For each fixed \(t>0\), the maximum of
+\((f_N+tG)/\sqrt{1+t^2}\) converges to \(P\). Therefore
+\(P-w+t\sqrt{2D_0s_0}\le P\sqrt{1+t^2}\).
+Optimizing \(t\) gives \(s_0\le(2Pw-w^2)/(2D_0)\).
+The factor two from antipodal partners has zero exponential rate.
+Applying this estimate above the bottom of each fixed window and
+then shrinking it gives, for small \(\epsilon>0\),
+\[
+ \overline S(P-\epsilon)\le
+   (2P\epsilon-\epsilon^2)/(2D_0),\qquad
+ \underline S(P)=\overline S(P)=0.
+\]
+The global maximum lies in every fixed open window around \(P\)
+with high probability, so the endpoint also has a nonempty count.
+
+\begin{proposition}[Conditional lower estimate near the ground depth]
+\label{prop:sixth-ground-conditional}
+At a measurable ground maximum \(u_N\), write
+\(D_N=\nabla^2 f_N(u_N)\) for the intrinsic Hessian in unit
+coordinates. In addition to the gap
+\(D_N\preceq-\kappa I\) with high probability for some
+\(\kappa>0\), assume that for some \(m\) with \(Am<P\),
+\begin{equation}\label{eq:sixth-ground-trace}
+       N^{-1}\tr(-D_N)^{-1}\longrightarrow m
+       \quad\text{in probability}.
+\end{equation}
+There exist constants \(c_1,\epsilon_0>0\) such that
+\(\underline S_{\rm max}(P-\epsilon)\ge c_1\epsilon\) for
+every fixed \(0<\epsilon<\epsilon_0\).
+\end{proposition}
+
+\begin{proof}
+Let \(F=f_N\), take an independent copy \(G\), and rotate them
+to \(X_t=F\cos t+G\sin t\) and \(Y_t=-F\sin t+G\cos t\).
+For deterministic \(t\) these fields are independent. Their
+covariant derivatives up to order three are bounded by a
+deterministic \(L\) with probability tending to one, uniformly
+in \(t\). Indeed in each of the two fixed degrees a product of
+sphere nets as above bounds the ambient multilinear norm by a
+constant, and restriction to the unit sphere bounds its covariant
+derivatives. Continue the critical point of \(X_t\) from
+\(u(0)=u_N\), and write \(D(t)=\nabla^2X_t(u(t))\),
+\(J(t)=X_t(u(t))\). Differentiation gives
+\[
+ D(t)u'(t)=-\nabla Y_t(u(t)),\qquad
+ J'=Y_t(u(t)),\qquad
+ J''=-J+\langle\nabla Y_t(u(t)),u'(t)\rangle.
+\]
+At zero the independent gradient has covariance \(A I/N\).
+Its inverse-Hessian quadratic form has conditional variance
+\(O(1/N)\) on the gap event. Thus \(J(0)\to P\),
+\(J'(0)\to0\) and \(J''(0)\to-\gamma\),
+\(\gamma=P-Am>0\). While \(D(t)\preceq-\kappa I/2\) the speed
+is at most \(2L/\kappa\), and the covariant derivative of \(D(t)\)
+has norm at most \(L(1+2L/\kappa)\). This yields continuation to
+a deterministic time \(T>0\) with the half-gap intact.
+Differentiating \(Du'=-\nabla Y_t\) bounds the covariant
+acceleration there by a constant depending only on \(L,\kappa\).
+The formula for \(J''\) then bounds \(|J'''|\) by such a constant.
+After reducing \(T\), with high probability
+\(-2\gamma<J''(t)<-\gamma/2\) for \(0\le t\le T\).
+
+Fix a sufficiently small \(\epsilon>0\) and then a window
+\(0<h_0<\epsilon/8\). With high probability the branch crosses
+the window of half-width \(h_0/4\) about \(P-\epsilon\).
+Indeed \(J(0)\to P\), and its drop by time \(T\) is at least
+\(\gamma T^2/4-o(1)\). Throughout the crossing the drop from
+\(J(0)\) exceeds \(\epsilon/2\). Integration of the second
+derivative bounds, with \(|J'(0)|=o_{\mathbb P}(1)\), then gives
+\(t\ge c\sqrt\epsilon\) and \(J'(t)\le-c'\sqrt\epsilon\),
+with positive constants independent of the window. The crossing
+occupies time at least \(h_0/(2L)\). Average over an independent
+uniform time in \([0,T]\). The law of the pair at that time is the
+law of \((F,G)\), so with probability at least \(b_{h_0}>0\)
+the field \(F\) with jet bound \(L\) has a half-gap maximum
+in the smaller window with \(G(u)\le-c'\sqrt\epsilon\).
+Condition on \(F\). At each qualifying root the independent
+mark is \(N(0,1/N)\). The union bound forces at least
+\(\exp(N(c')^2\epsilon/4)\) such maxima of \(F\) with probability
+at least \(b_{h_0}/2\) for large \(N\).
+
+For completeness, each of these maxima has a geodesic ball of
+fixed radius \(l>0\) on which the Hessian is at most
+\(-\kappa I/4\), by the third-derivative bound. Choosing \(l\)
+half as large makes the balls disjoint, since a geodesic of
+length \(2l\) starting at one such maximum cannot reach another
+critical point. There is a deterministic depth difference of at
+least \(\kappa l^2/8\) between center and boundary. Every field
+within supremum distance \(b'=\min(h_0/4,\kappa l^2/32)\)
+therefore has a distinct interior local maximum in each ball,
+in the desired window. A Euclidean perturbation of the standard
+Gaussian coefficient vector of size \(b'\sqrt N\) has this
+effect since evaluation has coefficient norm \(1/\sqrt N\).
+Gaussian isoperimetry enlarges the positive-probability coefficient
+set to probability tending to one at this radius. First take
+\(N\to\infty\) for the fixed window and then \(h_0\downarrow0\).
+\end{proof}
+
+For this mixture the gap hypothesis follows from Sellke's edge
+theorem and \(\phi(1)<1/\sqrt B\). The proposed trace value in
+\eqref{eq:sixth-ground-trace} is \(m=\phi(1)\), which would
+give \(P-Am>0.74\). Proposition~\ref{prop:sixth-ground-conditional}
+states the trace condition explicitly at the \emph{selected}
+ground maximum. The packing upper and the endpoint equality above
+require no such condition.

@@ -1,0 +1,628 @@
+[H]
+$ verify.py
+python-flint 0.9.0
+mpmath 1.4.1
+scipy 1.18.1
+
+[numbers/certify.py]
+gap threshold check 1.60 maximum False PASS [5.14020000e-5 +/- 1e-18] FAIL [5.14040000e-5 +/- 1e-18]
+gap threshold check 1.63 maximum False PASS [0.000247940000 +/- 3e-17] FAIL [0.000247960000 +/- 1e-17]
+gap threshold check 1.6597 maximum False PASS [0.000671400000 +/- 1e-17] FAIL [0.000671430000 +/- 3e-17]
+gap threshold check 1.6597 maximum True PASS [9.12180000e-5 +/- 3e-17] FAIL [9.12210000e-5 +/- 3e-17]
+gap threshold check 1.66 maximum False PASS [0.000677100000 +/- 1e-17] FAIL [0.000677120000 +/- 1e-17]
+gap threshold check 1.66 maximum True PASS [9.60200000e-5 +/- 3e-17] FAIL [9.60220000e-5 +/- 3e-17]
+1.60 critical [0.060887131198345994389328113 +/- 8.60e-29] [0.060835728223551642119629555 +/- 3.12e-28] [5.1402974794352269698557774e-5 +/- 1.36e-31]
+1.60 maximum [0.046175038953816920542144871 +/- 4.49e-28] [0.046175038953816920542144871 +/- 4.49e-28] [+/- 1.19e-64]
+1.63 critical [0.040884837620364343013181324 +/- 9.52e-29] [0.040636885133866325613929431 +/- 2.75e-28] [0.00024795248649801739925189337 +/- 2.87e-31]
+1.63 maximum [0.034348073200640912596238887 +/- 2.45e-28] [0.034348073200640912596238887 +/- 2.45e-28] [+/- 1.27e-64]
+1.6597 critical [0.020716562161648746682906095 +/- 2.63e-28] [0.020045147188783068431278255 +/- 2.36e-28] [0.00067141497286567825162783950 +/- 2.32e-30]
+1.6597 maximum [0.019050980676425236158363392 +/- 3.42e-28] [0.018959761423128918451802187 +/- 2.51e-28] [9.1219253296317706561205091e-5 +/- 3.96e-31]
+1.66 critical [0.020510984409355168701254719 +/- 4.10e-28] [0.019833875303272910082139673 +/- 1.02e-29] [0.00067710910608225861911504558 +/- 3.97e-31]
+1.66 maximum [0.018878250304607761793190047 +/- 2.06e-28] [0.018782229333012270739972748 +/- 1.46e-28] [9.6020971595491053217298940e-5 +/- 2.15e-31]
+rounding compatibility [1.6596657936748017112609025 +/- 1.38e-26] [0.020069232330463391186587273 +/- 2.26e-28]
+zero annealed [1.6896639679155104897464329 +/- 2.84e-26]
+zero conditioned [1.6872873737308943085371943 +/- 2.72e-26]
+onset 3 .7 [1.5139284910789079562346207 +/- 4.41e-26] annealed [-0.0021191209802405272103329758 +/- 3.23e-29] x [2.0069091854892119618944710 +/- 4.41e-26] right coefficient [30.373902816768614892542968 +/- 2.59e-25]
+onset 4 .7 [1.5671281322496380263133814 +/- 4.81e-26] annealed [0.0052308429319469884385180395 +/- 1.42e-29] x [1.9892867000485643537606133 +/- 4.87e-26] right coefficient [1.6038784964351179696370117 +/- 3.82e-26]
+onset 6 .7 [1.5579424386796993086886861 +/- 3.73e-26] annealed [0.088303145415014852974316345 +/- 2.49e-28] x [1.8437480363520798260933022 +/- 2.51e-26] right coefficient [0.73561488093389135798391562 +/- 2.16e-27]
+onset 6 .5 1.7500000000000000000000000 annealed [0.036897180559945309417232121 +/- 4.59e-28] x 2.0000000000000000000000000 right coefficient [10.666666666666666666666667 +/- 3.34e-25]
+
+[numbers/independent.py]
+1.6 critical annealed_exponent 0.060887131198347 difference 7.7e-16
+1.6 critical spectral_upper_exponent 0.060835728223553 difference 9.44e-16
+1.6 maximum annealed_exponent 0.046175038953817 difference -6.94e-18
+1.6 maximum spectral_upper_exponent 0.046175038953817 difference -6.94e-18
+1.63 critical annealed_exponent 0.040884837620365 difference 3.12e-16
+1.63 critical spectral_upper_exponent 0.040636885133870 difference 4.02e-15
+1.63 maximum annealed_exponent 0.034348073200641 difference -2.08e-16
+1.63 maximum spectral_upper_exponent 0.034348073200641 difference -2.08e-16
+1.6597 critical annealed_exponent 0.020716562161650 difference 1.44e-15
+1.6597 critical spectral_upper_exponent 0.020045147188783 difference -3.64e-16
+1.6597 maximum annealed_exponent 0.019050980676425 difference -2.71e-16
+1.6597 maximum spectral_upper_exponent 0.018959761423129 difference -2.71e-16
+1.66 critical annealed_exponent 0.020510984409356 difference 5.59e-16
+1.66 critical spectral_upper_exponent 0.019833875303273 difference 1.42e-16
+1.66 maximum annealed_exponent 0.018878250304608 difference -1.04e-16
+1.66 maximum spectral_upper_exponent 0.018782229333012 difference -1.01e-16
+gate False zero 1.689663967915510
+gate True zero 1.687287373730906
+
+[kac/extrema.py]
+E 1.60 maximum-domain endpoint [1.331199847219892 +/- 3.05e-18] annealed maxima [0.04617503895381692054 +/- 2.15e-21] conditioned maxima [0.04617503895381692054 +/- 2.15e-21] endpoint derivative [0.202776753248 +/- 3.43e-14] minimum-domain inf(a) [6.78228099817 +/- 3.87e-12]
+E 1.63 maximum-domain endpoint [1.407263730145458 +/- 4.96e-16] annealed maxima [0.03434807320064091260 +/- 3.77e-21] conditioned maxima [0.03434807320064091260 +/- 3.77e-21] endpoint derivative [0.135164412870 +/- 3.16e-13] minimum-domain inf(a) [6.85834488110 +/- 5.67e-13]
+E 1.66 maximum-domain endpoint [1.483327613071025 +/- 1.31e-17] annealed maxima [0.01887825030460776179 +/- 3.20e-21] conditioned maxima [0.01878222933301227074 +/- 2.75e-23] endpoint derivative [0.0611286842211 +/- 2.52e-15] minimum-domain inf(a) [6.93440876403 +/- 5.01e-12]
+sphere-max cap comparison .000095 passes and .000097 fails at E=1.66
+maxima transition [1.641925345653519824394917 +/- 3.92e-25] one-sided endpoint slope [0.108287728554536413 +/- 2.99e-19] cubic loss coefficient [15.26345602895945282839240 +/- 1.54e-24]
+
+[ground/certify_ground.py]
+p 6 c .7 z [2.2438110013274543096878007043764 +/- 2.57e-32] phase expression [1.3413354018584360335629209861269 +/- 2.42e-32]
+phase 1-FRSB q [0.37990950262637988184681190803461 +/- 3.13e-33] Delta [0.29439348176786795050633976606978 +/- 4.23e-33] a [0.80518315650852112448737435597672 +/- 3.24e-34]
+P [1.6871511348340229248889646320201 +/- 4.01e-32] A_alg [1.6868914480585078275248810085444 +/- 2.68e-32] restricted 1RSB [1.6896637178730692972917163091166 +/- 3.15e-32]
+ground vs supplied trial > 1.68717 False
+algorithmic reach > 1.66 True
+shifted reach > 1.69 False
+critical depth 1.60 index fraction [0.99303767320178281694129303353612 +/- 2.85e-33] coindex fraction [0.0069623267982171830587069664638772 +/- 4.72e-35]
+critical depth 1.63 index fraction [0.99630142574393909993881749110301 +/- 1.18e-33] coindex fraction [0.0036985742560609000611825088969912 +/- 2.48e-35]
+critical depth 1.66 index fraction [0.99879481638211838131775808291495 +/- 3.40e-33] coindex fraction [0.0012051836178816186822419170850466 +/- 6.24e-36]
+p 6 c .5 z [4.1156608664893979417973022660100 +/- 4.07e-32] phase expression [1.1156608664893979417973022660100 +/- 4.07e-32]
+phase 1-FRSB q [0.16799015000569328972035502610440 +/- 3.20e-33] Delta [0.21843691502039668344261038905403 +/- 2.13e-33] a [0.93225220654475556794398380977756 +/- 2.75e-34]
+P [1.7936308643436282566222295323438 +/- 2.15e-32] A_alg [1.7903949622768144205205982871256 +/- 1.39e-32] restricted 1RSB [1.7940850281792544532614939422904 +/- 4.22e-32]
+p 4 c .7 z [1.0212624022031874532216262664214 +/- 2.46e-32] phase expression [0.22976736308446243451027677298999 +/- 4.42e-33]
+phase 1-FRSB q [0.13969555469947801551531134773958 +/- 1.32e-33] Delta [0.43443829532066564179603287944688 +/- 1.11e-34] a [0.45364953223816898444912311746622 +/- 1.42e-33]
+P [1.5796118580593634997344955774639 +/- 1.63e-32] A_alg [1.5795213961181468782916901718326 +/- 3.38e-32] restricted 1RSB [1.5796540044346731454074762126182 +/- 2.14e-32]
+p 3 c .7 z [0.48189466758255054086950735912406 +/- 6.17e-34] phase expression [-0.22534746538442924278268969722632 +/- 4.87e-33]
+phase 1RSB P [1.5068433172654629837904011411982 +/- 1.60e-32] A_alg [1.5066043270857663447735676556722 +/- 4.66e-32]
+
+[ground/independent_ground.py]
+6 .7 0.3799095026263798818468119080346131249532 1.687151134834022924888964632020140052848 1.686891448058507827524881008544373259788 1.689663717873069297291716309116631413416
+6 .5 0.1679901500056932897203550261044031996091 1.793630864343628256622229532343821480507 1.790394962276814420520598287125586138345 1.794085028179254453261493942290357835084
+4 .7 0.1396955546994780155153113477395813110382 1.57961185805936349973449557746391621628 1.579521396118146878291690171832633759443 1.57965400443467314540747621261817861684
+
+[existence/indices.py]
+L [1.6868914480585078275248810085443733 +/- 4.21e-35]
+1.60 semicircle quantile [1.896980391763188189700656 +/- 6.36e-26] index/(N-1) [0.9930376732017828169412930 +/- 3.36e-26]
+1.63 semicircle quantile [1.932548774108747968257543 +/- 2.36e-25] index/(N-1) [0.9963014257439390999388175 +/- 8.90e-27]
+1.66 semicircle quantile [1.968117156454307746814431 +/- 4.66e-25] index/(N-1) [0.9987948163821183813177581 +/- 1.71e-26]
+
+[edge/limits.py]
+6 0.7 all 1.5579424386796993086886861373 0.73561488093389135798391561785 last 0.73561487979211676525447633283
+6 0.7 max 1.641925345653519824394917392 15.263456028959452828392401538 last 15.263456080559352233408037537
+6 0.5 all 1.75 10.666666666666666666666666667 last 10.666666357333343448177419087
+4 0.7 all 1.567128132249638026313381352 1.6038784964351179696370117381 last 1.6038784911260602220459717414
+
+E=1.6872 upper [6.917507558966437010624839e-5 +/- 5.04e-31] independent np.float64(6.917507558962255e-05)
+All seven checks and the above-ground comparison passed.
+
+[K]
+$ verify.py
+q [0.3799095026263798818468119080346131250 +/- 4.69e-38] dyadic leaves (left, right) 7 69
+Changed coefficient .65 rejected at normalized coordinate 1/8 rescaled bounds [0.00361688491138 +/- 2.84e-15] [0.00502434020781 +/- 2.57e-15]
+Integral equations: 0.37990950262637988184681190803461312495 0.2943934817678679505063397660697757758
+Endpoint ratios: -0.540512788766914099 -2.3871499013685329
+Maximum over 41 numerical probes: -0.540512788766914099
+Ground depth 1.6871511348340229248889646320201400528
+Both revision checks passed.
+
+[I]
+$ verify.py
+python-flint 0.9.0
+mpmath 1.4.1
+scipy 1.18.1
+numpy 2.5.5
+
+[pairs/certify.py]
+E 1.60 a 1.32 J [0.04331932090117290694308157 +/- 1.45e-27] Hessian margin [0.02650367588456300763 +/- 1.17e-21]
+PASS Delta(q)/q^2 < -0.003; 107 dyadic leaves; worst enclosure upper [-0.0032269509680117 +/- 1.47e-17]
+FAIL Delta(q)/q^2 < -0.10; x=q^2 = 1/2 gives [-0.085803907858572 +/- 2.79e-16]
+E 1.63 a 1.40 J [0.03306987961379861866896454 +/- 2.49e-27] Hessian margin [0.01718912282537529427 +/- 9.95e-22]
+PASS Delta(q)/q^2 < -0.003; 156 dyadic leaves; worst enclosure upper [-0.0032596844411844 +/- 2.68e-17]
+FAIL Delta(q)/q^2 < -0.10; x=q^2 = 1/2 gives [-0.058802819567613 +/- 4.44e-16]
+E 1.66 a 1.42 J [0.005096705333556559314978255 +/- 2.40e-28] Hessian margin [0.1498604845605783659 +/- 2.85e-20]
+PASS Delta(q)/q^2 < -0.003; 321 dyadic leaves; worst enclosure upper [-0.0030607031563576 +/- 3.27e-17]
+FAIL Delta(q)/q^2 < -0.10; x=q^2 = 1/2 gives [-0.043365600170143 +/- 1.58e-16]
+Numerator of unweighted scalar-mark pair envelope exceeds product at E 1.6 a 1.47351947756 q .20 [0.0005740490113331103697 +/- 2.78e-23]
+Numerator of unweighted scalar-mark pair envelope exceeds product at E 1.63 a 1.496241255214 q .30 [0.001763412872891891395 +/- 2.72e-22]
+Numerator of unweighted scalar-mark pair envelope exceeds product at E 1.66 a 1.516907604799 q .35 [0.003272739100317650438 +/- 4.96e-22]
+
+[pairs/contact.py]
+E [1.5579424386796993087 +/- 1.14e-20] a=23/16, PASS Delta/q^4 < -.05 cells and worst bound 264 [-0.0501457987120 +/- 3.76e-14]
+FAIL shifted quartic -0.2; derivative enclosure [-0.2 +/- 0.0576]
+E [1.6600000000000000000 +/- 3e-24] a=23/16, PASS Delta/q^4 < -.008 cells and worst bound 453 [-0.00805753194436 +/- 3.50e-16]
+FAIL shifted quartic -0.2; derivative enclosure [-0.2 +/- 0.0586]
+1.60 limiting maximum exponent [0.0461750389538169205421449 +/- 2.95e-26] a at edge [1.3311998472198920 +/- 3.04e-18] < -0.01 q^2, 120 leaves [-0.0103343382343 +/- 1.02e-14]
+FAIL -0.20 at x 1/2 [-0.083913918315638 +/- 8.75e-17]
+1.63 limiting maximum exponent [0.0343480732006409125962389 +/- 1.28e-26] a at edge [1.4072637301454585 +/- 4.99e-18] < -0.01 q^2, 211 leaves [-0.0100072557491 +/- 4.38e-14]
+FAIL -0.20 at x 1/2 [-0.057096278942689 +/- 1.46e-16]
+1.66 a=23/16 robust Hessian margin [0.1084479260788810536305 +/- 4.36e-24] J [0.01019354847001870304224100 +/- 1.59e-27]
+
+[pairs/independent.py]
+E 1.6 a 1.32 independent full six-dimensional angular Hessian and two gradient jets; max difference 4.851904e-31
+E 1.63 a 1.4 independent full six-dimensional angular Hessian and two gradient jets; max difference 4.948316e-31
+E 1.66 a 1.42 independent full six-dimensional angular Hessian and two gradient jets; max difference 4.845004e-31
+E 1.5579424386796993087 a 1.4375 independent full six-dimensional angular Hessian and two gradient jets; max difference 4.927825e-31
+E 1.66 a 1.4375 independent full six-dimensional angular Hessian and two gradient jets; max difference 4.714433e-31
+one-point integral 1.60 0.04331932090117290694308156855318
+one-point integral 1.63 0.03306987961379861866896454248395
+one-point integral 1.66 0.005096705333556559314978255239511
+
+[pairs/maxima_branch.py]
+positive annealed edge a-,E- [0.686023960631259427388212 +/- 2.57e-25] [1.34553919872064134086648 +/- 2.42e-24] Schur onset [1.64192534565351982439492 +/- 2.61e-24]
+uniform convexity in a, lower derivative floor [0.328518634494 +/- 4.26e-14] leaves 9
+FAIL convexity >.6 at 1/4 [0.519732267710 +/- 1.82e-13]
+left endpoint R prime > .10 near 1; 8 leaves [0.100392085400 +/- 4.72e-13]
+left endpoint R/(1-x)<-.04 elsewhere; 262 leaves [0.0404057556298 +/- 3.70e-14]
+FAIL >.22 at 127/128 [0.173123102294 +/- 3.76e-13]
+right endpoint Delta<-.018 q^4; 378 leaves [-0.0180081676226 +/- 1.10e-14]
+FAIL quartic bound -.2 at 0 [-0.164564640443723 +/- 3.52e-17] [-0.141595829053267 +/- 1.53e-16]
+
+[pairs/positive_range.py]
+a=23/16 positive endpoint [1.66853514848300932384313 +/- 1.71e-24]
+PASS Delta<-.002 q^4, 32 closed energy intervals; overlap leaves 11472
+FAIL shifted quartic -.06 at squared overlap 3073/4096 [-0.029039920476575967 +/- 4.74e-19]
+
+[pairs/branch_independent.py]
+independent E-,E*,E1 1.3455391987206413408664824115543 1.6419253456535198243949173919818 1.6685351484830093238431282940352
+39 angular covariance calculations at each endpoint are negative
+
+[quenched/direct_check.py]
+edge profile 1.4375 0.01 0.25 cost/t^3 0.16542658404141566 mean error -2.6200864011727276e-07
+edge profile 1.4375 0.001 0.25 cost/t^3 0.16654176659709058 mean error -2.661937337222753e-10
+edge profile 1.4375 0.0001 0.25 cost/t^3 0.16665416605315256 mean error -2.6645352591003757e-13
+cross-jet 0.02 operator norm/q^4 4.99808003073131
+cross-jet 0.1 operator norm/q^4 4.952019378204378
+cross-jet 0.2 operator norm/q^4 4.808318915758461
+all critical 1.60 lower [0.0598349198912716132810826 +/- 2.38e-26] independent 0.05983491989127161328108258 q^4 PASS 214 FAIL witness x 0
+all critical 1.63 lower [0.0377961505449242544504053 +/- 1.30e-27] independent 0.0377961505449242544504053 q^4 PASS 252 FAIL witness x 0
+all critical 1.66 lower [0.0101935484700187030422410 +/- 1.59e-27] independent 0.010193548470018703042241 q^4 PASS 453 FAIL witness x 0
+
+[quenched/smear_check.py]
+maximum False kappa .1 finite-delta loss 0.8356204327826527993284 limiting coefficient 0.7356148809338913579839
+maximum False kappa .01 finite-delta loss 0.747338317525733514271 limiting coefficient 0.7356148809338913579839
+maximum False kappa .001 finite-delta loss 0.7368745080433536066892 limiting coefficient 0.7356148809338913579839
+maximum True kappa .1 finite-delta loss 18.39631804907209962319 limiting coefficient 15.26345602895945282839
+maximum True kappa .01 finite-delta loss 15.6124916157252111411 limiting coefficient 15.26345602895945282839
+maximum True kappa .001 finite-delta loss 15.30017154002360210038 limiting coefficient 15.26345602895945282839
+
+[maxima/certify.py]
+radial_lower_endpoint [1.5176014585032564051513624904101 +/- 2.17e-32]
+radial_upper_endpoint [1.5797002557786188892694934499603 +/- 1.09e-32]
+Schur_onset [1.6419253456535198243949173919818 +/- 2.45e-32]
+Schur_face_exit [1.6777262356359427417058088206776 +/- 5.76e-33]
+Schur_zero [1.6872873737308943085371943271689 +/- 1.47e-32]
+annealed_zero [1.6896637182858714694362425692659 +/- 4.37e-33]
+annealed_face_exit [1.6899732587779652155922323886598 +/- 2.90e-32]
+max_cubic [15.263456028959452828392401538320 +/- 2.83e-31]
+radial subfamily 1.55794243867969931 [0.0231912654145519634978341 +/- 1.70e-26]
+radial subfamily 1.56 [0.0210791527604169370789071 +/- 2.29e-26]
+radial subfamily 1.57 [0.0105664159556401064616239 +/- 3.87e-26]
+radial subfamily 1.60 [-0.0231833314383740271737072 +/- 2.94e-26]
+radial subfamily 1.63 [-0.0598342329158887851359688 +/- 7.48e-28]
+radial subfamily 1.66 [-0.0990497340966872745960530 +/- 2.48e-26]
+threshold controls rejected changed onset, wrong two zeros, and shifted 1.66 gap
+
+[maxima/independent.py]
+onset 1.641925345653520
+zero gate=False 1.689663718285871
+face exit gate=False 1.689973258777965
+zero gate=True 1.687287373730894
+face exit gate=True 1.677726235635943
+radial start 1.517601458503256
+radial end 1.579700255778619
+radial rate 1.56 0.021079152760417
+radial rate 1.57 0.010566415955640
+radial rate 1.6 -0.023183331438373
+radial rate 1.63 -0.059834232915889
+radial rate 1.66 -0.099049734096687
+
+[maxima/shallow.py]
+zero-energy directed lower for -Delta_0/q^2: [0.296274804803335799370995 +/- 1.05e-25]
+E/Et 0.0 moment/log error 1.274e-57 pair interpolation/direct Arb error 3.33e-39
+E/Et 0.3 moment/log error 1.274e-57 pair interpolation/direct Arb error 1.417e-39
+E/Et 0.7 moment/log error 0.0 pair interpolation/direct Arb error 2.515e-39
+E/Et 0.98 moment/log error 1.02e-56 pair interpolation/direct Arb error 9.263e-40
+E/Et 1.0 moment/log error 0.0 pair interpolation/direct Arb error 4.15e-40
+
+[phase/certify.py]
+4 [0.56070718221665184 +/- 5.92e-19] {'Taylor': 6, 'chords': 176, 'tangent': 6}
+5 [0.41602587048058186 +/- 1.33e-18] {'Taylor': 5, 'chords': 87, 'tangent': 2}
+6 [0.34329672487949078 +/- 4.91e-18] {'Taylor': 3, 'chords': 60, 'tangent': 1}
+7 [0.29910726007742541 +/- 4.76e-18] {'Taylor': 4, 'chords': 57, 'tangent': 1}
+8 [0.26917181268945333 +/- 4.24e-18] {'Taylor': 4, 'chords': 45, 'tangent': 1}
+9 [0.24740702414812942 +/- 4.04e-18] {'Taylor': 4, 'chords': 42, 'tangent': 1}
+10 [0.23077846577511300 +/- 2.94e-18] {'Taylor': 3, 'chords': 42, 'tangent': 1}
+11 [0.21759982218652727 +/- 3.83e-18] {'Taylor': 3, 'chords': 41, 'tangent': 1}
+12 [0.20685707266233049 +/- 3.19e-18] {'Taylor': 3, 'chords': 39, 'tangent': 1}
+13 [0.19790262226354164 +/- 1.05e-18] {'Taylor': 3, 'chords': 41, 'tangent': 1}
+14 [0.19030275890011237 +/- 3.09e-18] {'Taylor': 3, 'chords': 38, 'tangent': 1}
+15 [0.18375561462643865 +/- 3.24e-18] {'Taylor': 3, 'chords': 40, 'tangent': 1}
+16 [0.17804429360883349 +/- 8.23e-19] {'Taylor': 3, 'chords': 41, 'tangent': 1}
+17 [0.17300872934257091 +/- 4.66e-18] {'Taylor': 3, 'chords': 41, 'tangent': 1}
+18 [0.16852807105964037 +/- 1.77e-18] {'Taylor': 4, 'chords': 40, 'tangent': 1}
+19 [0.16450926449449896 +/- 1.31e-18] {'Taylor': 3, 'chords': 41, 'tangent': 1}
+20 [0.16087942069254033 +/- 4.31e-18] {'Taylor': 3, 'chords': 40, 'tangent': 1}
+21 [0.15758058005882081 +/- 4.32e-18] {'Taylor': 3, 'chords': 39, 'tangent': 1}
+22 [0.15456603576102913 +/- 4.53e-18] {'Taylor': 3, 'chords': 40, 'tangent': 1}
+23 [0.15179769869434179 +/- 4.90e-18] {'Taylor': 2, 'chords': 40, 'tangent': 1}
+24 [0.14924417417158261 +/- 2.09e-18] {'Taylor': 2, 'chords': 38, 'tangent': 1}
+25 [0.14687933494520485 +/- 4.31e-18] {'Taylor': 3, 'chords': 38, 'tangent': 1}
+26 [0.14468124673868870 +/- 3.79e-20] {'Taylor': 3, 'chords': 38, 'tangent': 1}
+27 [0.14263134831111320 +/- 4.12e-18] {'Taylor': 4, 'chords': 38, 'tangent': 1}
+28 [0.14071381808876727 +/- 8.35e-19] {'Taylor': 3, 'chords': 38, 'tangent': 1}
+29 [0.13891507943114631 +/- 3.38e-18] {'Taylor': 3, 'chords': 38, 'tangent': 1}
+30 [0.13722341021353164 +/- 3.79e-18] {'Taylor': 2, 'chords': 39, 'tangent': 1}
+31 [0.13562863181375108 +/- 2.71e-18] {'Taylor': 3, 'chords': 39, 'tangent': 1}
+32 [0.13412185918657719 +/- 9.53e-19] {'Taylor': 3, 'chords': 40, 'tangent': 1}
+33 [0.13269529839934932 +/- 4.14e-18] {'Taylor': 2, 'chords': 39, 'tangent': 1}
+34 [0.13134208138045163 +/- 4.71e-18] {'Taylor': 2, 'chords': 39, 'tangent': 1}
+35 [0.13005613009440767 +/- 1.56e-18] {'Taylor': 2, 'chords': 40, 'tangent': 1}
+36 [0.12883204417186290 +/- 4.46e-18] {'Taylor': 2, 'chords': 39, 'tangent': 1}
+37 [0.12766500737383058 +/- 6.47e-20] {'Taylor': 2, 'chords': 39, 'tangent': 1}
+38 [0.12655070928536963 +/- 1.85e-18] {'Taylor': 3, 'chords': 39, 'tangent': 1}
+39 [0.12548527940449344 +/- 4.70e-18] {'Taylor': 4, 'chords': 40, 'tangent': 1}
+40 [0.12446523138172563 +/- 1.46e-20] {'Taylor': 4, 'chords': 40, 'tangent': 1}
+41 [0.12348741562045452 +/- 3.23e-18] {'Taylor': 3, 'chords': 41, 'tangent': 1}
+42 [0.12254897880159455 +/- 5.60e-20] {'Taylor': 3, 'chords': 42, 'tangent': 1}
+43 [0.12164732917259822 +/- 1.11e-18] {'Taylor': 3, 'chords': 42, 'tangent': 1}
+44 [0.12078010665873400 +/- 2.37e-18] {'Taylor': 2, 'chords': 43, 'tangent': 1}
+45 [0.11994515702729348 +/- 3.64e-18] {'Taylor': 4, 'chords': 42, 'tangent': 1}
+46 [0.11914050947318877 +/- 4.35e-18] {'Taylor': 3, 'chords': 42, 'tangent': 1}
+47 [0.11836435710495017 +/- 2.92e-18] {'Taylor': 3, 'chords': 42, 'tangent': 1}
+48 [0.11761503989930768 +/- 4.15e-18] {'Taylor': 2, 'chords': 43, 'tangent': 1}
+49 [0.11689102976484343 +/- 3.42e-18] {'Taylor': 2, 'chords': 43, 'tangent': 1}
+50 [0.11619091741411868 +/- 3.58e-18] {'Taylor': 2, 'chords': 44, 'tangent': 1}
+51 [0.11551340079191351 +/- 2.76e-18] {'Taylor': 2, 'chords': 44, 'tangent': 1}
+52 [0.11485727484688387 +/- 5.83e-19] {'Taylor': 2, 'chords': 44, 'tangent': 1}
+53 [0.11422142246670391 +/- 3.15e-18] {'Taylor': 2, 'chords': 45, 'tangent': 1}
+54 [0.11360480642393209 +/- 4.91e-18] {'Taylor': 3, 'chords': 44, 'tangent': 1}
+55 [0.11300646220246382 +/- 1.47e-18] {'Taylor': 3, 'chords': 44, 'tangent': 1}
+56 [0.11242549159334114 +/- 2.21e-18] {'Taylor': 5, 'chords': 44, 'tangent': 1}
+57 [0.11186105696455149 +/- 4.19e-18] {'Taylor': 4, 'chords': 45, 'tangent': 1}
+58 [0.11131237612279805 +/- 8.42e-19] {'Taylor': 4, 'chords': 45, 'tangent': 1}
+59 [0.11077871769650073 +/- 2.19e-18] {'Taylor': 3, 'chords': 46, 'tangent': 1}
+60 [0.11025939697884110 +/- 4.58e-18] {'Taylor': 4, 'chords': 46, 'tangent': 1}
+61 [0.10975377217778565 +/- 4.80e-18] {'Taylor': 3, 'chords': 47, 'tangent': 1}
+62 [0.10926124102694472 +/- 3.49e-18] {'Taylor': 3, 'chords': 47, 'tangent': 1}
+63 [0.10878123771704383 +/- 8.49e-20] {'Taylor': 2, 'chords': 46, 'tangent': 1}
+64 [0.10831323011285831 +/- 5.77e-19] {'Taylor': 2, 'chords': 44, 'tangent': 1}
+65 [0.10785671722482542 +/- 1.52e-18] {'Taylor': 4, 'chords': 44, 'tangent': 1}
+66 [0.10741122690830761 +/- 2.87e-18] {'Taylor': 3, 'chords': 45, 'tangent': 1}
+67 [0.10697631376672993 +/- 3.83e-18] {'Taylor': 3, 'chords': 45, 'tangent': 1}
+68 [0.10655155723762842 +/- 2.38e-18] {'Taylor': 3, 'chords': 45, 'tangent': 1}
+69 [0.10613655984308992 +/- 4.20e-18] {'Taylor': 3, 'chords': 46, 'tangent': 1}
+70 [0.10573094558818925 +/- 2.44e-18] {'Taylor': 3, 'chords': 46, 'tangent': 1}
+71 [0.10533435849288427 +/- 4.02e-18] {'Taylor': 2, 'chords': 47, 'tangent': 1}
+72 [0.10494646124444952 +/- 4.26e-18] {'Taylor': 3, 'chords': 47, 'tangent': 1}
+73 [0.10456693395894821 +/- 2.72e-18] {'Taylor': 3, 'chords': 46, 'tangent': 1}
+74 [0.10419547304148755 +/- 1.77e-18] {'Taylor': 2, 'chords': 47, 'tangent': 1}
+75 [0.10383179013609768 +/- 3.64e-18] {'Taylor': 2, 'chords': 47, 'tangent': 1}
+76 [0.10347561115703836 +/- 4.83e-18] {'Taylor': 2, 'chords': 47, 'tangent': 1}
+77 [0.10312667539418923 +/- 4.70e-18] {'Taylor': 2, 'chords': 47, 'tangent': 1}
+78 [0.10278473468593192 +/- 3.58e-18] {'Taylor': 3, 'chords': 47, 'tangent': 1}
+79 [0.10244955265359833 +/- 1.67e-18] {'Taylor': 2, 'chords': 48, 'tangent': 1}
+80 [0.10212090399215124 +/- 8.83e-19] {'Taylor': 3, 'chords': 48, 'tangent': 1}
+81 [0.10179857381228833 +/- 1.11e-19] {'Taylor': 4, 'chords': 49, 'tangent': 1}
+82 [0.10148235702962831 +/- 3.22e-18] {'Taylor': 4, 'chords': 49, 'tangent': 1}
+83 [0.10117205779705480 +/- 4.75e-18] {'Taylor': 4, 'chords': 49, 'tangent': 1}
+84 [0.10086748897666558 +/- 2.14e-18] {'Taylor': 3, 'chords': 49, 'tangent': 1}
+85 [0.10056847164810728 +/- 4.23e-18] {'Taylor': 3, 'chords': 49, 'tangent': 1}
+86 [0.10027483465037388 +/- 3.92e-19] {'Taylor': 3, 'chords': 48, 'tangent': 1}
+87 [0.099986414154413925 +/- 1.60e-19] {'Taylor': 3, 'chords': 49, 'tangent': 1}
+88 [0.099703053264131361 +/- 3.50e-20] {'Taylor': 3, 'chords': 49, 'tangent': 1}
+89 [0.099424601643580478 +/- 3.19e-19] {'Taylor': 3, 'chords': 49, 'tangent': 1}
+90 [0.099150915168349294 +/- 2.50e-19] {'Taylor': 3, 'chords': 50, 'tangent': 1}
+91 [0.098881855599300725 +/- 3.03e-19] {'Taylor': 3, 'chords': 50, 'tangent': 1}
+92 [0.098617290276998645 +/- 1.10e-19] {'Taylor': 2, 'chords': 50, 'tangent': 1}
+93 [0.098357091835288542 +/- 2.16e-19] {'Taylor': 3, 'chords': 50, 'tangent': 1}
+94 [0.098101137932631483 +/- 4.98e-19] {'Taylor': 4, 'chords': 51, 'tangent': 1}
+95 [0.097849310999906899 +/- 2.34e-19] {'Taylor': 4, 'chords': 50, 'tangent': 1}
+96 [0.097601498003505620 +/- 1.43e-20] {'Taylor': 3, 'chords': 51, 'tangent': 1}
+97 [0.097357590222630762 +/- 3.5e-21] {'Taylor': 3, 'chords': 50, 'tangent': 1}
+98 [0.097117483039811371 +/- 3.69e-19] {'Taylor': 4, 'chords': 50, 'tangent': 1}
+99 [0.096881075743713241 +/- 4.40e-19] {'Taylor': 3, 'chords': 50, 'tangent': 1}
+Shifted comparison fails on a subdivided box: (4, Fraction(72561, 1048576), Fraction(580489, 8388608), True, [1.032565 +/- 6.98e-7])
+
+[phase/independent.py]
+96 phase roots and 384 stationarity values agree with the explicit formulas.
+3 .7 1RSB P-Et -0.007085173813
+4 .55 1RSB P-Et -0.001292515924
+4 .58 1-FRSB P-Et 0.001956307604
+4 .99 FRSB P-Et 0.0001467600381
+5 .415 1RSB P-Et -0.0003538887129
+5 .417 1-FRSB P-Et 0.0003326855004
+6 .343 1RSB P-Et -0.0001807833293
+6 .344 1-FRSB P-Et 0.0004263631543
+6 .5 1-FRSB P-Et 0.04363086434
+6 .7 1-FRSB P-Et 0.1292086962
+20 .16 1RSB P-Et -0.003144751568
+20 .17 1-FRSB P-Et 0.03060331808
+100 .09 1RSB P-Et -0.06574882326
+100 .10 1-FRSB P-Et 0.03018591877
+
+[phase/check_ode.py]
+32 angular integrals and cutoff stationarity comparisons passed.
+Changed sign of conditional-column term fails at p=6, u=.6.
+
+All 14 checks passed.
+
+[O]
+$ spectral_grid.py --check
+P bracket inherited from K; Sigma(P) [0.0017515677592271 +/- 8.49e-17] U(P) [0.00010783823157 +/- 5.95e-15]
+Trial a=31/20 [0.000105925279589 +/- 5.47e-16] and optimizer excludes the stronger U(P)>=0.000108.
+At E=1.63: Sigma_all, U_all, a_U, v_U, atom, radial/sqrtB, mark, Sigma_max, U_max
+0.040884837620364343013181, 0.040636885133866325613929, 1.4962412552142694957577, 0.55636571544151476760185, 0.17170506400479869988432, 1.9347083467629247476779, 0.14875635082142685592667, 0.034348073200640912596239, 0.034348073200640912596239
+Et [1.557942438679699308688686137 +/- 2.85e-28] ground-side mark lower at Et [0.0419469942604226977808083 +/- 3.75e-26]
+1294 energies; 1292 rational interiors plus Et and P; each tabulated function evaluation radius <1e-22.
+$ spectral_independent.py
+Checked 1294 energies and nine observables. Maximum difference 7.1475e-21
+E, all-index U, maximizing a 1.55794243867969930869 0.08830314541501485297347 1.437500000000000000001
+E, all-index U, maximizing a 1.6 0.06083572822355164211963 1.473519477559933889586
+E, all-index U, maximizing a 1.63 0.04063688513386632561393 1.496241255214269495758
+E, all-index U, maximizing a 1.66 0.01983387530327291008214 1.516907604798583230854
+E, all-index U, maximizing a 1.68715113483402292489 0.000107838231565530908223 1.549326644715932344053
+Strengthened U(P)>=0.000108 excluded; rational trial still exceeds 0.0001059.
+$ edge_cert.py
+R_contact [0.04194699426042269778080826257147 +/- 1.55e-33]
+one-sided sixth-order coefficient [1.803510998414094229672937373829 +/- 4.37e-32]
+E=1.63: uniform lower on angular test [5.5493301073861e-13 +/- 3.27e-27]
+conditional field loss lower [2.6309261158541e-9 +/- 3.75e-23]
+complement of mark interval loss lower [9.7733871794872e-6 +/- 2.06e-20]
+common-event decay exponent lower [4.1055927919956e-11 +/- 4.61e-25]
+all three losses exceed 4e-13; 1e-12 exceeds the angular estimator
+ground upper-edge gap [0.00870 +/- 7.08e-6]
+E=1.558: rigorous strict decrement >1e-32; this angular estimator is below 2e-32.
+At 1.63 sharper angular, scalar, outer-mark and net floors: [2.77263579558e-8 +/- 3.01e-20] [2.30616351016e-8 +/- 2.67e-20] [7.60903846154e-8 +/- 1.55e-20] [2.25446674815e-9 +/- 3.00e-21]
+$ edge_rational.py
+Rational certificates: 1.80351099841409 < C6 < 1.80351099841410.
+Four separate checks at 1.63: mark outside, mass below .07, scalar residual, band net.
+The off-band dual gain exceeds 4e-13 and is below 1e-12 for these test parameters.
+At 1.558 the clipping, mass, mark and net tests independently give gap >1e-32.
+Independently enclosed integrated-log, residual and scalar-mark decrements >2e-8 at 1.63.
+$ recheck_physics.py
+1.60: 0.060835698039, response refinement 2.2e-16, finite-step extrapolation 0
+1.63: 0.040635913960, response refinement 6.7e-16, finite-step extrapolation 4.4e-16
+1.66: 0.019825015923, response refinement 6.7e-16, finite-step extrapolation 9.9e-16
+
+[P]
+$ onset_checks.py
+Independent derivative entries compared: 75.
+Zero exterior overlap control: transverse derivative covariance = 129140163/152587890625
+Drop rank-one term control: true minus proposed = 76527504/6103515625
+Rational exponents: {'relative_hessian_rank': '3/20', 'one_point_smear': '1/5', 'tensor_typical_linear': '3/40', 'pair_inverse': '1/5', 'pair_exterior': '3/40', 'pair_shift': '409/40'}
+Exterior majorant at delta = 1/1099511627776 : 1/8 versus 64 for a thinner band.
+$ field_check.py
+Sixth coefficient [1.8035109984140942296729373738290 +/- 4.37e-32] ; strengthened lower endpoint rejected.
+Finite tensor cost, omitted variance, Hessian covariance floor 1.08023014197e-09 3.12385945e-15 0.9999843351
+Direct scalar-only cost and a full GOE floor of 1 both rejected.
+$ branches.py
+[증명] projected tensor norm exceeds scalar-only formula by 14880348/3814697265625
+[증명] tensor projection agrees with the binomial kernel at q=3/5.
+[증명] deleting degree two fails by 68024448/6103515625
+[증명] geodesic plane conditional gradient covariance at q=0: 15116544/244140625
+[증명] mutated response slope +1/100 leaves nonzero linear residual 161/4500
+[증명] signed norm shift coefficient: -13851/80920 ; norm rate coefficient: 2368521/1047687424
+[증명] computed coefficient satisfies 0.00226 <= c < 0.00227; strengthened lower fails.
+$ fixed_cert.py
+E=1.60 k,j,z=('.40919', '.99514', '.10956') r=.40300
+a [1.47338668200000000000000 +/- 1e-28] v [0.560108149838090876000000 +/- 3e-29] J [0.0608342718573864185684975857442 +/- 3.79e-32] raw-minus-J [4.6903972222372823e-5 +/- 4.85e-22]
+Local cells, max upper 66 [0.497995778894 +/- 3.26e-13] remote cells, max upper 175 [-3.32887945891e-5 +/- 2.16e-17]
+Failed strengthened local proxy at q 80599/200000 [0.348807043057 +/- 4.60e-13] remote at x=q^2 81207/500000 [-0.000904373944719 +/- 1.40e-16]
+E=1.63 k,j,z=('.40622', '.99075', '.12978') r=.40907
+a [1.48208030340000000000000 +/- 1e-28] v [0.556507534114461948440000 +/- 3e-29] J [0.0404512083836264174239422966891 +/- 4.08e-32] raw-minus-J [9.8315577622312089e-5 +/- 1.32e-22]
+Local cells, max upper 82 [0.496975583205 +/- 4.83e-13] remote cells, max upper 381 [-1.25318349328e-6 +/- 7.35e-19]
+Failed strengthened local proxy at q 81813/200000 [0.485929432801 +/- 2.55e-13] remote at x=q^2 1673432649/10000000000 [-2.18494386388e-5 +/- 3.36e-17]
+E=1.66 k,j,z=('.41466', '.99278', '.10927') r=.39612
+a [1.47783117240000000000000 +/- 1e-28] v [0.554698748765497478240000 +/- 3e-29] J [0.0182256791117840559291471920656 +/- 3.17e-32] raw-minus-J [8.9350421141501068e-5 +/- 1.96e-22]
+Local cells, max upper 77 [0.497344966352 +/- 3.40e-13] remote cells, max upper 508 [-1.07503708520e-6 +/- 2.95e-18]
+Failed strengthened local proxy at q 79223/200000 [0.483853697142 +/- 3.44e-13] remote at x=q^2 49036267/312500000 [-2.25604837201e-5 +/- 3.99e-17]
+$ fixed_independent.py
+1.60 quadrature 0.0608342718573864185684975857441622 direct covariance control -0.00090437394471853
+1.63 quadrature 0.0404512083836264174239422966890593 direct covariance control -2.1849438639089e-05
+1.66 quadrature 0.0182256791117840559291471920655683 direct covariance control -2.2560483720133e-05
+direct pure pair q 0.07 bilinear 3.095155585689e-06 inverse exponent 3.094768125322e-06
+direct pure pair q 0.24 bilinear -0.0001733812405764 inverse exponent -0.0001746517754704
+direct pure pair q 0.41 bilinear 0.00512100605056 inverse exponent 0.003836250985731
+direct pure pair q -0.31 bilinear 0.014199529761 inverse exponent 0.01357028921878
+$ table.py matches bounds.csv
+E,prior_lower_down,lower_down,upper_up,width_up,FRSB_numeric_12,FRSB_minus_lower_approx,upper_minus_FRSB_approx
+1.60,0.059834919891271,0.060834271857386,0.060835728223552,0.000001456366166,0.060835698039,0.000001426181614,3.0184552E-8
+1.63,0.037796150544924,0.040451208383626,0.040636865133867,0.000185656750241,0.040635913960,0.000184705576374,9.51173867E-7
+1.66,0.010193548470018,0.018225679111784,0.019833875303273,0.001608196191489,0.019825015923,0.001599336811216,0.000008859380273
+
+[Q]
+$ audit_check.py
+Exact 5 x 25 residual mixed-derivative entries agree by monomial enumeration.
+Positive common-transverse entry at exterior overlap 0: 18432000000000/110462212541120451001
+Negative common-transverse entry at total overlap 0: -175286485997568000000000/1160968955369998535166956051501
+Normalized powers for edge-only, edge-bulk, and frozen-drift terms: 1/5 3/40 409/40
+$ concentration_check.py
+N=3 sharpened sub-log(2) jump fails: 0 versus 8 roots.
+N=8 sharpened sub-log(2) jump fails: 0 versus 256 roots.
+N=32 sharpened sub-log(2) jump fails: 0 versus 4294967296 roots.
+N=101 sharpened sub-log(2) jump fails: 0 versus 2535301200456458802993406410752 roots.
+Direct coefficient contractions: gradient variance*N 16/5 Hessian directional variance*N 172/5
+$ flag_check.py
+annular same total q=0 and same single-point masses; exact counterexample -729/32000000
+nested same total q=0 and same single-point masses; exact counterexample -729/64000000
+$ pure_cap.py
+Pure 6-spin bracket (1.9586659989,1.958666); theta [6.37537320402e-11 +/- 4.54e-24] [-1.26616598345e-9 +/- 3.24e-21] ; reduced upper rejected.
+$ lower_cert.py
+1.60 3 J [0.06083513805905926079517404 +/- 2.14e-27] a [1.473489636555576 +/- 4.69e-16] L cells 34 [-1.23413e-12 +/- 4.10e-18] far cells 342 [-1.04317e-6 +/- 4.17e-12] failed -.002 at q 1132/3125 [-1.518687854304e-5 +/- 3.98e-18]
+1.60 4 J [0.060835217058539831251048635 +/- 9.43e-28] a [1.473480964519915 +/- 1.61e-16] L cells 38 [-3.40194e-13 +/- 4.11e-19] far cells 342 [-1.08972e-6 +/- 9.65e-13] failed -.002 at q 36219/100000 [-1.523295914059e-5 +/- 2.00e-18]
+1.63 3 J [0.04062632738097540021693437 +/- 3.28e-27] a [1.495707272116559 +/- 1.68e-16] L cells 58 [-2.17312e-11 +/- 7.59e-18] far cells 405 [-1.02957e-6 +/- 4.42e-12] failed -.002 at q 23481/50000 [-1.538053787394e-5 +/- 3.57e-18]
+1.63 4 J [0.040628003401767447314899191 +/- 9.08e-28] a [1.495813154631174 +/- 4.35e-16] L cells 69 [-1.58506e-13 +/- 8.05e-20] far cells 405 [-1.08569e-6 +/- 3.84e-12] failed -.002 at q 23499/50000 [-1.545412128417e-5 +/- 2.38e-18]
+1.66 3 J [0.019572844199736576205227291 +/- 6.89e-28] a [1.501282111402843 +/- 4.12e-16] L cells 64 [-4.35817e-11 +/- 2.29e-17] far cells 554 [-1.34301e-6 +/- 3.31e-12] failed -.002 at q 50767/100000 [-1.535776839895e-5 +/- 2.07e-18]
+1.66 4 J [0.01957565125181155822820651 +/- 2.98e-27] a [1.501228798556446 +/- 1.19e-17] L cells 72 [-2.27309e-11 +/- 1.38e-17] far cells 553 [-1.33654e-6 +/- 2.17e-12] failed -.002 at q 25359/50000 [-1.543189904331e-5 +/- 3.18e-18]
+$ lower_independent.py
+1.60 3 J 0.0608351380590592607951740415883 independent raw margin at bridge -1.5186878543036e-5
+1.60 4 J 0.0608352170585398312510486353484 independent raw margin at bridge -1.5232959140588e-5
+1.63 3 J 0.0406263273809754002169343706295 independent raw margin at bridge -1.53805378739436e-5
+1.63 4 J 0.0406280034017674473148991911438 independent raw margin at bridge -1.54541212841724e-5
+1.66 3 J 0.0195728441997365762052272906318 independent raw margin at bridge -1.53577683989479e-5
+1.66 4 J 0.0195756512518115582282065112756 independent raw margin at bridge -1.54318990433068e-5
+Independent interval raw lower estimator at q=.08 lies strictly between 2e-9 and 5e-9.
+$ lower_obstruction.py
+mark interval [1.473279735069971 +/- 1.96e-16] [1.473759264930029 +/- 1.96e-16] band mass floor [0.084760222616510423 +/- 4.17e-19] q [0.08000 +/- 3e-9]
+linear gain floor [9.6654043072591e-9 +/- 2.28e-23] inverse remainder ceiling [3.6914036699973e-10 +/- 4.11e-24] angular ceiling [6.3451267463780e-9 +/- 3.12e-23]
+raw pair excess lower estimator [2.951137193881420e-9 +/- 3.01e-25] 2.95e-9 passes; strengthened 5e-9 fails at the same input
+$ upper_cert.py
+E 1.60 bands 3 inside [1.675229638431682373e-8 +/- 3.83e-27] exterior [1.675249295561538462e-8 +/- 4.62e-27] certified decrement .00000001675 strengthened .00000001680 rejected
+E 1.60 bands 4 inside [1.690975736226045956e-8 +/- 3.34e-29] exterior [1.690995439753846154e-8 +/- 1.54e-27] certified decrement .00000001690 strengthened .00000001694 rejected
+E 1.63 bands 3 inside [3.882011285465168496e-7 +/- 1.78e-26] exterior [3.882120607621794872e-7 +/- 2.06e-26] certified decrement .0000003881 strengthened .0000003890 rejected
+E 1.63 bands 4 inside [3.945533200992697726e-7 +/- 4.08e-26] exterior [3.945605278487179487e-7 +/- 1.80e-26] certified decrement .0000003945 strengthened .0000003950 rejected
+E 1.66 bands 3 inside [2.611539211918291199e-6 +/- 1.40e-26] exterior [2.611562365448717949e-6 +/- 2.83e-25] certified decrement .000002611 strengthened .000002620 rejected
+E 1.66 bands 4 inside [2.674091314652118417e-6 +/- 9.66e-26] exterior [2.674070232115384615e-6 +/- 3.85e-25] certified decrement .000002673 strengthened .000002680 rejected
+E 1.60 all-width scalar relaxation cannot certify a decrement above 3.007e-8 cells 53 maximum cell upper [3.00699856126130e-8 +/- 1.84e-23]
+E 1.63 all-width scalar relaxation cannot certify a decrement above 9.475e-7 cells 88 maximum cell upper [9.47499771086768e-7 +/- 3.06e-22]
+E 1.66 all-width scalar relaxation cannot certify a decrement above 8.188e-6 cells 86 maximum cell upper [8.18794619306118e-6 +/- 3.46e-22]
+$ upper_independent.py
+E=1.60 k=3  U=0.0608357282235516421196296  integrated angular/field lower=1.728849184806742e-8  proved minorant=1.675229638431682e-8  exterior=1.94290599704303e-8
+  stronger ceiling on the scalar surrogate rejected at ell= 5.39323402153773e-10 surrogate value= 3.00678557864875e-8
+E=1.60 k=4  U=0.0608357282235516421196296  integrated angular/field lower=1.73716178169459e-8  proved minorant=1.690975736226046e-8  exterior=1.961165916836869e-8
+  stronger ceiling on the scalar surrogate rejected at ell= 5.39323402153773e-10 surrogate value= 3.00678557864875e-8
+E=1.63 k=3  U=0.0406368851338663256139294  integrated angular/field lower=4.025154951054776e-7  proved minorant=3.882011285465168e-7  exterior=4.960211886028589e-7
+  stronger ceiling on the scalar surrogate rejected at ell= 5.66196545240655e-8 surrogate value= 9.47414754209334e-7
+E=1.63 k=4  U=0.0406368851338663256139294  integrated angular/field lower=4.093967386228763e-7  proved minorant=3.945533200992698e-7  exterior=5.041282093870515e-7
+  stronger ceiling on the scalar surrogate rejected at ell= 5.66196545240655e-8 surrogate value= 9.47414754209334e-7
+E=1.66 k=3  U=0.0198338753032729100821397  integrated angular/field lower=2.737783125590014e-6  proved minorant=2.611539211918291e-6  exterior=3.651561039729084e-6
+  stronger ceiling on the scalar surrogate rejected at ell= 9.73033282522274e-7 surrogate value= 8.18558676330861e-6
+E=1.66 k=4  U=0.0198338753032729100821397  integrated angular/field lower=2.805868719648047e-6  proved minorant=2.674091314652118e-6  exterior=3.738831981169166e-6
+  stronger ceiling on the scalar surrogate rejected at ell= 9.73033282522274e-7 surrogate value= 8.18558676330861e-6
+1.60 joint-scalar Cameron-Martin test independently checked at four widths.
+1.63 joint-scalar Cameron-Martin test independently checked at four widths.
+1.66 joint-scalar Cameron-Martin test independently checked at four widths.
+$ physical_cert.py
+1.60 3 stationary value [0.060835698038853003792860393 +/- 2.05e-28] contraction < [1.32e-41 +/- 2.01e-44] shift < [1.33e-136 +/- 5.06e-140]
+1.60 4 stationary value [0.060835698038731297484434120 +/- 4.20e-29] contraction < [4.43e-40 +/- 1.59e-43] shift < [1.68e-132 +/- 2.81e-135]
+1.63 3 stationary value [0.040635913995287302792659157 +/- 3.96e-28] contraction < [1.90e-46 +/- 3.22e-49] shift < [1.24e-147 +/- 4.81e-150]
+1.63 4 stationary value [0.040635913970447989009450399 +/- 2.38e-28] contraction < [6.02e-45 +/- 1.22e-49] shift < [7.78e-137 +/- 1.64e-140]
+1.66 3 stationary value [0.019825017083579307141412627 +/- 3.67e-28] contraction < [1.84e-49 +/- 2.23e-52] shift < [1.26e-147 +/- 2.68e-150]
+1.66 4 stationary value [0.019825016276459747052209450 +/- 4.89e-28] contraction < [5.52e-48 +/- 2.66e-51] shift < [5.28e-148 +/- 1.03e-151]
+1.60 3-step minus 4-step: [1.21706308426273246e-13 +/- 2.19e-31] ; 1e-13 equality tolerance rejected.
+1.63 3-step minus 4-step: [2.48393137832087586e-11 +/- 3.27e-29] ; 1e-13 equality tolerance rejected.
+1.66 3-step minus 4-step: [8.07119560089203177e-10 +/- 1.22e-28] ; 1e-13 equality tolerance rejected.
+$ thin.py
+1.60 vanishing-band first-moment floor [0.06083569816560836421498852 +/- 2.32e-27] decrement [3.00579432779046410e-8 +/- 3.77e-26] floor above four-step [1.268770667e-10 +/- 4.06e-20]
+1.63 vanishing-band first-moment floor [0.04063593926311649804939832 +/- 1.96e-28] decrement [9.45870749827564531e-7 +/- 1.11e-25] floor above four-step [2.529266851e-8 +/- 9.71e-19]
+1.66 vanishing-band first-moment floor [0.01982572211319422597529254 +/- 3.54e-27] decrement [8.15319007868410685e-6 +/- 2.87e-24] floor above four-step [7.058367345e-7 +/- 2.11e-17]
+$ upper_joint.py
+E [1.600 +/- 1e-8] factor 1.00166 width cover cells 194 worst slack upper [-1.081609347528e-11 +/- 2.25e-24] shift cost [3.0157818477255781039900e-8 +/- 2.25e-31]
+Failed smaller shift 1.0013 at ell= 8649/1000000000000 positive excess [4.658601918492e-8 +/- 7.78e-22]
+Exact-scalar floor minus certified four-step action at 1.60: [2.70018674e-11 +/- 3.06e-20]
+E [1.630 +/- 3e-8] factor 1.00975 width cover cells 171 worst slack upper [-1.088453912146e-9 +/- 9.64e-23] shift cost [9.6440514628735752232042e-7 +/- 3.86e-30]
+Failed smaller shift 1.008 at ell= 361/400000000 positive excess [1.227500762470e-6 +/- 3.52e-19]
+E [1.660 +/- 3e-8] factor 1.0281 width cover cells 208 worst slack upper [-1.420574867546e-9 +/- 3.80e-22] shift cost [8.6178372015241834095532e-6 +/- 1.13e-29]
+Failed smaller shift 1.022 at ell= 1521/100000000 positive excess [1.258464116356e-5 +/- 4.43e-18]
+$ two_sided.py
+1.60 slope bound [1.00131076501 +/- 6.29e-13] cost bound [3.01079048659205274e-8 +/- 4.86e-26] floor minus stationary four-step [7.69154787e-11 +/- 2.47e-20] old shift lower-cap violation at width 1e-12 [2.15275891807e-7 +/- 7.52e-21]
+1.63 slope bound [1.00092797290 +/- 4.44e-12] cost bound [9.55101547626964139e-7 +/- 6.90e-26] floor minus stationary four-step [1.60618707096e-8 +/- 5.04e-20] old shift lower-cap violation at width 1e-12 [7.31882003617e-6 +/- 4.48e-18]
+1.66 slope bound [1.00072279762 +/- 1.37e-12] cost bound [8.38246031618484142e-6 +/- 1.52e-24] floor minus stationary four-step [4.76566496978e-7 +/- 1.99e-19] old shift lower-cap violation at width 1e-12 [6.20136101559e-5 +/- 4.75e-17]
+Bulk jet control: two distinct simple roots; zero discriminant required by a squared affine function fails.
+$ bulk_gate.py
+global minimum [6.933695574021031971588e-9 +/- 4.17e-31] at C [2.832250059682850224444 +/- 3.39e-22] candidate count 10
+Stronger uniform 7e-9 fails at C=2.83225: [6.933731497837415333859e-9 +/- 1.51e-31]
+$ tables.py matches bounds.csv
+E,bands,lower_down,upper_up,width_up,improvement_against_P_outward_width,P_width_to_Q_width_ratio,FRSB_numeric_12
+1.60,3,0.060835138059059,0.060835711473552,5.73414493E-7,8.82951673E-7,2.5398,0.060835698039
+1.60,4,0.060835217058539,0.060835711323552,4.94265013E-7,9.62101153E-7,2.9465,0.060835698039
+1.63,3,0.040626327380975,0.040636497033867,0.000010169652892,0.000175487097349,18.2560,0.040635913960
+1.63,4,0.040628003401767,0.040636490633867,0.000008487232100,0.000177169518141,21.8748,0.040635913960
+1.66,3,0.019572844199736,0.019831264303273,0.000258420103537,0.001349776087952,6.2232,0.019825015923
+1.66,4,0.019575651251811,0.019831202303273,0.000255551051462,0.001352645140027,6.2931,0.019825015923
+$ physical.py matches physical.csv
+E,steps,stationary_action_numeric,max_score_numeric,overlap_knots,breakpoints
+1.60,1,0.06083569805850044939335,4.9775e-45,0.108613832500,0.00195553676863
+1.60,2,0.06083569803964198805318,4.8425e-46,0.0714336920339 0.108697394333,0.000556535963956 0.00571695371278
+1.60,3,0.06083569803885300379286,1.0642e-36,0.0563566338763 0.0857458339575 0.108710978057,0.000273302448042 0.00280796368526 0.00706980503287
+1.60,4,0.06083569803873129748443,2.9539e-35,0.0477457080218 0.0726419673461 0.0920913855472 0.108715505243,0.000166195359779 0.00170761640749 0.00429998893451 0.00775168477221
+1.63,1,0.04063591790446526724229,3.1933e-31,0.173399713059,0.0116362582268
+1.63,2,0.04063591415568372494396,1.7960e-40,0.114415679129 0.174229191276,0.00334893184509 0.0343478448595
+1.63,3,0.04063591399528730279266,7.7586e-34,0.0903161356903 0.137453911056 0.174366256186,0.00164762166346 0.0169177266469 0.0425277044566
+1.63,4,0.04063591397044798900945,2.6964e-34,0.0765305422384 0.116453307590 0.147675761401 0.174412078837,0.00100253647911 0.0102975939418 0.0259095100163 0.0466433773736
+1.66,1,0.01982513551685290972539,3.1641e-39,0.233064805421,0.0350027974860
+1.66,2,0.01982502223741078438638,8.6327e-36,0.155203161699 0.236817265325,0.0103858597595 0.105925632629
+1.66,3,0.01982501708357930714141,4.1913e-45,0.122709742232 0.186901403511 0.237466509366,0.00513672791830 0.0526280265187 0.131541258471
+1.66,4,0.01982501627645974705221,3.5446e-38,0.104036474868 0.158372252091 0.200996177777 0.237685549937,0.00313113654993 0.0321250801982 0.0805903941755 0.144358046562
+
+[R]
+$ upper_cert.py
+1.60 bands 23 min [1.867517376871371531e-8 +/- 3.17e-27] center [1.868869663143654490e-8 +/- 1.20e-27]
+1.63 bands 22 min [4.703657481389077883e-7 +/- 2.91e-26] center [4.712395985001407343e-7 +/- 1.44e-27]
+1.66 bands 19 min [3.422549337649383346e-6 +/- 2.74e-25] center [3.444831925577200513e-6 +/- 1.69e-25]
+Uniform residual, two disjoint gradient gates, entropy budget and discriminating double-root control checked.
+$ upper_independent.py
+E 1.60 adaptive cells 13 bound 1.86750e-8 stronger bound rejected at center 1.869e-8
+E 1.63 adaptive cells 21 bound 4.70364e-7 stronger bound rejected at center 4.72e-7
+E 1.66 adaptive cells 41 bound 3.42253e-6 stronger bound rejected at center 3.45e-6
+Five tilted scalar probes: bulk-gradient drift and transverse covariance matched; modified coefficient failed.
+$ witness_cert.py
+scalar baseline C [2.99831570851826786 +/- 4.74e-18] max scalar correction [4.23307130236163480e-5 +/- 9.36e-25]
+I -1.8 -1.5 rank fraction [0.05345376967294442 +/- 3.84e-18] uncorrected norm excess [9.48e-8 +/- 6.27e-11] variance decrease [9.85e-7 +/- 3.62e-10] cost bracket [1.29560386e-14 +/- 2.24e-24] [1.29704791e-14 +/- 4.66e-24]
+I -.3 0 rank fraction [0.09513364883089309 +/- 4.32e-18] uncorrected norm excess [2.99e-7 +/- 3.55e-10] variance decrease [1.748e-6 +/- 7.16e-10] cost bracket [7.26108110e-14 +/- 3.25e-23] [7.26852439e-14 +/- 3.81e-23]
+upper-probe mass increment <= [9.611703040763e-16 +/- 3.62e-29] thin floor above A4 [1.267914110e-10 +/- 1.77e-20] next shell mean/typical norm squared >= [10.0418307717 +/- 2.56e-11] extra norm gate negative log probability per spin under trial >= [1.60680837625e-10 +/- 1.49e-22]
+extra KL upper [8.5655722957266e-14 +/- 8.0e-30] total KL upper [3.010799052164348462e-8 +/- 2.50e-27] floor above certified A4 [7.68298230e-11 +/- 1.83e-20] strengthened unmodified-gradient check rejected.
+$ witness_frame.py
+Direct conditioned physical frame: 6 scalar measurements and two bulk gradient gates at width 0
+C shift 4.22959617737763e-5 cost from full finite covariance 3.01078394637762783e-8 variance-adjustment cost 8.56556390982531521e-14 transverse variance 1.799973010695072
+Direct conditioned physical frame: 7 scalar measurements and two bulk gradient gates at width 1.0e-30
+C shift 4.22959617737763e-5 cost from full finite covariance 3.01078394637762783e-8 variance-adjustment cost 8.56556390982607445e-14 transverse variance 1.799973010695072
+$ edge_gradient.py
+1.60 width, mark C, scalar loss, extra charge, conditional upper below A4 [5.02226248698079197e-6 +/- 1.50e-24] [2.99835794747901745 +/- 4.91e-18] [3.00579432779046410e-8 +/- 3.77e-26] [9.80815155432073178e-10 +/- 2.12e-28] [8.539380887e-10 +/- 1.16e-20]
+1.63 width, mark C, scalar loss, extra charge, conditional upper below A4 [9.00701936260993502e-5 +/- 3.87e-23] [3.25952213461856942 +/- 4.61e-19] [9.45870749827564531e-7 +/- 1.11e-25] [7.44948773099366697e-8 +/- 3.27e-26] [4.92022088009e-8 +/- 1.33e-20]
+1.66 width, mark C, scalar loss, extra charge, conditional upper below A4 [0.000537243905304038991 +/- 3.03e-22] [3.51495792384725718 +/- 4.10e-18] [8.15319007868410685e-6 +/- 2.87e-24] [1.08534578876844628e-6 +/- 1.16e-24] [3.795090542895e-7 +/- 3.32e-20]
+$ edge_independent.py
+1.60: direct regression C=2.998357947479, angle integral cost=9.8081515543213e-10
+1.63: direct regression C=3.2595221346186, angle integral cost=7.4494877309934e-08
+1.66: direct regression C=3.5149579238473, angle integral cost=1.0853457887684e-06
+$ finite_edge.py
+1.60 edge width 1e-11 explicit lower estimator for exclusion vs A4 [8.516282153e-10 +/- 4.20e-20]
+1.63 edge width 1e-10 explicit lower estimator for exclusion vs A4 [4.91011002650e-8 +/- 3.55e-20]
+1.66 edge width 1e-9 explicit lower estimator for exclusion vs A4 [3.774390853531e-7 +/- 4.08e-20]
+Enlarged cap at 1.66 fails to certify exclusion: [-7.12910445191e-8 +/- 1.95e-20]
+$ displaced.py
+gradient probe 1e-11 sup mean norm bound [4.99301137227e-13 +/- 2.26e-25]
+gradient probe 1e-30 sup mean norm bound [8.87896931739e-37 +/- 3.92e-49]
+Uniform tail scalar slack exceeds 1.08e-11 on 194 rational subintervals
+Mark shift J-U [-7.1823012576899034e-13 +/- 3.78e-30] floor above A4 [7.61972486e-11 +/- 2.11e-20] C0 normalized drift error bound [5.53642065010e-5 +/- 4.89e-17] pure-5 theta(2.1) [-0.274027414537 +/- 2.15e-13] failed depth 3e-9: [-3.08190405e-11 +/- 4.40e-20]
+$ displaced_independent.py
+Generic off-axis projected gradient covariance and mean checked; J displacement -7.1823012576899033637446242e-13
+$ axis_check.py
+At orthogonal axes the largest tested order sum is five; (2,4) gives N times covariance = 216
+$ lower_barrier.py
+[1.600 +/- 1e-8] [9.0000e-8 +/- 3e-16] [0.080000 +/- 3e-10] 100 boxes, minimum estimator [1.038853998461061e-9 +/- 1.33e-25] [1.038853998461061e-9 +/- 1.33e-25] strengthened margin [2.000e-9 +/- 3e-17] rejected
+[1.630 +/- 3e-8] [1.6000e-6 +/- 3e-15] [0.13000 +/- 1e-10] 100 boxes, minimum estimator [3.978405343713359e-8 +/- 4.85e-24] [3.978405343713359e-8 +/- 4.85e-24] strengthened margin [7.800e-8 +/- 3e-15] rejected
+[1.660 +/- 1e-8] [1.0000e-5 +/- 3e-14] [0.16000 +/- 3e-10] 100 boxes, minimum estimator [1.189067688963207e-7 +/- 4.94e-23] [1.189067688963207e-7 +/- 4.94e-23] strengthened margin [2.200e-7 +/- 3e-15] rejected
+$ lower_projected.py
+[1.6000 +/- 3e-9] q [0.08000 +/- 1e-9] unmarked [9.68280333679142e-9 +/- 6.1e-26] one cost [3.00579432779046e-8 +/- 4.11e-23] two cost [6.98071328978418e-8 +/- 1.71e-23] normalized marked pair [-8.44300524108086e-12 +/- 1.43e-27]
+full freeze unperturbed negative control [-8.443005241081227e-12 +/- 6.45e-29]
+full frozen band (limiting) [3.005794327790464e-8 +/- 1.04e-24] [4.624698178935859e-10 +/- 1.32e-26]
+mixed projected same q [4.624698179026484e-10 +/- 3.75e-26] cap t [0.0014000 +/- 1e-12] cos .73, pure-atom mutation [-8.44300524108086e-12 +/- 1.43e-27]
+[1.6300 +/- 1e-9] q [0.1300 +/- 3e-9] unmarked [3.54439285780282e-7 +/- 1.66e-22] one cost [9.45870749827565e-7 +/- 4.69e-22] two cost [2.24767958935687e-6 +/- 3.90e-21] normalized marked pair [-1.49880392146300e-9 +/- 1.79e-24]
+full freeze unperturbed negative control [-1.498803921504954e-9 +/- 1.27e-25]
+full frozen band (limiting) [9.458707498275645e-7 +/- 3.12e-23] [3.915398307542720e-8 +/- 4.70e-24]
+mixed projected same q [3.915398326753618e-8 +/- 3.83e-24] cap t [0.0061000 +/- 1e-12] cos .73, pure-atom mutation [-1.49880392146300e-9 +/- 1.79e-24]
+[1.6600 +/- 3e-9] q [0.1600 +/- 1e-9] unmarked [2.02278902070891e-6 +/- 1.39e-21] one cost [8.15319007868411e-6 +/- 3.16e-21] two cost [1.83445952111519e-5 +/- 4.87e-20] normalized marked pair [-1.54260330748263e-8 +/- 9.38e-25]
+full freeze unperturbed negative control [-1.542603308799839e-8 +/- 2.34e-24]
+full frozen band (limiting) [8.153190078684107e-6 +/- 1.54e-22] [3.220019176099152e-7 +/- 1.93e-23]
+mixed projected same q [3.220019491508176e-7 +/- 2.30e-23] cap t [0.012100 +/- 3e-11] cos .73, pure-atom mutation [-1.54260330748263e-8 +/- 9.38e-25]
+$ lower_check.py
+1.60 .08 0 -8.443005241080861425e-12
+1.60 .08 .0014 4.624698179026483626e-10
+1.63 .13 0 -1.498803921463001784e-9
+1.63 .13 .0061 3.915398326753618383e-8
+1.66 .16 0 -1.542603307482629906e-8
+1.66 .16 .0121 3.22001949150817623e-7
+1.60 .08 full frozen 4.624698178935858869e-10
+1.63 .13 full frozen 3.915398307542719531e-8
+1.66 .16 full frozen 3.220019176099151807e-7
+1.6 independent moment minimization 1.03885399851818e-09
+1.63 independent moment minimization 3.97840534393394e-08
+1.66 independent moment minimization 1.18906768944505e-07
+$ wider_band.py
+1.60 band width [1.960000000000e-6 +/- 3e-23] signed upper [-2.16256159578231484e-10 +/- 4.69e-28] zero bulk-cosine control [5.36870911690e-12 +/- 2.66e-24]
+1.63 band width [3.721000000000e-5 +/- 3e-22] signed upper [-1.76432517892830058e-8 +/- 1.36e-26] zero bulk-cosine control [6.89292426519e-10 +/- 1.61e-22]
+1.66 band width [0.0001464100000000 +/- 3e-21] signed upper [-1.37584703523450980e-7 +/- 6.35e-26] zero bulk-cosine control [5.49755610239e-9 +/- 7.54e-22]
+$ table.py matches bounds.csv
+energy,scalar_cuts,lower_from_Q,upper_R,width,old_upper_minus_upper_R,certified_epsilon_relative_to_A4,continuous_KDK_numeric_from_O,upper_R_minus_continuous_numeric
+1.60,23,0.060835217058539,0.060835709548552,4.92490013E-7,1.775000E-9,1.1509821E-8,0.060835698039,1.1509552E-8
+1.63,22,0.040628003401767,0.040636414769867,0.000008411368100,7.5864000E-8,5.00799420E-7,0.040635913960,5.00809867E-7
+1.66,19,0.019575651251811,0.019830452773273,0.000254801521462,7.49530000E-7,0.000005436496814,0.019825015923,0.000005436850273

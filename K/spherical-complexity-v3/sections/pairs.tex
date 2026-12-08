@@ -1,0 +1,123 @@
+\section{Two critical points with prescribed component energies}
+\label{sec:rawpairs}
+
+In this section \(p=6,\ c_2=c=7/10,\ c_6=b=3/10\). We work on the unit sphere with \(f_N(u)=H_N(\sqrt N u)/N\), using its unit-sphere metric. If \(y=(y_2,y_6)^{\mathsf T}=(ga,E-ga)^{\mathsf T}\), set
+\[
+ D_0=\operatorname{diag}(c_2,c_6),\qquad
+ r(y)=2y_2+6y_6,\qquad
+ \Omega_B(r)=\int\log|\sqrt B\,t-r|\,d\rho(t).
+\]
+The marked one-point exponent at these component energies is
+\[
+ J(y)=\tfrac12(1-\log A)-\tfrac12 y^{\mathsf T}D_0^{-1}y
+       +\Omega_B(r(y))=F_E(a).
+\]
+We count ordered, non-antipodal, distinct pairs. For \(q=u\cdot v\) we may replace \(v\) by \(-v\) and assume \(0\le q<1\).
+
+\begin{lemma}[Raw marked pair bound, rigorous]\label{lem:raw}
+Put \(A_q=\xi'(q)\), \(P_q=A+(1-q^2)\xi''(q)-qA_q\), and
+\[
+ \begin{aligned}
+ D(q)&=\operatorname{diag}\big(c_i(1+q^i)\big)_{i=2,6},
+ &v_i(q)&=i c_i q^{i-1}\sqrt{1-q^2},\\
+ S_+(q)&=D(q)-v(q)v(q)^{\mathsf T}/P_q .
+ \end{aligned}
+\]
+Write
+\begin{equation}\label{eq:rawpair}
+ \Delta(q;y)=\frac12\log\frac{1-q^2}{1-(A_q/A)^2}
+              +y^{\mathsf T}(D_0^{-1}-S_+(q)^{-1})y .
+\end{equation}
+For a closed \(\mathcal Q\subset[0,1]\), fix \(K_0,\ell>0\) and count pairs with \(\|f_N\|_{C^3}\le K_0\), \(|q|\in\mathcal Q\), \(1-q^2\ge N^{-\ell}\), both component vectors within \(\epsilon\) of \(y\). The upper exponent of their expected number, taking \(N\to\infty\) and then \(\epsilon\downarrow0\), is at most
+\[
+       2J(y)+\sup_{q\in\mathcal Q}\Delta(q;y).
+\]
+The extension in this formula at \(q=1\) is continuous. The same bound holds if the \(C^3\) cutoff is replaced by individual upper determinant gates
+\(N^{-1}\log|\det\nabla^2 f_N|\le\Omega_B(r(y^{(i)}))+\epsilon\)
+at the two points. The targets \(y^{(1)},y^{(2)}\) in the windows may differ.
+\end{lemma}
+
+\begin{proof}
+All covariance matrices of unit-sphere value and gradient coordinates below are multiplied by \(N\). In the plane of the two directions take the tangent at each point pointing towards its partner. These tangent vectors have mutual inner product \(-q\); their inner products with the opposite direction equal \(\sqrt{1-q^2}\). Use a common orthonormal frame on the \((N-2)\)-dimensional complement. Direct differentiation of \(c_i(u\cdot v)^i\) gives \(N-2\) independent common-direction gradient pairs with covariance matrix
+\(\left(\begin{smallmatrix}A&A_q\\ A_q&A\end{smallmatrix}\right)\).
+They are independent of the two planar gradients and all four component values.
+
+Orthogonally transform the planar gradients and component values to their sums and differences divided by \(\sqrt2\). The resulting symmetric and antisymmetric triples are independent. In the symmetric triple, the component covariance is \(D(q)\), the planar gradient variance is \(P_q\), and the cross-covariance vector is \(v(q)\). Conditioning on the two gradients being zero leaves \(S_+\) for the symmetric values and a positive matrix \(S_-\) for the antisymmetric values. For \(\bar y=(y^{(1)}+y^{(2)})/2,\ d=(y^{(1)}-y^{(2)})/2\), the joint density has log exponent
+\[
+    -\bar y^{\mathsf T}S_+^{-1}\bar y-d^{\mathsf T}S_-^{-1}d.
+\]
+Discarding its second term gives an upper bound valid even when eigenvalues of \(S_-\) approach zero.
+
+Here are the endpoint estimates for the remaining terms. Set \(x=q^2\),
+\(H(x)=2c+6bx^2\), \(k=(2c,6bx^2)^{\mathsf T}\), and
+\[
+ L=\frac{6b(1+x)(A+H)}{A^2},
+ \qquad P=H+6b(1+x)+2c+30bx^2.
+\]
+Then \(P_q=(1-x)P\), \(S_+=D-xkk^{\mathsf T}/P\), and
+\(1-(A_q/A)^2=(1-x)(1+xL)\).
+With \(T=P-xk^{\mathsf T}D^{-1}k\), we have \(T(1)=B>0\).
+The six-dimensional planar joint Gaussian is nondegenerate at each pair of distinct projective points. Indeed a quadratic form prescribes the two quadratic values, and the homogeneous sextics on their plane prescribe the two sextic values and both additional planar derivatives. In an affine projective chart containing both points, specifying the value and derivative at two points gives the four ordinary Hermite interpolation conditions, with invertible changes from chart to tangent jet coordinates. Cubic polynomials already interpolate these data and homogenize to degree six in this chart. Positivity in the interior and \(T(1)>0\) give a bounded inverse for \(S_+\) on the closed interval. Thus replacing \(\bar y\) by \(y\) in the retained cost changes it by \(O(\epsilon)\), uniformly in \(q\).
+
+The determinant of the planar joint covariance is a polynomial in \(q\): entries involving one planar derivative and one value contain one factor \(\sqrt{1-q^2}\), and permutation products use an even number of such entries. The other entries are polynomials. Interior nondegeneracy implies zeros of at most finite order at the endpoints. Each polynomial entry has degree at most six, counting a factor
+\(\sqrt{1-q^2}\) as degree one. The determinant thus has degree at most
+36. Dividing out its zero at \(q=1\) to its exact order leaves a
+continuous positive function bounded away from zero on \([0,1]\).
+Consequently its inverse square root is at most
+\(C(1-q^2)^{-18}\). With the six normalized jet coordinates included
+its density prefactor is \(O(N^{3+18\ell})\) on the cutoff domain. The angular measure of two independent uniform directions has \(q\)-density proportional to \((1-q^2)^{(N-3)/2}\) with subexponential normalizer. After multiplication by the common-direction gradient densities, the ratio to the independent-gradient normalizers is, up to polynomial factors, \((1+xL)^{-N/2}\). Explicitly, combining the two powers of \(1-x\) leaves
+\((1-x)^{-1/2}(1+xL)^{-(N-2)/2}\). The extra factor
+\((1-x)^{-1/2}(1+xL)\) relative to the claimed exponential rate is
+\(O(N^{\ell/2})\), uniformly including the last polynomially close
+overlaps. The same estimates apply after reversing the second direction.
+
+For the Hessians, remove the distinguished planar tangent row and column at each point. After subtracting the radial shifts, the resulting matrices have the form \(C_i-r(y^{(i)})I\), where each \(C_i\) has marginal GOE covariance \(B/N\) and is independent of the conditioned jets. This follows by differentiating the component covariances twice in common transverse directions: in any covariance with a value or a single derivative, a transverse factor must contract against one of the two directions, giving zero. No independence of \(C_1,C_2\) is needed. For fixed \(\alpha>0\), normalized traces of \(t\mapsto\log\max(\alpha,|t-r|)\) deviate from their semicircle means by any fixed tolerance with probability \(O(e^{-c_\alpha N^2})\), uniformly for \(r\) in a fixed compact set after enlarging \(N\). Indeed Hoffman--Wielandt and the Gaussian entry scale give Lipschitz constant \(O(1/(\alpha N))\) in independent standard normal coordinates. The expected traces converge by the semicircle law and uniform second moments. A finite net gives uniformity in \(r\).
+Under the \(C^3\) gate the Hessians have norm bounded by \(K_0\). Interlacing of a matrix with its principal minor changes the normalized clipped log trace by at most its total variation on this compact spectral range times \(O(1/N)\). On the exceptional event the determinant product is bounded by \(\max(1,K_0)^{2N}\). Taking \(\alpha\downarrow0\) introduces a uniform error at most \(2\alpha\) times the maximum semicircle density for each determinant. Alternatively the upper determinant gates imply their exponential bound pointwise. The two potentials at the true shifts differ from those at \(r(y)\) by \(O(\epsilon)\), since the semicircle logarithmic potential is Lipschitz. Inserting these estimates into the marked two-point Kac--Rice formula on off-diagonal charts gives the claim, with the sphere areas and the single gradient normalizers as in \(J\). This proves the analytic reduction implemented in \path{checks/I/pairs/certify.py}.
+\end{proof}
+
+\subsection{Persistence of strict maxima}
+
+\begin{lemma}[Rigorous high-probability lower]\label{lem:max-persistence}
+If \(J(y)>0,\ r(y)>2\sqrt B\) and \(\Delta(q;y)\le0\) for \(0\le q<1\), every fixed open energy window containing \(E=y_2+y_6\) contains at least \(\exp(N(J(y)-\zeta))\) local maxima with probability tending to one, for every \(\zeta>0\).
+\end{lemma}
+
+\begin{proof}
+Take a component window of radius \(1/\log N\), and retain maxima with Hessian at most \(-\gamma I\) and \(\|f_N\|_{C^3}\le K_0\), where \(0<2\gamma<r(y)-2\sqrt B\). Denote their number by \(Y_N\). The one-point formula gives \(\mathbb EY_N=\exp(N[J(y)+o(1)])\). For the lower bound, conditional on the values and zero gradient the shifted GOE Hessian has the required gap with probability tending to one and its logarithmic determinant has the semicircle exponent on that event. The energy windows have subexponential volume. The simultaneous \(C^3\) cutoff holds with probability tending to one for sufficiently large \(K_0\): in an ordered Gaussian tensor representation the Gaussian coefficient vector conditional on the specified jets has mean of norm \(O(\sqrt N)\) and covariance an orthogonal projection. The norm of the mean is the square root of the target's Mahalanobis cost. Every fixed unit multilinear contraction of a centered tensor, including its \(1/\sqrt N\) factor, has variance \(O(1/N)\). For each degree \(i\), take an \(\varepsilon\)-net in each of the \(i\) unit vector arguments, where \(i\varepsilon<1/2\). The union bound costs \(e^{O_i(N)}\); a sufficiently large fixed threshold gives exceptional probability \(e^{-cN}\). Multilinearity extends the bound from the net to the operator norm, with factor at most \((1-i\varepsilon)^{-1}\). Intrinsic derivatives of the restriction of a fixed-degree polynomial to the unit sphere up to order three are bounded by a constant times these tensor norms. All estimates are uniform for the prescribed windows.
+
+On each accepted sample the Hessian is at most \(-\gamma I/2\) in a fixed ball of radius \(t<\min(1/8,\gamma/(4K_0))\) around a counted maximum, by parallel transport. No other critical point lies in this ball. Evenness gives the same exclusion about the antipode, with the antipodal partner counted separately. Thus identical and antipodal pairs contribute at most \(2\mathbb EY_N\) to the second moment. The remaining pairs satisfy the hypothesis of Lemma~\ref{lem:raw} a fixed distance from the parallel and antiparallel diagonals. Shrinking the windows and using \(\Delta\le0\) gives \(\mathbb EY_N^2\le\exp(N[2J(y)+o(1)])\). Paley--Zygmund shows that the event \(Y_N\ge\mathbb EY_N/2\) has probability at least \(e^{-o(N)}\).
+
+A change of Euclidean norm at most \(d\sqrt N\) in the standard tensor coefficients changes the unit-sphere \(C^2\) norm by at most \(C_p d\), by Cauchy--Schwarz applied to contractions. Use disjoint geodesic balls of radius \(t/3\) about the counted maxima. The old function drops at least \(\gamma(t/3)^2/4\) on the boundary of each ball by integrating its Hessian. For sufficiently small fixed \(d>0\) the perturbed function has an interior maximum in each ball, whose value differs from its old maximum value by at most \(C_p d\). Choose \(d\) to keep these values in the requested energy window. Gaussian isoperimetry \cite[Theorem~3.1]{Borell} bounds the probability of the enlarged event below by \(\Phi(\Phi^{-1}(e^{-o(N)})+d\sqrt N)\to1\). This gives the assertion for the unweighted count.
+\end{proof}
+
+\subsection{The local-maximum branch}
+
+For \(p=6\) write \(a_c=2-s=23/16\). On the boundary \(r=2\sqrt B\), use the parametrization
+\[
+ \begin{aligned}
+ E(a)&=\frac{4ga+2\sqrt B}{6},\qquad y(a)=\big(ga,(\sqrt B-ga)/3\big),\\
+ J_*(a)&=1+\frac12\log(B/A)-\frac{a^2}{4}
+                  -\frac{(\sqrt B-ga)^2}{18b}.
+ \end{aligned}
+\]
+Let \(a_\pm\) be the two roots of \(J_*=0\); put
+\(E_-=E(a_-),\ E_m=E(a_c),\ E_+=E(a_+)\).
+The numerical comparisons used below are proved in Appendix~\ref{sec:certs}.
+
+\begin{proposition}[Rigorous, with interval certificates]\label{prop:maxima-range}
+The local high-probability maxima exponent equals its positive annealed value on \(E_-<E\le E_m\). The regularized typical maxima exponent is strictly below its annealed exponent on precisely \(E_m<E<E_+\) among positive depths, with the same strict bound for the local upper and lower typical exponents. Let \(E_1>E_m\) be the zero of \(F_E(a_c)\) on the decreasing branch. Throughout \(E_m<E<E_1\) the typical maxima exponent has positive lower bound \(F_E(a_c)\).
+\end{proposition}
+
+\begin{proof}
+Given energy \(E\), the maximum condition for the marked one-point problem is \(a\le (6E-2\sqrt B)/(4g)\). At \(E=E(a)\) the derivative with respect to the free scalar mark, evaluated at the boundary, is
+\[
+ \partial_a F_{E(a)}(a)=\frac{g(\sqrt B-ga)}{3b}-\frac a2-\frac{4g}{\sqrt B}.
+\]
+This is decreasing in \(a\); it is positive at \(a_+\), as certified by
+\path{checks/I/maxima/certify.py}. Thus \(J_*\) gives the annealed maximum exponent through \(E_+\). In particular it is negative below \(E_-\) and has simple zeros at \(E_\pm\). Globally the optimized maximum rate is concave in \(E\): in the component variables the curvature upper bound for the logarithmic potential is the rank-one form \((2,6)^{\mathsf T}(2,6)/(2B)\), smaller than the diagonal quadratic cost \(D_0^{-1}\) since \((4c+36b)/(2B)=(A+B)/(2B)<1\). The maximum domain is a half-plane. The negative slope at \(E_+\) therefore rules out another positive branch. Below \(E_-\) sufficiently small windows are empty with high probability by Markov's inequality. At either zero the regularized upper tends to zero as the energy window shrinks.
+
+Put \(R(x;a)=\Delta(\sqrt x;y(a))/x\), with its analytic extension at zero. The certificate in Proposition~\ref{prop:facecert} gives convexity in \(a\), \(R(x;a_-)\le-.04(1-x)\), and \(R(x;a_c)\le-.018 x\) for \(x\in[0,1]\). Hence \(R(x;a)<0\) on this compact interval whenever \(a_-<a<a_c\). At fixed energy \(E(a)\) reduce the free scalar mark from \(a\) to \(a-\tau\), adjusting \(y\) to keep \(y_2+y_6=E(a)\). For small \(\tau>0\) the uniform strict inequality persists, and \(r>2\sqrt B\). Lemma~\ref{lem:max-persistence} and then \(\tau\downarrow0\) give the typical lower \(J_*(a)\). At \(a=a_c\) one may take energies increasing to \(E_m\): every fixed window at \(E_m\) contains a smaller window at one of those depths, and \(J_*\) is continuous. This also proves equality for the regularized expected log counts by nonnegativity and the annealed upper bound.
+
+For \(E_m<E<E_+\) the unique annealed maximizer exceeds \(a_c\), so the strictly positive Schur cost there lowers the supremum. Since the annealed exponent is positive, it also strictly exceeds the positive part of the restricted rate. This proves the asserted strict interval. On \(E_m<E<E_1=1.66853514848300932\ldots\) we have \(r(E,a_c)>2\sqrt B\) and \(F_E(a_c)>0\). The full-interval pair bound in Proposition~\ref{prop:paircert} is \(\Delta(q;y)\le-.002q^4\), so Lemma~\ref{lem:max-persistence} gives the stated positive lower. The increasing radial shift and the bound \(\partial_E F_E(a_c)\le6/\sqrt B-(E-ga_c)/b<-.7\) for \(E\ge E_m\) ensure uniqueness of \(E_1\).
+\end{proof}
+
+For example, the exact typical maxima exponents at \(1.60,1.63\) are the annealed values \(0.04617503895381692\ldots,0.03434807320064091\ldots\), respectively. At \(1.66\) the fixed-mark lower for maxima is \(0.01019354847001870\ldots\). The all-index bounds at \(1.60,1.63\) use the bulk weighted count; a uniformly negative Hessian is unavailable at its target mark at those two depths. The scalar bounds are enclosed in \path{checks/I/pairs/contact.py} and \path{checks/I/quenched/direct_check.py}.
