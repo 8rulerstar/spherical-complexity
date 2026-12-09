@@ -1,0 +1,3 @@
+Cameron-Martin gain slope upper [0.251139547160806 +/- 7.35e-16] single gain slope lower [0.757900000000000 +/- 3.64e-17]
+omitting the row-coordinate translation failed on both signs
+upper shift to .75805, single lower [0.002528086100000 +/- 4.69e-16] conditional upper [0.00252511395471608 +/- 8.89e-19] shifted .0025310 base cap fails the strict comparison

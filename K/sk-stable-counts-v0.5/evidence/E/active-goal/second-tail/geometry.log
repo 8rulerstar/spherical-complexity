@@ -1,0 +1,7 @@
+tau, alpha, D, moment relative error 0.4 0.6726902109266922 0.4784927280740415 0.030057386805201227
+tau, alpha, D, moment relative error 0.72 0.6726902109266922 0.6232966064345526 0.02583675316633783
+tau, alpha, D, moment relative error 1.0 0.6726902109266922 0.75 0.025252265580853875
+dimension 20 central radius shell mass times sqrt(n) 0.9954547942365221
+dimension 100 central radius shell mass times sqrt(n) 1.1005204698658655
+dimension 1000 central radius shell mass times sqrt(n) 1.1255617885863265
+dimension 5000 central radius shell mass times sqrt(n) 1.1278151205099103
