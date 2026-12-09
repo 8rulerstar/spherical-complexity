@@ -1,0 +1,56 @@
+# ct3 c=0.9 p=3: e edges [0.6813137317601978, 0.6813187317601977, 0.6813237317601978, 0.6813287317601978, 0.6813337317601978, 0.6813387317601978, 0.6813437317601978], q up to 0.125, cells ratio 1.5, q floor 0.003, near-origin prefixes from cn3_qA_fine.npy
+   it 1: 20 left, certified 0, tilts 10
+   it 2: 40 left, certified 0, tilts 10
+   it 3: 72 left, certified 4, tilts 10
+   it 4: 144 left, certified 4, tilts 10
+   it 5: 276 left, certified 10, tilts 10
+   it 6: 46 left, certified 263, tilts 10
+   it 7: 6 left, certified 306, tilts 10
+   it 8: 0 left, certified 312, tilts 10
+strip 0 e=[0.68131373,0.68131873] q=[0.00300,0.125] boxes=312 tilts=0 fails_total=0 min_lb=6.961e-12 max_eps=3.98e-10 (49s, total 49s)
+   it 1: 20 left, certified 0, tilts 20
+   it 2: 40 left, certified 0, tilts 20
+   it 3: 72 left, certified 4, tilts 20
+   it 4: 144 left, certified 4, tilts 20
+   it 5: 276 left, certified 10, tilts 20
+   it 6: 48 left, certified 262, tilts 20
+   it 7: 10 left, certified 305, tilts 20
+   it 8: 0 left, certified 315, tilts 20
+strip 1 e=[0.68131873,0.68132373] q=[0.00300,0.125] boxes=315 tilts=0 fails_total=0 min_lb=6.961e-12 max_eps=3.98e-10 (49s, total 98s)
+   it 1: 20 left, certified 0, tilts 30
+   it 2: 40 left, certified 0, tilts 30
+   it 3: 72 left, certified 4, tilts 30
+   it 4: 144 left, certified 4, tilts 30
+   it 5: 276 left, certified 10, tilts 30
+   it 6: 54 left, certified 259, tilts 30
+   it 7: 10 left, certified 308, tilts 30
+   it 8: 0 left, certified 318, tilts 30
+strip 2 e=[0.68132373,0.68132873] q=[0.00300,0.125] boxes=318 tilts=0 fails_total=0 min_lb=1.817e-12 max_eps=3.98e-10 (50s, total 148s)
+   it 1: 20 left, certified 0, tilts 40
+   it 2: 40 left, certified 0, tilts 40
+   it 3: 72 left, certified 4, tilts 40
+   it 4: 144 left, certified 4, tilts 40
+   it 5: 276 left, certified 10, tilts 40
+   it 6: 56 left, certified 258, tilts 40
+   it 7: 14 left, certified 307, tilts 40
+   it 8: 0 left, certified 321, tilts 40
+strip 3 e=[0.68132873,0.68133373] q=[0.00300,0.125] boxes=321 tilts=0 fails_total=0 min_lb=1.817e-12 max_eps=3.98e-10 (49s, total 196s)
+   it 1: 20 left, certified 0, tilts 50
+   it 2: 40 left, certified 0, tilts 50
+   it 3: 72 left, certified 4, tilts 50
+   it 4: 144 left, certified 4, tilts 50
+   it 5: 276 left, certified 10, tilts 50
+   it 6: 58 left, certified 257, tilts 50
+   it 7: 16 left, certified 307, tilts 50
+   it 8: 0 left, certified 323, tilts 50
+strip 4 e=[0.68133373,0.68133873] q=[0.00300,0.125] boxes=323 tilts=0 fails_total=0 min_lb=1.817e-12 max_eps=3.99e-10 (51s, total 248s)
+   it 1: 20 left, certified 0, tilts 60
+   it 2: 40 left, certified 0, tilts 60
+   it 3: 72 left, certified 4, tilts 60
+   it 4: 144 left, certified 4, tilts 60
+   it 5: 276 left, certified 10, tilts 60
+   it 6: 62 left, certified 255, tilts 60
+   it 7: 18 left, certified 308, tilts 60
+   it 8: 0 left, certified 326, tilts 60
+strip 5 e=[0.68133873,0.68134373] q=[0.00300,0.125] boxes=326 tilts=0 fails_total=0 min_lb=1.817e-12 max_eps=3.99e-10 (49s, total 297s)
+# DONE 6 strips, 1915 boxes certified, 0 failed boxes, 60 tilts, smallest certified lower bound 1.817e-12, 297s

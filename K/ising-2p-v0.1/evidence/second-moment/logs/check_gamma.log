@@ -1,0 +1,5 @@
+N=24 q=0.5 max|N Cov - Gamma| = 1.5273e-01  (x N = 3.666)
+N=48 q=0.5 max|N Cov - Gamma| = 7.7246e-02  (x N = 3.708)
+N=96 q=0.5 max|N Cov - Gamma| = 3.8843e-02  (x N = 3.729)
+p=4 N=24 q=-0.5 max|N Cov - Gamma| = 6.1393e-01  (x N = 14.734)
+p=4 N=48 q=-0.5 max|N Cov - Gamma| = 3.1934e-01  (x N = 15.328)

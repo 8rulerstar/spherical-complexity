@@ -1,0 +1,78 @@
+\section{An explicit range of $c$ for $p=4$}\label{sec:explicit}
+Full notes: \ev{explicit-c/EXPLICIT-C.md}. Theorem~\ref{th:N} and
+Theorem~\ref{th:E} give a threshold $c_0(p,e_1)$ only by existence. For
+$p=4$ and $e_1=1/2$ we replace it by the explicit value $9/16$, using
+certificates in which $c$ itself is an interval variable. The
+perturbation argument near $c=1$ is not used: the end $c=1$ is covered
+by a closed box $[127/128,1]$ on which all certified expressions are
+finite (the factor $1/(1-c)$ is removed algebraically).
+
+\begin{theorem}[Explicit range at $p=4$]\label{th:X}
+\StCert\ + \StProof. Let $p=4$, $b=0$, hollow model. For every
+$c\in[9/16,1)$:
+\begin{enumerate}
+\item $D_c$ has exactly one zero $E_t(c)$ in $[1/2,\sqrt{\log2}]$, and
+$E_t(c)>1/2$; $D_c<0$ on $[1/2,E_t(c))$ and $D_c>0$ on
+$(E_t(c),\sqrt{\log2}]$.
+\item For every $e\in[1/2,E_t(c))$ and every $0<|q|<1$,
+$\Psi_c(q;e,e)<2\Sigma_c(e)$, and $\Sigma_c(e)>0$. Hence the local
+typical value is $\Sigma_c(e)$ (Theorem~\ref{th:T}); the same holds at
+$e=E_t(c)$ by the inner-continuity argument in the proof of
+Theorem~\ref{th:E}.
+\item For every $e\in(E_t(c),e_+(c))$, where $e_+(c)<\sqrt{\log2}$ is
+the upper zero of $\Sigma_c$, the typical exponent is strictly below
+$\Sigma_c(e)$ (Corollary~\ref{cor:sp}).
+\end{enumerate}
+In particular, for $p=4$ and $e_1=1/2$ the conclusions of Theorem~\ref{th:N} other than the analyticity of $E_t$ in $c$ and the limit $E_t(c)\to e_c$ hold for every $c\in[9/16,1)$.
+\end{theorem}
+
+\begin{proof}[Structure of the certificate]
+The model code is the one of Section~\ref{sec:certificates} with $c$
+entering only through dyadic box endpoints, so no decimal constant is
+rounded. Energies are parametrized by the truncation point $\tau$ as
+before. The range $[9/16,1]$ is split into dyadic $c$-boxes of width
+$1/128$ (one of width $1/64$ in the far part).
+\begin{enumerate}
+\item \emph{Sign of $D$.} On each $c$-box, $\partial_\tau D>0$ on
+$[\tau_L,\tau_{\rm top}]$ with $e(\tau_{\rm top})\ge853/1024>\sqrt{\log2}$
+(minimum lower bound $8.2\times10^{-5}$), $\bar y\ge0.441$ (so
+$\kappa>0$), $D<0$ at a point with $e\ge1/2$ (maximum upper bound
+$-0.4467$, \ev{explicit-c/logs/check_Et_half.log}) and $D>0$ at a point
+$\tau_H$. This gives item 1.
+\item \emph{Near the origin}, $0<q\le Q_N$ with $Q_N=3/16$ for
+$c<19/32$ and $5/16$ otherwise: the eighth-order Taylor-model bound of
+Theorem~\ref{th:C}, item 1, on $(\tau,c)$ boxes; 422685 boxes,
+worst value $-1.8\times10^{-8}$ in units of $q^4$, no failures
+(\ev{explicit-c/logs/near_low2.log}, \ev{explicit-c/logs/near_a.log},
+\ev{explicit-c/logs/near_b.log}).
+\item \emph{Middle range}, $Q_A\le q\le q_1$ with $Q_A=11/64<Q_N$ for
+$c<19/32$ and $9/32<Q_N$ otherwise: boxes in $(q,e,c)$ with
+three-variable second-order interval jets; 55 $c$-boxes, 362891 boxes,
+minimum certified lower bound of $2\Sigma-\Psi$ equal to
+$1.09\times10^{-8}$, no failures; 16 logs
+\ev{explicit-c/logs/far_*.log}, listed in Section~4.2 of the notes.
+Some runs were interrupted at a $c$-box boundary; only completed $c$-boxes
+are used, and \ev{explicit-c/calc/check_far_cover.py} checks that their
+union is $[9/16,1]$ without gaps and that the parameters in each log
+header are the stated ones (\ev{explicit-c/logs/check_far_cover.log}).
+The same runs certify $\Sigma_c\ge0.096$ on $[1/2,E_t(c)]$.
+\item $q_1\le q<1$ and $q<0$: as in Theorem~\ref{th:C}.
+\end{enumerate}
+Boxes in which every point has $e>E_t(c)$ are excluded, using the upper
+bound for $E_t(c)$ from item 1; the far part therefore depends on the
+monotonicity certified in the near part.
+For $e<E_t(c)$, (P1)--(P3) hold as in Corollary~\ref{cor:094} and
+Theorem~\ref{th:T} applies. Above $E_t(c)$, $\Sigma_c(E_t)>0$ and
+strict concavity of $\Sigma_c$ give $\Sigma_c>0$ on $(E_t,e_+)$, and
+item 1 gives $D_c>0$ there.
+\end{proof}
+
+\noindent\emph{Status and limits.} The certificate code and the notes
+have had one AI review (\ev{reviews/rv_explicit_c.md}); its two required
+items (the coverage check and the bound $E_t(c)>1/2$) are addressed by
+the two checks above, and the result was checked again in the
+pre-release review. No human has checked it. Each long run was executed once on one machine
+(arm64, NumPy); only the two short checks are rerun by
+\texttt{reproduce.sh}. The value $9/16$ lies just above the numerical
+local obstruction $c_A(4)\in[0.5531,0.5563]$ of Section~\ref{sec:c0};
+the strip $[c_A(4),9/16)$ and energies below $1/2$ are not covered.

@@ -1,0 +1,104 @@
+\section{Remarks, limitations and reproduction}\label{sec:remarks}
+
+\subsection{Dynamics and algorithms}\label{sec:dynamics}
+For SK, $E_t$ is not a dynamical threshold: Erba,
+Behrens, Krzakala and Zdeborov\'a \cite{ebkz} report extrapolated
+stopping energies of zero-temperature single-flip dynamics of about
+$0.723$ (greedy), $0.726$ (random) and $0.764$ (reluctant) in our sign
+convention, all above $e_c=0.6721$. Our own simulations
+\StNum\ (\ev{dynamics/DYNAMICS.md}) for SK and for $(0.9,3)$,
+$(0.9,4)$, $(0.8,6)$ with $N\le4000$ show stopping energies that
+increase with $N$; two extrapolations place them above $E_t$ except for
+greedy dynamics at $(0.8,6)$, where the two extrapolations disagree. For
+the $2+p$ mixtures the $p$-body term in these runs is a diluted
+approximation (each spin in $200$ random $p$-sets, variance matched to
+the dense model); the dilution bias was not measured. So for $2+p$
+mixtures the statement that $E_t$ is not a dynamical threshold rests only
+on these numerics. Huang and Sellke \cite{hs} prove
+for SK that stable algorithms do not find gapped local optima, with no
+energy constraint. Our Lemma~\ref{lem:exact} plays a role similar to
+the field-decoupling lemma in their proof; whether their hardness
+result extends to $2+p$ mixtures has not been examined.
+
+\subsection{Known limitations}\label{sec:limits}
+\begin{enumerate}
+\item No human expert has checked any proof. \StProof\ means one
+independent AI review.
+\item Proposition~\ref{pr:P2}: the identity $\partial_q\Psi_b(0;\cdot)=0$
+(Lemma Q1 of \ev{theorem-T/THEOREM-T.md}, the decomposition of
+$\Gamma'(0)$ and the $p=3$ term $M_3$) has a written proof, but the
+review of those notes checked this step only numerically
+(\ev{theorem-T/THEOREM-T.md}, review memo at the end). Theorem~\ref{th:T}
+for odd $p$ uses it.
+\item Review report files are in \texttt{evidence/reviews/} only for some
+notes. For \ev{annealed/PROOF.md} (Theorem~\ref{th:annealed}; one
+required correction, the cell count $83\to82$, applied),
+\ev{spectral/PROOF-v2.md} and \ev{theorem-T/THEOREM-T.md} the
+independent review is recorded only as a memo inside the note; the
+report files were not kept.
+\item Theorem~\ref{th:N} uses the interval certificates of \cite{sk} at
+$c=1$, which is itself an unrefereed, AI-assisted research draft.
+\item The full arguments are in Korean working notes under
+\texttt{evidence/}; the manuscript gives condensed proofs.
+\item Theorem~\ref{th:upper}: the cited theorem numbers of \cite{agz}
+(semicircle law in probability, $\lambda_{\max}\to2$, GOE eigenvector
+independence) were not rechecked against the book; $\lambda_{\min}\to-2$
+follows by symmetry and is not stated separately in the notes.
+\item Theorems~\ref{th:T} and \ref{th:TO} cite standard facts without
+rechecking the sources: Pr\'ekopa--Leindler, Fradelizi's centroid
+inequality, a bound $\|f\|_\infty(\det\Sigma)^{1/2}\le K_d$ for
+log-concave densities, semicircle law, $\lambda_{\max}\to2$, Gaussian
+concentration of linear statistics. Smoothness of block rates in
+parameters is stated without the routine details.
+\item Review recommendations not yet applied in the notes for
+\ev{theorem-T/T-DEPS.md} (\ev{reviews/rv_tdeps.md}): R2, the transfer of
+the seven-dimensional covariance used in the dual bound of
+Theorem~\ref{th:TO} to the GOE version is not written out (one line,
+same form as the six-dimensional case); R3, the reference version of
+the spectral notes; R4, four line-number citations. The $O(1/N)$
+convergence $\Gamma_N(q)\to\Gamma(q)$ uniformly in $q$ is used but only
+checked numerically.
+\item Theorem~\ref{th:N}: $c_0(p,e_1)$ is not explicit; for $p=4$, $e_1=1/2$ Theorem~\ref{th:X} gives its conclusions (except the analyticity of $E_t$ in $c$ and the limit $E_t(c)\to e_c$) on $[9/16,1)$. In
+\ev{c-near-1/C-NEAR-1-v4-gaps.md} the label of item (b2) covers the form
+of the envelope quantities but not their identification with the values
+of \ev{c-near-1/C-NEAR-1-v2.md}; Theorem~\ref{th:N} does not use that
+identification. Four line citations there are off by a few lines
+(\ev{reviews/rv_v4gaps.md}).
+\item Theorem~\ref{th:E}: recommendations of \ev{reviews/rv_theorem_even.md}
+are applied in this manuscript (constant order, sign structure, the
+$c_A$ table, the status of the extension to general mixtures). The notes
+themselves are unchanged. The combination with
+Proposition~\ref{pr:P2zero} is unreviewed.
+\item Theorem~\ref{th:C} leaves $e\in(e_-,0.20919365)$, of width about
+$1.2\times10^{-8}$, uncertified. Decimal lower endpoints are read as
+float64, so for example the range starts at
+$\mathrm{float}(0.20919365)=0.20919365+8.8\times10^{-18}$; similarly at
+$0.68$ in Proposition~\ref{pr:p3}. The partial certificate at $(0.9,3)$
+has the open parts listed after Proposition~\ref{pr:p3}. In the
+$(0.9,3)$ notes the column ``minimum lower bound'' of a strip table is a
+running minimum, and the interval-arithmetic remainder terms in two
+places use unrounded powers, with large margins.
+\item Candidate Theorem~\ref{cj:cubic}, Proposition~\ref{pr:above} and
+Theorem~\ref{th:R} are outlines; (R2) fails numerically wherever
+checked.
+\item Uniqueness of the zero of $D$ is proved for $c$ near $1$ and
+certified at $(0.9,4)$ and, on $[1/2,\sqrt{\log2}]$, for $p=4$,
+$c\in[9/16,1)$ (Theorem~\ref{th:X}); elsewhere Table~\ref{tab:Et} relies on sign
+changes on a grid.
+\item The repeated-index $p$-spin model (without assumption M) is not
+treated. Multi-component mixtures are not treated.
+\item The prior-work search did not include MathSciNet; Google Scholar
+was searched only partly because of automated-access limits.
+\end{enumerate}
+
+\subsection{Reproduction}
+Run \texttt{./reproduce.sh} in the package root. It checks the SHA-256
+manifest, reruns the short computations listed in
+\texttt{reproduce.py} on a temporary copy of \texttt{evidence/}, compares
+their outputs with the archived logs, checks the archived logs of the
+long certificate runs for their completion and failure markers, and
+builds the PDF. Long certificates can be rerun one by one with
+\texttt{./reproduce.sh --run NAME}; their running times range from
+minutes to hours. Outputs of nine of the short reruns, made while
+preparing this version, are in \texttt{certificates/}; \texttt{reproduce.sh}
+writes fresh outputs of all short reruns to \texttt{build/certificates/}.

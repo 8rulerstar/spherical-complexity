@@ -1,0 +1,4 @@
+# cert_far c=0.9 p=4 b=0: e in [0.2095,0.3] 181 strips, q from 0.29
+strip 0 e=[0.2095000,0.2100000] Smin=6.23091e-04 q1=0.99988414 boxes=366972 min_lb=1.363e-06 (975s, total 975s)
+strip 1 e=[0.2100000,0.2105000] Smin=1.63884e-03 q1=0.99966154 boxes=81096 min_lb=1.363e-06 (214s, total 1189s)
+# stopped manually at 13:29 after strip 1 (e>=0.2105 is covered by cert_far_lowa/lowb)

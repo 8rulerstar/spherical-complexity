@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,left=.96in,right=.96in,top=.85in,bottom=.9in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Candidate theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\StProof}{\textbf{[Proof]}}
+\newcommand{\StOutline}{\textbf{[Proof outline]}}
+\newcommand{\StCert}{\textbf{[Certificate]}}
+\newcommand{\StNum}{\textbf{[Numerical only]}}
+\newcommand{\ev}[1]{\nolinkurl{evidence/#1}}
+\emergencystretch=3em\Urlmuskip=0mu plus 2mu\def\UrlBreaks{\do\/\do\-\do\_\do\.}
+\setlength{\emergencystretch}{2em}
+\title{One-spin-flip stable states of Ising $2+p$ spin glasses:\\annealed counts, a spectral criterion and the quenched transition}
+\author{Byungkun Jang}
+\date{9 December 2026. Version 0.1, research draft, not peer reviewed.}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count local maxima of the Hamiltonian $H=H_2+H_p$ on the Ising cube
+$\{-1,1\}^N$, where $H_2$ is a Sherrington--Kirkpatrick quadratic form
+and $H_p$ an independent multilinear $p$-spin form, with covariance
+$\xi(q)=(cq^2+(1-c)q^p)/2$, $0<c<1$, $p\ge3$. Conditioning on the two
+component energies separately makes the local fields exactly
+exchangeable at finite $N$. This gives the annealed exponent
+$\Sigma_b(e)$ of stable states at fixed energy and margin as a
+two-variable variational formula. Conditioning further on the quadratic
+spectrum gives an upper bound $U_b(e)$ for the typical exponent. We
+prove that $U_b(e)<\Sigma_b(e)$ exactly when an explicit quantity
+$D_b(e)$, which detects an outlier of the conditioned coupling matrix,
+is positive. We define the threshold $E_t$ by $D=0$. Below $E_t$ a
+second-moment theorem reduces typical $=$ annealed to an inequality for
+an explicit pair exponent. For $(c,p)=(0.9,4)$ we certify this
+inequality with interval arithmetic for $0.20919365\le e\le E_t$, so
+that, with $E_t\in[0.6754108874297086,0.6754108874297574]$, typical
+$=$ annealed on $[0.20919365,E_t]$ and typical $<$ annealed in a right
+neighbourhood of $E_t$. For every $p\ge3$ and every $c$ close enough to
+$1$, $E_t$ is the transition point in a neighbourhood of $E_t$, without
+$p$-dependent computation (for $p=3$ through a second moment restricted
+to a spectral event); this rests on the interval certificates of the SK
+case $c=1$. For $p=4$ and energies $e\ge1/2$ we certify that this holds
+for every $c\in[9/16,1)$. At $(c,p)=(0.9,3)$ the unrestricted second
+moment fails just below $E_t$ (numerically) and the location of the true transition
+remains open; we give partial certificates there. The
+size of the deficit just above $E_t$ is identified only at the level of a
+proof outline. All results are AI-assisted and have not been reviewed by
+a human expert; each statement carries its status.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/intro}
+\input{sections/annealed}
+\input{sections/spectral}
+\input{sections/pairs}
+\input{sections/near-one}
+\input{sections/certificates}
+\input{sections/above}
+\input{sections/explicit-c}
+\input{sections/remarks}
+
+\section*{Status of this draft and use of AI tools}
+This is a research draft that has not been peer reviewed. The author used
+AI assistants (OpenAI Codex and Anthropic Claude) in developing this work.
+They helped derive and examine candidate proofs, draft the mathematical
+exposition, write and test the interval-arithmetic certificates and the
+numerical implementations, check references, and assemble the manuscript
+and the reproducibility package. The proofs have so far been checked only
+with AI assistance; no independent human expert has reviewed them yet.
+A statement marked \StProof\ has passed one independent AI review; this
+is not a substitute for human refereeing. The full arguments behind the
+condensed proofs in this manuscript are in the working notes under
+\texttt{evidence/}, which are written in Korean. The certificates and
+numerical comparisons can be rerun with the accompanying package.
+
+\begin{thebibliography}{99}
+\bibitem{agz} G.~W. Anderson, A.~Guionnet and O.~Zeitouni,
+\emph{An Introduction to Random Matrices}, Cambridge University Press, 2009.
+\href{https://doi.org/10.1017/cbo9780511801334}{doi:10.1017/cbo9780511801334}.
+\bibitem{adlo} L.~Addario-Berry, L.~Devroye, G.~Lugosi and R.~I. Oliveira,
+\emph{Local optima of the Sherrington--Kirkpatrick Hamiltonian},
+\href{https://doi.org/10.1063/1.5020662}{J. Math. Phys. 60 (2019), 043301}.
+\href{https://arxiv.org/abs/1712.07775}{arXiv:1712.07775}.
+\bibitem{bbp} J.~Baik, G.~Ben Arous and S.~P\'ech\'e, \emph{Phase transition
+of the largest eigenvalue for nonnull complex sample covariance matrices},
+Ann. Probab. 33 (2005), 1643--1697.
+\href{https://doi.org/10.1214/009117905000000233}{doi:10.1214/009117905000000233}.
+\bibitem{bgn} F.~Benaych-Georges and R.~R. Nadakuditi, \emph{The eigenvalues
+and eigenvectors of finite, low rank perturbations of large random
+matrices}, Adv. Math. 227 (2011), 494--521.
+\href{https://doi.org/10.1016/j.aim.2011.02.007}{doi:10.1016/j.aim.2011.02.007}.
+\bibitem{bm81a} A.~J. Bray and M.~A. Moore, \emph{Metastable states in the
+solvable spin glass model}, J. Phys. A 14 (1981), L377--L383.
+\href{https://doi.org/10.1088/0305-4470/14/9/012}{doi:10.1088/0305-4470/14/9/012}.
+\bibitem{bm81b} A.~J. Bray and M.~A. Moore, \emph{Metastable states, internal
+field distributions and magnetic excitations in spin glasses}, J. Phys. C
+14 (1981), 2629.
+\href{https://doi.org/10.1088/0022-3719/14/19/013}{doi:10.1088/0022-3719/14/19/013}.
+\bibitem{dgz} Y.~Dandi, D.~Gamarnik and L.~Zdeborov\'a, \emph{Maximally-stable
+local optima in random graphs and spin glasses: phase transitions and universality}.
+\href{https://arxiv.org/abs/2305.03591}{arXiv:2305.03591}.
+\bibitem{dof} V.~M. de Oliveira and J.~F. Fontanari, \emph{Landscape
+statistics of the $p$-spin Ising model}, J. Phys. A 30 (1997), 8445--8457.
+\href{https://doi.org/10.1088/0305-4470/30/24/010}{doi:10.1088/0305-4470/30/24/010}.
+\href{https://arxiv.org/abs/cond-mat/9708133}{arXiv:cond-mat/9708133}.
+\bibitem{ebkz} V.~Erba, F.~Behrens, F.~Krzakala and L.~Zdeborov\'a,
+\emph{Quenches in the Sherrington--Kirkpatrick model}, J. Stat. Mech.
+(2024), 083302.
+\href{https://doi.org/10.1088/1742-5468/ad685a}{doi:10.1088/1742-5468/ad685a}.
+\href{https://arxiv.org/abs/2405.04267}{arXiv:2405.04267}.
+\bibitem{hs} B.~Huang and M.~Sellke, \emph{Strong low degree hardness for
+stable local optima in spin glasses}.
+\href{https://arxiv.org/abs/2501.06427}{arXiv:2501.06427}.
+\bibitem{mw} B.~McKenna and Q.~Wu, \emph{A simple approach to the complexity
+of mean field Ising spin glasses}.
+\href{https://arxiv.org/abs/2611.08374}{arXiv:2611.08374}.
+\bibitem{sk} B.~Jang, \emph{Typical counts of one-spin-flip stable states in
+the Gaussian Sherrington--Kirkpatrick model}, version 0.5, research draft,
+8 December 2026. In
+\href{https://github.com/8rulerstar/spherical-complexity}{github.com/8rulerstar/spherical-complexity},
+folder \texttt{K/sk-stable-counts-v0.5}.
+Archived at \href{https://doi.org/10.5281/zenodo.24961555}{doi:10.5281/zenodo.24961555}
+(concept DOI, all versions).
+% Concept DOI checked 2026-12-09 via the Zenodo API: records 24961556 (v1.0)
+% and 24989520 (v1.2) both report conceptdoi 10.5281/zenodo.24961555.
+\bibitem{boursier} J.~Boursier, \emph{Large deviations for the maximum of the
+generalized TAP free energy}.
+\href{https://arxiv.org/abs/2607.29330}{arXiv:2607.29330}.
+\end{thebibliography}
+\end{document}

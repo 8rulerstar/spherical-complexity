@@ -1,0 +1,161 @@
+\section{Model, results and status}\label{sec:intro}
+
+\subsection{The model}
+Fix $0<c<1$ and $p\ge3$. For $x\in\{-1,1\}^N$ let
+\[
+ H_2(x)=\tfrac{\sqrt c}{2}\,x^{\mathsf T}Ax,\qquad
+ H_p(x)=\beta_pN^{-(p-1)/2}\sum_{I\subset[N],\,|I|=p}J_Ix_I,\qquad H=H_2+H_p,
+\]
+where $A_{ij}=A_{ji}=g_{ij}/\sqrt N$ for $i<j$, $A_{ii}=0$ (the hollow
+matrix of \cite{sk}), $\beta_p^2=p!(1-c)/2$, and all $g_{ij}$, $J_I$ are
+independent standard normal variables. The $p$-spin part is multilinear
+(no repeated indices); we call this \emph{assumption M}. Up to $O(1/N)$
+corrections the covariance is $\E H(x)H(x')=N\xi(R(x,x'))$ with
+$R(x,x')=N^{-1}\sum_ix_ix_i'$ and
+\[
+ \xi(q)=\tfrac12\bigl(cq^2+(1-c)q^p\bigr),\qquad
+ \xi'(1)=c+\tfrac{(1-c)p}{2},\qquad \xi''(1)=c+\tfrac{(1-c)p(p-1)}{2}.
+\]
+This is the normalization (17)--(18) of McKenna and Wu \cite{mw}. At
+$c=1$ it is the SK model of \cite{sk}. Write $x^{(i)}$ for $x$ with
+spin $i$ flipped and $h_i(x)=\frac12(H(x)-H(x^{(i)}))$. For a margin
+$b\ge0$ and a set $I\subset\R$ put
+\[
+ X_N(b,I)=\#\{x:\ \min_ih_i(x)\ge b,\ H(x)/N\in I\},\qquad
+ Y_{N,\eta}=N^{-1}\log\bigl(1+X_N(b,(e-\eta,e+\eta))\bigr).
+\]
+At $b=0$ these are the local maxima (one-spin-flip stable states). As in
+\cite{sk}, a number $a$ is the \emph{local typical value} at $e$ if
+$\lim_{\eta\downarrow0}\limsup_N\PP(|Y_{N,\eta}-a|>\epsilon)=0$ for every
+$\epsilon>0$. The volume limit precedes the shrinking-window limit and no
+count at a singleton energy is implicit. We also use a GOE version, in
+which $A$ is replaced by $\tilde A=A+\Delta$ with an independent diagonal
+$\Delta_{ii}\sim N(0,2/N)$; Lemma~\ref{lem:hollow-goe} relates the two.
+
+\subsection{Status labels}
+Every statement carries one of four labels.
+\begin{itemize}
+\item \StProof: the argument is complete in the working notes and has
+passed one independent AI review with no remaining required correction.
+No human expert has checked it.
+Two exceptions apply to \StProof: for odd $p$, the step
+$\partial_q\Psi_b(0;\cdot)=0$ in Proposition~\ref{pr:P2} has a written
+proof that the review checked only numerically; and the uniform
+$O(1/N)$ convergence $\Gamma_N(q)\to\Gamma(q)$ used in the proof of
+Proposition~\ref{pr:P2} is checked only numerically. Every result built
+on Proposition~\ref{pr:P2} (Theorems~\ref{th:T}, \ref{th:TO},
+\ref{th:N}, \ref{th:X} and Corollary~\ref{cor:094}) keeps
+its label with these notes (the first only for odd $p$); we state this
+here once instead of at each statement (Section~\ref{sec:limits}).
+\item \StOutline: the structure and key steps are written, but some step
+is a sketch, depends on an unproved input, or has not been independently
+reviewed. Arguments that are written out in full but have not yet been
+reviewed also carry this label.
+\item \StCert: an inequality checked over continuous parameter sets with
+outward-rounded interval arithmetic. The certificate programs are
+included; their independent code review is recorded where it exists.
+\item \StNum: floating-point evaluation, not interval certified.
+\end{itemize}
+A \StProof\ that uses a \StCert\ input is labeled with both. Remaining
+review recommendations are collected in Section~\ref{sec:limits}.
+
+\subsection{Summary of results}
+\begin{center}
+\small
+\begin{tabular}{p{0.50\textwidth}p{0.24\textwidth}p{0.14\textwidth}}
+\hline
+Statement & Status & Location\\
+\hline
+Exact finite-$N$ structure of the local fields (Lemma~\ref{lem:exact}) & \StProof & \S\ref{sec:annealed}\\
+Annealed exponent $\Sigma_b(e)$ at fixed energy (Theorem~\ref{th:annealed}) & \StProof & \S\ref{sec:annealed}\\
+Threshold values $E_t(c,p)$ & \StNum; $(0.9,4)$ \StCert & Table~\ref{tab:Et}\\
+Spectral upper bound $\bar s\le\max(0,U_b)$ (Theorem~\ref{th:upper}) & \StProof & \S\ref{sec:spectral}\\
+$U_b<\Sigma_b\iff D_b>0$ (Theorem~\ref{th:strict}), Corollary~\ref{cor:sp} & \StProof & \S\ref{sec:spectral}\\
+Cubic deficit coefficient $K(c,p)$ (Candidate Theorem~\ref{cj:cubic}) & \StOutline; values \StNum & \S\ref{sec:cubic}\\
+Pair exponent and second-moment theorem (Theorems~\ref{th:T}, \ref{th:TO}) & \StProof; odd $p$: one step reviewed numerically only; all $p$: $\Gamma_N\to\Gamma$ rate checked numerically only (\S\ref{sec:limits}) & \S\ref{sec:pairs}\\
+Pair condition for $(0.9,4)$, $0.20919365\le e\le E_t$ (Theorem~\ref{th:C}) & \StCert & \S\ref{sec:certificates}\\
+Transition at $E_t$ for $(0.9,4)$ (Corollary~\ref{cor:094}) & \StProof\ + \StCert & \S\ref{sec:certificates}\\
+Theorem N: $c$ near $1$, all $p\ge3$ below $E_t$, upper side near $E_t$ (Theorem~\ref{th:N}) & \StProof, with cited SK certificates; notes as above (odd $p$ and $\Gamma_N$) & \S\ref{sec:near-one}\\
+Even $p$ refinement: $E_t$ included, whole $(E_t,e_+)$ (Theorem~\ref{th:E}) & \StOutline & \S\ref{sec:near-one}\\
+Partial pair condition at $(0.9,3)$ & \StCert, with gaps & \S\ref{sec:p3}\\
+Map of the threshold $c_0(p)$ for $p=4,5,6$ & \StNum & \S\ref{sec:c0}\\
+Above $E_t$: the truncated second moment cannot reach $U$ (Proposition~\ref{pr:above}) & $c=1$ cited; $c<1$ \StOutline & \S\ref{sec:above}\\
+Reduction theorem for odd $p$ (Theorem~\ref{th:R}) & \StOutline, hypothesis fails numerically & \S\ref{sec:oddR}\\
+$p=4$, $e_1=1/2$: conclusions of Theorem N (without analyticity of $E_t$ and $E_t\to e_c$) for all $c\in[9/16,1)$ (Theorem~\ref{th:X}) & \StCert\ + \StProof & \S\ref{sec:explicit}\\
+Dynamics and algorithms & \StNum, remark only & \S\ref{sec:dynamics}\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Prior work and what is new}
+McKenna and Wu \cite{mw} compute the annealed complexity of mean-field
+Ising spin glasses. For mixed models they give the total count of
+gapped local minima (their Theorem~3.1), and the count at fixed energy
+only for pure models (their Theorem~6.1). They remark that it is
+``not clear how to compute energy-constrained complexity for mixed spin
+glasses'' with their methods (\cite{mw}, in the discussion of their
+equation~(75)). The obstruction is that for a mixture the energy is
+not a function of the sum of the local fields. Lemma~\ref{lem:exact}
+removes it by conditioning on the two component energies separately.
+Theorem~\ref{th:annealed} then gives the energy-resolved annealed
+exponent for $2+p$ mixtures, and its maximum over $e$ reproduces the
+total count of \cite[Theorem~3.1]{mw} (Section~\ref{sec:checks}).
+
+At the physical level, de Oliveira and Fontanari \cite{dof} computed
+for the pure Ising $p$-spin model the annealed number of one-spin-flip
+stable states at fixed energy and the number of pairs at fixed overlap,
+and located the energy where the zero-overlap saddle of the pair count
+stops being dominant. In their units this happens at $\epsilon=-0.672$
+for $p=2$, where the overlap varies continuously, and at
+$\epsilon=-0.792$ for $p=3$, where it jumps (\cite{dof}, lines 632 and
+647 of the arXiv source). The present work differs in three ways: the
+Hamiltonian is a $2+p$ mixture, the statements are proofs or interval
+certificates rather than replica computations, and the transition is
+identified by a spectral criterion ($D>0$, an outlier of the
+conditioned quadratic coupling) together with a second-moment theorem.
+In \cite{dof} the overlap jumps for every $p>2$ at small field, not
+only for odd $p$, so that jump does not by itself correspond to our
+numerical finding that for $p=3$, at $c=0.9$ and $c=0.5$, the
+zero-overlap second moment fails strictly below $E_t$ (Section~\ref{sec:p3}). The value $-0.792$ of \cite{dof} is a pure $p=3$
+pair transition and is a different quantity from any $E_t$ in this
+paper.
+
+For the SK model the value $0.6721\ldots$ goes back to Bray and Moore
+\cite{bm81a,bm81b}. Dandi, Gamarnik and Zdeborov\'a \cite{dgz} locate,
+numerically, the energy $E_{\rm cor}(0)\approx-0.6721$ (in their sign
+convention) where the second moment of nearly stable bisections loses
+its zero-overlap maximum, and they note the agreement with Bray and
+Moore. The earlier
+manuscript \cite{sk} of the author proves, for $c=1$, that the typical
+and annealed exponents agree exactly when $2e+V\le2$, certifies the
+transition energy $e_c\in[0.6721329756,0.6721329764]$ and computes the
+cubic deficit coefficient $14.4060970328743897\ldots$. The present
+paper extends the spectral criterion and the second-moment side to
+$c<1$. Addario-Berry, Devroye, Lugosi and Oliveira \cite{adlo} count
+local optima of SK. The outlier criterion is the
+Baik--Ben~Arous--P\'ech\'e transition \cite{bbp} for a rank-one
+perturbation, in the general form of Benaych-Georges and Nadakuditi
+\cite{bgn}. Huang and Sellke \cite{hs} prove low-degree hardness of
+finding stable local optima of SK, and Erba, Behrens, Krzakala and
+Zdeborov\'a \cite{ebkz} study the energies reached by zero-temperature
+quenches; we compare with these in Section~\ref{sec:dynamics}.
+Boursier \cite{boursier} works with TAP free energies at positive
+temperature and observes that annealed and quenched exponents can
+differ; we cite it only as background.
+
+The literature search behind these statements (arXiv, Crossref, OpenAlex
+and Google Scholar within stated limits; MathSciNet not searched) is in
+\ev{survey/}. We found no prior energy-resolved count for mixed Ising
+models within that scope; we do not claim priority beyond it.
+
+\subsection{Organization}
+Section~\ref{sec:annealed} proves the annealed formula.
+Section~\ref{sec:spectral} proves the spectral upper bound and the
+criterion $D>0$, and states the cubic deficit as a candidate.
+Section~\ref{sec:pairs} gives the pair exponent and the second-moment
+theorems. Section~\ref{sec:near-one} treats $c$ near $1$.
+Section~\ref{sec:certificates} contains the interval certificates at
+$(0.9,4)$ and $(0.9,3)$. Section~\ref{sec:above} discusses energies
+above $E_t$ and odd $p$. Section~\ref{sec:explicit} makes the range of $c$
+explicit for $p=4$: $c\in[9/16,1)$ at energies $e\ge1/2$. Section~\ref{sec:remarks} collects dynamics,
+known limitations and reproduction.

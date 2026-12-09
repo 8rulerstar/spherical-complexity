@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "These are unrefereed research drafts. If you use them, please cite the manuscripts."
 type: software
-title: "Quenched complexity in spherical and SK spin glasses: manuscripts and certificates"
+title: "Quenched complexity in spherical, SK and Ising 2+p spin glasses: manuscripts and certificates"
 authors:
   - family-names: Jang
     given-names: Byungkun
@@ -22,3 +22,10 @@ references:
         given-names: Byungkun
     year: 2026
     notes: "Version 0.5, research draft, not peer reviewed."
+  - type: unpublished
+    title: "One-spin-flip stable states of Ising 2+p spin glasses: annealed counts, a spectral criterion and the quenched transition"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2026
+    notes: "Version 0.1, research draft, not peer reviewed."

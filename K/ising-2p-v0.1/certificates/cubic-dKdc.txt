@@ -1,0 +1,7 @@
+numerator degree in p: 2  denominator degree in p: 0
+p=3 dK/dc|_{c=1} (symbolic, at tau_c=1.0881663672185551679) = 77.880652283978907923
+p=4 dK/dc|_{c=1} (symbolic, at tau_c=1.0881663672185551679) = 109.80524192539794032
+p=5 dK/dc|_{c=1} (symbolic, at tau_c=1.0881663672185551679) = 155.87686538508983881
+p=6 dK/dc|_{c=1} (symbolic, at tau_c=1.0881663672185551679) = 216.09552266305460339
+p=8 dK/dc|_{c=1} (symbolic, at tau_c=1.0881663672185551679) = 378.97393867380273082
+dK/dc|_{c=1} = polynomial in p, coefficients (highest first): ['7.0735169091364330454', '-17.590028722535998921', '66.989086269359007277']

@@ -1,0 +1,6 @@
+c=0.999 p=3 sign changes of D near ['0.67'], D increasing on grid: True, non-unimodal profiles: 0/3
+c=0.9 p=3 sign changes of D near ['0.68'], D increasing on grid: True, non-unimodal profiles: 0/3
+c=0.8 p=3 sign changes of D near ['0.69'], D increasing on grid: True, non-unimodal profiles: 0/3
+c=0.9 p=4 sign changes of D near ['0.67'], D increasing on grid: True, non-unimodal profiles: 0/3
+c=0.8 p=6 sign changes of D near ['0.66'], D increasing on grid: True, non-unimodal profiles: 0/3
+c=0.6 p=6 sign changes of D near ['0.71'], D increasing on grid: True, non-unimodal profiles: 0/3

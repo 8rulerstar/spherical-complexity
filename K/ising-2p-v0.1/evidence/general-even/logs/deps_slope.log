@@ -1,0 +1,8 @@
+p=4 q=0.3 e=e_c Delta(1-h)=-1.660944e-03 Delta(1-2h)=-1.669077e-03 Delta_1~-1.652811e-03 dDelta/deps~+0.00407 eps_mid~0.4065
+p=4 q=0.6 e=e_c Delta(1-h)=-2.186912e-02 Delta(1-2h)=-2.199241e-02 Delta_1~-2.174584e-02 dDelta/deps~+0.06164 eps_mid~0.3528
+p=6 q=0.3 e=e_c Delta(1-h)=-1.591140e-03 Delta(1-2h)=-1.531033e-03 Delta_1~-1.651247e-03 dDelta/deps~-0.03005 eps_mid~inf
+p=6 q=0.6 e=e_c Delta(1-h)=-2.184773e-02 Delta(1-2h)=-2.194978e-02 Delta_1~-2.174567e-02 dDelta/deps~+0.05103 eps_mid~0.4262
+p=8 q=0.3 e=e_c Delta(1-h)=-1.475597e-03 Delta(1-2h)=-1.305014e-03 Delta_1~-1.646181e-03 dDelta/deps~-0.08529 eps_mid~inf
+p=8 q=0.6 e=e_c Delta(1-h)=-2.170985e-02 Delta(1-2h)=-2.167706e-02 Delta_1~-2.174263e-02 dDelta/deps~-0.01639 eps_mid~inf
+p=12 q=0.3 e=e_c Delta(1-h)=-1.122071e-03 Delta(1-2h)=-6.331961e-04 Delta_1~-1.610947e-03 dDelta/deps~-0.24444 eps_mid~inf
+p=12 q=0.6 e=e_c Delta(1-h)=-2.114130e-02 Delta(1-2h)=-2.058090e-02 Delta_1~-2.170171e-02 dDelta/deps~-0.28020 eps_mid~inf

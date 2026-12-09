@@ -1,0 +1,29 @@
+# c=0.9 p=4 e_minus=0.2091936382 E_t=0.6754108874 Sigma(E_t)=0.14192007
+# e Sigma D maxdev_offzero(q>=0.05) argq  second_local_max(q,val) worst_resid  endpoint_cover: H((1-qmax)/2)<Sigma
+0.210194 0.00203209 -1.415348 -7.827765e-04 +0.050 smallq_max=-7.844e-06 locmax=[] resid=1.0e-12 cover=False (3s)
+0.256715 0.08543397 -1.261245 -8.118879e-04 +0.050 smallq_max=-8.130e-06 locmax=[] resid=9.9e-13 cover=True (3s)
+0.303237 0.14866362 -1.109612 -8.262954e-04 +0.050 smallq_max=-8.270e-06 locmax=[] resid=1.0e-12 cover=True (3s)
+0.349759 0.19392754 -0.960555 -8.221891e-04 +0.050 smallq_max=-8.226e-06 locmax=[] resid=9.8e-13 cover=True (3s)
+0.396281 0.22316270 -0.814206 -7.958182e-04 +0.050 smallq_max=-7.960e-06 locmax=[] resid=9.7e-13 cover=True (3s)
+0.442802 0.23805484 -0.670708 -7.436560e-04 +0.050 smallq_max=-7.437e-06 locmax=[] resid=9.0e-13 cover=True (3s)
+0.489324 0.24006274 -0.530198 -6.625263e-04 -0.050 smallq_max=-6.624e-06 locmax=[] resid=9.1e-13 cover=True (3s)
+0.535846 0.23044438 -0.392795 -5.496975e-04 -0.050 smallq_max=-5.493e-06 locmax=[] resid=9.5e-13 cover=True (3s)
+0.582367 0.21028242 -0.258593 -4.029521e-04 -0.050 smallq_max=-4.022e-06 locmax=[] resid=9.3e-13 cover=True (3s)
+0.628889 0.18050768 -0.127652 -2.206381e-04 -0.050 smallq_max=-2.195e-06 locmax=[] resid=8.8e-13 cover=True (3s)
+0.675411 0.14192007 +0.000000 -1.701303e-06 -0.050 smallq_max=-1.706e-10 locmax=[] resid=9.5e-13 cover=True (3s)
+# c=0.5 p=3 e_minus=0.2142171556 E_t=0.7838545543 Sigma(E_t)=0.03382419
+# e Sigma D maxdev_offzero(q>=0.05) argq  second_local_max(q,val) worst_resid  endpoint_cover: H((1-qmax)/2)<Sigma
+0.215217 0.00235671 -1.390018 -1.079945e-03 +0.050 smallq_max=-1.126e-05 locmax=[] resid=9.9e-13 cover=False (3s)
+0.272081 0.11529717 -1.201755 -1.111143e-03 +0.050 smallq_max=-1.146e-05 locmax=[] resid=8.9e-13 cover=True (3s)
+0.328945 0.19197016 -1.030105 -1.103544e-03 +0.050 smallq_max=-1.131e-05 locmax=[] resid=9.5e-13 cover=True (3s)
+0.385808 0.23873278 -0.871934 -1.062050e-03 +0.050 smallq_max=-1.085e-05 locmax=[] resid=7.9e-13 cover=True (3s)
+0.442672 0.26052365 -0.724879 -9.891436e-04 +0.050 smallq_max=-1.010e-05 locmax=[] resid=8.7e-13 cover=True (3s)
+0.499536 0.26119010 -0.587164 -8.861183e-04 +0.050 smallq_max=-9.066e-06 locmax=[] resid=9.4e-13 cover=True (3s)
+0.556400 0.24374799 -0.457438 -7.538120e-04 +0.050 smallq_max=-7.756e-06 locmax=[] resid=9.9e-13 cover=True (3s)
+0.613263 0.21057863 -0.334646 -5.930110e-04 +0.050 smallq_max=-6.178e-06 locmax=[] resid=7.8e-13 cover=True (3s)
+0.670127 0.16357531 -0.217936 -4.046572e-04 +0.050 smallq_max=-4.343e-06 locmax=[] resid=8.1e-13 cover=True (3s)
+0.726991 0.10425196 -0.106593 -1.899301e-04 +0.050 smallq_max=-2.262e-06 locmax=[] resid=8.4e-13 cover=True (3s)
+0.783855 0.03382419 +0.000000 +2.375266e-02 +0.635 smallq_max=+3.648e-05 locmax=[(np.float64(0.635), 0.02375)] resid=8.8e-13 cover=True (3s)
+# c=0.8 p=6 e_minus=nan E_t=0.6676773497 Sigma(E_t)=0.18796667
+# e Sigma D maxdev_offzero(q>=0.05) argq  second_local_max(q,val) worst_resid  endpoint_cover: H((1-qmax)/2)<Sigma
+sh: line 1: 90416 Terminated: 15          python3 -u scan.py $cp auto auto 11 0.005 0.995

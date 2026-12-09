@@ -1,0 +1,60 @@
+--- N=8 p=3 c=0.6 m_-=3 ---
+max|Cov(h~^(2)) - c(I+11^T/N)|                                         1.388e-17
+|Var(H~_2) - cN/2|                                                     4.441e-16
+max|1^T h~^(2) - 2 H~_2| (선형식 계수)                                      0.000e+00
+max|1^T h^(p) - p H_p|                                                 0.000e+00
+max|Cov(P h~, 1^T h~)|                                                 1.583e-16
+max|Cov(P h~) - (c + a_pN) P|                                          2.220e-16
+max|Cov(P h~^(2)) - c P|                                               1.110e-16
+max|Cov(P h~^(2), H~_2, H_p)| (성분별 독립)                                 9.714e-17
+k=2: max|Cov_G(w) - Cov_H(w) - (2c/N) I(x)11^T|                        2.776e-17
+k=2: max|Cov_G(P w, U^T w)|                                            3.331e-16
+k=2: max|P Cov_G P - (+)_rho (I-11^T/m)(x)C~_rho|                      1.110e-16
+k=2: max|H~_k(1) - (S_h+ + S_h-)/k|, |H~_k(eps) - ...|                 0.000e+00
+k=3: max|Cov_G(w) - Cov_H(w) - (2c/N) I(x)11^T|                        0.000e+00
+k=3: max|Cov_G(P w, U^T w)|                                            2.637e-16
+k=3: max|P Cov_G P - (+)_rho (I-11^T/m)(x)C~_rho|                      8.327e-17
+k=3: max|H~_k(1) - (S_h+ + S_h-)/k|, |H~_k(eps) - ...|                 0.000e+00
+lambda_min(Gamma~_N - Gamma_N) (>= 0 이어야)                              -3.642e-16
+max|Gamma~_N - Gamma_N| * N (O(1) 이어야)                                 7.500e-01
+lambda_min(Gamma_N) hollow                                             6.423e-03
+--- N=9 p=4 c=0.9 m_-=4 ---
+max|Cov(h~^(2)) - c(I+11^T/N)|                                         1.110e-16
+|Var(H~_2) - cN/2|                                                     0.000e+00
+max|1^T h~^(2) - 2 H~_2| (선형식 계수)                                      0.000e+00
+max|1^T h^(p) - p H_p|                                                 0.000e+00
+max|Cov(P h~, 1^T h~)|                                                 2.644e-16
+max|Cov(P h~) - (c + a_pN) P|                                          2.220e-15
+max|Cov(P h~^(2)) - c P|                                               2.220e-16
+max|Cov(P h~^(2), H~_2, H_p)| (성분별 독립)                                 6.939e-17
+k=2: max|Cov_G(w) - Cov_H(w) - (2c/N) I(x)11^T|                        5.551e-17
+k=2: max|Cov_G(P w, U^T w)|                                            2.220e-16
+k=2: max|P Cov_G P - (+)_rho (I-11^T/m)(x)C~_rho|                      1.110e-16
+k=2: max|H~_k(1) - (S_h+ + S_h-)/k|, |H~_k(eps) - ...|                 0.000e+00
+k=4: max|Cov_G(w) - Cov_H(w) - (2c/N) I(x)11^T|                        0.000e+00
+k=4: max|Cov_G(P w, U^T w)|                                            3.469e-17
+k=4: max|P Cov_G P - (+)_rho (I-11^T/m)(x)C~_rho|                      6.939e-18
+k=4: max|H~_k(1) - (S_h+ + S_h-)/k|, |H~_k(eps) - ...|                 0.000e+00
+lambda_min(Gamma~_N - Gamma_N) (>= 0 이어야)                              -9.530e-16
+max|Gamma~_N - Gamma_N| * N (O(1) 이어야)                                 1.000e+00
+lambda_min(Gamma_N) hollow                                             1.114e-02
+--- N=10 p=3 c=0.9 m_-=2 ---
+max|Cov(h~^(2)) - c(I+11^T/N)|                                         2.220e-16
+|Var(H~_2) - cN/2|                                                     0.000e+00
+max|1^T h~^(2) - 2 H~_2| (선형식 계수)                                      0.000e+00
+max|1^T h^(p) - p H_p|                                                 0.000e+00
+max|Cov(P h~, 1^T h~)|                                                 3.565e-16
+max|Cov(P h~) - (c + a_pN) P|                                          7.772e-16
+max|Cov(P h~^(2)) - c P|                                               1.110e-16
+max|Cov(P h~^(2), H~_2, H_p)| (성분별 독립)                                 6.939e-17
+k=2: max|Cov_G(w) - Cov_H(w) - (2c/N) I(x)11^T|                        5.551e-17
+k=2: max|Cov_G(P w, U^T w)|                                            4.441e-16
+k=2: max|P Cov_G P - (+)_rho (I-11^T/m)(x)C~_rho|                      5.551e-17
+k=2: max|H~_k(1) - (S_h+ + S_h-)/k|, |H~_k(eps) - ...|                 0.000e+00
+k=3: max|Cov_G(w) - Cov_H(w) - (2c/N) I(x)11^T|                        0.000e+00
+k=3: max|Cov_G(P w, U^T w)|                                            8.327e-17
+k=3: max|P Cov_G P - (+)_rho (I-11^T/m)(x)C~_rho|                      6.939e-17
+k=3: max|H~_k(1) - (S_h+ + S_h-)/k|, |H~_k(eps) - ...|                 0.000e+00
+lambda_min(Gamma~_N - Gamma_N) (>= 0 이어야)                              -1.021e-16
+max|Gamma~_N - Gamma_N| * N (O(1) 이어야)                                 1.440e+00
+lambda_min(Gamma_N) hollow                                             1.608e-15

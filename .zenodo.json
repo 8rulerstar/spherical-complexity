@@ -1,10 +1,31 @@
 {
-  "title": "Quenched complexity in spherical and SK spin glasses: two research drafts with certificates",
+  "title": "Quenched complexity in spherical, SK and Ising 2+p spin glasses: three research drafts with certificates",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "creators": [{"name": "Jang, Byungkun"}],
-  "description": "<p>Two unrefereed research drafts with interval-arithmetic certificates and replay code.</p><p>(1) Cubic and sixth-order deficits in the quenched complexity of a spherical spin glass, version 3: for the mixture 0.7q^2+0.3q^6 the typical and annealed exponents of the number of critical points agree for 0&lt;=E&lt;=E_t=1.5579424386..., and at E=E_t+delta each typical exponent falls short of the annealed one by 0.7356148809... delta^3 + o(delta^3); for E_t&lt;E&lt;=P, where P is the ground-state depth, both typical exponents lie strictly below the spectrally conditioned upper bound U, each falls short of U by 1.8035109984... delta^6 + o(delta^6), and both vanish at P; certified intervals at three interior energies; strict separation for local maxima on an open interval; a criterion for general 2+p mixtures that coincides with the one-step RSB ground-state boundary.</p><p>(2) Typical counts of one-spin-flip stable states in the Gaussian SK model, version 0.5: for margin b&gt;=0, where e&gt;b/2 and the annealed complexity is positive, the typical exponent equals the annealed one exactly when 2e+V&lt;=2, with transition energy e_c in [0.6721329756, 0.6721329764] at zero margin and a cubic deficit with coefficient 14.40609703287...</p><p>A separate replay and extension package (L) is included; it replays one SK pair certificate and three certificates of version 2 of the spherical manuscript, but not the SK transition interval or cubic coefficient, nor the results new in version 3. Version 2 of the spherical manuscript is kept for reference.</p><p>Status: not peer reviewed. AI assistants (OpenAI Codex and Anthropic Claude) were used to derive and check proofs, write the certificates and assemble the packages; the proofs have so far been checked only with AI assistance.</p>",
-  "keywords": ["spin glass", "spherical mixed p-spin model", "Sherrington-Kirkpatrick model", "quenched complexity", "Kac-Rice formula", "critical points", "interval arithmetic"],
+  "creators": [
+    {
+      "name": "Jang, Byungkun"
+    }
+  ],
+  "description": "<p>Three unrefereed research drafts with interval-arithmetic certificates and replay code.</p><p>(1) Cubic and sixth-order deficits in the quenched complexity of a spherical spin glass, version 3: for the mixture 0.7q^2+0.3q^6 the typical and annealed exponents of the number of critical points agree for 0&lt;=E&lt;=E_t=1.5579424386..., and at E=E_t+delta each typical exponent falls short of the annealed one by 0.7356148809... delta^3 + o(delta^3); for E_t&lt;E&lt;=P, where P is the ground-state depth, both typical exponents lie strictly below the spectrally conditioned upper bound U, each falls short of U by 1.8035109984... delta^6 + o(delta^6), and both vanish at P; certified intervals at three interior energies; strict separation for local maxima on an open interval; a criterion for general 2+p mixtures that coincides with the one-step RSB ground-state boundary.</p><p>(2) Typical counts of one-spin-flip stable states in the Gaussian SK model, version 0.5: for margin b&gt;=0, where e&gt;b/2 and the annealed complexity is positive, the typical exponent equals the annealed one exactly when 2e+V&lt;=2, with transition energy e_c in [0.6721329756, 0.6721329764] at zero margin and a cubic deficit with coefficient 14.40609703287...</p><p>(3) One-spin-flip stable states of Ising 2+p spin glasses, version 0.1: for xi(q)=(cq^2+(1-c)q^p)/2, an annealed formula at fixed energy, a spectral upper bound U_b with U_b&lt;Sigma_b exactly when an explicit D_b&gt;0, and the threshold E_t defined by D=0; at (c,p)=(0.9,4) typical = annealed on [0.20919365, E_t] with E_t in [0.6754108874297086, 0.6754108874297574] (interval certificate) and typical &lt; annealed on (E_t, e_+); for every p&gt;=3 and c near 1, E_t is the transition near E_t; for p=4, e&gt;=1/2 this is certified for c in [9/16,1); at (0.9,3) the transition is open (partial certificates). Each statement carries a status label, with two disclosed exceptions to the [Proof] label.</p><p>A separate replay and extension package (L) is included; it replays one SK pair certificate and three certificates of version 2 of the spherical manuscript, but not the SK transition interval or cubic coefficient, nor the results new in version 3. Version 2 of the spherical manuscript is kept for reference.</p><p>Status: not peer reviewed. AI assistants (OpenAI Codex and Anthropic Claude) were used to derive and check proofs, write the certificates and assemble the packages; the proofs have so far been checked only with AI assistance.</p>",
+  "keywords": [
+    "spin glass",
+    "spherical mixed p-spin model",
+    "Sherrington-Kirkpatrick model",
+    "quenched complexity",
+    "Kac-Rice formula",
+    "critical points",
+    "interval arithmetic",
+    "Ising spin glass",
+    "mixed p-spin model",
+    "second moment method"
+  ],
   "license": "cc-by-4.0",
-  "related_identifiers": [{"identifier": "https://github.com/8rulerstar/gaussian-sk-energy-boundary", "relation": "isSupplementTo", "scheme": "url"}]
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/8rulerstar/gaussian-sk-energy-boundary",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
 }

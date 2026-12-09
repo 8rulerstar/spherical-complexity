@@ -1,0 +1,8 @@
+# c=0.9 p=3 e=0.681343732 D=+0.0000e+00 Sigma=0.126669193
+CHECK q=+0.030 Psi0-Psi=-5.00e-14 dbeta+m=+1.87e-10 dgam+k=+1.47e-08 eps=-7.11e-09
+CHECK q=+0.070 Psi0-Psi=-3.38e-14 dbeta+m=+8.44e-11 dgam+k=+4.16e-09 eps=-1.45e-08
+CHECK q=-0.050 Psi0-Psi=+1.55e-15 dbeta+m=+1.27e-10 dgam+k=-1.06e-08 eps=-1.14e-08
+# c=0.9 p=3 e=0.681200000 D=-3.9099e-04 Sigma=0.126798563
+CHECK q=+0.030 Psi0-Psi=-4.64e-14 dbeta+m=+2.08e-10 dgam+k=-1.55e-08 eps=-7.25e-09
+CHECK q=+0.070 Psi0-Psi=-3.35e-14 dbeta+m=-8.78e-11 dgam+k=-8.03e-09 eps=-1.59e-08
+CHECK q=-0.050 Psi0-Psi=+2.42e-14 dbeta+m=-2.19e-11 dgam+k=-5.79e-09 eps=-1.47e-09

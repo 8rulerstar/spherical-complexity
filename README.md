@@ -1,4 +1,4 @@
-# Quenched complexity in spherical and SK spin glasses: two research drafts
+# Quenched complexity in spherical, SK and Ising 2+p spin glasses: three research drafts
 
 Byungkun Jang (장병근)
 
@@ -9,6 +9,7 @@ Byungkun Jang (장병근)
 | Cubic and sixth-order deficits in the quenched complexity of a spherical spin glass, version 3 (44 pages) | [PDF](K/spherical-complexity-v3/spherical-complexity.pdf) | [folder](K/spherical-complexity-v3/) |
 | Version 2 of the spherical manuscript, superseded by version 3 and kept for reference (31 pages) | [PDF](K/spherical-complexity-v2/spherical-complexity.pdf) | [folder](K/spherical-complexity-v2/) |
 | Typical counts of one-spin-flip stable states in the Gaussian Sherrington-Kirkpatrick model, version 0.5 (39 pages) | [PDF](K/sk-stable-counts-v0.5/sk-stable-counts.pdf) | [folder](K/sk-stable-counts-v0.5/) |
+| One-spin-flip stable states of Ising 2+p spin glasses: annealed counts, a spectral criterion and the quenched transition, version 0.1 (23 pages) | [PDF](K/ising-2p-v0.1/ising-2p.pdf) | [folder](K/ising-2p-v0.1/) |
 | Replay with separate implementations, and extensions | [report (Korean)](L/REPORT.md) | [folder](L/) |
 
 ## Main results
@@ -17,13 +18,15 @@ Byungkun Jang (장병근)
 
 **SK model.** For one-spin-flip stable states (local maxima on the Ising cube) of the Gaussian SK Hamiltonian, wherever the annealed complexity is positive (and $e>b/2$), the energy-resolved typical exponent equals the annealed one exactly when $2e+V\le2$, where $V$ is the one-site variance under the matching tilt. At zero margin the transition energy $e_c$ lies between $0.6721329756$ and $0.6721329764$, and the deficit at $e_c+\delta$ is $14.4060970328743897\ldots\,\delta^3+o(\delta^3)$. Version 0.5 extends the earlier draft in the repository [gaussian-sk-energy-boundary](https://github.com/8rulerstar/gaussian-sk-energy-boundary); [published-to-v0.5.diff](K/sk-stable-counts-v0.5/published-to-v0.5.diff) records the changes from the public source.
 
+**Ising 2+p mixtures.** For the Ising model with $\xi(q)=(cq^2+(1-c)q^p)/2$, conditioning on the two component energies gives the annealed exponent $\Sigma_b(e)$ of one-spin-flip stable states as a two-variable formula, and conditioning on the quadratic spectrum gives an upper bound $U_b(e)$ with $U_b<\Sigma_b$ exactly when an explicit quantity $D_b(e)$ is positive; the threshold $E_t$ is defined by $D=0$. At $(c,p)=(0.9,4)$ an interval-arithmetic certificate of the pair condition gives typical $=$ annealed on $[0.20919365,E_t]$, with $E_t\in[0.6754108874297086,\,0.6754108874297574]$, and typical $<$ annealed on $(E_t,e_+)$. For every $p\ge3$ and $c$ close enough to $1$, $E_t$ is the transition point near $E_t$ (citing the SK certificates at $c=1$); for $p=4$ and $e\ge1/2$ this is certified for every $c\in[9/16,1)$. At $(0.9,3)$ the zero-overlap second moment fails just below $E_t$ (numerically) and the true transition is open; partial certificates are given. Each statement carries a status label; the [Proof] label has two disclosed exceptions (manuscript Section 9.2).
+
 **Extension package L.** Like the manuscripts, it is unrefereed and was produced with AI assistance. It replays, with implementations that do not use Arb, the middle-overlap endpoint pair certificate of the SK manuscript (near $e=0.758$) and three core certificates of version 2 of the spherical manuscript. It does not replay the SK transition interval or cubic coefficient, nor the results new in version 3. It extends the matching cubic coefficient for the total count of critical points to $4\le p\le100$ and $c_*(p)<c\le p/(p+1)$, and for $4\le p\le11$ to all of $c_*(p)<c<1$. It shows that for every $p\ge12$ the unconditional pair inequality used in version 2 of the spherical manuscript fails when $c$ is close enough to 1, so the true coefficient there is open. It also gives intervals of strict separation for local maxima for every fixed $p\ge4$ when $c$ is close to 1. The report is in Korean; the programs and their English README are in [L/](L/).
 
 Extensions beyond the results stated above are in preparation and are not part of this release.
 
 ## Reproduce
 
-Each manuscript folder has a `reproduce.sh` that verifies file hashes, reruns the certificate checks listed in its README and rebuilds the PDF. See [the spherical README](K/spherical-complexity-v3/README.md), [the SK README](K/sk-stable-counts-v0.5/README.md) and [the L README](L/README.md) for requirements. The PDFs were built with Tectonic using `SOURCE_DATE_EPOCH=1796688000 FORCE_SOURCE_DATE=1 TZ=UTC`.
+Each manuscript folder has a `reproduce.sh` that verifies file hashes, reruns the certificate checks listed in its README and rebuilds the PDF. See [the spherical README](K/spherical-complexity-v3/README.md), [the SK README](K/sk-stable-counts-v0.5/README.md), [the Ising 2+p README](K/ising-2p-v0.1/README.md) and [the L README](L/README.md) for requirements. The PDFs were built with Tectonic using `SOURCE_DATE_EPOCH=1796688000 FORCE_SOURCE_DATE=1 TZ=UTC` (the Ising 2+p PDF with `SOURCE_DATE_EPOCH=1796774400`).
 
 Some evidence notes and logs were written in Korean during the work. Local working-directory prefixes in archived logs were replaced by `<workspace>/`.
 

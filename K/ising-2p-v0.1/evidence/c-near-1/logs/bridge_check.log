@@ -1,0 +1,8 @@
+u*=0.001 min(B-need)=+2.483e-21 at r=1.0010  min B=+2.48e-21
+u*=0.010 min(B-need)=+0.000e+00 at r=1.0100  min B=+0.00e+00
+u*=0.050 min(B-need)=+0.000e+00 at r=1.0500  min B=+0.00e+00
+u*=0.100 min(B-need)=+0.000e+00 at r=1.1000  min B=+0.00e+00
+u*=0.150 min(B-need)=+4.299e-19 at r=1.1500  min B=+4.30e-19
+u*=0.200 min(B-need)=+4.973e-18 at r=1.2000  min B=+4.97e-18
+u*=0.250 min(B-need)=-1.328e-02 at r=4.5000  min B=+0.00e+00
+u*=0.300 min(B-need)=-5.196e-02 at r=4.5000  min B=-1.79e-02

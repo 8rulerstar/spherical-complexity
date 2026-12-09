@@ -1,0 +1,20 @@
+far_a.log: c=[0.59375,1.0] NC=26 QA=0.28125 E1=0.5 done=1/26  INCOMPLETE
+far_a2.log: c=[0.609375,0.75] NC=18 QA=0.28125 E1=0.5 done=1/18  INCOMPLETE
+far_a3.log: c=[0.6171875,0.75] NC=17 QA=0.28125 E1=0.5 done=6/17  INCOMPLETE
+far_a4.log: c=[0.6796875,0.75] NC=9 QA=0.28125 E1=0.5 done=2/9  INCOMPLETE
+far_b1.log: c=[0.875,0.9375] NC=8 QA=0.28125 E1=0.5 done=3/8  INCOMPLETE
+far_b2.log: c=[0.9375,1.0] NC=8 QA=0.28125 E1=0.5 done=1/8  INCOMPLETE
+far_c1.log: c=[0.75,0.8125] NC=8 QA=0.28125 E1=0.5 done=3/8  INCOMPLETE
+far_c2.log: c=[0.8125,0.875] NC=8 QA=0.28125 E1=0.5 done=3/8  INCOMPLETE
+far_low.log: c=[0.5625,0.59375] NC=4 QA=0.171875 E1=0.5 done=4/4
+far_m1.log: c=[0.6640625,0.6796875] NC=2 QA=0.28125 E1=0.5 done=2/2
+far_m2.log: c=[0.6953125,0.75] NC=7 QA=0.28125 E1=0.5 done=7/7
+far_m3.log: c=[0.7734375,0.8125] NC=5 QA=0.28125 E1=0.5 done=5/5
+far_m4.log: c=[0.8359375,0.875] NC=5 QA=0.28125 E1=0.5 done=5/5
+far_m5.log: c=[0.8984375,0.9375] NC=5 QA=0.28125 E1=0.5 done=5/5
+far_m6a.log: c=[0.9453125,0.96875] NC=3 QA=0.28125 E1=0.5 done=3/3
+far_m6b.log: c=[0.96875,1.0] NC=4 QA=0.28125 E1=0.5 done=4/4
+cboxes 55 covered up to 1.0
+GAPS none
+BAD none
+min over cboxes of min_lb 1.09e-08

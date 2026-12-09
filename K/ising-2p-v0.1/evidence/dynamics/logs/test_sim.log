@@ -1,0 +1,20 @@
+sparse mode 0 flips 5 localmax True minh 0.186168 H 17.814994 >=H0 True
+sparse mode 1 flips 6 localmax True minh 0.691691 H 15.454083 >=H0 True
+sparse mode 2 flips 6 localmax True minh 0.460881 H 14.992463 >=H0 True
+sparse mode 3 flips 11 localmax True minh 1.072977 H 16.558352 >=H0 True
+sparse max|dH+2h| 2.6645352591003757e-15 |H-(sum h2/2+sum hp/p)| 6.106226635438361e-16
+sparse mode 0 flips 2 localmax True minh 0.371243 H 14.680532 >=H0 True
+sparse mode 1 flips 4 localmax True minh 0.665017 H 14.139914 >=H0 True
+sparse mode 2 flips 2 localmax True minh 2.783545 H 18.442295 >=H0 True
+sparse mode 3 flips 11 localmax True minh 0.573191 H 10.128387 >=H0 True
+sparse max|dH+2h| 7.105427357601002e-15 |H-(sum h2/2+sum hp/p)| 1.7763568394002505e-15
+dense3 mode 0 flips 2 localmax True minh 0.339323 H 7.71806 >=H0 True
+dense3 mode 1 flips 7 localmax True minh 0.167319 H 8.079117 >=H0 True
+dense3 mode 2 flips 10 localmax True minh 0.069069 H 8.190965 >=H0 True
+dense3 mode 3 flips 16 localmax True minh 0.141268 H 8.769313 >=H0 True
+dense3 max|dH+2h| 1.1102230246251565e-15 |H-(sum h2/2+sum hp/p)| 3.3306690738754696e-16
+dense4 mode 0 flips 4 localmax True minh 0.560796 H 7.761209 >=H0 True
+dense4 mode 1 flips 4 localmax True minh 0.560796 H 7.761209 >=H0 True
+dense4 mode 2 flips 8 localmax True minh 0.560796 H 7.761209 >=H0 True
+dense4 mode 3 flips 10 localmax True minh 0.197785 H 8.617698 >=H0 True
+dense4 max|dH+2h| 1.7763568394002505e-15 |H-(sum h2/2+sum hp/p)| 6.661338147750939e-16
