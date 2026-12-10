@@ -1,0 +1,2 @@
+critical upper endpoint D lower 0.18795651790788284
+PASS

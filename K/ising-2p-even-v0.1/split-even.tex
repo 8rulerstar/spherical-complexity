@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\dd}{\delta}
+\newcommand{\sg}{\sigma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newtheorem*{claim}{Claim (computer-assisted research draft)}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{plain}
+\markboth{Ising $2+p$}{Energy splitting in Ising $2+p$ mixtures \hfill Addendum 0.1\quad}
+\begin{document}
+\thispagestyle{plain}
+{\small ISING $2+p$ \quad / \quad ADDENDUM 0.1 \hfill 10 December 2026}
+\par\medskip
+{\LARGE\bfseries Energy splitting and typical counts\\[3pt]in even Ising $2+p$ mixtures\par}
+\medskip
+{\large Byungkun Jang}
+\par\medskip
+\textbf{Status.} Unrefereed research draft. This addendum to version 0.2 uses the
+block estimates and concentration argument of that manuscript. The new argument
+and interval certificates have received AI-assisted checks. There has been no
+independent human review or formal verification.
+\section{Result and obstruction}
+Use the zero-margin, hollow Gaussian model of version 0.2. The two independent
+multilinear Hamiltonians have distinct indices within each monomial and limiting
+covariance per spin $\xi(q)=(cq^2+(1-c)q^p)/2$. Write $X_N(I)$ for the number
+of configurations with $H/N\in I$ at which no single flip increases $H$.
+\begin{claim}
+Fix an even integer $p\ge4$ and $1/2\le c<1$. For $1/2\le e\le E_t$ and
+each $\epsilon>0$,
+\[
+ \lim_{\eta\downarrow0}\limsup_{N\to\infty}
+ \mathbb P\left(\left|N^{-1}\log(1+X_N((e-\eta,e+\eta)))-\Sigma(e)\right|
+ >\epsilon\right)=0.
+\]
+\end{claim}
+Here $\Sigma$ is the annealed exponent and $E_t$ is the unique zero of $D$
+above $1/2$. Set $A=c+p(1-c)/2$, $R=c/A$, $x=\sqrt R$, $\dd=1-R$,
+$m=\phi(t)/\Phi(t)$, $u=t+m$, $r=mu$, $j=u-\dd(p-2)m$ and $z=xj$.
+The functions $\phi,\Phi$ are the standard normal density and distribution
+function. The single-state equations are
+\[
+ 2\sqrt A\,e=j+(1-c)(p-2)m,\qquad D=z-1-Rr,
+ \qquad J(u)=\log\Phi(t)+m^2/2.
+\]
+For $s_2=c$, $s_p=1-c$, write $S_k=j+(k-2)m$ and
+$y_k=s_k S_k/(2\sqrt A)$. These are the optimal component energies,
+$y_2+y_p=e$, and $\Sigma(e)=\log 2+J(u)-\sum_k y_k^2/s_k$.
+
+\textbf{Why restrict pairs?} At $p=4$, $c=q=1/2$, $e=0.77$, the unrestricted
+pair exponent exceeds $2\Sigma$ by more than $0.00119$ although $D<0$.
+A feasible pair uses $y_2\simeq0.391410$ on each side, whereas the
+single-state optimizer has $y_2\simeq0.369358$. The certificate
+\texttt{p4\_witness.py} checks the strict violation. We count states in a
+small window around the optimal split, retaining the first-moment exponent.
+
+\newpage
+\section{A bound with two component constraints}
+By evenness take $0\le q<1$. Write $w_\sg=(1+\sg q)/2$ for $\sg=\pm1$,
+$I=\sum_\sg w_\sg\log(2w_\sg)$, $P=q^{p-2}$ and
+$a_\sg=\sg q(R+\dd P)$. For arbitrary real contact points $Y_\sg$, let
+\[
+ L_\sg=\Phi_2(Y_\sg,Y_\sg;a_\sg),\qquad
+ b_\sg=\frac{\phi(Y_\sg)\Phi(Y_\sg\sqrt{(1-a_\sg)/(1+a_\sg)})}{L_\sg},
+ \qquad C=\sum_\sg w_\sg(\sg-q)b_\sg .
+\]
+Here $\Phi_2$ is the bivariate normal distribution function with unit
+variances and the indicated correlation. With both splits fixed at the
+single-state optimum, the pair exponent minus $2\Sigma$ is at most
+\begin{align*}
+ F={}&-I+\sum_\sg w_\sg\big[\log L_\sg-2\log\Phi(t)+2b_\sg(t-Y_\sg)
+             -(b_\sg-m)^2-a_\sg b_\sg^2\big]\\
+ &+\frac{\dd(1-P)C^2}{1-q^2}+
+ \frac{(qz+2xC)^2}{2(1+q^2)}+
+ \frac{\dd P(qS_p+pC)^2}{p(1+q^p)} .
+\end{align*}
+
+\textbf{Derivation.} Average the two configurations' block sums by
+exchange symmetry and concavity. Use the common tilt $-b_\sg$ (mean shift $-(1+a_\sg)b_\sg$)
+in each coordinate of the block and the tangent to $\log\Phi_2$ at
+$(Y_\sg,Y_\sg)$. This gives a linear coefficient $b_\sg/\sqrt A$ on
+each of the two corresponding block sums. Let $h=\sqrt{1-q^2}$ and let
+$T_{k,\pm}$ denote component field sums divided by $N$. In coordinates
+$(E_k,X_k)$ with $E_k=H_k/N$ and $X_k=(T_{k,+}-T_{k,-}-qkE_k)/h$,
+the self and cross covariance matrices, scaled by $N$, tend to
+\[
+ \frac{s_k}2\begin{pmatrix}1&0\\0&k\end{pmatrix},\qquad
+ \frac{s_k}2\begin{pmatrix}q^k&khq^{k-1}\\
+ khq^{k-1}& kq^{k-2}((k-1)h^2-q^2)\end{pmatrix}.
+\]
+The contrast multiplier $C/(h\sqrt A)$ is common. The two energy
+multipliers $(S_k+Z_k)/\sqrt A$ are free separately. Completing the
+Gaussian squares leaves, with $\omega_k=ks_k/(2A)$,
+\[
+ \frac{\omega_k}{k}\left[ Z_k^2+
+ q^{k-2}\{q(S_k+Z_k)+kC\}^2\right]
+ +\omega_k(1-q^{k-2})C^2/h^2.
+\]
+Minimizing gives $Z_k=-q^{k-1}(qS_k+kC)/(1+q^k)$ and hence $F$.
+
+\textbf{Interpolation.} Hold $S_p$ fixed at its physical value. The bound
+is jointly convex in $z,b_+,b_-$. Indeed $\ell(Y)=\log\Phi_2(Y,Y;a)$
+has $-2/(1+a)\le\ell''\le0$ by the translated Gaussian variance formula
+and log concavity. Thus $\sup_Y(\ell(Y)-2bY)-(1+a)b^2$ is convex.
+The remaining quadratic terms are squares of affine functions with
+nonnegative weights. Different slopes may be chosen at the two ends
+of an interval containing the physical $z$.
+
+\newpage
+\section{From the restricted sum to the original count}
+For $e<E_t$, the unrestricted quadratic coefficient at zero overlap is
+\[
+ A_2=\frac{(1-Rr)\{z^2-(1+Rr)^2\}}{2(1+Rr)}<0 .
+\]
+Here $j>0$ and $D<0$. The single-state equations, monotonicity and the
+bounds on $\Sigma$ are detailed in the accompanying notes.
+Lemma P3 of Theorem T in the evidence for version 0.2 therefore controls
+a neighborhood of zero without the extra split constraint. The size of this
+neighborhood may depend on $p,c,e$.
+
+On the remaining compact overlap interval away from $\pm1$, strict
+negativity at each point for the fixed split gives a uniform gap by
+continuity and a finite subcover. We can retain this gap when the
+two energies and splits vary in sufficiently small windows. Indeed the
+Gaussian cost is uniformly coercive there and block rates tend to
+$-\infty$ at the feasibility boundary. A violating sequence would have
+an interior convergent subsequence, contradicting the gap at the exact
+split. This step uses the original joint integral before imposing
+exchange symmetry.
+
+For a small positive margin $b'$, recenter the split at the new optimizer
+$y_2^*(b',e)$ and use $\theta'=-\Sigma_{b'}'(e)$. The same compactness
+argument and continuity of the strict curvature preserve the estimates.
+In the tilted sum of Theorem T restrict $H_2/N$ to a fixed small window
+around this center. Since $y_2=(pe-T)/(p-2)$ for total mean field $T$,
+this is a linear restriction on the same integration variables. The
+first-moment ball of radius $N^{-1/2}$ remains in both windows for
+large $N$. The total energy varies by at most $\sqrt{2/N}$ on that ball.
+
+Near either endpoint the number of partners within Hamming fraction
+$d$ of the first configuration or its negative is at most
+$2\exp(N\mathcal H(d))$, where $\mathcal H$ is binary entropy.
+The first configuration keeps its windows. Choose the energy half-width
+$\eta$ so that $\mathcal H(d)+|\theta'|\eta<\Sigma_{b'}(e)$.
+This completes the bounded second-moment ratio. After Paley--Zygmund,
+drop the component restriction and apply the concentration argument of
+Theorem T to the original count. Markov's inequality gives the upper
+bound. At $E_t$, take an interior energy approaching $E_t$ inside each
+open window and use continuity of $\Sigma$.
+
+\textbf{Covariance detail.} For each $k$, sample $k$ indices uniformly
+with replacement. Keeping only distinct draws gives the finite
+covariance contribution. Dropping the indicator gives its limit at the
+same overlap. The summand is bounded for fixed $k$ and the collision
+probability is at most $\binom{k}{2}/N$. This gives the uniform
+$O(N^{-1})$ estimate discussed in version 0.2. See
+\texttt{notes/P2-GAMMA-G4.md} for the matrix formula and the open-window
+argument.
+
+\newpage
+\section{Certificate map and scope}
+The calculations use outward-rounded intervals. Trial contacts may be
+chosen by floating-point iteration because every real contact gives an
+upper bound. No solver convergence assumption is used for the sign.
+The notes give the inequalities, the splitting rules and the treatment of
+unbounded parameters. Run \texttt{python3 -B replay.py} in this directory.
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Range & Test & Location relative to \texttt{cert/}\\
+\hline
+$p=4$, $1/3\le R\le25/64$ & Direct bound and endpoint tests & \texttt{even/split4.py}, \texttt{edges.py}\\
+$p=4$, $25/64\le R<1$ & Supplementary replay & \texttt{four/}\\
+$p=6$ & Supplementary replay & \texttt{six/}\\
+$p\ge8$, $t\le 5/2$ & Slopes and discrete powers & \texttt{even/cover.py} and notes\\
+$p\ge8$, $5/2\le t\le37/8$ & Taylor and Gaussian bounds & \texttt{even/band.py}, \texttt{layers.py}\\
+$p\ge8$, $37/8\le t\le8$ & Residual and analytic bound & \texttt{uniform/tailbox.py}\\
+$p\ge8$, $t\ge8$ & Analytic estimate & \texttt{../notes/FINITE.md}, Sec.~5\\
+\hline
+\end{tabular}
+\end{center}
+
+For $p\ge8$ and $t\le5/2$, use $z=0$ at the lower end. The upper end
+is $xu$ for $t\le1$ and $1+Rr$ otherwise. For $0<q\le1/8$ use even
+Taylor expansions through order four or six. For $1/8\le q\le31/32$
+write $S_p/p=Rm+(u-2Rm)/p$. At each target point fix the values
+\[
+ P=q^{p-2},\qquad K=pP/(1+q^p),\qquad \nu=1/p.
+\]
+The resulting auxiliary function agrees with the desired bound at that
+point. Enclose the family of such functions over the box when expanding
+in $(t,x,q)$. For even orders from 8 through 254 split the integer
+range without gaps. Above it, $p q^{p-2}$ decreases with $p$ on this
+overlap interval, so $K\le256q_{\rm hi}^{254}$. For the Hamming bound
+use $\Sigma>0.085$ and $\mathcal H(1/64)<0.081$.
+
+\textbf{Limitations.} The general result concerns fixed parameters and
+the stated order of limits. It makes no assertion of uniform finite-size
+convergence. It gives no extension to odd orders, to $c<1/2$, or to
+energies above the transition. The earlier manuscript retains its own
+status labels. The supplementary checks for $p=4$ at larger $c$ and
+for $p=6$ were added after the three AI reviews. The computer-assisted
+claim depends on the cited analytical inputs and the interval arithmetic
+assumptions. The exploratory grid does not enter the proof.
+
+\textbf{Companion manuscript.} B. Jang, \emph{One-spin-flip stable states
+of Ising $2+p$ spin glasses}, version 0.2, unrefereed draft, 2026.
+See the sibling folder \texttt{ising-2p-v0.2} for the model, Theorem T
+and the original evidence. The detailed proof notes in this addendum
+are in Korean. The code and replay instructions are in English.
+\end{document}

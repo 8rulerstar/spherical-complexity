@@ -29,3 +29,10 @@ references:
         given-names: Byungkun
     year: 2026
     notes: "Version 0.2, research draft, not peer reviewed."
+  - type: unpublished
+    title: "Energy splitting and typical counts in even Ising 2+p mixtures"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2026
+    notes: "Addendum 0.1 to the Ising 2+p manuscript v0.2, research draft, not peer reviewed."
