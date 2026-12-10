@@ -52,6 +52,23 @@ SHORT = [
     ("explicit-c-Et-half", "explicit-c/calc", "check_Et_half.py", "explicit-c/logs/check_Et_half.log", "same", "5 s"),
 ]
 
+# Long jobs made of several runs: (env assignments, script and args, archived log).
+MULTI = {
+    "cert-093-gap-runs": [
+        ("GAPSTOP=1 MAXIT=30", "ctK.py 0.6813237317601978,0.6813253984268645,0.6813270650935311 0.003 1.5 0.001 cn3_qA_fine.npy", "odd-p-trunc/logs/cont_truncK_gap_mb_p0.log"),
+        ("GAPSTOP=1 MAXIT=30", "ctK.py 0.6813270650935311,0.6813287317601978,0.6813303984268645 0.003 1.5 0.001 cn3_qA_fine.npy", "odd-p-trunc/logs/cont_truncK_gap_mb_p1.log"),
+        ("GAPSTOP=1 MAXIT=30", "ctK.py 0.6813303984268645,0.6813320650935312,0.6813337317601977 0.003 1.5 0.001 cn3_qA_fine.npy", "odd-p-trunc/logs/cont_truncK_gap_mb_p2.log"),
+        ("GAPSTOP=1 MAXIT=30", "ctK.py 0.6813337317601977,0.6813353984268644,0.6813370650935311 0.003 1.5 0.001 cn3_qA_fine.npy", "odd-p-trunc/logs/cont_truncK_gap_mb_p3.log"),
+        ("GAPSTOP=1 MAXIT=30", "ctK.py 0.6813370650935311,0.6813387317601978,0.6813403984268644 0.003 1.5 0.001 cn3_qA_fine.npy", "odd-p-trunc/logs/cont_truncK_gap_mb_p4.log"),
+        ("GAPSTOP=1 MAXIT=30", "ctK.py 0.6813403984268644,0.6813420650935311,0.6813437317601978 0.003 1.5 0.001 cn3_qA_fine.npy", "odd-p-trunc/logs/cont_truncK_gap_mb_p5.log"),
+    ],
+    "cert-093-exact-c": [
+        ("", "cert_exactc.py 0.9 3 0.12 0.005 0.68 0.681 0.6810579", "odd-p-trunc/logs/cert_hump_exactc_a.log"),
+        ("", "cert_exactc.py 0.9 3 0.12 0.005 0.6811 0.6812 0.6813", "odd-p-trunc/logs/cert_hump_exactc_b.log"),
+        ("", "cert_exactc.py 0.9 3 0.12 0.005 0.68133 -1", "odd-p-trunc/logs/cert_hump_exactc_c.log"),
+    ],
+}
+
 # Long jobs: by default only their archived logs are checked. (name, working dir,
 # script and args, archived logs, completion regex, approximate time).
 LONG = [
@@ -131,7 +148,17 @@ TIMING = [re.compile(r"\(\s*[0-9.]+\s*s[^)]*\)"), re.compile(r"\b[0-9]+(\.[0-9]+
 
 def normalize(text):
     out = []
+    skip_next = False
     for line in text.splitlines():
+        if skip_next and line[:1] in " \t":
+            skip_next = False
+            continue
+        skip_next = False
+        if re.search(r"\b\w*Warning: ", line):
+            skip_next = True
+            continue
+        if re.match(r"^\s+it [0-9]+: ", line):
+            continue
         if re.match(r"^#\s*total\b", line) or "cpu" in line and "total" in line:
             continue
         for pat in TIMING:
@@ -160,8 +187,8 @@ def verify_hashes():
 MP_SCRIPTS = ("cubic_coef.py", "cubic_closed.py", "cubic_dKdc.py", "v4_check.py")
 
 
-def run_job(work, name, wdir, cmd, log_dir):
-    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
+def run_job(work, name, wdir, cmd, log_dir, extra_env=""):
+    env = dict(os.environ, **dict(kv.split("=", 1) for kv in extra_env.split()), PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                MKL_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1", MPLCONFIGDIR=str(work / "mpl"))
     out = log_dir / (name + ".txt")
     print(f"[{name}] {cmd}", flush=True)
@@ -236,7 +263,8 @@ def main():
         for n, d, c, log, mode, t in SHORT:
             print(f"short  {n:28s} {t:>12s}  evidence/{d}: {c}")
         for n, d, c, logs, done, t in LONG:
-            print(f"long   {n:28s} {t:>12s}  evidence/{d}: {c or '(several commands, see the notes)'}")
+            how = c or (f"{len(MULTI[n])} runs, see --run" if n in MULTI else "(archived log only, see the notes)")
+            print(f"long   {n:28s} {t:>12s}  evidence/{d}: {how}")
         return
     verify_hashes()
     BUILD.mkdir(exist_ok=True)
@@ -252,13 +280,19 @@ def main():
                 if name in short:
                     n, d, c, log, mode, _ = short[name]
                     compare(n, run_job(work, n, d, c, log_dir), (ROOT / "evidence" / log).read_text(), mode)
+                elif name in MULTI:
+                    n, d = long_[name][:2]
+                    for i, (ev, c, log) in enumerate(MULTI[name]):
+                        new = run_job(work, f"{n}-{i}", d, c, log_dir, ev)
+                        compare(f"{n}-{i}", new, (ROOT / "evidence" / log).read_text(), "same")
                 elif name in long_ and long_[name][2]:
                     n, d, c, logs, done, _ = long_[name]
                     new = run_job(work, n, d, c, log_dir)
                     if len(logs) == 1:
                         compare(n, new, (ROOT / "evidence" / logs[0]).read_text(), "same")
                 else:
-                    sys.exit(f"Unknown job or job without a single command: {name}")
+                    sys.exit(f"{name}: unknown job, or an archived run whose exact commands are not "
+                             "recorded; only its archived log is checked (see --list and the notes).")
             return
         for n, d, c, log, mode, _ in SHORT:
             compare(n, run_job(work, n, d, c, log_dir), (ROOT / "evidence" / log).read_text(), mode)
