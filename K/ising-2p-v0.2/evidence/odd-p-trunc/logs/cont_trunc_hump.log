@@ -1,0 +1,10 @@
+# ct3 c=0.9 p=3: e edges [0.68, 0.6803437317601978, 0.6806437317601978, 0.6808437317601979, 0.6810437317601978, 0.6811437317601978, 0.6812237317601978, 0.6812637317601978, 0.6812937317601978, 0.6813137317601978, 0.6813287317601978, 0.6813437317601978], q up to 0.125, cells ratio 1.5, q floor 0.001, near-origin prefixes from cn3_qA_fine.npy
+strip 0 e=[0.68000000,0.68034373] q=[0.06000,0.125] boxes=65 tilts=0 fails_total=0 min_lb=3.929e-07 max_eps=2.75e-10 (21s, total 22s)
+strip 1 e=[0.68034373,0.68064373] q=[0.06000,0.125] boxes=59 tilts=0 fails_total=0 min_lb=1.109e-07 max_eps=2.88e-10 (21s, total 43s)
+strip 2 e=[0.68064373,0.68084373] q=[0.06000,0.125] boxes=48 tilts=0 fails_total=0 min_lb=1.109e-07 max_eps=2.98e-10 (19s, total 61s)
+strip 3 e=[0.68084373,0.68104373] q=[0.04489,0.125] boxes=75 tilts=0 fails_total=0 min_lb=1.109e-07 max_eps=3.37e-10 (23s, total 84s)
+strip 4 e=[0.68104373,0.68114373] q=[0.01996,0.125] boxes=166 tilts=0 fails_total=0 min_lb=1.503e-08 max_eps=3.44e-10 (32s, total 117s)
+strip 5 e=[0.68114373,0.68122373] q=[0.01042,0.125] boxes=264 tilts=0 fails_total=0 min_lb=1.723e-09 max_eps=4.01e-10 (40s, total 157s)
+strip 6 e=[0.68122373,0.68126373] q=[0.00680,0.125] boxes=277 tilts=0 fails_total=0 min_lb=4.947e-12 max_eps=4.01e-10 (43s, total 200s)
+strip 7 e=[0.68126373,0.68129373] q=[0.00406,0.125] boxes=439 tilts=0 fails_total=0 min_lb=4.947e-12 max_eps=4.01e-10 (45s, total 244s)
+strip 8 e=[0.68129373,0.68131373] q=[0.00233,0.125] boxes=725 tilts=0 fails_total=0 min_lb=4.947e-12 max_eps=4.01e-10 (48s, total 292s)

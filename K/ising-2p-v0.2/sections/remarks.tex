@@ -1,0 +1,161 @@
+\section{Remarks, limitations and reproduction}\label{sec:remarks}
+
+\subsection{Dynamics and algorithms}\label{sec:dynamics}
+For SK, $E_t$ is not a dynamical threshold: Erba,
+Behrens, Krzakala and Zdeborov\'a \cite{ebkz} report extrapolated
+stopping energies of zero-temperature single-flip dynamics of about
+$0.723$ (greedy), $0.726$ (random) and $0.764$ (reluctant) in our sign
+convention, all above $e_c=0.6721$. Our own simulations
+\StNum\ (\ev{dynamics/DYNAMICS.md}) for SK and for $(0.9,3)$,
+$(0.9,4)$, $(0.8,6)$ with $N\le4000$ show stopping energies that
+increase with $N$; two extrapolations place them above $E_t$ except for
+greedy dynamics at $(0.8,6)$, where the two extrapolations disagree. For
+the $2+p$ mixtures the $p$-body term in these runs is a diluted
+approximation (each spin in $200$ random $p$-sets, variance matched to
+the dense model); the dilution bias was not measured. So for $2+p$
+mixtures the statement that $E_t$ is not a dynamical threshold rests only
+on these numerics. Huang and Sellke \cite{hs} prove
+for SK that stable algorithms do not find gapped local optima, with no
+energy constraint. Our Lemma~\ref{lem:exact} plays a role similar to
+the field-decoupling lemma in their proof; whether their hardness
+result extends to $2+p$ mixtures has not been examined.
+
+\subsection{Known limitations}\label{sec:limits}
+\begin{enumerate}
+\item No human expert has checked any proof. \StProof\ means one
+independent AI review.
+\item Proposition~\ref{pr:P2}: the identity $\partial_q\Psi_b(0;\cdot)=0$
+(Lemma Q1 of \ev{theorem-T/THEOREM-T.md}, the decomposition of
+$\Gamma'(0)$ and the $p=3$ term $M_3$), which version 0.1 listed as
+checked only numerically, has passed an independent analytic review
+with no required correction; the reviewer rederived the coefficient
+$3(1-c)/4$ of $M_3$ for $p=3$ (\ev{new/V02-TODO.md};
+\ev{new/review-q1/q1.py} and \ev{new/review-q1/q1.log} contain the
+accompanying numerical checks \StNum). The proof relies on the
+smoothness of the block rates in their parameters (item G4 of the notes,
+a standard detail that is not written out; see item 7), on which the
+rest of Proposition~\ref{pr:P2} and Theorem~\ref{th:T} already rely.
+\item Review report files are in \texttt{evidence/reviews/} only for some
+notes. For \ev{annealed/PROOF.md} (Theorem~\ref{th:annealed}; one
+required correction, the cell count $83\to82$, applied),
+\ev{spectral/PROOF-v2.md} and \ev{theorem-T/THEOREM-T.md} the
+independent review is recorded only as a memo inside the note; the
+report files were not kept.
+\item Theorem~\ref{th:N} uses the interval certificates of \cite{sk} at
+$c=1$, which is itself an unrefereed, AI-assisted research draft.
+\item The full arguments are in Korean working notes under
+\texttt{evidence/}; the manuscript gives condensed proofs.
+\item Theorem~\ref{th:upper}: the cited theorem numbers of \cite{agz}
+(semicircle law in probability, $\lambda_{\max}\to2$, GOE eigenvector
+independence) were not rechecked against the book; $\lambda_{\min}\to-2$
+follows by symmetry and is not stated separately in the notes.
+\item Theorems~\ref{th:T} and \ref{th:TO} cite standard facts without
+rechecking the sources: Pr\'ekopa--Leindler, Fradelizi's centroid
+inequality, a bound $\|f\|_\infty(\det\Sigma)^{1/2}\le K_d$ for
+log-concave densities, semicircle law, $\lambda_{\max}\to2$, Gaussian
+concentration of linear statistics. Smoothness of block rates in
+parameters is stated without the routine details.
+\item Review recommendations not yet applied in the notes for
+\ev{theorem-T/T-DEPS.md} (\ev{reviews/rv_tdeps.md}): R2, the transfer of
+the seven-dimensional covariance used in the dual bound of
+Theorem~\ref{th:TO} to the GOE version is not written out (one line,
+same form as the six-dimensional case); R3, the reference version of
+the spectral notes; R4, four line-number citations. The $O(1/N)$
+convergence $\Gamma_N(q)\to\Gamma(q)$ uniformly in $q$ is used but only
+checked numerically.
+\item Theorem~\ref{th:N}: $c_0(p,e_1)$ is not explicit; for $p=4$, $e_1=1/2$ Theorem~\ref{th:X} gives its conclusions (except the analyticity of $E_t$ in $c$ and the limit $E_t(c)\to e_c$) on $[569/1024,1)$, where the part below $9/16$ rests on certificate code that has not yet had an independent review. In
+\ev{c-near-1/C-NEAR-1-v4-gaps.md} the label of item (b2) covers the form
+of the envelope quantities but not their identification with the values
+of \ev{c-near-1/C-NEAR-1-v2.md}; Theorem~\ref{th:N} does not use that
+identification. Four line citations there are off by a few lines
+(\ev{reviews/rv_v4gaps.md}).
+\item Theorem~\ref{th:E}: recommendations of \ev{reviews/rv_theorem_even.md}
+are applied in this manuscript (constant order, sign structure, the
+$c_A$ table, the status of the extension to general mixtures). The notes
+themselves are unchanged. The combination with
+Proposition~\ref{pr:P2zero} is unreviewed.
+\item Theorem~\ref{th:C} leaves $e\in(e_-,0.20919365)$, of width about
+$1.2\times10^{-8}$, uncertified, and Theorem~\ref{th:P3} leaves
+$(e_-,\mathrm{fl}(0.2615))$ at $(0.9,3)$, with $e_-\approx0.2597452$.
+Decimal lower endpoints are read as float64, so for example the range
+starts at $\mathrm{float}(0.20919365)=0.20919365+8.8\times10^{-18}$;
+similarly $\mathrm{fl}(0.2615)=0.2615+1.0\times10^{-17}$ and
+$\mathrm{fl}(0.68)=0.68+4.9\times10^{-17}$ at $(0.9,3)$, where the two
+certificates meeting at $0.68$ both use $\mathrm{fl}(0.68)$, so there is
+no gap. In the $(0.9,3)$ notes of version 0.1 the column ``minimum lower
+bound'' of a strip table is a running minimum, and the
+interval-arithmetic remainder terms in two places use unrounded powers,
+with large margins.
+\item Theorems~\ref{th:L} and \ref{th:Lodd} cite the GOE and spectral
+steps of the lower-bound argument of \cite{sk} unchanged; the
+hypotheses (H1)--(H3) are certified only for $p=4$,
+$c\in[569/1024,1)$, and (H1)--(H3$_\pm$) for no odd $p$. For $p=3$ only
+the lower bound of Theorem~\ref{th:C1} is proved. Proposition~\ref{pr:above}
+and Theorem~\ref{th:R} are outlines; (R2) fails numerically wherever
+checked. The comparisons with a 1RSB Landau expansion in
+Section~\ref{sec:cubic-physics} are numerical and use an expansion
+derived in this project; the identity $W^2=(\kappa V_y)^3/8$ behind the
+even-$p$ agreement is not proved.
+\item Uniqueness of the zero of $D$ is proved for $c$ near $1$ and
+certified at $(0.9,4)$, at $(0.9,3)$ on the range of
+Theorem~\ref{th:P3} and, on $[1/2,\sqrt{\log2}]$, for $p=4$,
+$c\in[569/1024,1)$ (Theorem~\ref{th:X}); elsewhere Table~\ref{tab:Et}
+relies on sign changes on a grid.
+\item The repeated-index $p$-spin model (without assumption M) is not
+treated. Multi-component mixtures are not treated.
+\item The prior-work search did not include MathSciNet; Google Scholar
+was searched only partly because of automated-access limits. For the
+results new in version 0.2 the check is in progress, and neither
+MathSciNet nor Google Scholar has been checked
+(\ev{new/prior-1210/RIGOROUS.md}).
+\item Known issues of the certificate code, found in the reviews of
+10 December 2026 and not changed in the programs (changing them would
+make the archived logs no longer the outputs of the archived code):
+\begin{enumerate}
+\item \ev{odd-p-trunc/calc/cont/cf3.py}, lines 102 and 108, end with a
+bare \texttt{raise SystemExit}, so a failed box or too many splits gives
+exit code $0$, and line 72 skips an energy strip whose lower bound for
+$\Sigma$ is not positive. Success must be read from the strip lines,
+not from the exit code or the \texttt{DONE} line. No \texttt{FAIL},
+\texttt{too many} or \texttt{skip} line occurs in any archived
+\texttt{cf3} log (review \ev{new/p3-transition/review/s9/}); the new
+runs are checked by \ev{new/p3-transition/calc/check_strips.py}.
+\item \ev{certify-even/calc/tm.py}, line 107: the tail constant of the
+series for the bivariate normal $\Phi_2$ is computed with floating-point
+powers and a relative margin $1.000001$ instead of outward-rounded
+operations. An outward-rounded version
+(\ev{new/p3-transition/calc/tm_ivtail.py}) reproduces the corner
+certificate of Proposition~\ref{pr:p3-corner} with the same result. The
+same line is in the copies \ev{explicit-c/calc/tm.py} and
+\ev{new/explicit-c2/calc/tm.py}, and the
+other certificates built on these Taylor models (the near-origin parts
+of Theorems~\ref{th:C} and \ref{th:X} and the origin models at
+$(0.9,3)$) were not rerun with the outward-rounded tail.
+\item \ev{new/p3-transition/calc/kTM.py}, line 195, computes $A_0^2$ as
+the floating-point product \texttt{A0*A0}, whose rounding direction is
+not controlled, so the lower bound for $B$ may be too large by one unit
+in the last place. The verdict uses only the sign of the analytic $a_2$
+bound $\frac12D_{\rm hi}B_{\rm lo}$, and $B_{\rm lo}\approx0.73$ is far
+from $0$, so the verdict cannot change (our reading of the code; not
+rerun with \texttt{IV(A0).sqr()}).
+\end{enumerate}
+\end{enumerate}
+
+\subsection{Reproduction}
+Run \texttt{./reproduce.sh} in the package root. It checks the SHA-256
+manifest, reruns the short computations listed in
+\texttt{reproduce.py} on a temporary copy of \texttt{evidence/}, compares
+their outputs with the archived logs, checks the archived logs of the
+long certificate runs for their completion and failure markers, and
+builds the PDF. Long certificates can be rerun one by one with
+\texttt{./reproduce.sh --run NAME}; their running times range from
+minutes to hours. Outputs of nine of the short reruns, made while
+preparing this version, are in \texttt{certificates/}; \texttt{reproduce.sh}
+writes fresh outputs of all short reruns to \texttt{build/certificates/}.
+The material new in version 0.2 is a snapshot in \texttt{evidence/new/}
+(notes, programs, logs and review records, with local path prefixes
+replaced by placeholders); its programs are not wired into
+\texttt{reproduce.py}, and their archived logs are the record. They
+cannot be run inside the package as it stands: their relative imports
+point to the layout of the research directory, not to
+\texttt{evidence/new/} (see \texttt{README.md}).

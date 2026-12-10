@@ -1,0 +1,14 @@
+range [0.2615,0.27] boxes 33 min qA(-)=0.0410 min qA(+)=0.0400 QA=0.039 ok=True
+range [0.27,0.3] boxes 106 min qA(-)=0.0530 min qA(+)=0.0510 QA=0.05 ok=True
+range [0.3,0.35] boxes 153 min qA(-)=0.1145 min qA(+)=0.1080 QA=0.105 ok=True
+range [0.35,0.4] boxes 132 min qA(-)=0.2570 min qA(+)=0.2405 QA=0.24 ok=True
+range [0.4,0.65] boxes 476 min qA(-)=0.2955 min qA(+)=0.2695 QA=0.26 ok=True
+range [0.65,0.67] boxes 31 min qA(-)=0.2115 min qA(+)=0.1620 QA=0.16 ok=True
+range [0.67,0.675] boxes 8 min qA(-)=0.1570 min qA(+)=0.1035 QA=0.1 ok=True
+range [0.675,0.68] boxes 9 min qA(-)=0.0250 min qA(+)=0.0140 QA=0.0145 ok=False
+# RESULT all ranges joined: False; cn3 boxes start at e=np.float64(0.2610727122244711)
+Traceback (most recent call last):
+  File "<scratchpad>/rv_p3s9/calc/qa_bad.py", line 17, in <module>
+    print(f"# RESULT all ranges joined: {ok}; cn3 boxes start at e={e.lo.min()!r}"); assert ok
+                                                                                            ^^
+AssertionError

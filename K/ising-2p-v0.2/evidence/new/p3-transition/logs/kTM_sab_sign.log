@@ -1,0 +1,16 @@
+# command: cd <workspace>/p3-transition; env SAB_A2S=-1 <venv>/bin/python3 -u calc/kTM.py 0.68132 2e-7 0.003 6
+# kTM: c=0.9 p=3 b=0, E_A=0.68132, tau width 2e-07, Q=0.003, TM order 6, A0=0.7281, cells 8
+# cmd: calc/kTM.py 0.68132 2e-7 0.003 6  (A0=0.7281, NC=8)
+# tau_t in [1.1804145828249606,1.180414582825006]; D(lo).hi=-6.439e-15<0, D(hi).lo=+1.643e-14>0; E_t in [np.float64(0.6813437317601765),np.float64(0.6813437317601978)]
+# tau start 1.1803427: e(tau start) in [np.float64(0.681319305426775),np.float64(0.6813193054267809)]; this run covers e >= np.float64(0.681319305426775)  (must be <= E_A=0.68132)
+# D'(tau) >= 9.2431e-01 on [1.1803427,1.180414582825006] (jet of tq_formula, which equals model.tau_quantities bitwise at 7 points)
+# !!! SABOTAGE TEST: SAB_PE=0.0 SAB_A2S=-1.0 (not a certificate)
+# [point-tau] consistency: a0 meets 2Sigma True (max |a0-2Sig| gap -1.22e-10); a1 contains 0 True; computed a2 meets analytic a2 False
+Traceback (most recent call last):
+  File "<workspace>/p3-transition/calc/kTM.py", line 218, in <module>
+    dP,UP,okP_,goodP,rmaxP,A2P,DhiP=certify(Tp,np.zeros(len(pts),bool),'point-tau')
+                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/p3-transition/calc/kTM.py", line 201, in certify
+    assert c_a0 and c_a1 and c_a2, f"[{tag}] consistency check failed"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [point-tau] consistency check failed

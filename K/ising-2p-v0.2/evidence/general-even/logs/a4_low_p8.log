@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<evidence>/general-even/calc/a4_scan.py", line 30, in <module>
+    print(line(c,p)[0],flush=True)
+          ~~~~^^^^^
+  File "<evidence>/general-even/calc/a4_scan.py", line 23, in line
+    e,d2,A1=a4(c,p,0.01); _,_,A2=a4(c,p,0.02)
+            ~~^^^^^^^^^^
+  File "<evidence>/general-even/calc/a4_scan.py", line 15, in a4
+    e=Et(c,p); S=pair.Sigma(e,c,p); f={0:0.0}; v=None
+  File "<evidence>/general-even/calc/a4_scan.py", line 13, in Et
+    return brentq(f,0.3,1.0,xtol=1e-13)
+  File "<python-lib>/site-packages/scipy/optimize/_zeros_py.py", line 798, in brentq
+    r = _zeros._brentq(f, a, b, xtol, rtol, maxiter, args, full_output, disp)
+ValueError: f(a) and f(b) must have different signs

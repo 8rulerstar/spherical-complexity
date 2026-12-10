@@ -1,0 +1,2 @@
+# cmd: cd <workspace>/explicit-c2/calc; <venv>/bin/python3 -B check_Et_half_c2.py 4 71/128 9/16 8
+p=4 c=[71/128,9/16] 8 boxes: all e.lo>=1/2: True max D.hi: -0.5437079213114454 all D.hi<0: True

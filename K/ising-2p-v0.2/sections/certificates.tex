@@ -1,0 +1,348 @@
+\section{Interval certificates at $c=0.9$}\label{sec:certificates}
+
+\subsection{Arithmetic}
+The certificates use outward-rounded interval arithmetic built on
+IEEE-754 float64 operations in numpy, rounding each result one unit in
+the last place outward (\ev{certify-even/calc/iv.py}). Transcendental
+functions are evaluated by Taylor series with explicit remainders;
+$\Phi$, Owen's $T$ and the bivariate normal $\Phi_2$ are enclosed by
+series with remainder bounds. The method assumes that elementwise numpy
+operations are correctly rounded without fused multiply-add. An
+independent check on the machine used (arm64, numpy 2.5.5) compared
+about 25{,}000 operations with exact rational values and found no
+mismatch. Some auxiliary scripts use exact rational arithmetic
+(\ev{odd-p-trunc/calc/ia.py}). Independent code reviews:
+\ev{reviews/rv_cert_code_mb.md} (certificate code for the low-energy
+supplement at $(0.9,4)$ and for $(0.9,3)$); the main $(0.9,4)$ programs
+were reviewed with \ev{certify-even/PROOF.md}.
+
+Decimal endpoints such as $0.20919365$ are read as float64 values; the
+certified ranges below start at the float value, which exceeds the
+decimal by less than $10^{-16}$ (Section~\ref{sec:limits}). We write
+$\mathrm{fl}(x)$ for the float64 value of a decimal $x$ where the
+difference matters, for example
+$\mathrm{fl}(0.2615)=0.2615+1.0\times10^{-17}$ and
+$\mathrm{fl}(0.68)=0.68+4.9\times10^{-17}$.
+
+The box program \ev{odd-p-trunc/calc/cont/cf3.py} stops with exit code
+$0$ on a failed box or after too many splits (a bare
+\texttt{raise SystemExit}), and skips an energy strip whose lower bound
+for $\Sigma$ is not positive, printing a line ``skip''. Its exit code
+and its final \texttt{DONE} line therefore do not show success. A
+review (\ev{new/p3-transition/review/s9/}) found no \texttt{FAIL},
+\texttt{too many} or \texttt{skip} line in any \texttt{cf3} log of this
+package or of the new runs, and the new runs below are checked by
+counting the expected strip lines
+(\ev{new/p3-transition/calc/check_strips.py}). The program itself is
+unchanged (Section~\ref{sec:limits}).
+
+\subsection{The case $(c,p)=(0.9,4)$}
+Full notes: \ev{certify-even/PROOF.md}, Sections 3--9 and 11.
+\begin{theorem}[Pair condition at $(0.9,4)$]\label{th:C}\StCert\
+Let $(c,p)=(0.9,4)$ and $b=0$. Then
+$E_t\in[0.6754108874297086,0.6754108874297574]$, $\bar y\ge0.179$
+(so $\kappa>0$) on the range below, and for every
+$e\in[0.20919365,E_t]$ and every $0<|q|<1$,
+\[
+ \Psi_0(q;e,e)<2\Sigma_0(e).
+\]
+\end{theorem}
+\begin{proof}[Structure of the certificate]
+Negative $q$ reduces to positive $q$, since $\Psi(-q)=\Psi(q)$ for even
+$p$. The energy is parametrized by the truncation point $\tau$, in which
+$e(\tau)$ and $\Sigma(e(\tau))$ are explicit; $D'(\tau)\ge0.597$ on the
+range is certified.
+\begin{enumerate}
+\item $0<q\le0.3$, $e\in[0.20743293,E_t]$: an even upper bound $U(q)$
+of $\Psi$ along an explicit path, expanded as an eighth-order Taylor
+model in $q$ with remainder; $U(0)=2\Sigma$, odd coefficients vanish, and
+$U''(0)=\kappa D$ (Lemma~\ref{lem:curv}). 1542 boxes in $\tau$; worst
+value $-5.05\times10^{-4}$ in units of $q^4$ (\ev{certify-even/logs/cert_near.log}).
+465 of the boxes use the analytic value $\kappa D$ of
+Lemma~\ref{lem:curv} rather than the computed one.
+\item $0.29\le q\le q_1(e)$: boxes in $(q,e)$ with second-order interval
+jets and Lagrange remainders. Logs
+\ev{certify-even/logs/cert_far_low.log} (two strips),
+\ev{certify-even/logs/cert_far_lowa.log},
+\ev{certify-even/logs/cert_far_lowb.log},
+\ev{certify-even/logs/cert_far_high.log}; together
+$e\in[0.2095,0.6754108874297574]$, no failures.
+\item Low-energy supplement $e\in[0.20919365,0.2095]$, $0.29\le q<1$:
+16 strips, 10057 boxes, minimum lower bound $2.858\times10^{-5}$
+(\ev{certify-even/calc/cert_low.py}, \ev{certify-even/logs/cert_low.log}),
+after exact cancellation of the common factor $1-q$ in the degenerate
+corner.
+\item $q_1(e)\le q<1$: the bound $\Psi\le\Sigma+H((1-q)/2)$ \StProof\
+with $H((1-q_1)/2)<\Sigma$ certified strip by strip.
+\end{enumerate}
+\end{proof}
+The lower zero of $\Sigma_0$ is $e_-\approx0.209193638$ \StNum, so the
+uncertified gap $(e_-,0.20919365)$ has width about $1.2\times10^{-8}$.
+This method cannot close it, because $q_1\to1$ as $\Sigma\to0$.
+
+\begin{corollary}[The transition at $(0.9,4)$]\label{cor:094}
+\StProof\ + \StCert. Let $(c,p)=(0.9,4)$, $b=0$, hollow model.
+\begin{enumerate}
+\item For $e\in[0.20919365,E_t)$ the local typical value is
+$\Sigma_0(e)$. That the same holds at $e=E_t$ follows from the
+inner-continuity argument in the proof of Theorem~\ref{th:E}; this
+endpoint statement is \StOutline.
+\item For every $e>E_t$ with $D_0(e)>0$ and $\Sigma_0(e)>0$, the typical
+exponent is strictly below $\Sigma_0(e)$ (Corollary~\ref{cor:sp}). Since
+$D_0(E_t)=0$, $D$ is $C^1$ in $\tau$ with $\partial_\tau D\ge0.597$
+certified up to the upper end $\tau_t$, and $\tau\mapsto e(\tau)$ is
+continuous and injective, this holds in a right neighbourhood of $E_t$. That $D_0>0$ on all of $(E_t,e_+)$, and
+hence the conclusion on all of $(E_t,e_+)$, follows from
+Theorem~\ref{th:X}, item 1, at $c=9/10$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For $e<E_t$: (P1) holds because $\Sigma_0>0$ on the range; (P2) holds
+by Lemma~\ref{lem:curv}, $\kappa>0$ and $D<0$; (P3) is
+Theorem~\ref{th:C}. Apply Theorem~\ref{th:T}.
+\end{proof}
+
+\subsection{The case $(c,p)=(0.9,3)$}\label{sec:p3}
+Full notes: \ev{odd-p-trunc/REPORT2.md}, \ev{odd-p-trunc/CERT-CONT.md},
+\ev{odd-p-trunc/CERT-CONT-MB.md} (version 0.1, partial certificate), and
+\ev{new/p3-transition/NOTES.md}, Sections 8--9, and
+\ev{new/p3-transition/RIGOR.md} (version 0.2).
+
+For $p=3$ the cubic term of $\Psi$ at $q=0$ is positive (numerically), so
+$\Psi_0(q;e,e)>2\Sigma_0(e)$ for small $q>0$ as soon as $|D|$ is small:
+the plain pair condition fails on $(e_{sm},E_t)$ with
+$e_{sm}\approx0.6810579$ \StNum, while $E_t\approx0.6813437318$. The
+target is therefore condition (d) of $(P_\Omega)$, in the form
+\[
+ \text{(B)}\qquad \min\bigl(\Psi,\ \Psi^\ell+\varepsilon_\ell\bigr)(q;e)<2\Sigma(e)\quad\text{for all }0<|q|<1 .
+\]
+\begin{proposition}[Partial certificate at $(0.9,3)$]\label{pr:p3}\StCert\
+Condition (B), with $\Psi^\ell$ the implemented truncated dual bound
+(see \emph{Inputs} below), holds
+\begin{enumerate}
+\item for all $e\in[0.68,\,0.6813237317601978]$ and all $0<|q|<1$;
+\item for $e\in(0.6813237317601978,E_t)$, for all $q<0$, for
+$0<q\le q_A(e)$, for $q\ge0.0015$, and for
+$q\in[q_{lo}(e),0.0015)$ outside 787 boxes. Here $q_A(e)\ge0$ is the
+piecewise constant endpoint, tabulated per energy box in
+\ev{odd-p-trunc/calc/cont/cn3_qA_fine.npy}, up to which the Taylor model
+at $q=0$ certifies (B), and
+$q_{lo}(e)=0.00121$ for $e\le0.68132707$ and $q_{lo}(e)=0.001$ otherwise
+(\ev{odd-p-trunc/CERT-CONT-MB.md}, table of the six gap runs). By
+construction $q_{lo}$ is at most $q_A(e)$ on each energy band where
+$q_A\ge0.001$ (\ev{odd-p-trunc/CERT-CONT.md}, line 55), so the regions
+join except in the corner (i) below.
+\end{enumerate}
+\end{proposition}
+The regions use, respectively: an eighth-order Taylor model at $q=0$
+without truncation ($-0.3\le q<0$ and $0<q\le q_A(e)$, where $q_A(e)$
+decreases from $0.06$ at $e\le0.6810$ to $0$ near $E_t$); boxes with the
+truncated dual bound and second-order Taylor models in $(q,e)$ for
+$q_{lo}\le q\le0.125$; boxes without truncation for $0.12\le q\le q_1$
+and $-q_1\le q\le-0.29$; and the entropy bound for $|q|\ge q_1$.
+
+\noindent\emph{Open parts in version 0.1.} (i) The corner
+$e\in[0.68132843,E_t)$, $q\in(q_A(e),0.001)$. (ii) 787 boxes in
+$e\in[0.6813237317601978,E_t]$, $q\in[0.001,0.001487)$, where the
+center enclosure of the truncated bound has width about
+$2.6\times10^{-10}$ and the true margin is smaller; refining boxes does
+not help. Both are closed in version 0.2 by a different method
+(Section~\ref{sec:p3-corner}).
+
+\noindent\emph{Inputs.} The truncated bound is the dual bound of
+Theorem~\ref{th:TO}; its ingredients (the rank-one Chernoff estimate and
+the tilted block rate) are proved in \ev{theorem-T/THEOREM-T.md},
+Section 6.3 and Lemma B(vi). The earlier notes
+\ev{odd-p-trunc/REPORT2.md} still list them as a sketch and a formal
+computation. Version 0.1 left open whether the implemented bound
+matches the definition in Theorem~\ref{th:TO} (item G6 of
+\ev{theorem-T/THEOREM-T.md}). This is now proved line by line: whenever
+the admissibility checks of the code hold in a box, the implemented
+value is at least $\Psi^\ell$ as defined there, with equality at the
+exact saddle point (\ev{new/p3-transition/RIGOR.md}, Section 2,
+\StProof). Hence Proposition~\ref{pr:p3} certifies condition (B) for
+$\Psi^\ell$ of Theorem~\ref{th:TO}.
+
+\subsubsection{The corner and the gap boxes}\label{sec:p3-corner}
+For $e<E_t$ put $\delta=-D_0(e)>0$, and fix a rational $A_0>0$ with
+$0.003A_0\le0.15$. For $0<q\le0.003$ use the fixed-slope tangent dual
+\[
+ \ell_q(k,m)=f_{\rm low}(u)+f'(u)\,\frac{m-(1+u)k}{k_0}-\tau_q(k-k_0)^2,\qquad
+ u=A_0q,\quad k_0=2-\bar y(e),\quad \tau_q=\frac{u^2}{k_0^2},
+\]
+with $f_{\rm low}(u)=u^3/6-u^4/8\le f(u)$. By the tangent-dual lemma of
+\ev{c-near-1/C-NEAR-1-v3.md}, Section 4.2, $\varepsilon_{\ell_q}=0$
+\StProof. The choice $k_0=2-\bar y(e)$, an analytic function of $e$,
+makes the $q^2$ coefficient of the bound proportional to $\delta$:
+\begin{lemma}[Analytic $q^2$ coefficient]\label{lem:a2}\StProof\
+At $q=0$ the envelope quantities of the pair saddle point are
+$k^*(0)=2-\bar y$ and $m^*(0)=V_y$. Consequently the implemented upper
+bound $\mathrm{UB}(q)$ for $\Psi^{\ell_q}$, evaluated along the fixed
+trial path, satisfies $\mathrm{UB}(q)-\Psi^{\ell_q}(q)=O(q^4)$, and its
+Taylor coefficients at $q=0$ are
+\[
+ a_0=2\Sigma_0(e),\qquad a_1=0,\qquad
+ a_2=-\tfrac12\delta\,B(e),\qquad B=\kappa-\frac{A_0^2}{2-\bar y}.
+\]
+\end{lemma}
+\noindent The first part is \ev{new/p3-transition/NOTES.md}, Section 8.1
+(reviewed in \ev{new/p3-transition/review/math/}). The rest is
+\ev{new/p3-transition/RIGOR.md}, Sections 3--5: smoothness of the tilted
+pair exponent in $(q,\pi)$ and the envelope formula for its derivative
+in the tilt $\pi=(\beta,\gamma,\tau)$; the trial-point error is of
+second order and the trial point is exact to first order in $q$,
+which gives $O(q^4)$; and the coefficient intervals of the Taylor-model
+arithmetic contain the true Taylor coefficients at each fixed $\tau$, so
+that $a_0,a_1,a_2$ may be replaced by their analytic values. It uses
+$\Psi''(0)=\kappa D$ (Lemma~\ref{lem:curv}) and $\partial_q\Psi(0)=0$
+(Proposition~\ref{pr:P2}).
+
+\begin{proposition}[Corner certificate]\label{pr:p3-corner}\StCert, with
+Lemma~\ref{lem:a2}. Let $(c,p)=(9/10,3)$, $b=0$. Then
+$E_t\in[0.6813437317601765,0.6813437317601978]$, and for every
+$e\in[0.6813193054267809,E_t)$ and every $0<q\le0.003$,
+$\Psi^{\ell_q}(q;e,e)+\varepsilon_{\ell_q}<2\Sigma_0(e)$. The duals
+$\ell_q$ are admissible.
+\end{proposition}
+\begin{proof}[Structure of the certificate]
+\ev{new/p3-transition/calc/kTM.py} builds, on each cell in the truncation
+parameter $\tau$, a sixth-order Taylor model of $\mathrm{UB}$ in
+$q\in[0,0.003]$ with $A_0=0.7281$. It replaces the computed $a_2$ by
+the analytic upper bound $\frac12D(\tau_{\rm hi})B_{\rm lo}\le0$ of
+Lemma~\ref{lem:a2}\footnote{In the last $\tau$-cell, which contains
+$\tau_t$ and hence $E_t$, $D(\tau_{\rm hi})>0$; there the program uses
+the bound $a_2\le0$, valid because only energies $e<E_t$ (where $D<0$)
+are claimed (\ev{new/p3-transition/calc/kTM.py}, line 204).} ($D$ is increasing in $\tau$, $D'\ge0.924$), and
+checks on eight $q$-cells that $a_3+a_4X+\dots+RX^4<0$, together with
+the admissibility conditions $1-2\tau s_2>0$, $P_{tt}\succ0$ and
+$1+2\beta\sigma_X^2>0$. Result: 360 cells of width $2\times10^{-7}$, all
+pass, worst value $-0.03769$
+(\ev{new/p3-transition/logs/kTM_main.log}). As consistency checks, the
+computed $a_0,a_1,a_2$ enclosures meet $2\Sigma$, $0$ and the analytic
+$a_2$ in every cell and in point cells, and two deliberately broken runs
+(energy shifted by $10^{-6}$, sign of $a_2$ flipped) stop at these
+checks (\ev{new/p3-transition/logs/kTM_sab_pe.log},
+\ev{new/p3-transition/logs/kTM_sab_sign.log}). An independent parameter
+set ($A_0=0.70$, order 5, 144 cells) also passes, worst $-0.03674$
+(\ev{new/p3-transition/logs/kTM_alt.log}). A rerun with an
+outward-rounded tail for the bivariate normal series gives the same
+result (\ev{new/p3-transition/logs/kTM_main_ivtail.log}). Finally
+$k_0\ge0.72806$ on the whole $\tau$ range, so $4\tau_q\le0.1698<1$
+(\ev{new/p3-transition/logs/k0_bound.log}).
+\end{proof}
+
+\subsubsection{The transition at $(0.9,3)$}
+Two further certificates are needed.
+\begin{enumerate}
+\item \emph{Condition (e) of $(P_\Omega)$.} The eighth-order origin
+Taylor bound $U(q)\ge\Psi$ (the same bound as in
+\ev{odd-p-trunc/calc/cont/cn3.py}) on $0<q\le0.12$, $542$ cells in
+$\tau$ from $1.175$ to $\tau_t$ (energies from $0.6795056$ to $E_t$),
+gives $\sup_q(\Psi-2\Sigma)\le2.2643\times10^{-6}<1/16$; the remaining
+$q$ are covered by the untruncated bound $\Psi<2\Sigma$ of
+Proposition~\ref{pr:p3} \StCert\
+(\ev{new/p3-transition/calc/cond_e.py},
+\ev{new/p3-transition/logs/cond_e.log}).
+\item \emph{The plain pair condition below $0.68$.} On
+$e\in[\mathrm{fl}(0.2615),\mathrm{fl}(0.68)]$, $(P)$ holds \StCert: near
+$q=0$ the eighth-order origin model (941 cells, $D'\ge0.442$,
+$\bar y\ge0.3758$, so $\kappa>0$ and $D<0$;
+\ev{new/p3-transition/logs/cn3_low.log}); for larger $|q|$ the box
+program \texttt{cf3} on eight energy ranges and both signs of $q$
+(minimum certified lower bounds $6.291\times10^{-10}$ for $q>0$ and
+$1.631\times10^{-8}$ for $q<0$; $\Sigma\ge3.735\times10^{-3}$;
+\ev{new/p3-transition/logs/low_far_pos.log},
+\ev{new/p3-transition/logs/low_far_neg.log}); the joins between the two
+are checked in \ev{new/p3-transition/logs/qa_ranges.log} and the
+completeness of every range in
+\ev{new/p3-transition/logs/check_strips.log}. In the origin model the
+computed $a_1$ enclosure is too wide (width $0.273$) to be used; the
+analytic values $a_0=2\Sigma$, $a_1=0$, $a_2=\kappa D/2$ are inserted by
+the $\pi=0$ case of Lemma~\ref{lem:a2}
+(\ev{new/p3-transition/RIGOR.md}, Section 4.4).
+\item \emph{Right of $E_t$.} For $\tau$ from the upper end of the
+bracket of $\tau_t$ to its right end $\tau_r:=\tau_t^{\rm hi}+0.05$
+(with $\tau_t^{\rm hi}=1.180414582825006$ the upper end of the bracket),
+that is for $e\in(E_t,e_r]$ with $e_r:=e(\tau_r)$: $D>0$,
+$D'\ge0.9241$ and $\Sigma_0\ge0.11059$ \StCert\
+(\ev{new/p3-transition/logs/d_right.log}). Numerically
+$e_r\approx0.6985$; the log records only the upper bound
+$e_r\le0.69851$ \StCert, not a lower bound, so the range is stated with
+$e_r$. Between $E_t$ and $e(\tau_t^{\rm hi})$, that is for
+$\tau\in(\tau_t,\tau_t^{\rm hi}]$, $D>0$ because $D(\tau_t)=0$ and
+$D'\ge0.924$ is certified up to $\tau_t^{\rm hi}$
+(\ev{new/p3-transition/logs/kTM_main.log}, line 6), and $\Sigma_0>0$ by
+concavity of $\Sigma_0$ (\ev{annealed/PROOF.md}, lines 105--106), since it is positive below $E_t$ and at
+$e(\tau_t^{\rm hi})$.
+\end{enumerate}
+
+\begin{theorem}[Transition at $(0.9,3)$]\label{th:P3}\StProof\ + \StCert.
+Let $(c,p)=(9/10,3)$, $b=0$, assumption M, hollow model. Then
+$E_t\in[0.6813437317601765,0.6813437317601978]$ and:
+\begin{enumerate}
+\item for every $e\in[\mathrm{fl}(0.2615),E_t)$ the local typical value
+is $\Sigma_0(e)$;
+\item for every $e\in(E_t,e_r]$ the typical exponent is strictly
+below $\Sigma_0(e)$, in the sense of Corollary~\ref{cor:sp}.
+\end{enumerate}
+Here $e_r=e(\tau_r)\approx0.6985$ is defined in item 3 above; only $e_r\le0.69851$ is certified. Thus, within $[\mathrm{fl}(0.2615),e_r]$, typical $=$ annealed holds
+for $e<E_t$ and fails for $e>E_t$.
+\end{theorem}
+\begin{proof}
+For $e\in[\mathrm{fl}(0.2615),\mathrm{fl}(0.68)]$, (P1)--(P3) hold by
+item 2 above; apply Theorem~\ref{th:T}. For
+$e\in[\mathrm{fl}(0.68),E_t)$ we verify $(P_\Omega)_{0,e}$:
+(a) $\Sigma_0>0$ and (c) $D_0\le0$ are certified in
+\ev{odd-p-trunc/CERT-CONT.md}; (b) $\Psi''(0)=\kappa D<0$ by
+Lemma~\ref{lem:curv} with $\bar y\ge1.268$; (d) condition (B) holds for
+all $0<|q|<1$: for $e\le0.6813237317601978$ by
+Proposition~\ref{pr:p3}, item 1, and above it by
+Proposition~\ref{pr:p3}, item 2, for $q<0$ and $q\ge0.0015$, and by
+Proposition~\ref{pr:p3-corner} for $0<q\le0.003$, whose energy range
+starts below $0.6813237317601978$; (e) is item 1 above. Apply
+Theorem~\ref{th:TO}. For $e\in(E_t,e_r]$, item 3 above gives
+$D_0>0$ and $\Sigma_0>0$; apply Corollary~\ref{cor:sp}.
+\end{proof}
+\noindent\emph{Remarks.} (1) At $e=E_t$ itself the lower bound follows
+from the inner-continuity argument used for Corollary~\ref{cor:094}
+\StOutline. (2) The theorem says nothing about $(e_-,\mathrm{fl}(0.2615))$,
+where $e_-\approx0.2597452$ \StNum\ is the lower zero of $\Sigma_0$, nor
+about $e>e_r$. A finite cover cannot reach $e_-$, because the
+entropy bound needs $q_1\to1$ as $\Sigma\to0$; lowering $0.2615$ was not
+attempted (\ev{new/p3-transition/RIGOR.md}, Section 6). So we do not
+claim that $e_*$ of Section~\ref{sec:oddR} equals $E_t$; we only know
+$e_*=E_t$ or $e_*<\mathrm{fl}(0.2615)$. (3) Status. The proof labels:
+Theorems~\ref{th:T} and \ref{th:TO} and Corollary~\ref{cor:sp}
+\StProof; Lemma~\ref{lem:a2} and the correspondence G6 \StProof\
+(\ev{new/p3-transition/RIGOR.md} passed one independent AI review with
+one required correction, applied, and none in a second round,
+\ev{new/p3-transition/review/RV_RIGOR.md}; the reviewer did not redo
+the derivation of $k^*(0)=2-\bar y$, which was checked in the separate
+review \ev{new/p3-transition/review/math/}, nor the claim that the proof
+of Lemma B(vi) of \ev{theorem-T/THEOREM-T.md} also covers the side
+$\beta<0$; that claim is used only to define the tilted exponent on both
+sides of $\beta=0$, and the $q^2$ coefficient needs only $\beta\ge0$). Code reviews:
+\texttt{kTM.py} (\ev{new/p3-transition/review/kTM/}, no required
+correction); \texttt{cond\_e.py}, \texttt{d\_right.py},
+\texttt{qa\_ranges.py}, \texttt{low\_far.sh} and the \texttt{cn3} run
+(\ev{new/p3-transition/review/s9/}, no required correction, two
+recommendations applied: the completeness check and the $\mathrm{fl}$
+endpoints); \texttt{cn3}, \texttt{cf3}, \texttt{ct3} as in version 0.1
+(\ev{reviews/rv_cert_code_mb.md}). The short programs
+\texttt{check\_strips.py}, \texttt{k0\_bound.py} and
+\texttt{tm\_ivtail.py} were written in response to these reviews; we
+have no record of a separate code review of them. Two known issues of the
+certificate code (a floating-point product in \texttt{kTM.py} and a
+floating-point tail constant in \ev{certify-even/calc/tm.py}) are
+discussed in Section~\ref{sec:limits}; neither changes a verdict.
+
+\paragraph{Grid points with exact $c=9/10$.} A code review found that
+the grid certificate of \ev{odd-p-trunc/REPORT2.md}, Section 3.3, had
+used $c=\mathrm{float}(0.9)$ instead of $9/10$. The copy
+\ev{odd-p-trunc/calc/cert_exactc.py} reads parameters as exact
+rationals; rerun at the same 8 energies and 48 overlaps per energy, all
+384 points pass at $c=9/10$, with the same worst margins as before (for
+example $-4.9930\times10^{-9}$ at $E_t$)
+(\ev{odd-p-trunc/logs/cert_hump_exactc_[abc].log}) \StCert. These are
+pointwise statements; the continuous cover above does not use this
+function.

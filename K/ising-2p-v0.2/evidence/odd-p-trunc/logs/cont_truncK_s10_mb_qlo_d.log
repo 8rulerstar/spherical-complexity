@@ -1,0 +1,15 @@
+# ctK (C-NEAR-1-v3 4.2 minorant, eps=rounding only) c=0.9 p=3: e edges [0.6813412317601978, 0.6813437317601978], q up to 0.003, ratio 1.5, q floor 0.001, prefixes cn3_qA_fine.npy
+   CHK q=0.00125 e=0.6813424818 u=9.0505e-04 eps_cert=+9.614e-12
+   CHK q=0.00188 e=0.6813424818 u=1.3596e-03 eps_cert=+9.533e-12
+   CHK q=0.00263 e=0.6813424818 u=1.9048e-03 eps_cert=+9.739e-12
+   it 1: 6 left, certified 0, tilts 3 (5s)
+   CHK q=0.00113 e=0.6813424818 u=8.1412e-04 eps_cert=+9.941e-12
+   CHK q=0.00137 e=0.6813424818 u=9.9598e-04 eps_cert=+9.724e-12
+   it 2: 12 left, certified 0, tilts 5 (8s)
+   it 3: 24 left, certified 0, tilts 9 (13s)
+   it 4: 48 left, certified 0, tilts 17 (21s)
+   it 5: 96 left, certified 0, tilts 32 (37s)
+   it 6: 152 left, certified 20, tilts 62 (66s)
+   it 7: 238 left, certified 53, tilts 122 (122s)
+   it 8: 372 left, certified 105, tilts 242 (230s)
+   it 9: 652 left, certified 151, tilts 480 (433s)

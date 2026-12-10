@@ -1,0 +1,4 @@
+# command: cd <workspace>/p3-transition; <venv>/bin/python3 -u calc/d_right.py 0.05
+# tau_t in [1.1804145828249606,1.180414582825006], D(hi).lo=+1.643e-14>0
+# on tau in [1.180414582825006,1.2304145828250062] (e in [np.float64(0.6813398629424764),np.float64(0.6985080270409276)]): min D' = 0.9241, min Sigma_lo = 0.11059, min ybar_lo = 1.2719
+# RESULT D>0 and Sigma>0 for e in (E_t, e(tau_t+W)] [interval]

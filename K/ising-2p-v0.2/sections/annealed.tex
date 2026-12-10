@@ -1,0 +1,184 @@
+\section{The annealed exponent at fixed energy}\label{sec:annealed}
+Full notes: \ev{annealed/PROOF.md} (Sections 2--6) and, for the
+tilted and gated Palm statements, \ev{theorem-T/T-DEPS.md}.
+
+\subsection{Exact structure at finite $N$}
+Put $a_{k,N}=\beta_k^2N^{-(k-1)}\binom{N-2}{k-1}$ and
+$v_{k,N}=\beta_k^2\binom Nk N^{-k}$ for $k\in\{2,p\}$, with
+$\beta_2^2=c$, and $a_N=a_{2,N}+a_{p,N}$. Then $a_N\to\xi'(1)$,
+$v_{2,N}\to c/2$, $v_{p,N}\to(1-c)/2$.
+
+\begin{lemma}[Exact decomposition]\label{lem:exact}\StProof\
+For every $x$ the law of $(H_2(x),H_p(x),h(x))$ equals its law at
+$x=\ind$, and there are independent $H_2\sim N(0,Nv_{2,N})$,
+$H_p\sim N(0,Nv_{p,N})$ and $g=(g_1,\dots,g_N)$ with i.i.d.\ standard
+normal entries such that
+\[
+ h=\frac{2H_2+pH_p}{N}\,\ind+\sqrt{a_N}\,(g-\bar g\ind),\qquad \bar g=N^{-1}\textstyle\sum_ig_i .
+\]
+\end{lemma}
+\begin{proof}
+The gauge $J_I\mapsto J_Ix_I$ preserves the law and maps the triple at
+$x$ to the triple at $\ind$. At $\ind$ the field $h^{(k)}$ of component
+$k$ is Gaussian with covariance $a_{k,N}I+b_{k,N}\ind\ind^{\mathsf T}$,
+$b_{k,N}=\beta_k^2N^{-(k-1)}\binom{N-2}{k-2}$. Hence its projection
+$P^\perp h^{(k)}$ onto $\ind^\perp$ is independent of
+$\ind^{\mathsf T}h^{(k)}$ and has law $N(0,a_{k,N}P^\perp)$. Each monomial
+of degree $k$ is counted $k$ times in $\ind^{\mathsf T}h^{(k)}$, so
+$\ind^{\mathsf T}h^{(k)}=kH_k$ (Euler's identity, componentwise). The two
+components are independent. Adding gives the claim.
+\end{proof}
+Consequently, with $\psi_N(u)=\PP(\min_i(g_i-\bar g)\ge-u)$ and
+$(y_2,y_p)=(H_2,H_p)/N$,
+\begin{equation}\label{eq:exact-first}
+ \E X_N(b,I)=2^N\,\E\Bigl[\psi_N\Bigl(\frac{2y_2+py_p-b}{\sqrt{a_N}}\Bigr)\ind\{y_2+y_p\in I\}\Bigr].
+\end{equation}
+No independence approximation for the local fields is used. For a
+mixture the energy $e=y_2+y_p$ and the mean field $r=2y_2+py_p$ are two
+coordinates; this is the point at which the method of \cite{mw} does not
+apply directly (their equation (75) holds componentwise but not for the
+sum).
+
+\begin{lemma}[Hollow and GOE versions]\label{lem:hollow-goe}\StProof\
+In the GOE version the flip differences, hence the stable set, are
+unchanged; all energies move together by $T/N$ with
+$T=\sqrt c\,\mathrm{tr}\Delta/2\sim N(0,c/2)$ independent of everything
+else. All exponents in this paper are the same for both versions.
+\end{lemma}
+The second-moment theorem $T_\Omega$ below uses a GOE version in which
+the stability condition is defined with $h_i+\sqrt c\Delta_{ii}$; it is
+compared with the hollow count by a deterministic inequality
+(\ev{theorem-T/THEOREM-T.md}, Lemma 0, and \ev{theorem-T/T-DEPS.md},
+Section 2).
+
+\subsection{A one-dimensional large deviation}
+Let $s(t)=\phi(t)/\Phi(t)$ and $V(t)=1-s(t)(t+s(t))\in(0,1)$. For $u>0$
+let $t(u)$ solve $t+s(t)=u$ and put $J(u)=\log\Phi(t)+s(t)^2/2$; put
+$J(u)=-\infty$ for $u\le0$. Then $J'(u)=s(t(u))>0$, $J$ is strictly
+concave, $J(u)\to0$ as $u\to\infty$ and $J(u)=\log u+O(1)$ as $u\downarrow0$.
+\begin{lemma}\label{lem:ld}\StProof\
+For $N\ge2$, $\delta,K>0$ and $0<\delta'<u$,
+\[
+ \psi_N(u)\le(2K/\delta+1)e^{N[J(u)+s(t(u))\delta]}+2e^{-NK^2/2},\qquad
+ \psi_N(u)\ge\bigl(1-\tfrac1{N\delta'^2}\bigr)e^{N[J(u-\delta')-s(t(u-\delta'))\delta']}.
+\]
+Hence $N^{-1}\log\psi_N(u)\to J(u)$ uniformly on compact subsets of $(0,\infty)$.
+\end{lemma}
+\begin{proof}
+Write $L(\lambda,m)=\lambda^2/2-\lambda m+\log\Phi(\lambda+u-m)$. The
+saddle point of this convex-concave function is $\lambda=-s(t)$, $m=0$,
+with value $J(u)$, and $L(-s,m)\le J(u)$ for all $m$. For the upper
+bound split $\bar g$ into cells $[m,m+\delta)$, $|m|\le K$, and use the
+exponential Chebyshev inequality with tilt $\lambda=-s$ on each cell. For
+the lower bound tilt each $g_i$ by $e^{\lambda g}$ restricted to
+$\{g\ge\delta'-u\}$ with $\lambda=-s(t')$, $t'+s(t')=u-\delta'$, so that
+the tilted mean is $0$ and the variance at most $1$, and apply
+Chebyshev to $\bar g$.
+\end{proof}
+The sharp prefactor bound
+$e^{-3/2}V^{-1/2}\le\psi_N(u)e^{-NJ(u)}\le\sqrt{2\pi}V^{-1/2}$ for all
+$N\ge2$ is proved in \ev{theorem-T/THEOREM-T.md}, Section 2.4 \StProof.
+
+\subsection{Theorem A}
+Let $M=\begin{pmatrix}\xi(1)&\xi'(1)\\ \xi'(1)&\xi'(1)+\xi''(1)\end{pmatrix}$,
+the limit of $N\,\mathrm{Cov}(e,r)$. Define
+\begin{equation}\label{eq:Sigma}
+ \Sigma_b(e)=\log2+\sup_{r>b}\Bigl\{J\Bigl(\frac{r-b}{\sqrt{\xi'(1)}}\Bigr)-\tfrac12(e,r)M^{-1}(e,r)^{\mathsf T}\Bigr\}.
+\end{equation}
+Equivalently $\Sigma_b(e)=\log2+\sup\{J((2y_2+py_p-b)/\sqrt{\xi'(1)})-y_2^2/c-y_p^2/(1-c):y_2+y_p=e\}$.
+The function inside the supremum is strictly concave, so the supremum is
+attained at a unique point $r^*(e)$ and $\Sigma_b$ is finite, strictly
+concave and continuous on $\R$.
+
+\begin{theorem}[Annealed exponent]\label{th:annealed}\StProof\
+Let $p\ge3$, $0<c<1$, $b\ge0$ and let $I\subset\R$ be an open interval.
+Then $\lim_NN^{-1}\log\E X_N(b,I)=\sup_{e\in I}\Sigma_b(e)$. In particular
+the local annealed exponent at every $e$ exists and equals $\Sigma_b(e)$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:exact-first} the normalized expectation is a two-dimensional
+Gaussian integral of $\psi_N$. Discard $|y|>\rho$ by a Gaussian tail
+bound, cover the rest by squares of side $\delta$ and use
+Lemma~\ref{lem:ld} with the monotonicity of $\psi_N$. The limits
+$\delta\to0$ and then a cutoff $u_0\downarrow0$ pass through by a
+Dini-type argument for the decreasing family
+$J(\max(u,u_0))-Q(y)$. The lower bound uses a small ball around the
+maximizer, where $r>b$.
+\end{proof}
+Since $\Sigma_b(e)\le\log2-e^2$ (because $J\le0$ and
+$y_2^2/c+y_p^2/(1-c)\ge e^2$), the upper zero $e_+(c)$ of $\Sigma_0$
+satisfies $e_+(c)<\sqrt{\log2}$.
+
+\subsection{The Palm quantities and the threshold $E_t$}
+Let $t^*$ solve $t^*+s(t^*)=(r^*-b)/\sqrt{\xi'(1)}$ and set
+\begin{equation}\label{eq:D}
+ \bar y=\frac{2(pe-r^*)}{(p-2)\sqrt c},\qquad
+ V_y=1-\frac{c}{\xi'(1)}\bigl(1-V(t^*)\bigr),\qquad D_b(e)=\bar y+V_y-2 .
+\end{equation}
+Under the size-biased (Palm) law of a stable state at energy $e$, the
+row $A\ind$ of the quadratic coupling has empirical mean $\bar y$ and
+empirical variance $V_y$ in the limit. This is proved by an
+exponential tail bound uniform in the cutoff, and for the tilted and
+gated GOE version used by Theorem~\ref{th:TO}, in
+\ev{theorem-T/T-DEPS.md}, Sections 3--4 \StProof. At $c=1$ one gets
+$\bar y=2e$, $V_y=V$ and $D=2e+V-2$, the quantity of \cite{sk}.
+The condition $D>0$ means that the matrix $A$ conditioned on its first
+row through the Palm law has an eigenvalue outside the bulk $[-2,2]$
+(the BBP transition \cite{bbp,bgn}): with
+$f(\lambda)=\lambda-\bar y-V_ym(\lambda)$, $m(\lambda)=(\lambda-\sqrt{\lambda^2-4})/2$,
+one has $f(2)=-D$. This heuristic reading is not used in the proofs; the
+proofs use $D$ through Theorem~\ref{th:strict}.
+
+We define $E_t=E_t(c,p)$ as the zero of $D_0$ in the relevant energy
+range. Table~\ref{tab:Et} lists values. Uniqueness of the zero is proved
+for $c$ near $1$ (Theorem~\ref{th:N}) and certified on the parameter
+range of Theorem~\ref{th:C} at $(0.9,4)$, on the range of
+Theorem~\ref{th:P3} at $(0.9,3)$ and, on $[1/2,\sqrt{\log2}]$,
+for $p=4$, $c\in[569/1024,1)$ (Theorem~\ref{th:X}); otherwise it is only
+observed on grids.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{ccccccc}
+\hline
+$p$ & $c$ & $E_t$ & $\Sigma_0(E_t)$ & $\bar y$ & $V_y$\\
+\hline
+3 & 0.99 & 0.6728550799 & 0.12578638 & 1.33645423 & 0.66354577\\
+3 & 0.9 & 0.6813437318 & 0.12666919 & 1.27187300 & 0.72812700\\
+3 & 0.8 & 0.6953941203 & 0.12111952 & 1.21045129 & 0.78954871\\
+3 & 0.5 & 0.7838545543 & 0.03382419 & 1.07494008 & 0.92505992\\
+4 & 0.9 & 0.6754108874 & 0.14192007 & 1.24426555 & 0.75573445\\
+4 & 0.8 & 0.6864846004 & 0.14485797 & 1.17322638 & 0.82677362\\
+4 & 0.5 & 0.7722476170 & 0.06534089 & 1.04839443 & 0.95160557\\
+6 & 0.9 & 0.6605466481 & 0.17495431 & 1.19508996 & 0.80491004\\
+6 & 0.8 & 0.6676773497 & 0.18796667 & 1.11961068 & 0.88038932\\
+6 & 0.5 & 0.7529389349 & 0.10948983 & 1.02280724 & 0.97719276\\
+\hline
+\end{tabular}
+\caption{Threshold energies, $b=0$ \StNum\ (\ev{annealed/logs/checks.log}).
+At $c=1$ the zero is $e_c=0.672132975881$, inside the certified interval
+of \cite{sk}. For $(0.9,4)$ the interval
+$E_t\in[0.6754108874297086,0.6754108874297574]$ is \StCert\
+(\ev{certify-even/PROOF.md}); for $(0.9,3)$ the interval
+$E_t\in[0.6813437317601765,0.6813437317601978]$ is \StCert\
+(\ev{new/p3-transition/logs/kTM_main.log}).}
+\label{tab:Et}
+\end{table}
+
+\subsection{Consistency checks}\label{sec:checks}
+These checks are not used in any proof.
+\begin{itemize}
+\item \StProof\ plus \StNum. $\max_e\Sigma_b(e)$ is the limit of the
+normalized log of the expected total count, which is also the quantity
+of \cite[Theorem~3.1]{mw}. For $b=0$ and six pairs $(c,p)$ the two
+formulas agree to $2\times10^{-16}$; for example $0.216680807219$ at
+$(0.9,3)$ and $0.318287560250$ at $(0.5,4)$.
+\item At $c=1$ formula \eqref{eq:Sigma} is the SK formula of \cite{sk};
+the zero of $D$ is $e_c=0.672132975881$ and $\max_e\Sigma_0=0.1992284910$.
+At $c=0$ it reproduces \cite[Theorem~6.1, Lemma~6.2]{mw} after the
+change of normalization $H_{\rm ours}=\sqrt{p!/2}\,H_{\rm MW}$ \StNum.
+\item \StNum. Exhaustive enumeration of all $2^N$ configurations for
+$p=3$, $c\in\{0.5,0.9\}$, even $N$ from $8$ to $16$, agrees with the finite-$N$
+formula \eqref{eq:exact-first}: over $82$ energy cells
+$\chi^2\approx89$ and the largest standardized deviation is $2.50$
+(\ev{annealed/logs/compare_small.log}).
+\end{itemize}

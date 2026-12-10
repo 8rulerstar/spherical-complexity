@@ -1,0 +1,142 @@
+\section{An explicit range of $c$ for $p=4$}\label{sec:explicit}
+Full notes: \ev{explicit-c/EXPLICIT-C.md} and, for the extension
+below $9/16$ in version 0.2, \ev{new/explicit-c2/EXPLICIT-C2.md}.
+Theorem~\ref{th:N} and Theorem~\ref{th:E} give a threshold $c_0(p,e_1)$
+only by existence. For $p=4$ and $e_1=1/2$ we replace it by the explicit
+value $569/1024=0.5556640625$, using certificates in which $c$ itself is
+an interval variable. The
+perturbation argument near $c=1$ is not used: the end $c=1$ is covered
+by a closed box $[127/128,1]$ on which all certified expressions are
+finite (the factor $1/(1-c)$ is removed algebraically).
+
+\begin{theorem}[Explicit range at $p=4$]\label{th:X}
+\StCert\ + \StProof\ for $c\in[9/16,1)$; \StCertNR\ + \StProof\ for
+$c\in[569/1024,9/16)$. Let $p=4$, $b=0$, hollow model. For every
+$c\in[569/1024,1)$:
+\begin{enumerate}
+\item $D_c$ has exactly one zero $E_t(c)$ in $[1/2,\sqrt{\log2}]$, and
+$E_t(c)>1/2$; $D_c<0$ on $[1/2,E_t(c))$ and $D_c>0$ on
+$(E_t(c),\sqrt{\log2}]$.
+\item For every $e\in[1/2,E_t(c))$ and every $0<|q|<1$,
+$\Psi_c(q;e,e)<2\Sigma_c(e)$, and $\Sigma_c(e)>0$. Hence the local
+typical value is $\Sigma_c(e)$ (Theorem~\ref{th:T}); the same at
+$e=E_t(c)$ follows from the inner-continuity argument in the proof of
+Theorem~\ref{th:E} (this endpoint statement is \StOutline).
+\item For every $e\in(E_t(c),e_+(c))$, where $e_+(c)<\sqrt{\log2}$ is
+the upper zero of $\Sigma_c$, the typical exponent is strictly below
+$\Sigma_c(e)$ (Corollary~\ref{cor:sp}).
+\end{enumerate}
+In particular, for $p=4$ and $e_1=1/2$ the conclusions of Theorem~\ref{th:N} other than the analyticity of $E_t$ in $c$ and the limit $E_t(c)\to e_c$ hold for every $c\in[569/1024,1)$.
+\end{theorem}
+
+\begin{proof}[Structure of the certificate]
+The model code is the one of Section~\ref{sec:certificates} with $c$
+entering only through dyadic box endpoints, so no decimal constant is
+rounded. Energies are parametrized by the truncation point $\tau$ as
+before. The range $[9/16,1]$ is split into dyadic $c$-boxes of width
+$1/128$ (one of width $1/64$ in the far part).
+\begin{enumerate}
+\item \emph{Sign of $D$.} On each $c$-box, $\partial_\tau D>0$ on
+$[\tau_L,\tau_{\rm top}]$ with $e(\tau_{\rm top})\ge853/1024>\sqrt{\log2}$
+(minimum lower bound $8.2\times10^{-5}$), $\bar y\ge0.441$ (so
+$\kappa>0$), $D<0$ at a point with $e\ge1/2$ (maximum upper bound
+$-0.4467$, \ev{explicit-c/logs/check_Et_half.log}) and $D>0$ at a point
+$\tau_H$. This gives item 1.
+\item \emph{Near the origin}, $0<q\le Q_N$ with $Q_N=3/16$ for
+$c<19/32$ and $5/16$ otherwise: the eighth-order Taylor-model bound of
+Theorem~\ref{th:C}, item 1, on $(\tau,c)$ boxes; 422685 boxes,
+worst value $-1.8\times10^{-8}$ in units of $q^4$, no failures
+(\ev{explicit-c/logs/near_low2.log}, \ev{explicit-c/logs/near_a.log},
+\ev{explicit-c/logs/near_b.log}).
+\item \emph{Middle range}, $Q_A\le q\le q_1$ with $Q_A=11/64<Q_N$ for
+$c<19/32$ and $9/32<Q_N$ otherwise: boxes in $(q,e,c)$ with
+three-variable second-order interval jets; 55 $c$-boxes, 362891 boxes,
+minimum certified lower bound of $2\Sigma-\Psi$ equal to
+$1.09\times10^{-8}$, no failures; 16 logs
+\ev{explicit-c/logs/far_*.log}, listed in Section~4.2 of the notes.
+Some runs were interrupted at a $c$-box boundary; only completed $c$-boxes
+are used, and \ev{explicit-c/calc/check_far_cover.py} checks that their
+union is $[9/16,1]$ without gaps and that the parameters in each log
+header are the stated ones (\ev{explicit-c/logs/check_far_cover.log}).
+The same runs certify $\Sigma_c\ge0.096$ on $[1/2,E_t(c)]$.
+\item $q_1\le q<1$ and $q<0$: as in Theorem~\ref{th:C}.
+\item \emph{Extension to $c\in[569/1024,9/16]$} (version 0.2,
+\ev{new/explicit-c2/}). The same programs, copied with $p$ made a
+parameter, are run on dyadic $c$-boxes of
+width $1/512$ and $1/1024$. Near the origin: $Q_N=1/16$ on
+$[71/128,143/256]$ (4 boxes) and $Q_N=1/8$ on $[143/256,9/16]$ (2 boxes),
+worst value $-2.85\times10^{-6}$ in units of $q^4$ on the boxes
+inside $[569/1024,9/16]$ ($-4.6\times10^{-8}$ on the box
+$[71/128,569/1024]$, which is not used), $D'\ge0.192$,
+$\bar y\ge0.449$ (\ev{new/explicit-c2/logs/p4_near_l2.log},
+\ev{new/explicit-c2/logs/p4_near_l1.log}). Middle range: $Q_A=3/64$ on
+$[569/1024,143/256]$ and $Q_A=7/64$ on $[143/256,9/16]$, five $c$-boxes,
+no failures, smallest certified lower bound of $2\Sigma-\Psi$ equal to
+$2.373\times10^{-13}$, $\Sigma_c\ge0.0941$, $q_1\le0.9621$
+(\ev{new/explicit-c2/logs/p4_far_l5.log},
+\ev{new/explicit-c2/logs/p4_far_l3.log},
+\ev{new/explicit-c2/logs/p4_far_l1.log}). $D_c<0$ at a point with
+$e\ge1/2$ on $[71/128,9/16]$ (maximum upper bound $-0.5437$,
+\ev{new/explicit-c2/logs/check_Et_half_p4.log}). For item 1 on the
+extension, the near program fixes $\tau_L$ by $e(\tau_L)\le1/2$ (the
+argument $e_1=1/2$ in the log header; the bound is asserted on 64
+sub-boxes of each $c$-box in \ev{new/explicit-c2/calc/taurange.py},
+lines 13--21) and raises $\tau_{\rm top}$ until
+$e(\tau_{\rm top})\ge853/1024>\sqrt{\log2}$
+(\ev{new/explicit-c2/calc/certnear_c.py}, lines 28 and 112--115), and
+checks $D'>0$ on $[\tau_L,\tau_{\rm top}]$. The value
+The value
+$e(\tau_L)\le0.502276$ printed per $c$-box in the near logs (\ev{new/explicit-c2/logs/p4_near_l1.log}, line 16) is larger
+than $1/2$; it is the enclosure over the whole $c$-box (\ev{new/explicit-c2/calc/certnear_c.py}, lines 139--140), while
+\ev{new/explicit-c2/calc/taurange.py}, lines 13--21, asserts $e(\tau_L)\le1/2$ on each of 64 sub-boxes and $e$ is increasing in $\tau$. We checked this by reading the code; the programs
+were not rerun, and the near logs come from the pre-patch code (see above). We checked by reading
+the log headers that the completed $c$-boxes cover $[569/1024,9/16]$
+without gaps and that $Q_A<Q_N$ on each; the coverage program
+\ev{new/explicit-c2/calc/check_cover_c2.py} reports the same in the
+notes, but its output was not archived. The three logs
+\ev{new/explicit-c2/logs/p4_near_l1.log},
+\ev{new/explicit-c2/logs/p4_near_l2.log} and
+\ev{new/explicit-c2/logs/p4_far_l1.log} have no \texttt{sign} field in
+their headers: they were produced by the programs before a later patch
+that added a sign parameter for odd $p$, and that earlier version is not
+archived (\ev{new/explicit-c2/EXPLICIT-C2.md}, Section 2, item 6). So
+these three logs are not direct output of the archived code. The notes
+state that the even-$p$ path is unchanged by the patch (only a branch
+was added); this has not been checked independently.
+\end{enumerate}
+Boxes in which every point has $e>E_t(c)$ are excluded, using the upper
+bound for $E_t(c)$ from item 1; the far part therefore depends on the
+monotonicity certified in the near part.
+For $e<E_t(c)$, (P1)--(P3) hold as in Corollary~\ref{cor:094} and
+Theorem~\ref{th:T} applies. Above $E_t(c)$, $\Sigma_c(E_t)>0$ and
+strict concavity of $\Sigma_c$ give $\Sigma_c>0$ on $(E_t,e_+)$, and
+item 1 gives $D_c>0$ there.
+\end{proof}
+
+\noindent\emph{Status and limits.} The certificate code and the notes
+for $c\in[9/16,1)$ have had one AI review (\ev{reviews/rv_explicit_c.md});
+its two required items (the coverage check and the bound $E_t(c)>1/2$)
+are addressed by the two checks above, and the result was checked again
+in the pre-release review of version 0.1. The extension to
+$[569/1024,9/16)$ uses modified copies of the programs
+(\ev{new/explicit-c2/calc/}) that have not yet had an independent code
+review, hence the label \StCertNR. The endpoint inequality
+$\Psi\le\Sigma+H((1-q)/2)$ used for $q\ge q_1$ holds for every $c$
+(\ev{new/cubic-proof/ENDPOINT-GENERAL-C.md}). The margins of the
+middle-range certificate for $c<143/256$ (the certified lower bounds of
+$2\Sigma-\Psi$ in \ev{new/explicit-c2/logs/p4_far_l3.log} and \ev{new/explicit-c2/logs/p4_far_l5.log}) are very
+small, the smallest being $2.4\times10^{-13}$, a sign that the method is
+close to its limit there. No human has checked any of it. Each long run
+was executed once on one machine (arm64, NumPy); only the two short
+checks of version 0.1 are rerun by \texttt{reproduce.sh}, and the new
+runs are not part of \texttt{reproduce.py}. The value $569/1024$ lies
+inside the bracket $[0.5531,0.5563]$ of the numerical local obstruction
+$c_A(4)$ of Section~\ref{sec:c0}; the strip below $569/1024$ and
+energies below $1/2$ are not covered. On $[71/128,569/1024]$ the near
+part is certified but the middle range was not completed (an
+interrupted run, \ev{new/explicit-c2/EXPLICIT-C2.md}, Section 4).
+
+\noindent\emph{Status of further runs.} Runs of the same programs for
+$p=6$ and for $p=5$ (where $q<0$ has to be treated separately) were in
+progress when this version was prepared. They are incomplete, have had
+no review, and no result from them is claimed or used here.

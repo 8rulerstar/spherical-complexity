@@ -1,0 +1,20 @@
+# command: cd <workspace>/p3-transition; <venv>/bin/python3 calc/check_strips.py logs/low_far_pos.log logs/low_far_neg.log
+# logs/low_far_pos.log: 8 ranges, forbidden lines 0
+  range 0.2615..0.27 NS=20 strip lines 20 complete=True
+  range 0.27..0.30 NS=30 strip lines 30 complete=True
+  range 0.30..0.35 NS=30 strip lines 30 complete=True
+  range 0.35..0.40 NS=25 strip lines 25 complete=True
+  range 0.40..0.65 NS=100 strip lines 100 complete=True
+  range 0.65..0.67 NS=10 strip lines 10 complete=True
+  range 0.67..0.675 NS=4 strip lines 4 complete=True
+  range 0.675..0.68 NS=4 strip lines 4 complete=True
+# logs/low_far_neg.log: 8 ranges, forbidden lines 0
+  range 0.2615..0.27 NS=20 strip lines 20 complete=True
+  range 0.27..0.30 NS=30 strip lines 30 complete=True
+  range 0.30..0.35 NS=30 strip lines 30 complete=True
+  range 0.35..0.40 NS=25 strip lines 25 complete=True
+  range 0.40..0.65 NS=100 strip lines 100 complete=True
+  range 0.65..0.67 NS=10 strip lines 10 complete=True
+  range 0.67..0.675 NS=4 strip lines 4 complete=True
+  range 0.675..0.68 NS=4 strip lines 4 complete=True
+# ALL RANGES COMPLETE: True

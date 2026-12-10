@@ -1,0 +1,191 @@
+\section{Mixtures close to SK}\label{sec:near-one}
+Full notes: \ev{c-near-1/C-NEAR-1.md}, \ev{c-near-1/C-NEAR-1-v2.md}
+(statement, Section 6), \ev{c-near-1/C-NEAR-1-v3.md} and
+\ev{c-near-1/C-NEAR-1-v4-gaps.md} (remaining steps), and for the even
+case \ev{general-even/THEOREM-EVEN.md}.
+
+At $c=1$ the model is the SK model of \cite{sk}. Its zero-margin
+transition energy $e_c\in[0.67213297563,0.67213297632]$ and its lower
+energy endpoint
+$e_L(1)\in[0.28569774028,0.28569774223]$ are interval
+certified in \cite{sk}. We perturb in $\varepsilon=1-c$.
+
+\subsection{Analytic rescaling}
+Write the pair exponent through the block sums of the two components,
+$s^{(2)},s^{(p)}\in\R^4$, with covariances $cK_2(q)$ and $(1-c)K_p(q)$.
+$K_2$ has kernel exactly $\mathrm{span}(1,-1,-1,1)$ and $K_p(q)\succ0$ for
+$|q|<1$. A short lemma on images of Gaussian rates
+(\ev{c-near-1/C-NEAR-1-v3.md}, Lemma R0) rewrites $\Psi_c$ as a
+supremum over $(s^{(2)},s^{(p)})$, and the block rates are real
+analytic in all parameters (Lemma R1).
+
+\begin{proposition}[Analyticity up to $c=1$]\label{pr:analytic}\StProof\
+On compact sets of the form
+$\{|q|\le1-\delta\}\times[e_{\min},e_c+1]^2\times[0,b_1]$, for any fixed
+$e_{\min}>b_1/2$ (Theorem~\ref{th:N} uses $e_{\min}$ equal to half its
+lower energy), the functions $\Psi_c$, $\Sigma_c$, $\bar y$,
+$V_y$, $D_c$, $\kappa_c$, $E_t(c)$, and the dual family $\Psi^\ell$ of
+Theorem~\ref{th:TO}, are real analytic in $(\varepsilon,q,e_1,e_2,b)$,
+including $\varepsilon=0$.
+\end{proposition}
+
+\begin{proposition}[Identification at $c=1$]\label{pr:P2zero}\StProof\
+At $c=1$ the pair exponent $\Psi_1$ is the pair exponent $R_0$ of the SK
+manuscript \cite[Lemma~pair]{sk}. Consequently the SK pair
+certificates apply to $\Psi_1$.
+\end{proposition}
+The degenerate version of Proposition~\ref{pr:P2} at $c=1$ (the
+block-sum covariance lives on a fixed three-dimensional subspace) is
+proved in \ev{c-near-1/C-NEAR-1-v4-gaps.md}, Section 1.
+
+\begin{proposition}[Odd $p$]\StProof\
+For odd $p\ge3$ and $0<c<1$, $\Psi_c(q)-\Psi_c(-q)=O(q^p)$. Hence for
+odd $p\ge5$ the third derivative at $q=0$ vanishes. For $p=3$ the
+proposition does not force it to vanish; that the cubic coefficient is
+nonzero is observed numerically only \StNum\ and is not used below
+(Theorem~\ref{th:N} uses only that it is $O(1-c)$).
+\end{proposition}
+
+\subsection{Theorem N}
+\begin{theorem}[Transition for $c$ near $1$]\label{th:N}
+\StProof, using the interval certificates of \cite{sk} at $c=1$ as cited
+inputs. Let $b=0$, $p\ge3$ and $e_1\in(e_L(1),e_c)$. There are
+$\delta_e>0$, fixed first and such that $\Sigma_1>0$ on
+$[e_1,e_c+\delta_e]$, and $c_0=c_0(p,e_1)<1$ such that for every
+$c\in(c_0,1)$:
+\begin{enumerate}
+\item $D_c$ has a unique zero $E_t(c)$ in $[e_1,e_c+\delta_e]$; $E_t$ is
+real analytic in $c$ and $E_t(c)\to e_c$ as $c\to1$.
+\item If $p$ is even or $p\ge5$ is odd, $(P)_{0,e}$ holds for all
+$e\in[e_1,E_t(c))$, and by Theorem~\ref{th:T} the local typical value
+equals $\Sigma_c(e)$.
+\item If $p=3$, the same holds on $[e_1,E_t(c)-K(1-c)^2]$ for some
+$K$ independent of $c$; on $(E_t(c)-K(1-c)^2,E_t(c))$ the condition $(P_\Omega)_{0,e}$
+holds, and Theorem~\ref{th:TO} gives the same conclusion.
+\item For $e>E_t(c)$ close to $E_t(c)$ the upper local exponent is
+strictly below $\Sigma_c(e)$, by Corollary~\ref{cor:sp}.
+\end{enumerate}
+Hence $E_t(c)$ is the transition point between typical $=$ annealed and
+typical $<$ annealed in a neighbourhood of $E_t(c)$, for every $p\ge3$.
+\end{theorem}
+\begin{proof}[Condensed proof]
+By Proposition~\ref{pr:P2zero} and the SK certificates,
+$\Psi_1(q;e,e)<2\Sigma_1(e)$ for $0<|q|<1$ when $D_1\le0$, and near
+$q=0$ the fourth-order coefficient satisfies
+$(\Psi_1-2\Sigma_1)/q^4\le-0.02860249$ at $e=e_c$ for $0<|q|\le0.15$, hence
+$A(1,e_c)<0$ (\ev{c-near-1/C-NEAR-1-v2.md}, lines 28--31). By
+Proposition~\ref{pr:analytic} these strict inequalities persist for $c$
+near $1$ on compact ranges of $(q,e)$; near $|q|=1$ the entropy bound
+$\Psi\le\Sigma+H((1-|q|)/2)$ is uniform in $c$. Near $q=0$ the
+expansion $\Psi_c-2\Sigma_c=\frac12\kappa D q^2+Uq^3+Aq^4+O(q^5)$ has
+$U\equiv0$ for even $p$ and for odd $p\ge5$, which gives (P3). For
+$p=3$, $U=O(1-c)$ and the window where the cubic term wins has width
+$O((1-c)^2)$; there the spectral restriction with an explicit tangent
+dual ($\varepsilon_\ell=0$) and the value $n_\rho(0)=1+d/V_y$ of the
+envelope quantities at $q=0$ (\ev{c-near-1/C-NEAR-1-v4-gaps.md},
+Section 2) verify $(P_\Omega)$. Item 4 is Corollary~\ref{cor:sp}, since
+$D_c>0$ just above $E_t(c)$ and $\Sigma_c(E_t(c))>0$ for $c$ near $1$.
+\end{proof}
+The constant $c_0(p,e_1)$ is not made explicit here. For $p=4$ and
+$e_1=1/2$, Section~\ref{sec:explicit} certifies the conclusions
+(except the analyticity of $E_t$ in $c$ and the limit $E_t(c)\to e_c$) for every $c\in[569/1024,1)$.
+
+\subsection{Refinement for even $p$}
+For even $p$ the proof of Theorem~\ref{th:N} uses neither
+Theorem~\ref{th:TO} nor the bridge of item 3, and it can be pushed to
+the endpoint $E_t$ and to the whole range above it where $\Sigma_c>0$.
+\begin{theorem}[Even $p$, refinement of Theorem~\ref{th:N}]\label{th:E}
+\StOutline. Let $p\ge4$ be even and $e_1\in(e_L(1),e_c)$. There is
+$\varepsilon_p>0$ such that for $c\in(1-\varepsilon_p,1)$:
+\begin{enumerate}
+\item $D_c$ has exactly one zero $E_t(c)$ in $[e_1,\sqrt{\log2}]$, with
+$D_c<0$ on $[e_1,E_t(c))$ and $D_c>0$ on $(E_t(c),\sqrt{\log2}]$.
+\item For every $e\in[e_1,E_t(c)]$, the endpoint included, the local
+typical value is $\Sigma_c(e)>0$.
+\item For every $e\in(E_t(c),e_+(c))$, where $e_+(c)<\sqrt{\log2}$ is
+the upper zero of $\Sigma_c$, Corollary~\ref{cor:sp} applies.
+\end{enumerate}
+Thus within $[e_1,e_+(c))$ the set of energies where typical equals
+annealed is exactly $[e_1,E_t(c)]$.
+\end{theorem}
+\noindent\emph{Status.} The assembly in
+\ev{general-even/THEOREM-EVEN.md} has passed one AI review, whose
+required correction is incorporated below. The $c=1$ input it needs is
+the one-sided inequality $\Psi_1\le R_0$, which we take from
+Proposition~\ref{pr:P2zero}. The notes for Theorem~\ref{th:E} were
+written against the earlier version in which that identification was
+still an outline; the combination has not been reviewed, hence the
+label.
+
+\begin{proof}[Outline]
+Choose the constants in the order
+$\delta'\to\sigma_0\to\delta\to(\mathcal K,\varepsilon_{\mathcal K})\to(\delta_1,\varepsilon_A,\kappa_0,d_0,M,q_*)\to(\gamma,\delta_e\le\delta',\varepsilon_b)\to\varepsilon_E\to\varepsilon_p$,
+where $\delta'>0$ is fixed first with $\Sigma_1(e_c+\delta')>0$,
+$\sigma_0$ is half the minimum of $\Sigma_1$ on $[e_1,e_c+\delta']$, and
+the expansions near $q=0$ are taken on $[e_1,e_c+\delta']$; this order
+avoids a circularity present in the first draft. For the sign of $D_c$:
+$D_1<0$ on the compact interval $[e_1,e_c-\delta_e]$, so it has a
+negative maximum $-d_0'$ there and, by uniform convergence,
+$D_c\le-d_0'/2$ on that interval for $c$ near $1$; on
+$[e_c-\delta_e,e_c+\delta_e]$, $D_c$ is strictly increasing; on
+$[e_c+\delta_e,\sqrt{\log2}]$, $D_1\ge d_1>0$. This covers
+$[e_1,\sqrt{\log2}]$ without a gap. For item 2 at $e<E_t(c)$ apply
+Theorem~\ref{th:T}. At $e=E_t(c)$ the upper bound is Markov's
+inequality, and the lower bound follows by inner continuity: any window
+around $E_t$ contains a smaller window around some $e'<E_t$ where the
+typical value $\Sigma_c(e')$ is already known, and
+$\Sigma_c(e')\to\Sigma_c(E_t)$. Item 3 is Corollary~\ref{cor:sp} with
+$D_c>0$ from item 1 and $\Sigma_c>0$ below $e_+(c)$. The bound
+$e_+(c)<\sqrt{\log2}$ is $\Sigma_c(e)\le\log2-e^2$.
+\end{proof}
+An extension to general mixtures $\xi=cq^2/2+(1-c)\xi_r(q)$ is sketched in
+the notes; it depends on two unverified inputs (a multi-component
+curvature formula and a multi-component spectral bound) and is not
+claimed here.
+
+\subsection{How small can $c$ be: numerical map}\label{sec:c0}
+These results are \StNum\ and are not used in any proof. Let
+$\Delta_c(q,e)=\Psi_c(q;e,e)-2\Sigma_c(e)$ and let $A_c(e)$ be its
+$q^4$ coefficient at $q=0$. If $A_c(E_t(c))>0$, then (P3) fails for $e$
+slightly below $E_t(c)$, so the chain through Theorem~\ref{th:T} cannot
+reach $E_t$. This is an obstruction to the method, not a proof that
+typical $<$ annealed.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{cccccccccc}
+\hline
+$p$ & $c=0.5$ & $0.6$ & $0.7$ & $0.8$ & $0.9$ & $0.95$ & $0.99$ & $0.999$\\
+\hline
+4 & see text & $-0.0796$ & n.c. & n.c. & $-0.2729$ & $-0.2549$ & $-0.2303$ & $-0.2235$\\
+6 & $-0.3546$ & $-0.3958$ & $-0.4160$ & $-0.4069$ & $-0.3539$ & $-0.3018$ & $-0.2413$ & \\
+8 & $-0.3629$ & $-0.4154$ & $-0.4477$ & $-0.4497$ & $-0.4002$ & $-0.3383$ & $-0.2526$ & \\
+10 & $-0.3630$ & $-0.4233$ & $-0.4646$ & $-0.4765$ & $-0.4353$ & $-0.3708$ & $-0.2650$ & \\
+12 & $-0.3600$ & $-0.4255$ & $-0.4739$ & $-0.4938$ & $-0.4619$ & $-0.3988$ & $-0.2781$ & \\
+\hline
+\end{tabular}
+\caption{$A_c(E_t(c))$ \StNum\ (\ev{general-even/logs/},
+\ev{c-near-1/logs/coef_p4.log}); n.c.: not computed. The $c\to1$ limit is
+about $-0.223$.}
+\label{tab:A4}
+\end{table}
+
+\begin{itemize}
+\item $p=4$: $A_c(E_t)$ changes sign between $c=0.553125$ ($+0.0030$)
+and $c=0.55625$ ($-0.0030$). Whether $A_c(E_t)$ changes sign again for
+smaller $c$ was not computed. Grid scans of $\Delta_c$ over
+$e\in[e_1(c),E_t(c)-10^{-6}]$ and $0<|q|\le0.998$ find violations at
+$c=0.5$ and $0.55$ and none at $c=0.56$ (coarse grid),
+$0.6,0.65,\dots,0.8$. So numerically the method works down to some
+$c_0(4)\in(0.553,0.56]$; the upper end rests on one coarse grid.
+\item $p=5$ and $p=6$: no violation on the same grids for
+$c=0.5,0.55,\dots,0.95,0.99$, and $A_c(E_t)<0$ at $c=0.5,0.6,0.7,0.8,0.9,0.95,0.99$ for
+$p=6,8,10,12$. Values below $c=0.5$ were not computed.
+\item $p=3$: at $c=0.5$ the cubic coefficient dominates
+($U/G=3.19$ with $G=V_y^3/6$), and the second moment fails below $E_t$
+already at $e_{sm}=0.7396038$ through a second maximum near $q\approx0.40$
+(\ev{second-moment/PROOF.md}).
+\end{itemize}
+Logs: \ev{c-near-1/c0/logs/grid_p4.log},
+\ev{c-near-1/logs/c0map_p5_mb.log}, \ev{c-near-1/logs/c0map_p6_mb.log},
+\ev{general-even/logs/a4_bis_p4.log}, \ev{general-even/logs/grid_p4_c056.log}.

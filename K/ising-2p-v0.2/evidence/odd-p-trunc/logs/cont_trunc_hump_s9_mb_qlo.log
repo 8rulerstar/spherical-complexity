@@ -1,0 +1,42 @@
+# ct3 c=0.9 p=3: e edges [0.6813137317601978, 0.6813187317601977, 0.6813237317601978, 0.6813287317601978], q up to 0.003, cells ratio 1.5, q floor 0.001, near-origin prefixes from cn3_qA_fine.npy
+   it 1: 4 left, certified 0, tilts 2
+   it 2: 8 left, certified 0, tilts 2
+   it 3: 16 left, certified 0, tilts 2
+   it 4: 32 left, certified 0, tilts 2
+   it 5: 42 left, certified 11, tilts 2
+   it 6: 64 left, certified 21, tilts 2
+   it 7: 114 left, certified 28, tilts 2
+   it 8: 66 left, certified 109, tilts 2
+   it 9: 42 left, certified 154, tilts 2
+   it 10: 0 left, certified 196, tilts 2
+strip 0 e=[0.68131373,0.68131873] q=[0.00177,0.003] boxes=196 tilts=0 fails_total=0 min_lb=3.264e-13 max_eps=9.64e-12 (19s, total 19s)
+   it 1: 4 left, certified 0, tilts 4
+   it 2: 8 left, certified 0, tilts 4
+   it 3: 16 left, certified 0, tilts 4
+   it 4: 32 left, certified 0, tilts 4
+   it 5: 64 left, certified 0, tilts 4
+   it 6: 120 left, certified 4, tilts 4
+   it 7: 156 left, certified 46, tilts 4
+   it 8: 154 left, certified 125, tilts 4
+   it 9: 152 left, certified 203, tilts 4
+   it 10: 140 left, certified 285, tilts 4
+   it 11: 136 left, certified 357, tilts 4
+   it 12: 102 left, certified 442, tilts 6
+   it 13: 128 left, certified 480, tilts 7
+   it 14: 66 left, certified 575, tilts 11
+   it 15: 48 left, certified 617, tilts 11
+   it 16: 20 left, certified 655, tilts 17
+   it 17: 8 left, certified 671, tilts 17
+   it 18: 6 left, certified 676, tilts 17
+   it 19: 6 left, certified 679, tilts 17
+   it 20: 0 left, certified 685, tilts 17
+strip 1 e=[0.68131873,0.68132373] q=[0.00149,0.003] boxes=685 tilts=13 fails_total=0 min_lb=8.145e-15 max_eps=9.87e-12 (60s, total 80s)
+   it 1: 6 left, certified 0, tilts 20
+   it 2: 12 left, certified 0, tilts 22
+   it 3: 24 left, certified 0, tilts 25
+   it 4: 48 left, certified 0, tilts 31
+   it 5: 96 left, certified 0, tilts 43
+   it 6: 188 left, certified 2, tilts 68
+   it 7: 286 left, certified 47, tilts 116
+   it 8: 422 left, certified 122, tilts 212
+   it 9: 678 left, certified 205, tilts 399

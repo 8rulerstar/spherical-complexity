@@ -1,0 +1,4 @@
+# job name: c0-p3 ; ends when the p=3 table over 11 c finishes
+# p=3 cols: c E_t U a G U/G kap Vy D'(E_t) a4 pred_width | e_sm bracket, width E_t-e_sm, q at threshold | grid check below e_sm
+c=0.5 E_t=0.7838545543 U=+4.205820e-01 a=0.925067 G=0.131938 U/G=+3.18773 kap=1.85012 Vy=0.925060 D'=1.83609 a4=-0.43921 pred_width=5.9280e-02
+# stopped manually 15:16 on coordinator instruction (process cap lowered); rerun after grid

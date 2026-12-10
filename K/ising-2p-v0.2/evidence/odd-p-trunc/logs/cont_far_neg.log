@@ -1,0 +1,9 @@
+# cf3 c=0.9 p=3 b=0: e in [0.68,0.6813437317601978] 7 strips, |q| from 0.29, sign -1
+strip 0 sign -1 e=[0.6800000,0.6801920] Smin=1.27703e-01 q1=0.94400933 boxes=109 min_lb=2.486e-03 (1s, total 1s)
+strip 1 sign -1 e=[0.6801920,0.6803839] Smin=1.27531e-01 q1=0.94410630 boxes=109 min_lb=2.457e-03 (1s, total 2s)
+strip 2 sign -1 e=[0.6803839,0.6805759] Smin=1.27359e-01 q1=0.94420331 boxes=109 min_lb=2.428e-03 (1s, total 3s)
+strip 3 sign -1 e=[0.6805759,0.6807678] Smin=1.27187e-01 q1=0.94430035 boxes=109 min_lb=2.399e-03 (1s, total 4s)
+strip 4 sign -1 e=[0.6807678,0.6809598] Smin=1.27014e-01 q1=0.94439742 boxes=109 min_lb=2.370e-03 (1s, total 5s)
+strip 5 sign -1 e=[0.6809598,0.6811518] Smin=1.26842e-01 q1=0.94449452 boxes=110 min_lb=2.341e-03 (1s, total 6s)
+strip 6 sign -1 e=[0.6811518,0.6813437] Smin=1.26669e-01 q1=0.94459166 boxes=110 min_lb=2.311e-03 (1s, total 7s)
+# DONE 7 strips, 765 boxes, smallest certified lower bound 2.311e-03, 7s

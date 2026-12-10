@@ -1,0 +1,155 @@
+\section{The pair exponent and the second-moment theorems}\label{sec:pairs}
+Full notes: \ev{theorem-T/THEOREM-T.md} (Sections 2--6),
+\ev{theorem-T/T-DEPS.md} (the two dependencies), and for the exact pair
+structure \ev{second-moment/PROOF.md}, Section 1.
+
+\subsection{Exact pair structure and the pair exponent}
+Fix two configurations at overlap $q$; after the gauge they are $\ind$
+and $\varepsilon$, with blocks $B_\pm=\{i:\varepsilon_i=\pm1\}$ of
+relative sizes $w_\pm=(1\pm q)/2$. The analogue of
+Lemma~\ref{lem:exact} holds for the pair: conditioned on the block sums
+$t\in\R^4$ of the two fields and on the two energies, the centered
+fields inside each block are independent of these statistics and have an
+explicit two-dimensional covariance $C_\rho(q)$, with
+$C_\rho=\begin{pmatrix}\xi'(1)&\sigma_\rho\xi'(q)\\ \sigma_\rho\xi'(q)&\xi'(1)\end{pmatrix}$.
+The vector $x=(t,e_1,e_2)$ is Gaussian with a $6\times6$ covariance
+$\Gamma_N(q)\to\Gamma(q)$.
+
+\begin{lemma}[Non-degeneracy]\StProof\
+$\Gamma(q)$ is positive definite for $0<c<1$, $p\ge3$ and $|q|<1$.
+\end{lemma}
+For a block the analogue of Lemma~\ref{lem:ld} is a two-dimensional
+large deviation estimate. The notes prove an exact prefactor
+representation with constant upper and lower bounds for every block
+size $m\ge2$ (Lemma B), using three cited facts about log-concave
+densities. Write $J_{C}(u)$ for the resulting rate. Define
+\[
+ \Psi_b(q;e_1,e_2)=\log2+H(w_q)+\sup_{t\in\R^4}\Bigl\{-\tfrac12x^{\mathsf T}\Gamma(q)^{-1}x+\sum_\rho w_\rho J_{C_\rho(q)}\bigl(t_\rho/w_\rho-b\ind\bigr)\Bigr\},
+\]
+with $H$ the binary entropy and $J=-\infty$ outside $(0,\infty)^2$.
+This is a condensed form: the precise definitions of the block rate
+$J_C$, the signs $\sigma_\rho$, the weights $w_q$, the admissible
+overlaps $q_N$, and (below) the admissible dual parameters $\ell$ and the
+cost $\varphi_0$ are those of the notes: $\sigma_\rho$ and $w_\rho$ in
+\ev{second-moment/PROOF.md}, Section 1; $J_C$ in
+\ev{theorem-T/THEOREM-T.md}, Section 2; the admissible $q_N$ in its
+Section 4.1; $\ell$ and $\varphi_0$ in its Section 6.1. The theorems
+below refer to them.
+
+\begin{proposition}[Pair exponent]\label{pr:P2}\StProof\
+For $|q|<1$, admissible $q_N\to q$ and open windows $W_1,W_2$,
+$N^{-1}\log\E[\#\text{ordered stable pairs at overlap }q_N\text{ with energies in }W_1\times W_2]\to\sup_{W_1\times W_2}\Psi_b(q;\cdot)$.
+Moreover $\Psi_b$ is $C^\infty$, $\Psi_b(0;e_1,e_2)=\Sigma_b(e_1)+\Sigma_b(e_2)$
+and $\partial_q\Psi_b(0;e_1,e_2)=0$. (The last identity is Lemma Q1 of
+\ev{theorem-T/THEOREM-T.md}; its proof was reviewed analytically and
+relies on the smoothness detail G4 of those notes, as does the rest of
+the proposition; see Section~\ref{sec:limits}.)
+\end{proposition}
+
+\begin{lemma}[Curvature at zero overlap]\label{lem:curv}\StProof\
+$\partial_q^2\Psi_b(0;e,e)=\kappa D_b(e)$ with
+$\kappa=V_y(\bar y+2-V_y)/(2-V_y)$.
+\end{lemma}
+This is proved in \ev{certify-even/PROOF.md}, Section 3, for general
+$c$, $p\ge3$ and $b$. When $\bar y>-1$ one has $\kappa>0$, so the sign of
+the curvature is the sign of $D$. For odd $p$,
+$\Psi_b(q)-\Psi_b(-q)=O(q^p)$ (\ev{c-near-1/C-NEAR-1-v3.md}, Section 3,
+\StProof); for $p=3$ the third derivative at $0$ is numerically nonzero
+(about $+0.147$ at $(0.9,3)$ \StNum), which is why at $(0.9,3)$ the
+unrestricted second moment fails just below $E_t$, numerically
+(Section~\ref{sec:p3}); the restricted second moment of
+Theorem~\ref{th:TO} still reaches $E_t$ there (Theorem~\ref{th:P3}).
+
+\subsection{Theorem T}
+\noindent\textbf{Pair condition} $(P)_{b,e}$:
+(P1) $\Sigma_b(e)>0$; (P2) $\partial_q^2\Psi_b(0;e,e)<0$;
+(P3) $\Psi_b(q;e,e)<2\Sigma_b(e)$ for all $0<|q|<1$.
+
+\begin{theorem}[Second moment]\label{th:T}\StProof\
+Let $0<c<1$, $p\ge3$, $b\ge0$. If $(P)_{b,e}$ holds, then the local
+typical value at $e$ in the hollow model is $\Sigma_b(e)$.
+\end{theorem}
+\begin{proof}[Condensed proof]
+Tilt the count by $e^{N\theta e(x)}$ with $\theta=-\Sigma_b'(e)$. The
+first moment is bounded below with a constant independent of the window
+(Lemma M1, using the prefactor bound for $\psi_N$). Near $q=0$ the pair
+sum is bounded by $CN^{-1/2}e^{N(2F-\kappa_0q^2)}$ (Lemma P3), and away
+from $0$ by (P3) on a compact range of $q$; near $|q|=1$ the trivial
+bound $\Psi\le\Sigma+H((1-|q|)/2)$ suffices. The normalized second
+moment is therefore bounded, and Paley--Zygmund gives a positive
+probability. A concentration lemma for the mixed model,
+$\mathrm{Var}(T^I_m)\le4\xi'(1)/\log(N/p)+1/N$, proved with the
+Ornstein--Uhlenbeck and hypercontractivity argument of \cite{sk},
+amplifies this to probability tending to one, and continuity in the
+margin closes the argument. The upper side is Markov's inequality and
+Theorem~\ref{th:annealed}.
+\end{proof}
+Theorem~\ref{th:T} does not cover $D=0$, because (P2) fails there.
+
+\subsection{Theorem $T_\Omega$: second moment restricted to a spectral event}
+For odd $p$ the pair condition (P3) can fail for small $q>0$ below
+$E_t$. One can then restrict to $\Omega_\eta=\{\lambda_{\max}(\tilde A)\le2+\eta\}$
+in the GOE version. For a pair, the restricted expectation is bounded by
+$\min(\Psi_b,\Psi^\ell_b+\varepsilon_\ell)$, where $\Psi^\ell_b$ is a
+dual bound obtained from a rank-one Chernoff estimate with an admissible
+dual function $\ell(k,m)=\ell_0+\beta m+\ell_1k-\tau k^2$ on the domain
+$0<k\le9/2$, $0\le m\le(9/2)k$, and
+$\varepsilon_\ell=\sup(\ell-\varphi_0)_+$ measures the gap to the angular
+cost $\varphi_0$. A dual is admissible when, with the energies fixed
+(as they are by the energy gate of the restricted count), the quadratic
+form in $(t,k_a)$ of the exponent is negative definite, that is
+$1-2\tau\,\mathrm{Var}(k_a\mid x)>0$ and the $t$-block $P_{tt}$ of the
+form after integrating out $k_a$ is positive definite (see the
+corrections at the end of this section).
+
+\noindent\textbf{Condition} $(P_\Omega)_{b,e}$: (a) $\Sigma_b(e)>0$;
+(b) $\partial_q^2\Psi_b(0;e,e)<0$; (c) $D_b(e)\le0$; (d) for every
+$0<|q|<1$ either $\Psi_b(q;e,e)<2\Sigma_b(e)$ or some admissible
+$\ell_q$ has $\Psi^{\ell_q}_b(q;e,e)+\varepsilon_{\ell_q}<2\Sigma_b(e)$;
+(e) $\sup_q(\Psi_b(q;e,e)-2\Sigma_b(e))<1/16$.
+
+\begin{theorem}[Restricted second moment]\label{th:TO}\StProof\
+Let $0<c<1$, $p\ge3$, $b\ge0$. If $(P_\Omega)_{b,e}$ holds, the local
+typical value at $e$ in the hollow model is $\Sigma_b(e)$.
+\end{theorem}
+\begin{proof}[Condensed proof]
+The second moment is computed in the GOE version, where the block
+$G$ of $\tilde A$ orthogonal to the pair is a GOE matrix independent of
+$(\tilde A U,J^{(p)})$; it is transferred to the hollow model by the
+deterministic comparison of Lemma 0 in the notes. That the first moment
+loses nothing on $\Omega_\eta$ when $D\le0$ (Lemma $\Omega1$) uses the
+Palm limits $\bar y\to\bar y^*$, $v\to V_y^*$ under the tilted and gated
+law, proved in \ev{theorem-T/T-DEPS.md}, Section 4.
+\end{proof}
+
+\paragraph{Corrections recorded at review.}
+In \ev{theorem-T/THEOREM-T.md}, lines 276--277 and 286 state that $G$
+is independent of $(\tilde A\ind,H_p)$ and of $(B,W,H_p)$. The correct
+statement, used above, is independence of $(\tilde A\ind,J^{(p)})$ and
+of $(B,W,J^{(p)})$: the weight of a configuration depends on the whole
+$p$-spin field through the centered fields, not only on $H_p$. The
+conclusions are unchanged (\ev{reviews/rv_tdeps.md}, item F1). Also,
+the Palm statement of \ev{theorem-T/T-DEPS.md}, Proposition 4.4, holds
+when $\theta=-\Sigma_b'(e)$ is matched to the same margin $b$; in the
+margin shift of \ev{theorem-T/THEOREM-T.md}, Section 6.4(v), the tilt
+must be taken as $\theta''=-\Sigma_{b''}'(e)$.
+
+Two further corrections were recorded in the reviews of 10 December
+2026; the notes in \texttt{evidence/theorem-T/} are left as in version
+0.1. (i) \ev{theorem-T/THEOREM-T.md}, line 263, defines admissibility by
+``the quadratic form in $s$ including the $\tau$ term is negative
+definite''. Read literally (with the energies free) this amounts to
+$1-4\tau>0$ in the implemented coordinates, which is stronger than what
+the proof uses. The proof of Theorem~\ref{th:TO} applies the dual bound
+only to the gated pair sum, where the energies are confined to a compact
+window; there the condition needed is the one stated above, which is
+exactly the condition checked by the certificate code
+(\ev{new/p3-transition/RIGOR.md}, Section 10.1(a)). For the duals of
+Theorem~\ref{th:P3} the literal condition holds as well, since
+$4\tau\le0.1698<1$ there \StCert\
+(\ev{new/p3-transition/logs/k0_bound.log}). (ii) In the proof of
+Lemma Q1 (\ev{theorem-T/THEOREM-T.md}, lines 160--161) the review
+recommends stating $\Gamma(0)\mathcal S=\mathcal S\Gamma(0)$ explicitly
+and writing the symmetry as $\Gamma(-q)=\mathcal S\Gamma(q)\mathcal S$,
+with cross terms of order $k$ picking up the factor $(-1)^k$; the
+argument is unchanged (\ev{new/V02-TODO.md}).

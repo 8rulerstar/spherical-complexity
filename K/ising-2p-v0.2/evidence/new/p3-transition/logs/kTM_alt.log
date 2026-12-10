@@ -1,0 +1,33 @@
+# command: cd <workspace>/p3-transition; env A0=0.70 NC=16 <venv>/bin/python3 -u calc/kTM.py 0.68132 5e-7 0.003 5
+# kTM: c=0.9 p=3 b=0, E_A=0.68132, tau width 5e-07, Q=0.003, TM order 5, A0=0.7, cells 16
+# cmd: calc/kTM.py 0.68132 5e-7 0.003 5  (A0=0.7, NC=16)
+# tau_t in [1.1804145828249606,1.180414582825006]; D(lo).hi=-6.439e-15<0, D(hi).lo=+1.643e-14>0; E_t in [np.float64(0.6813437317601765),np.float64(0.6813437317601978)]
+# tau start 1.1803427: e(tau start) in [np.float64(0.681319305426775),np.float64(0.6813193054267809)]; this run covers e >= np.float64(0.681319305426775)  (must be <= E_A=0.68132)
+# D'(tau) >= 9.2431e-01 on [1.1803427,1.180414582825006] (jet of tq_formula, which equals model.tau_quantities bitwise at 7 points)
+# [point-tau] consistency: a0 meets 2Sigma True (max |a0-2Sig| gap -1.22e-10); a1 contains 0 True; computed a2 meets analytic a2 True
+# [point-tau] B_lo min 0.78327; computed a2.hi range [-2.601e-05,+1.400e-08], analytic a2a max -3.620e-10
+# [point-tau] a3 range [-0.03948,-0.03947]  a4 range [+0.4442,+0.4443]  |R|max 1.177e+03
+# [point-tau] 6 cells, pass 6, worst -0.03811
+# [zero-width-tau] consistency: a0 meets 2Sigma True (max |a0-2Sig| gap -1.14e-10); a1 contains 0 True; computed a2 meets analytic a2 True
+# [zero-width-tau] B_lo min 0.78327; computed a2.hi range [-2.601e-05,+1.390e-08], analytic a2a max -3.620e-10
+# [zero-width-tau] a3 range [-0.03948,-0.03947]  a4 range [+0.4442,+0.4443]  |R|max 1.177e+03
+# [zero-width-tau] 6 cells, pass 6, worst -0.03811
+# [cover] consistency: a0 meets 2Sigma True (max |a0-2Sig| gap -2.83e-05); a1 contains 0 True; computed a2 meets analytic a2 True
+# [cover] B_lo min 0.78326; computed a2.hi range [+3.986e-04,+5.205e-04], analytic a2a max +0.000e+00
+# [cover] a3 range [-0.04085,-0.03810]  a4 range [+0.4415,+0.4470]  |R|max 1.177e+03
+tau=[1.18034270,1.18034320] e=[0.6813192977,0.6813194831] D_hi=-6.598e-05 A2=-2.584e-05 max_cells(a3+..)=-0.03674 ok=True PASS=True
+tau=[1.18034870,1.18034920] e=[0.6813213365,0.6813215219] D_hi=-6.044e-05 A2=-2.367e-05 max_cells(a3+..)=-0.03674 ok=True PASS=True
+tau=[1.18035470,1.18035520] e=[0.6813233753,0.6813235607] D_hi=-5.489e-05 A2=-2.150e-05 max_cells(a3+..)=-0.03674 ok=True PASS=True
+tau=[1.18036070,1.18036120] e=[0.6813254142,0.6813255995] D_hi=-4.934e-05 A2=-1.932e-05 max_cells(a3+..)=-0.03674 ok=True PASS=True
+tau=[1.18036670,1.18036720] e=[0.6813274530,0.6813276384] D_hi=-4.380e-05 A2=-1.715e-05 max_cells(a3+..)=-0.03674 ok=True PASS=True
+tau=[1.18037270,1.18037320] e=[0.6813294918,0.6813296772] D_hi=-3.825e-05 A2=-1.498e-05 max_cells(a3+..)=-0.03674 ok=True PASS=True
+tau=[1.18037870,1.18037920] e=[0.6813315307,0.6813317161] D_hi=-3.271e-05 A2=-1.281e-05 max_cells(a3+..)=-0.03674 ok=True PASS=True
+tau=[1.18038470,1.18038520] e=[0.6813335695,0.6813337549] D_hi=-2.716e-05 A2=-1.064e-05 max_cells(a3+..)=-0.03675 ok=True PASS=True
+tau=[1.18039070,1.18039120] e=[0.6813356084,0.6813357938] D_hi=-2.161e-05 A2=-8.465e-06 max_cells(a3+..)=-0.03675 ok=True PASS=True
+tau=[1.18039670,1.18039720] e=[0.6813376472,0.6813378326] D_hi=-1.607e-05 A2=-6.293e-06 max_cells(a3+..)=-0.03675 ok=True PASS=True
+tau=[1.18040270,1.18040320] e=[0.6813396861,0.6813398715] D_hi=-1.052e-05 A2=-4.121e-06 max_cells(a3+..)=-0.03675 ok=True PASS=True
+tau=[1.18040870,1.18040920] e=[0.6813417250,0.6813419103] D_hi=-4.976e-06 A2=-1.949e-06 max_cells(a3+..)=-0.03675 ok=True PASS=True
+tau=[1.18041420,1.18041458] e=[0.6813435957,0.6813437377] D_hi=+3.597e-14 A2=+0.000e+00 max_cells(a3+..)=-0.03707 ok=True PASS=True
+# RESULT boxes 144, pass 144, fail 0; tau in [1.1803427,1.180414582825006] (e from np.float64(0.681319305426775) to E_t); q in (0,0.003]; worst max(a3+a4X+..+RX^(n-2)) = -0.03674 (12s)
+# float check box0 q=0.0015: TM poly 0.253382214916  float Psi^l 0.253382214923  (Psi 0.253382215086, res 3e-14)
+# DONE

@@ -1,0 +1,106 @@
+\section{Above $E_t$ and the odd case}\label{sec:above}
+
+\subsection{The spectral bound is not the typical value}
+Full notes: \ev{quenched-above/QUENCHED-ABOVE.md}; review
+\ev{reviews/rv_quenched_above.md}.
+
+Above $E_t$ the natural candidate for the typical exponent is $U(e)$.
+At $c=1$ this candidate is already excluded: the SK manuscript proves
+that the upper local exponent is strictly below $U$ at every
+$e_c<e\le P_{\rm SK}$ \cite[Theorem~\texttt{th:sk-strict-U}]{sk}, and its
+evidence shows that every truncated or reweighted family whose one-point
+exponent is close enough to $U$ has an exponentially large normalized
+second moment.
+
+\begin{lemma}[Non-Gaussian band coordinate]\label{lem:nongauss}\StProof\
+Let $y$ be $N(\mu,\sigma^2)$ conditioned on $[0,\infty)$, let $\zeta,Z$ be
+standard normal, $S$ a fair sign, all independent, and let $\beta\ne0$,
+$\sigma_W\ge0$, $0<p\le1$, $\rho_r\ge0$. Put $W=a+\beta y+\sigma_W\zeta$
+and $X=\sqrt p\,SW+\sqrt{\rho_r}Z$. If $a\ne0$ or $\mu\ne0$, then $X$ is
+not Gaussian.
+\end{lemma}
+\begin{proof}
+$S\zeta$ is standard normal and independent of $(S,y)$, so $X$ is a sum
+of three independent terms. If $X$ were Gaussian, Cram\'er's
+decomposition theorem would make $S(a+\beta y)$ Gaussian. The density of
+$a+\beta y$ jumps at $a$; for $a\ne0$ the symmetrized density jumps at
+$a$, and for $a=0$ symmetrization gives a Gaussian only when $\mu=0$.
+\end{proof}
+
+\begin{proposition}[Obstruction for $c<1$]\label{pr:above}
+\StOutline. Let $0<c<1$, $p\ge3$, $b=0$, assumption M. There is
+$\delta_0>0$ such that for $e\in(E_t,E_t+\delta_0)$ the upper local
+exponent is strictly below $U(e)$, and every family with one-point
+exponent close to $U$ has an exponentially large normalized second
+moment. Consequently, if a truncated first moment equals $e^{N(U-o(1))}$,
+the truncated pair exponent exceeds $2U$ at some overlap.
+\end{proposition}
+\noindent\emph{Status.} The transfer of the SK argument rests on two
+unproved steps: continuity of the maximizers of the $U$ problem as
+$e\downarrow E_t$, and an analytic argument that the band parameters
+satisfy $\kappa\ne0$, $|r_{sp}|<1$ and $\rho_r>0$ at every maximizer
+(these are checked numerically at five pairs $(c,p)$ and three energies
+above $E_t$, \ev{quenched-above/logs/band_*.log}). The step showing a
+positive atom $p>0$ at every maximizer has a gap noted at review (that the
+maximizer of $U$ with zero angular cost is a maximizer of $\Phi_{e,0}$
+must be argued separately). The concentration and Chernoff steps of the
+SK argument use two statistics of the row; for the mixture they must be
+redone with the three statistics $(\bar h,r,v)$. The final implication
+(truncated second moment $>2U$) is a short argument from the exponential
+tail bound; its Markov step is applied to the truncated count $Z_T$.
+The remaining branch, where the truncated first moment is strictly
+below $U$, is not excluded by this argument; there a truncated second
+moment could still give a lower bound below $U$.
+
+\paragraph{Comparison with the spherical case.} In the companion
+spherical manuscript the analogous open question is a survival
+hypothesis (S) at the level of existence. The Ising statement excluded
+here concerns the typical count exponent at fixed $e$; it resembles
+the counting form of (S) but is a different statement, and the
+existence form is not addressed here.
+
+\subsection{A reduction for odd $p$}\label{sec:oddR}
+Full notes: \ev{odd-transition/TRANSITION.md}.
+
+For $p=3$ at $(0.9,3)$ the unrestricted pair condition fails strictly
+below $E_t$ (numerically, Section~\ref{sec:p3}); in such a case a large
+pair count alone does not show that the typical count is small: a rare
+event can inflate the second moment. At $(0.9,3)$ this rare event is
+removed by the spectral restriction of Theorem~\ref{th:TO}, and
+Theorem~\ref{th:P3} shows that the failure does not move the transition
+inside $[\mathrm{fl}(0.2615),e_r]$, $e_r\approx0.6985$. Let
+$e_*=\inf\{e:\text{local typical exponent}<\Sigma(e)\}$ in the range where
+$\Sigma>0$. Corollary~\ref{cor:sp} gives
+$e_*\le\inf\{e:\Sigma(e)>0,\ D(e)>0\}$ \StProof; this is at most $E_t$ when
+$D>0$ on a right neighbourhood of $E_t$ and $\Sigma(E_t)>0$, which is not
+proved for general $(c,p)$.
+
+\begin{theorem}[Reduction]\label{th:R}\StOutline\
+Let $0<c<1$, $p\ge3$, $b=0$, $\Sigma(e)>0$. Suppose that for some
+$q\in(0,1)$
+\begin{itemize}
+\item[(R1)] $\Psi(q;e,e)>2\Sigma(e)$, and
+\item[(R2)] $\sup_{q'\in(2q-1,1)}\Phi_3((q,q,q');e)\le2\Psi(q;e,e)-\Sigma(e)$,
+\end{itemize}
+where $\Phi_3$ is the exponent of the expected number of stable triples
+at energy $e$ with overlap matrix entries $q,q,q'$. Then the local
+typical exponent at $e$ is strictly below $\Sigma(e)$.
+\end{theorem}
+\noindent\emph{Status.} The implication uses a convex Gaussian
+concentration argument for the Palm neighbour count; two ingredients (an
+upper bound for the three-configuration exponent and continuity of a
+relaxed count) are outlines, and the document has not been
+independently reviewed. Hypothesis (R2) \emph{fails numerically at every
+point checked}: $(0.5,3)$ at $e=0.741,0.76,0.78$ for all $q$, $(0.9,3)$
+at $e=0.6812$, and also at $e=0.6$ for $(0.5,3)$ and $(0.9,4)$, far from
+any transition. The theorem is therefore currently vacuous. At
+$(0.9,3)$, Theorem~\ref{th:P3} gives $e_*=E_t$ or
+$e_*<\mathrm{fl}(0.2615)$; the second alternative would require a
+failure of typical $=$ annealed in $(e_-,\mathrm{fl}(0.2615))$, which is
+not excluded. For other $c$ with $p=3$, for example $c=0.5$, where the
+unrestricted second moment fails through a second maximum near
+$q\approx0.40$ (Section~\ref{sec:c0}), whether $e_*<E_t$ is open. The
+one-step replica prediction in \ev{odd-p/REPORT.md} (a continuous
+transition at $E_t$ for $c$ above about $0.62$ and a discontinuous one
+below $E_t$ otherwise) is a physics prediction and is not used; at
+$c=0.9$ it is consistent with Theorem~\ref{th:P3}.

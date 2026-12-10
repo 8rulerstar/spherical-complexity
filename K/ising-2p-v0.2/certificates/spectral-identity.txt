@@ -1,0 +1,4 @@
+c=0.9 p=3 e=0.7 Sigma_spec=0.109198784784 Sigma_A=0.109198784784 diff=2.9e-14 r_spec=1.47916935 r_A=1.47916935 K0_bfgs-K0_closed=-2.9e-14
+c=0.8 p=4 e=0.7 Sigma_spec=0.130948496387 Sigma_A=0.130948496387 diff=-7.8e-16 r_spec=1.72629941 r_A=1.72629942 K0_bfgs-K0_closed=-2.2e-16
+c=0.6 p=6 e=0.73 Sigma_spec=0.134978627451 Sigma_A=0.134978627451 diff=7.8e-16 r_spec=2.71329941 r_A=2.71329937 K0_bfgs-K0_closed=-8.9e-16
+c=0.8 p=6 e=0.6 Sigma_spec=0.251035930991 Sigma_A=0.251035930991 diff=-6.1e-16 r_spec=1.85454959 r_A=1.85454959 K0_bfgs-K0_closed=2.2e-16

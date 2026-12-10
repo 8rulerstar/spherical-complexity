@@ -1,0 +1,9 @@
+# ct3 c=0.9 p=3: e edges [0.6813387317601978, 0.6813412317601978, 0.6813437317601978], q up to 0.003, cells ratio 1.5, q floor 0.001, near-origin prefixes from cn3_qA_fine.npy
+   it 1: 6 left, certified 0, tilts 3
+   it 2: 12 left, certified 0, tilts 5
+   it 3: 24 left, certified 0, tilts 9
+   it 4: 48 left, certified 0, tilts 18
+   it 5: 96 left, certified 0, tilts 33
+   it 6: 150 left, certified 21, tilts 63
+   it 7: 236 left, certified 53, tilts 123
+   it 8: 372 left, certified 103, tilts 247

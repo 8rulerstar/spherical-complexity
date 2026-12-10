@@ -1,0 +1,203 @@
+\section{A spectral upper bound for the typical count}\label{sec:spectral}
+Full notes: \ev{spectral/PROOF-v2.md}, which builds on the definitions
+of \ev{spectral/PROOF.md} (Sections 0--1). The argument adapts the
+SK spectral bound of \cite{sk} (its section on the quenched deficit above
+the overlap transition) and its evidence note
+\nolinkurl{evidence/E/active-goal/spectral/PROOF.md} in that package.
+
+\subsection{The row variables}
+Work at $x=\ind$ (gauge). Let $h=A\ind$ be the quadratic row,
+$z_i=\partial_iH_p(\ind)$ the $p$-spin field, and $y_i=\sqrt c\,h_i+z_i$, so
+that $h_i(\ind)=y_i$ in the hollow model. Euler's identities give
+\[
+ e=\frac{H(\ind)}N=\sqrt c\,\bar h\Bigl(\frac12-\frac1p\Bigr)+\frac{\bar y}p,
+\]
+so the energy and the mean field $r=\bar y$ determine the two-body mean
+$\bar h$. The vectors $w_i=(h_i,y_i)$ are jointly Gaussian with the
+exchangeable covariance $I_N\otimes C_N+N^{-1}\ind\ind^{\mathsf T}\otimes B_N$,
+where
+$C_N\to C=\begin{pmatrix}1&\sqrt c\\ \sqrt c&\xi'(1)\end{pmatrix}$ and
+$B_N\to B=\begin{pmatrix}1&\sqrt c\\ \sqrt c&\xi''(1)\end{pmatrix}$;
+$\det C=\xi'(1)-c>0$ and $\det(C+B)=(1-c)p^2>0$. The density of $w$
+relative to i.i.d.\ $N(0,C_N)$ rows is an explicit function of
+$\bar w=(\bar h,\bar y)$ only.
+
+Let $\Lambda_b(\alpha,\lambda,\gamma)=\log\E_\rho[\ind\{y\ge b\}e^{\alpha g+\lambda y+\gamma g^2}]$
+for $(g,y)\sim\rho=N(0,C)$ and $\gamma<1/2$, and
+\[
+ K_b(\bar h,r,v)=\sup_{\alpha,\lambda,\gamma<1/2}\{\alpha\bar h+\lambda r+\gamma(\bar h^2+v)-\Lambda_b\},\quad
+ Q(\bar h,r)=\tfrac12\bar w^{\mathsf T}\bigl(C^{-1}-(C+B)^{-1}\bigr)\bar w .
+\]
+With $r_e(\bar h)=pe-\sqrt c\,\bar h(p-2)/2$ put
+$\Phi_{e,b}(\bar h,v)=Q(\bar h,r_e(\bar h))-K_b(\bar h,r_e(\bar h),v)$.
+Here $v$ is the empirical variance of $h$. Let
+$f(u)=\frac12(\log(1+u)-u+u^2/2)$ and
+$u_c(v,k)=\max(0,\min(1,v/k-1))$ (with the conventions of
+\ev{spectral/PROOF.md}, Section 1.3, at $k\le0$ and $v=0$), and define
+\[
+ U_b(e)=\log2+\sup_{\bar h\le2,\ v\ge0}\bigl\{\Phi_{e,b}(\bar h,v)-f\bigl(u_c(v,2-\bar h)\bigr)\bigr\}.
+\]
+The term $f$ is the cost of keeping the top eigenvalue of $A$ at most
+$2$ when its first row has mean $\bar h$ and variance $v$; it is the
+same angular cost as in \cite{sk}.
+
+\subsection{Identification with the annealed exponent}
+\begin{lemma}\label{lem:K0}\StProof\
+With $\rho_c=\sqrt c/\xi'(1)$ and $\tau^2=1-c/\xi'(1)$,
+\[
+ \inf_vK_b(\bar h,r,v)=\frac{(\bar h-\rho_cr)^2}{2\tau^2}+\frac{r^2}{2\xi'(1)}-J\Bigl(\frac{r-b}{\sqrt{\xi'(1)}}\Bigr),
+\]
+and the infimum over $v$ is attained only at $v=V_y(r)$ of \eqref{eq:D}.
+Consequently $\log2+\sup_{\bar h,v}\Phi_{e,b}=\Sigma_b(e)$ for every $e$,
+the maximizer is the single point $(\bar h^*,V_y(r^*))$, $\bar h^*=\bar y$
+of \eqref{eq:D}, and $D_b(e)=\bar h^*+V_y-2$.
+\end{lemma}
+\begin{proof}
+Under $\rho$ write $g=\rho_cy+\tau\zeta$ with $\zeta$ independent. At
+$\gamma=0$ the Legendre transform splits into a Gaussian part in
+$\bar h-\rho_cr$ and a one-dimensional truncated part in $r$, which is
+computed with the substitution $\nu'+s(\nu')=(r-b)/\sqrt{\xi'(1)}$. The
+optimal tilted law truncates $y$ at $b$, has $\mathrm{Var}\,y=\xi'(1)V(t)$
+and $\mathrm{Var}\,g=\rho_c^2\xi'(1)V(t)+\tau^2$; uniqueness of the
+I-projection gives the minimizing $v$. Finally the change of variables
+$(e,r)=T\bar w$ with $T(C+B)T^{\mathsf T}=M$ turns
+$Q-\inf_vK_b$ into the function in \eqref{eq:Sigma}, and its strict
+concavity gives uniqueness.
+\end{proof}
+This removes an assumption of the first version of the notes: the
+quantity built from the spectral decomposition is exactly the annealed
+exponent of Theorem~\ref{th:annealed}.
+
+\subsection{The upper bound}
+Let $\bar s(e)$ denote the upper local exponent,
+$\lim_{\eta\downarrow0}\limsup_NN^{-1}\E\log(1+X_N(b,[e-\eta,e+\eta]))$.
+\begin{theorem}[Spectral upper bound]\label{th:upper}\StProof\
+Let $0<c<1$, $p\ge3$, $b\ge0$, assumption M, GOE version. For every $e$
+and $\epsilon>0$ there are $\delta_0,a_0,\vartheta_0>0$ such that for
+$\delta\le\delta_0$, $a\le a_0$, $\vartheta\le\vartheta_0$,
+\[
+ \limsup_NN^{-1}\log\E\bigl[X_N(b,[e-\delta,e+\delta])\,\ind_{T_\vartheta}\ind_{E_a}\bigr]\le U_b(e)+\epsilon,
+\]
+where $T_\vartheta$ is the event that the spectrum of $A$ lies in
+$[-2-\vartheta,2+\vartheta]$ and its empirical measure is close to the
+semicircle, and $E_a=\{\max_i|\Delta_{ii}|\le a\}$. In particular
+$\bar s(e)\le\max\{0,U_b(e)\}$.
+\end{theorem}
+\begin{proof}[Condensed proof]
+In the basis $(N^{-1/2}\ind,Q)$ write
+$A=\begin{pmatrix}\bar h&w^{\mathsf T}\\ w&G\end{pmatrix}$ with
+$\|w\|^2=v$. The block $G$ is a GOE matrix independent of $(h,z)$, and
+its eigenvectors are Haar distributed. On $T_\vartheta$ the Schur
+complement condition $w^{\mathsf T}(L-G)^{-1}w<L-\bar h$ holds with
+$L=2+2\vartheta$, and Markov's inequality for the quadratic form
+$\sum_i\mathfrak g_i^2a_i$ gives a conditional bound
+$\exp\{-NG_\vartheta^{(N)}(y;\bar h,v,\xi)\}$ that depends on
+$(h,z)$ only through $(\bar h,v)$. The remaining integral over $(h,z)$
+is an annealed integral against the exact Gaussian density of the rows,
+handled by the density ratio and a Chernoff bound with fixed tilts. The
+written proof fixes the order of limits
+$\epsilon\to M\to(v_0,\epsilon_b)\to\delta_0\to$ finite cover
+$\to(a_0,\vartheta_0)\to N$, treats small $v$ and $\bar h>2$
+separately, and uses upper semicontinuity over a decreasing family of
+compact sets to pass from the window of width $\delta$ to the slice
+$\delta=0$. Standard inputs are cited from \cite{agz}: convergence to
+the semicircle law in probability, $\lambda_{\max}\to2$, and
+independence of eigenvalues and Haar eigenvectors for GOE (theorem
+numbers not rechecked, Section~\ref{sec:limits}).
+\end{proof}
+
+\begin{theorem}[Strictness criterion]\label{th:strict}\StProof\
+For $0<c<1$, $p\ge3$, $b\ge0$: $U_b(e)<\Sigma_b(e)$ if and only if
+$D_b(e)>0$.
+\end{theorem}
+\begin{proof}
+$\Phi_{e,b}$ is upper semicontinuous with compact superlevel sets, and
+$\varphi=f(u_c)$ is lower semicontinuous and vanishes for $v>0$ exactly
+when $v\le2-\bar h$. If $D\le0$ the unique maximizer has
+$\bar h^*\le2-V_y<2$ and zero cost, so $U_b=\Sigma_b$. If $D>0$ a
+maximizing sequence for $U_b$ with cost tending to zero would have a
+limit point that maximizes $\Phi_{e,b}$ and has zero cost, so it would be
+the unique maximizer with $V_y\le2-\bar h^*$, contradicting $D>0$.
+\end{proof}
+
+\begin{corollary}[Typical below annealed]\label{cor:sp}\StProof\
+Let $0<c<1$, $p\ge3$, $b\ge0$, assumption M, hollow or GOE version. If
+$\Sigma_b(e)>0$ and $D_b(e)>0$, then for every
+$0<c_*<\Sigma_b(e)-\max\{0,U_b(e)\}$ there is $\eta_0>0$ such that for
+all $0<\eta\le\eta_0$,
+$\PP(Y_{N,\eta}>\Sigma_b(e)-c_*)\to0$ and
+$\limsup_N\E Y_{N,\eta}\le\Sigma_b(e)-c_*$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{th:strict} gives a positive gap. Apply
+Theorem~\ref{th:upper} with $\epsilon$ a third of the remaining margin,
+Markov's inequality, and $\PP(T_\vartheta^c)+\PP(E_a^c)\to0$. The hollow
+case follows from Lemma~\ref{lem:hollow-goe} by enlarging the window.
+\end{proof}
+
+\subsection{The deficit just above $E_t$}\label{sec:cubic}
+Full notes: \ev{spectral/PROOF.md}, Section 3,
+\ev{quenched-above/CUBIC-DEFICIT.md}, and for version 0.2
+\ev{new/cubic-proof/PROOF.md}. Put $d=e-E_t$ and
+\[
+ K(c,p)=\frac{D'(E_t)^3}{6V_y(E_t)^3},
+\]
+where $D'$ is the total derivative of $D_0$ along the annealed maximizer.
+Because $f(u)=u^3/6+O(u^4)$, the spectral penalty at the annealed
+maximizer is $D^3/(6k^3)+O(D^4)$ with $k=2-\bar h^*$, and at $E_t$ one
+has $k=V_y$. Section~\ref{sec:cubic-deficit} proves that re-optimizing
+over $\bar h$ and $v$ changes the value only at order $D^4$, so that
+$\Sigma_0-U_0=K(c,p)\,d^3+O(d^4)$ when $K>0$ and $\Sigma_0(E_t)>0$
+(Proposition~\ref{pr:Uexp}, Theorem~\ref{th:C1}); in particular the
+deficit is at least $K(c,p)\,d^3$ to leading order (\StProof). For even
+$p\ge4$ and odd $p\ge5$, under a pair condition at $E_t$, the matching
+upper bound is given only in outline (Theorems~\ref{th:L},
+\ref{th:Lodd}, Corollary~\ref{cor:cubic}, \StOutline); the pair condition
+itself is certified for $p=4$, $c\in[569/1024,1)$
+(Corollary~\ref{cor:cubic4}). Version 0.1 stated all of this as a
+candidate theorem with the label \StOutline.
+
+\paragraph{Values \StNum.} A closed parametrization by the truncation
+point $\tau$ (\ev{quenched-above/calc/cubic_coef.py}, 50 digits with
+mpmath) gives the values in Table~\ref{tab:K}. At $c=1$ it reproduces the
+SK coefficient $14.40609703287438975601864$ of \cite{sk}. For
+$(0.99,3)$ the value $13.6538$ supersedes the value $13.6527$ in the first
+version of the notes, which came from a central difference with step
+$10^{-4}$.
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{ccccc}
+\hline
+$(c,p)$ & $E_t$ & $V_y(E_t)$ & $D'(E_t)$ & $K(c,p)$\\
+\hline
+$(1,\cdot)$ & 0.672132975880878 & 0.655734048238244 & 2.89930294384351 & 14.4060970328744\\
+$(0.999,3)$ & 0.672203256051 & 0.65652145 & 2.897562422 & 14.3284889088\\
+$(0.99,3)$ & 0.672855079885 & 0.6635457725 & 2.881856945 & 13.6537939854\\
+$(0.9,3)$ & 0.68134373176 & 0.7281269992 & 2.720139095 & 8.68961792063\\
+$(0.8,3)$ & 0.695394120322 & 0.7895487079 & 2.527959741 & 5.47044212832\\
+$(0.9,4)$ & 0.67541088743 & 0.7557344463 & 2.708589438 & 7.67309610894\\
+$(0.8,4)$ & 0.686484600366 & 0.8267736165 & 2.520625576 & 4.72295641747\\
+$(0.9,6)$ & 0.660546648133 & 0.8049100388 & 2.628185385 & 5.80195966477\\
+$(0.8,6)$ & 0.667677349679 & 0.8803893203 & 2.447249111 & 3.57980187508\\
+$(0.6,6)$ & 0.712431108949 & 0.9567691272 & 2.045275933 & 1.62810726432\\
+\hline
+\end{tabular}
+\caption{Cubic coefficient $K(c,p)$ \StNum\
+(\ev{quenched-above/logs/cubic_coef.log}).}
+\label{tab:K}
+\end{table}
+
+\paragraph{Derivative at $c=1$ (symbolic computation, not certified).}
+With $u=u_c=2e_c=1.34426595176175572972\ldots$ the symbolic computation
+in \ev{quenched-above/calc/cubic_closed.py} gives
+\[
+ K(1)=\frac{4(u^3-u^2-u+2)^3}{3u^3(2-u)^6},\qquad
+ \frac{\partial K}{\partial c}\Big|_{c=1}=a_2p^2+a_1p+a_0,
+\]
+with $a_2=7.0735169091364330$, $a_1=-17.5900287225359989$ and
+$a_0=66.9890862693590073$, each a rational function of $u$ given in the
+notes. Symbolic and numerical derivatives agree to 20 digits for
+$p=3,4,5,6,8$. Thus
+$K(c,p)=K(1)-(a_2p^2+a_1p+a_0)(1-c)+O((1-c)^2)$; this first-order
+expansion is useful only for $c$ very close to $1$ (at $(0.9,4)$ it
+gives $3.43$ against $7.67$).

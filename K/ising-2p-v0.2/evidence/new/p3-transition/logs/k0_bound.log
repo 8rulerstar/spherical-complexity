@@ -1,0 +1,4 @@
+# command: cd <workspace>/p3-transition; <venv>/bin/python3 -u calc/k0_bound.py
+# k0_bound: cmd python3 calc/k0_bound.py
+tau in [1.175,1.1805]: ybar <= 1.2719305826195404, k0 = 2-ybar >= 0.7280694173804595; tau_max <= 0.15^2/k0lo^2 = array(0.04244602); 4 tau_max <= array(0.16978407); 4tau<1: True
+# DONE

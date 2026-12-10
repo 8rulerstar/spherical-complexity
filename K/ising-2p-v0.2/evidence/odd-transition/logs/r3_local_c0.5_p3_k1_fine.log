@@ -1,0 +1,2 @@
+# c=0.5 p=3 k-RSB=1. D=min_beta[P_up-beta.y*-ell*-Sigma]; D<0 => typical<annealed (needs separation penalty=0)
+e=0.784000 Sigma=0.0336307 D=-0.0006744 beta=(2.1103,2.0327) P=1.6803825 ell=0.0243073 AB=(0.1912,1.9385) M=0.96131 pibar=0.01935

@@ -1,0 +1,5 @@
+# cond_e: c=0.9 p=3 b=0, TM order 8, q in (0,0.12], tau from 1.175, width 1e-05, 240 q-cells; bound target 1/16
+# tau_t in [1.1804145828249606,1.180414582825006]; e(TAU_LO) in [np.float64(0.679505787721948),..]
+# a3 range [+0.02401,+0.02502] |R|max 1.901e+00
+# RESULT boxes 542: max over boxes and q in (0,0.12] of upper bound on Psi-2Sigma = 3.2573e-06; < 1/16: True; e from np.float64(0.6795056321805578) to E_t (25s)
+# DONE

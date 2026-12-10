@@ -1,0 +1,22 @@
+# kTM: c=0.9 p=3 b=0, E_A=0.68132, tau width 2e-07, Q=0.003, TM order 6, A0=0.7281, cells 8
+# cmd: k.py 0.68132 2e-7 0.003 6  (A0=0.7281, NC=8)
+# tau_t in [1.1804145828249606,1.180414582825006]; E_t in [np.float64(0.6813437317601765),np.float64(0.6813437317601978)]
+# tau start 1.1803427: e(tau start) <= np.float64(0.6813193054267809)  (must be <= E_A=0.68132)
+# D'(tau) >= 9.2431e-01 on [1.1803427,1.180414582825006]
+# TM built (9s); flags ok on 6/6 boxes
+# a0 width max 2.44e-10; a0.hi-2Sigma_low max -1.80e-06; a1 encl [-1.48e-09,+1.48e-09]
+# sanity: analytic a2 in [-2.419e-05,..] vs computed a2 encl lo min -2.306e-05; boxes where computed lo > analytic upper: 6
+# B_lo min 0.72816; computed a2.hi range [-2.303e-05,+1.164e-06], analytic a2a max +0.000e+00
+# a3 range [-0.03976,-0.03974]  a4 range [+0.5026,+0.5028]  |R|max 2.945e+03
+tau=[1.18034270,1.18035708] e=[0.6813193054,0.6813193054] D_hi=-6.644e-05 A2=-2.419e-05 max_cells(a3+..)=-0.03825 ok=True PASS=True
+tau=[1.18035708,1.18037145] e=[0.6813241906,0.6813241906] D_hi=-5.315e-05 A2=-1.935e-05 max_cells(a3+..)=-0.03825 ok=True PASS=True
+tau=[1.18037145,1.18038583] e=[0.6813290759,0.6813290759] D_hi=-3.987e-05 A2=-1.451e-05 max_cells(a3+..)=-0.03825 ok=True PASS=True
+tau=[1.18038583,1.18040021] e=[0.6813339611,0.6813339611] D_hi=-2.658e-05 A2=-9.676e-06 max_cells(a3+..)=-0.03826 ok=True PASS=True
+tau=[1.18040021,1.18041458] e=[0.6813388464,0.6813388464] D_hi=-1.329e-05 A2=-4.838e-06 max_cells(a3+..)=-0.03826 ok=True PASS=True
+tau=[1.18041458,1.18041458] e=[0.6813437318,0.6813437318] D_hi=+8.615e-14 A2=+0.000e+00 max_cells(a3+..)=-0.03826 ok=True PASS=True
+# RESULT boxes 6, pass 6, fail 0; tau in [1.1803427,1.180414582825006] (e from <= np.float64(0.6813193054267809) to E_t); q in (0,0.003]; worst max(a3+a4X+..+RX^(n-2)) = -0.03825 (9s)
+#RV a0 encl 2Sig: False min(a0.hi-2Sig.lo) -1.80e-06 min(2Sig.hi-a0.lo) 1.80e-06; a1 has 0: True; a2 meets analytic: False
+#RV a2 comp [[-2.30563389e-05 -1.82183633e-05 -1.33803056e-05],[-2.30271797e-05 -1.81892042e-05 -1.33511456e-05]] analytic [[-2.41905905e-05 -1.93526375e-05 -1.45146020e-05],[-2.41905904e-05 -1.93526375e-05 -1.45146020e-05]] a1 [[-1.48261783e-09 -1.48251907e-09],[1.48260129e-09 1.48249864e-09]]
+#RV pass 6/6; A2>0 boxes 0; cubic fail 0; ok fail 0
+# float check box0 q=0.0015: TM poly 0.253380567355  float Psi^l 0.253382367882  (Psi 0.253382368041, res 4e-14)
+# DONE

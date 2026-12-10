@@ -1,0 +1,395 @@
+\section{The cubic deficit above $E_t$}\label{sec:cubic-deficit}
+Full notes (all under \ev{new/cubic-proof/}): \ev{new/cubic-proof/PROOF.md},
+Section 2 (upper side); \ev{new/cubic-proof/LOWER.md},
+\ev{new/cubic-proof/LOWER-DETAILS.md}, \ev{new/cubic-proof/LOWER-HOLES.md}
+and \ev{new/cubic-proof/F0MIX.md} (lower side, even $p$);
+\ev{new/cubic-proof/LOWER-ODD.md} (lower side, odd $p\ge5$);
+\ev{new/cubic-proof/ODD.md} (the case $p=3$). Following the notes,
+``upper side'' refers to the bound $\Sigma_0-\bar s\ge Kd^3$
+(Theorem~\ref{th:C1}) and ``lower side'' to the matching bound
+$\Sigma_0-\underline s\le Kd^3$. Review records are in
+\ev{new/cubic-proof/review/}. This section replaces the candidate
+theorem on the cubic deficit of version 0.1.
+
+Throughout, $b=0$, assumption M holds, $E_t$ is a zero of $D_0$ and
+$d=e-E_t$. We use the notation of Section~\ref{sec:spectral}:
+$F_e(r)=J((r-b)/\sqrt{\xi'(1)})-\frac12(e,r)M^{-1}(e,r)^{\mathsf T}$ for
+$r>b$ (and $-\infty$ otherwise), so that
+$\Sigma_b(e)=\log2+\sup_rF_e(r)$ by \eqref{eq:Sigma}; $r^*(e)$ is the
+maximizer, $\bar h^*=\bar y$ and $v^*=V_y(r^*)$ are as in \eqref{eq:D},
+$k(e)=2-\bar h^*$ and $u^*(e)=D(e)/k(e)$. Let
+$K_{0,b}(\bar h,r)=\inf_vK_b(\bar h,r,v)$ (Lemma~\ref{lem:K0}) and
+$R=K_b-K_{0,b}\ge0$. Recall
+\[
+ K(c,p)=\frac{D'(E_t)^3}{6V_y(E_t)^3}
+\]
+from Section~\ref{sec:cubic}. Besides the upper local exponent $\bar s$
+of Section~\ref{sec:spectral} we use the lower local exponent
+$\underline s(e)$: for each window around $e$ take the supremum of the
+numbers $a$ with $\PP(Y_{N,\eta}\ge a)\to1$, then let the window shrink.
+Since $Y_{N,\eta}\ge0$, $\underline s\le\bar s$.
+
+\subsection{Upper side: all $p\ge3$}\label{sec:C1}
+The starting identity is pointwise: for $r_e(\bar h)>b$ and $v\ge0$,
+\begin{equation}\label{eq:Phi-split}
+ \Phi_{e,b}(\bar h,v)=F_e\bigl(r_e(\bar h)\bigr)-R\bigl(\bar h,r_e(\bar h),v\bigr),
+\end{equation}
+which follows from the decomposition used in the proof of
+Lemma~\ref{lem:K0} (\ev{spectral/PROOF-v2.md}, Lemma 2.1).
+
+\begin{lemma}[Curvature in $\bar h$]\label{lem:A}\StProof\
+For every $e$ and $\bar h$, the function
+$\varphi_e(\bar h)=F_e(r_e(\bar h))$ satisfies
+$\varphi_e(\bar h^*)-\varphi_e(\bar h)\ge(\bar h-\bar h^*)^2/(4(1-c))$.
+Moreover $r^*(e)$, $\bar h^*(e)$, $v^*(e)$ and $D_0(e)$ are real analytic
+in $e$.
+\end{lemma}
+\begin{proof}
+$J''(u)=-s(t+s)/(1-s(t+s))<0$, with $s(t)=\phi(t)/\Phi(t)$ and $t=t(u)$
+as in Lemma~\ref{lem:ld}, so $F_e''\le-(M^{-1})_{22}$. From
+$M=T(C+B)T^{\mathsf T}$, $\det T=a:=\sqrt c(p-2)/(2p)$,
+$\det(C+B)=(1-c)p^2$ and $M_{11}=\xi(1)=1/2$ one gets
+$(M^{-1})_{22}=1/(2a^2(1-c)p^2)$. Since $dr_e/d\bar h=-pa$,
+$\varphi_e''\le-1/(2(1-c))$ on the interval where $r_e(\bar h)>b$, and
+Taylor's formula at the maximizer gives the bound. Analyticity follows
+from the implicit function theorem applied to $\partial_rF_e(r)=0$,
+since $\partial_r^2F_e<0$.
+\end{proof}
+The curvature bound is global in $\bar h$ and tends to infinity as
+$c\to1$, consistent with $\bar h=2e$ being fixed in the SK model. It
+proves the non-degeneracy that the first version of the notes assumed.
+
+\begin{lemma}[Quadratic growth in $v$]\label{lem:B}\StProof\
+Let $I_0=[E_t,E_t+\delta_1]$ with $\delta_1>0$ small. There are
+$\sigma,\lambda_2,\rho_0>0$ such that for $e\in I_0$,
+$|\bar h-\bar h^*(e)|\le\rho_0$, $r=r_e(\bar h)$ and $v\ge0$,
+\[
+ R(\bar h,r,v)\ge\lambda_2\min\bigl\{(v-V_y(r))^2,\sigma^2\bigr\}.
+\]
+\end{lemma}
+\begin{proof}
+$\Lambda_b$ is the log-normalizer of an exponential family with
+sufficient statistic $(g,y,g^2)$ on the open set
+$\R^2\times(-\infty,1/2)$; its Hessian is a nondegenerate covariance,
+so $\nabla\Lambda_b$ is an analytic diffeomorphism onto an open set and
+$K_b(\bar h,r,v)=\Lambda_b^*(\bar h,r,\bar h^2+v)$ has Hessian equal to
+the inverse covariance there. At $v=V_y(r)$ the dual optimum has
+$\gamma=0$ (Lemma~\ref{lem:K0}), so $v\mapsto K_b$ has a critical point
+with second derivative at least $1/\lambda_{\max}$ of the covariance.
+Compactness of the image of $I_0$ gives uniform constants, and
+convexity of $K_b$ in $v$ handles $|v-V_y(r)|>\sigma$.
+\end{proof}
+
+\begin{proposition}[Local expansion of $U$]\label{pr:Uexp}\StProof\
+There are $C,\delta_2>0$ such that for $e\in[E_t,E_t+\delta_2]$, with
+$u^*_+=\max(u^*(e),0)$ and $f$ as in Section~\ref{sec:spectral},
+\[
+ f(u^*_+)-C(u^*_+)^4\le\Sigma_b(e)-U_b(e)\le f(u^*_+).
+\]
+\end{proposition}
+\begin{proof}[Condensed proof]
+By \eqref{eq:Phi-split},
+$\Sigma_b-U_b=\inf_{\bar h\le2,v\ge0}\{\Psi_e+\phi\}$ with
+$\Psi_e=[\varphi_e(\bar h^*)-\varphi_e(\bar h)]+R\ge0$ and
+$\phi=f(u_c(v,2-\bar h))\ge0$. Lemmas~\ref{lem:A} and \ref{lem:B} give
+$\Psi_e\ge\lambda|x|^2$ on a box around $x=(\bar h-\bar h^*,v-v^*)=0$
+and $\Psi_e\ge\eta_0>0$ outside it, uniformly in $e\in I_0$. Inside the
+box $u=v/k-1$ is Lipschitz and $f'(u)=u^2/(2(1+u))$, so
+$\phi\ge f(u^*_+)-\frac12L_u(u^*_+)^2|x|$; minimizing
+$\lambda|x|^2-\frac12L_u(u^*_+)^2|x|$ gives the loss
+$L_u^2(u^*_+)^4/(16\lambda)$. The upper bound is the value at
+$(\bar h^*,v^*)$.
+\end{proof}
+This proves the statement of the first version that re-optimizing over
+$\bar h$ and $v$ changes the spectral penalty only at order $D^4$.
+
+\begin{theorem}[Cubic deficit, lower bound]\label{th:C1}\StProof\
+Let $0<c<1$, $p\ge3$, $b=0$, assumption M, hollow or GOE version. If
+$\Sigma_0(E_t)>0$, then, with $K_+=\max(K(c,p),0)$,
+\[
+ \Sigma_0(e)-U_0(e)=K_+d^3+O(d^4)\quad(d\downarrow0),\qquad
+ \liminf_{d\downarrow0}\frac{\Sigma_0(E_t+d)-\bar s(E_t+d)}{d^3}\ge K(c,p).
+\]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:A}, $D$ is analytic with $D(E_t)=0$, so
+$k(E_t)=V_y(E_t)$ and $u^*=(D'(E_t)/V_y(E_t))d+O(d^2)$. Since
+$f(u)=u^3/6+O(u^4)$, Proposition~\ref{pr:Uexp} gives the expansion.
+By continuity of $\Sigma_0$, $\Sigma_0>\Sigma_0-U_0$ for small $d$, so
+$\max(0,U_0)=U_0$. In the GOE version Theorem~\ref{th:upper} gives
+$\bar s\le\max\{0,U_0\}$. For the hollow version, on
+$\{|\Delta_T|\le a'\}$ the hollow count in a window of half-width
+$\eta$ is at most the GOE count in the window of half-width $\eta+a'$
+(\ev{spectral/PROOF-v2.md}, lines 26--29); with
+$Y\le\log2+1/N$, Jensen's inequality and the limits $N\to\infty$,
+$\eta\to0$ this gives $\bar s^{\rm hol}\le\max\{0,U_0\}+\epsilon$ for
+every $\epsilon>0$ (\ev{new/cubic-proof/PROOF.md}, item (I1')).
+\end{proof}
+Theorem~\ref{th:C1} is a first-moment statement: it uses only the
+single-replica exponent $\Phi_{e,b}$ and the top-eigenvalue cost $f$,
+and no overlap (\ev{new/cubic-proof/ODD.md}, Section 1.1). The
+hypothesis $\Sigma_0(E_t)>0$ holds at the tabulated points
+(Table~\ref{tab:Et}, \StNum) and is certified for $p=4$,
+$c\in[569/1024,1)$ (Corollary~\ref{cor:cubic4}). A floating-point
+comparison of $\Sigma-U$ with $f(u^*)$ at six pairs $(c,p)$ gives
+$(\Sigma-U-f(u^*))/u^{*4}\in[-0.33,-0.12]$ for $u^*\in[0.005,0.32]$
+\StNum\ (\ev{new/cubic-proof/PROOF.md}, end of Section 2.5; the values of
+$U$ come from a BFGS optimization). A by-product \StProof: at $E_t$ the
+spectral cross-section parameter $r_{sp}=1-V_y$ lies in
+$(0,c/\xi'(1))$ for every $(c,p)$, so $|r_{sp}|<1$
+(\ev{new/cubic-proof/PROOF.md}, Section 0, item 3).
+
+\subsection{Lower side: even $p\ge4$}\label{sec:L}
+The lower side transfers the SK argument of
+\cite[\texttt{sections/cubic.tex}, lines 93--491]{sk}: a spectral profile
+that moves mass of the edge to a bump near the edge, a weighted count,
+and a second moment with a pair decomposition, a local density, a small
+ball, a raw bound $F_0$ outside the ball, far overlaps and the Hamming
+end. The steps that use only the GOE and the semicircle law are cited
+from \cite{sk} unchanged (\ev{new/cubic-proof/LOWER-HOLES.md}, table
+3.3). The steps that change for the mixture are the following; each is
+written as a proof in the notes, with the review status given in
+Section~\ref{sec:cubic-status}.
+\begin{enumerate}
+\item \emph{Factorization (F).} The raw pair probability factors exactly
+into the GOE Gram density ratio of \cite{sk}, a Gaussian likelihood ratio
+$LR_z=\exp(N\Gamma_z^{(N)})$ for the $p$-spin fields with a closed form
+in seven explicit statistics, and a truncation probability under a
+product reference law (\ev{new/cubic-proof/F0MIX.md}, Section 2). Under
+the exact finite-$N$ covariance of assumption M,
+$LR_z=e^{O(1)}\exp(N\Gamma_z)$ uniformly for small $|q|$ and compact
+statistics (\ev{new/cubic-proof/LOWER-HOLES.md}, Section 1.2).
+\item \emph{Raw bound outside the small ball.} For even $p\ge4$,
+$F_0^{\rm mix}\le-(\frac14-\frac34\eta-\epsilon)W_1^2-(\frac k4-\epsilon)w^2+C_\epsilon q^2$,
+where $W_1,w$ are the GOE sign statistics and $\eta$ is a precision
+loss; the key input is a precision bound $\alpha\ge1$ from the
+Brascamp--Lieb inequality, against $\alpha>0.8$ in SK and $>2/3$
+needed (\ev{new/cubic-proof/F0MIX.md}, Sections 3--4). For $p=3$ the
+error term is $C_\epsilon|q|$ instead.
+\item \emph{Lemma Z4.} For $p\ge4$ the $p$-spin contribution satisfies
+$\Gamma_z(q;s_c(q)+\delta)\le C(q^4+|q|^{p-2}|\delta|^2+|q|^{p-1}|\delta|)$,
+so it is of fourth order in the small ball and in the region
+$q\sim N^{-1/2}$ (\ev{new/cubic-proof/LOWER.md}, Section 4).
+\item \emph{Lemma N.} Non-degeneracy of the single-replica rate in the
+direction of $Q_a=\overline{z_a^2}$ (\ev{new/cubic-proof/LOWER.md},
+Section 2).
+\item \emph{Fourth-order symmetry.} In the factorized form all $p$-spin
+correlations sit in $\Gamma_z$, and the SK symmetry argument for
+$|J_G-J_T|\le C(|q|+|x|)^4$ applies to the remaining product-reference
+cost without using the parity of $p$; the analytic Legendre inversion
+is written out in \ev{new/cubic-proof/LOWER-HOLES.md}, Section 2.
+\item \emph{Local density and weights.} A four-variable Fourier local
+density (explicit constants except one compactness constant, given by
+existence), the single weight
+$p_1=\Theta(1)e^{NA^{\rm mix}}$ with two extra gates ($Q_a$ and
+$\overline{fz}$), and the identity $S_g\ge\Sigma-F(s)-C\kappa s^3-O(s^4)$
+(\ev{new/cubic-proof/LOWER-DETAILS.md}, Sections 1--2); the $W_1$
+collapse of \cite[\texttt{sections/cubic.tex}, lines 381--404]{sk}
+rewritten as formulas, and the large-$Q$ tail
+(\ev{new/cubic-proof/LOWER-HOLES.md}, Sections 3--4).
+\end{enumerate}
+
+\begin{theorem}[Cubic deficit, lower side, even $p$]\label{th:L}\StOutline,
+with the GOE and spectral steps cited from \cite{sk}. Let $p\ge4$ be
+even, $0<c<1$, $b=0$, assumption M, hollow version. Assume
+\begin{itemize}
+\item[(H1)] $\Sigma_0(E_t)>0$;
+\item[(H2)] $D_0>0$ on $(E_t,E_t+\delta)$ for some $\delta>0$;
+\item[(H3)] $\Psi_0(q;E_t,E_t)<2\Sigma_0(E_t)$ for every $0<|q|<1$.
+\end{itemize}
+Then $\limsup_{d\downarrow0}(\Sigma_0-\underline s)(E_t+d)/d^3\le K(c,p)$.
+\end{theorem}
+\begin{proof}[Outline of the assembly]
+The constants are chosen in the order $\kappa\to r(\kappa)\to q_1\to
+(q_0,\epsilon_H)\to\delta_0\to$ gate $\to N$. Far overlaps
+$q_1\le|q|\le1-\epsilon_H$: (H3) and the continuity of $\Psi$ and
+$\Sigma$ in $(q,e,b)$ (Lemma S of \ev{theorem-T/THEOREM-T.md}) give
+$2\Sigma-\Psi\ge g_0>0$ for $e\in[E_t,E_t+\delta_0]$; $q<0$ reduces to
+$q>0$ by parity. Hamming end: $H(\epsilon_H)<\Sigma(E_t)/2$ by (H1).
+Small $q$ outside the ball: item 2. Small ball and $q\sim N^{-1/2}$:
+the SK GOE part and Lemma Z4. Paley--Zygmund, the concentration lemma
+of Theorem~\ref{th:T} and the hollow transfer give
+$\Sigma-\underline s\le F(s)+C\kappa s^3+O(s^4)$, where $F=f$ is the
+spectral penalty function of Section~\ref{sec:cubic}
+($f(u)=u^3/6+O(u^4)$), with
+$s=u^*=(D'(E_t)/V_y(E_t))d+O(d^2)$; divide by $d^3$ and let
+$\kappa\downarrow0$. (H2) gives $s>0$, which the spectral profile
+requires.
+\end{proof}
+\noindent\emph{Label.} The mixture-specific steps are written as proofs
+and were reviewed, but one input was not: the step $\alpha=1$ of
+item 2, which rests on $\gamma=0$ in Lemma~\ref{lem:K0}, was not checked
+by the reviewer of \ev{new/cubic-proof/F0MIX.md}
+(\ev{new/cubic-proof/review/RV_F0MIX.md}, list of items not checked).
+Hence \StOutline. (The endpoint inequality used for $q$ near $1$ holds
+for general $c$; see \ev{new/cubic-proof/ENDPOINT-GENERAL-C.md}.)
+
+\begin{corollary}[Exact cubic coefficient]\label{cor:cubic}\StOutline\
+(the lower bound $\ge K$ is \StProof, Theorem~\ref{th:C1}). Under the hypotheses of Theorem~\ref{th:L}, for
+$s\in\{\underline s,\bar s\}$,
+\[
+ \lim_{d\downarrow0}\frac{\Sigma_0(E_t+d)-s(E_t+d)}{d^3}=K(c,p)=\frac{D'(E_t)^3}{6V_y(E_t)^3}.
+\]
+\end{corollary}
+\begin{proof}
+Combine Theorems~\ref{th:C1} and \ref{th:L} with
+$\underline s\le\bar s$.
+\end{proof}
+\noindent\emph{Label.} The upper bound $\le K$ comes from
+Theorem~\ref{th:L}, which is \StOutline.
+
+\subsection{Lower side: odd $p\ge5$}\label{sec:Lodd}
+\begin{proposition}[Odd part of the pair exponent]\label{pr:oddpart}\StProof\
+For odd $p\ge3$, $\Psi_0(q;e,e)-\Psi_0(-q;e,e)=O(|q|^p)$. Hence for odd
+$p\ge5$, $\partial_q\Psi_0(0)=\partial_q^3\Psi_0(0)=0$.
+\end{proposition}
+This is the statement of the odd-$p$ proposition of
+Section~\ref{sec:near-one}, reproved in
+\ev{new/cubic-proof/LOWER-ODD.md}, Section 1, from an exact symmetry:
+replacing the $p$-spin cross data $\xi_p'(q),\xi_p''(q)$ by free
+variables $(\alpha,\beta)$ gives a function with
+$\tilde\Psi(q,\alpha,\beta)=\tilde\Psi(-q,-\alpha,\beta)$.
+
+\begin{theorem}[Cubic deficit, lower side, odd $p\ge5$]\label{th:Lodd}
+\StOutline, with the same citations as Theorem~\ref{th:L}. Let $p\ge5$ be
+odd, $0<c<1$, $b=0$, assumption M, hollow version. Assume (H1), (H2) and
+\begin{itemize}
+\item[(H3$_+$)] $\Psi_0(q;E_t,E_t)<2\Sigma_0(E_t)$ for every $0<q<1$;
+\item[(H3$_-$)] the same for every $-1<q<0$.
+\end{itemize}
+Then the conclusions of Theorem~\ref{th:L} and
+Corollary~\ref{cor:cubic} hold.
+\end{theorem}
+\noindent The proof of Theorem~\ref{th:L} uses parity of $p$ in four
+places. Lemma Z4, the small ball and the symmetry of item 5 use only
+$p\ge4$ and $|q|$; the Hamming end $q\to-1$ follows from
+$\Psi\le\Sigma+H((1+q)/2)$, which holds for every $q$; only the
+reduction of $q<0$ to $q>0$ in the far-overlap step is lost, and it is
+replaced by (H3$_-$) (\ev{new/cubic-proof/LOWER-ODD.md}, Section 2).
+Item 2 above is stated for even $p\ge4$, but its proof uses only
+$|q|^{p-2}\le q^2$, so $p\ge4$ suffices; in the same way claim M of
+\ev{new/cubic-proof/LOWER-HOLES.md}, Section 1, uses Lemma Z4 and hence
+only $p\ge4$ (\ev{new/cubic-proof/LOWER-ODD.md}, Section 2, table).
+The hypotheses (H1)--(H3$_\pm$) are not certified for any odd $p$ in
+this version.
+
+\noindent\emph{Label.} The notes label Theorem~\ref{th:Lodd} as an
+outline (\ev{new/cubic-proof/LOWER-ODD.md}, Sections 0 and 2), its
+assembly inherits the open inputs of Theorem~\ref{th:L}, and
+\ev{new/cubic-proof/LOWER-HOLES.md}, Section 6, puts odd $p$ outside its
+scope. Hence \StOutline.
+
+\subsection{Where the hypotheses are certified}\label{sec:cubic-where}
+\begin{corollary}[The case $p=4$]\label{cor:cubic4}
+Hypotheses (H1)--(H3): \StProof\ + \StCert\ for $c\in[9/16,1)$;
+\StProof\ + \StCertNR\ for $c\in[569/1024,9/16)$. Exact coefficient:
+\StOutline\ (through Corollary~\ref{cor:cubic}). Let $p=4$, $b=0$, hollow version. For every
+$c\in[569/1024,1)$, (H1)--(H3) hold at $E_t(c)$, and therefore
+$\lim_{d\downarrow0}(\Sigma_0-s)(E_t+d)/d^3=K(c,4)$ for
+$s\in\{\underline s,\bar s\}$. In particular at $c=0.9$ the coefficient
+is $K(0.9,4)=7.67309610894$ (value \StNum, Table~\ref{tab:K}).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{th:X} (in its extended range) certifies on each $c$-box:
+$\Sigma_c\ge0.094$ on $[1/2,E_t(c)]$, which gives (H1); $D_c>0$ on
+$(E_t(c),\sqrt{\log2}]$, which gives (H2); and, for $e<E_t(c)$, the
+bounds $(\Psi-2\Sigma)/q^4\le-w_N<0$ for $0<q\le Q_N$ and
+$2\Sigma-\Psi\ge w_F>0$ for $Q_A\le q\le q_1$, with constants $w_N,w_F$
+uniform over boxes, and the entropy bound for $q\ge q_1$. These boxes
+include those containing $E_t(c)$, since only boxes in which every point
+has $e>E_t(c)$ are excluded, so by continuity in $e$ (Lemma S of
+\ev{theorem-T/THEOREM-T.md}) the same strict inequalities hold at
+$e=E_t(c)$; $q<0$ follows by parity. This gives (H3)
+(\ev{new/cubic-proof/LOWER.md}, Section 7;
+\ev{new/cubic-proof/LOWER-HOLES.md}, Section 5). Apply
+Corollary~\ref{cor:cubic}.
+\end{proof}
+\noindent\emph{Notes.} The endpoint inequality
+$\Psi\le\Sigma+H((1-q)/2)$ was proved in \ev{certify-even/PROOF.md}
+for $(0.9,4)$. Its proof uses no specific value of $c$, and its two
+inputs are stated for general $c$: the pair formula of
+Proposition~\ref{pr:P2} (\ev{second-moment/PROOF.md}, lines 77--79,
+where $c$ enters only through $\Gamma(q)$ and $C_\rho$, line 62) and the
+annealed formula (\ev{annealed/PROOF.md}, lines 101--102, stated for
+$0<c<1$, $p\ge3$); the steps $\Phi_2\le\Phi$, the concavity of $J$
+(\ev{annealed/PROOF.md}, line 80) and the monotonicity of marginal rates
+are free of $c$ (\ev{new/cubic-proof/ENDPOINT-GENERAL-C.md}). The
+inequality therefore holds for every $c\in(0,1)$, with the label of
+Proposition~\ref{pr:P2} unchanged. Theorem~\ref{th:X} relies on the
+same inequality. For even $p\ge6$ with $c$ close to $1$
+the hypotheses are covered only at the level of the outline
+Theorem~\ref{th:E}; elsewhere they are not checked.
+
+\subsection{Comparison with the physics prediction}\label{sec:cubic-physics}
+The following uses the replica code of \ev{odd-p/calc/rep.py} and a
+Landau expansion of the one-step replica symmetry breaking (1RSB)
+functional derived in this project
+(\ev{new/prior-1210/PHYSICS.md}, \ev{new/prior-1210/physics/landau_k.py}).
+Write the pair and triple exponents near $q=0$ as
+$\Phi_n=n\Sigma+\sum_{a<b}[Aq_{ab}^2/2+Uq_{ab}^3]+W\sum_{a<b<c}q_{ab}q_{bc}q_{ca}$.
+Extremizing over the 1RSB overlap and the block size gives
+$m^*=3U/W$ and the predicted deficit $A'(E_t)^3d^3/(48W^2(1-m^*))$. The
+coefficients $A',U,W$ are finite differences of floating-point
+solutions; the 1RSB replicon stability was not checked. These values are
+\StNum\ physics predictions and are not used in any proof.
+
+\begin{remark}[Even $p$]\label{rm:even-landau}
+\StNum\ (physics comparison). For even $p$, $U=0$ and the Landau coefficient agrees with $K$:
+$7.67311$ against $K(0.9,4)=7.67310$, and $3.04963$ against
+$K(0.7,4)=3.04964$; the printed ratio is $1.00000$ in both cases
+(\ev{new/prior-1210/physics/landau_0.9_4.log},
+\ev{new/prior-1210/physics/landau_0.7_4.log}). This agreement is
+algebraically equivalent to the identity $W^2=(\kappa V_y)^3/8$ with
+$\kappa=A'/D'$, which holds to about $10^{-5}$ at five points \StNum\
+and is not proved (\ev{new/cubic-proof/ODD.md}, Sections 3--4).
+\end{remark}
+
+\begin{remark}[$p=3$]\label{rm:p3-landau}
+\StNum\ (physics prediction). For $p=3$ the Landau cubic coefficient is $U\ne0$ (at $(0.9,3)$,
+$U\approx0.0246$, $m^*\approx0.191$), and the predicted coefficient is
+$K/(1-m^*)$. Numerically the Landau value is $10.74104$ against
+$K(0.9,3)=8.68962$, a ratio $1.23608\approx1/(1-m^*)$
+(\ev{new/prior-1210/physics/landau_0.9_3.log}); writing the Landau
+value as $K/(1-m^*)$ uses the identity $W^2=(\kappa V_y)^3/8$, which is
+observed numerically but not proved (Remark~\ref{rm:even-landau}). This does not
+contradict Theorem~\ref{th:C1}, which gives only the lower bound $K$.
+On our side the difference sits where Theorem~\ref{th:L} needs $p\ge4$:
+for $p=3$ Lemma Z4 holds only with a $q^3$ term, which in the small
+ball is of the same order as the gain $-c'_\kappa L^3$, so the small-ball
+step breaks (\ev{new/cubic-proof/ODD.md}, Section 1.3, \StOutline). For odd $p\ge5$,
+Proposition~\ref{pr:oddpart} gives $U=0$, so the Landau prediction
+reduces to $K/(1-m^*)$ with $m^*=0$; identifying this value with $K$
+again uses the unproved identity $W^2=(\kappa V_y)^3/8$.
+A lower bound $\liminf(\Sigma_0-\bar s)/d^3\ge K/(1-m^*)$ would need a
+bound stronger than a first moment, for example a fractional moment;
+this is not attempted here (\ev{new/cubic-proof/ODD.md}, Section 2).
+\end{remark}
+
+\subsection{Status and review of this section}\label{sec:cubic-status}
+Theorem~\ref{th:C1} with Lemmas~\ref{lem:A}, \ref{lem:B} and
+Proposition~\ref{pr:Uexp} passed one independent AI review in two rounds;
+the two required corrections (line citations, and a direct argument for
+the hollow version) are applied
+(\ev{new/cubic-proof/review/RV_C1.md}). An independent recomputation at
+$(0.9,4)$ reproduced $E_t$, $K=7.67310$ and $\Sigma-U$ at
+$d=0.005,0.01,0.02$ to five digits \StNum\
+(\ev{new/cubic-proof/review/rv_0.9_4.log}). The lower side was reviewed
+in four parts: \ev{new/cubic-proof/F0MIX.md} (two required corrections
+applied; the reviewer did not check the GOE $W_1$ conditioning and the
+step $\alpha=1$, the first of which is rewritten in
+\ev{new/cubic-proof/LOWER-HOLES.md}, Section 3),
+\ev{new/cubic-proof/LOWER.md} with \ev{new/cubic-proof/LOWER-DETAILS.md}
+(three rounds, required corrections applied, none in the last round),
+\ev{new/cubic-proof/LOWER-HOLES.md} (by hand only; one required
+correction applied; the reviewer judged a \StProof\ label for
+Theorem~\ref{th:L} appropriate after it, but we keep \StOutline\ for the
+reasons stated after the theorem) and
+\ev{new/cubic-proof/LOWER-ODD.md} (one required correction applied); see
+\ev{new/cubic-proof/review/RV_F0MIX.md} and
+\ev{new/cubic-proof/review/RV_LOWER.md}. The numerical cross-checks of
+\ev{new/cubic-proof/LOWER-HOLES.md}, Section 7, were run by the author
+of the notes, not by the reviewer. Theorems~\ref{th:L}
+and \ref{th:Lodd} are labelled \StOutline; the steps cited
+from \cite{sk} carry the status of that manuscript, which is itself an
+unrefereed AI-assisted draft. No human has checked any part of this
+section.

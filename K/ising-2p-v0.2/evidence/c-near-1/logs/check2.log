@@ -1,0 +1,10 @@
+K_2: min eig over q in[-.99,.99] = -8.576e-16, 2nd = 1.000e-04; at q=0: [0. 1. 1. 1.]
+K_3: min eig over q in[-.99,.99] = 9.000e-07, 2nd = 2.985e-04; at q=0: [0.75 0.75 2.25 2.25]
+K_4: min eig over q in[-.99,.99] = 3.184e-06, 2nd = 5.940e-04; at q=0: [1. 1. 4. 4.]
+K_5: min eig over q in[-.99,.99] = 7.280e-06, 2nd = 9.850e-04; at q=0: [1.25 1.25 6.25 6.25]
+K_6: min eig over q in[-.99,.99] = 1.364e-05, 2nd = 1.470e-03; at q=0: [1.5 1.5 9.  9. ]
+c=0.8 p=3 D'(E_t)=2.52796 kap=1.57910 predicted E_t-e_sm=1.9614e-03
+c=0.9 p=3 D'(E_t)=2.72014 kap=1.45625 predicted E_t-e_sm=2.8499e-04
+c=0.95 p=3 D'(E_t)=2.81110 kap=1.38693 predicted E_t-e_sm=5.2953e-05
+c=0.99 p=3 D'(E_t)=2.88186 kap=1.32709 predicted E_t-e_sm=1.6395e-06
+c=0.999 p=3 D'(E_t)=2.89756 kap=1.31304 predicted E_t-e_sm=1.5432e-08
