@@ -11,6 +11,7 @@ Byungkun Jang (장병근)
 | Typical counts of one-spin-flip stable states in the Gaussian Sherrington-Kirkpatrick model, version 0.5 (39 pages) | [PDF](K/sk-stable-counts-v0.5/sk-stable-counts.pdf) | [folder](K/sk-stable-counts-v0.5/) |
 | One-spin-flip stable states of Ising 2+p spin glasses: annealed counts, a spectral criterion and the quenched transition, version 0.2 (34 pages) | [PDF](K/ising-2p-v0.2/ising-2p.pdf) | [folder](K/ising-2p-v0.2/) |
 | Energy splitting and typical counts in even Ising 2+p mixtures, addendum 0.1 to version 0.2 (4 pages) | [PDF](K/ising-2p-even-v0.1/split-even.pdf) | [folder](K/ising-2p-even-v0.1/) |
+| Energy splitting at signed overlaps in Ising 2+p mixtures, signed-overlap addendum 0.1 (6 pages) | [PDF](K/ising-2p-signed-v0.1/signed.pdf) | [folder](K/ising-2p-signed-v0.1/) |
 | Version 0.1 of the Ising 2+p manuscript, superseded by version 0.2 and kept for reference (23 pages) | [PDF](K/ising-2p-v0.1/ising-2p.pdf) | [folder](K/ising-2p-v0.1/) |
 | Replay with separate implementations, and extensions | [report (Korean)](L/REPORT.md) | [folder](L/) |
 
@@ -24,11 +25,15 @@ Byungkun Jang (장병근)
 
 **Ising 2+p addendum 0.1.** The zero-margin addendum restricts the component energies in the second moment. It claims equality of typical and annealed local exponents for every fixed even p ≥ 4, 1/2 ≤ c < 1 and 1/2 ≤ e ≤ E_t. It includes a certified obstruction to the unrestricted pair test, supplementary covariance estimates and interval certificates. It remains an unrefereed computer-assisted draft.
 
+**Signed overlaps.** The signed-overlap addendum treats odd p ≥ 5. Together with the even-order draft, it claims equality of the typical and annealed local exponents at zero margin for every fixed integer p ≥ 4, 1/2 ≤ c < 1 and 1/2 ≤ e ≤ E_t. This is an unrefereed computer-assisted result. See the [review record](K/ising-2p-signed-v0.1/REVIEW.txt) for checks and dependencies.
+
 **Extension package L.** Like the manuscripts, it is unrefereed and was produced with AI assistance. It replays, with implementations that do not use Arb, the middle-overlap endpoint pair certificate of the SK manuscript (near $e=0.758$) and three core certificates of version 2 of the spherical manuscript. It does not replay the SK transition interval or cubic coefficient, nor the results new in version 3. It extends the matching cubic coefficient for the total count of critical points to $4\le p\le100$ and $c_*(p)<c\le p/(p+1)$, and for $4\le p\le11$ to all of $c_*(p)<c<1$. It shows that for every $p\ge12$ the unconditional pair inequality used in version 2 of the spherical manuscript fails when $c$ is close enough to 1, so the true coefficient there is open. It also gives intervals of strict separation for local maxima for every fixed $p\ge4$ when $c$ is close to 1. The report is in Korean; the programs and their English README are in [L/](L/).
 
 Extensions beyond the results stated above are in preparation and are not part of this release.
 
 ## Reproduce
+
+The [signed-overlap addendum](K/ising-2p-signed-v0.1/README.txt) includes 43 replay jobs and two separate diagnostics.
 
 The [even-order addendum](K/ising-2p-even-v0.1/README.md) uses `python3 -B replay.py` for its 36 jobs.
 

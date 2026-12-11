@@ -1,0 +1,43 @@
+middle.py crit 5 5 -
+middle.py axis 5 5 -
+compact.py crit
+band.py 2.5 2.625 .46875 16
+layers.py 2.625 2.75 .40625 8
+layers.py 2.75 3.125 .375 4
+layers.py 3.125 4.625 .3125 2
+layers.py 4.625 8 .25 2
+unear.py low
+compact.py axis
+critical.py
+exact.py
+limits.py
+middle.py low 5 5 -
+middle.py crit 5 5 +
+middle.py axis 5 5 +
+middle.py low 5 5 +
+middle.py crit 7 7 -
+middle.py axis 7 7 -
+middle.py low 7 7 -
+middle.py crit 7 7 +
+middle.py axis 7 7 +
+middle.py low 7 7 +
+middle.py crit 9 255 -
+middle.py axis 9 255 -
+middle.py low 9 255 -
+middle.py crit 9 255 +
+middle.py axis 9 255 +
+middle.py low 9 255 +
+middle.py crit 257 257 -
+middle.py axis 257 257 -
+middle.py low 257 257 -
+middle.py crit 257 257 +
+middle.py axis 257 257 +
+middle.py low 257 257 +
+small.py crit 5
+small.py crit 7
+small.py axis 5
+small.py axis 7
+small.py low 5
+small.py low 7
+exact1.py
+endpoints.py

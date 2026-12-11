@@ -36,3 +36,10 @@ references:
         given-names: Byungkun
     year: 2026
     notes: "Addendum 0.1 to the Ising 2+p manuscript v0.2, research draft, not peer reviewed."
+  - type: unpublished
+    title: "Energy splitting at signed overlaps in Ising 2+p mixtures"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2026
+    notes: "Signed-overlap addendum 0.1, computer-assisted research draft, not peer reviewed."

@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newcommand{\sg}{\sigma}
+\newcommand{\dd}{\delta}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\file}[1]{\texttt{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\small ISING $2+p$ \quad / \quad WORKING ADDENDUM \hfill 10 December 2026}
+\par\medskip
+{\LARGE\bfseries Energy splitting at signed overlaps\\[3pt]in Ising $2+p$ mixtures\par}
+\medskip
+{\large Byungkun Jang}
+\par\medskip
+\textbf{Status.} Computer-assisted draft for review. AI assistance was used for
+the derivation, writing and computation. The new steps have no independent
+human review or formal verification. This note depends on the block estimates
+and concentration argument of the Ising manuscript v0.2 and the even-order
+addendum in release v1.5. It does not replace either document.
+
+\section{Claim and notation}
+In the hollow Gaussian model with covariance per site tending to
+$\xi(q)=(cq^2+(1-c)q^p)/2$, let $X_N(I)$ count configurations stable under
+every single flip at zero margin with energy per site in $I$.
+We claim that for every fixed \textbf{odd integer $p\ge5$}, $1/2\le c<1$,
+$1/2\le e\le E_t$ and $\epsilon>0$,
+\[
+ \lim_{\eta\downarrow0}\limsup_{N\to\infty}
+ \mathbb P\bigl(\big|N^{-1}\log(1+X_N((e-\eta,e+\eta)))-\Sigma(e)\big|
+ >\epsilon\bigr)=0.
+\]
+Together with the even-order draft this gives a single proposed statement
+for \textbf{every integer $p\ge4$}. No uniformity in the parameters is
+asserted. The case $p=3$ is excluded.
+
+Use the standard normal density $\phi$ and distribution function $\Phi$. Put
+\begin{align*}
+ A&=c+p(1-c)/2,\quad R=c/A,\quad x=\sqrt R,\quad \dd=1-R,\\
+ m&=\phi(t)/\Phi(t),\quad u=t+m,\quad r=mu,\quad v=1-r,\\
+ j&=u-\dd(p-2)m,\quad z=xj,\quad S_p=j+(p-2)m,\quad D=z-1-Rr.
+\end{align*}
+Determine $t$ by $2\sqrt A\,e=j+(1-c)(p-2)m=u-Lm$,
+where $L=c(1-c)(p-2)^2/(2A)$. The single-state formula is
+\[
+ \Sigma=\log(2\Phi(t))+m^2/2-z^2/4-\dd S_p^2/(2p).
+\]
+Here $E_t$ denotes the energy at $D=0$. The monotonicity argument of
+\file{FINITE.md}, Sec.~1, is independent of parity. In particular
+$u\ge\sqrt A$, $j>0$, $D(1/2)<0$ and $D$ increases to infinity.
+The restricted count keeps $H_2/N$ near $cj/(2\sqrt A)$.
+The key point is to preserve the sign of the higher-order covariance
+even after relabeling the two overlap blocks.
+
+\newpage
+\section{A convex upper bound for both signs}
+Write the actual overlap as $s q$, with $s=\pm1$ and $0<q<1$.
+Relabel the block of original sign $s\sg$ by $\sg$. Set
+\[
+ P=s q^{p-2},\quad w_\sg=(1+\sg q)/2,\quad
+ a_\sg=\sg q(R+\dd P),\quad I=\sum_\sg w_\sg\log(2w_\sg).
+\]
+For any real contacts $Y_\sg$ let
+\[
+ L_\sg=\Phi_2(Y_\sg,Y_\sg;a_\sg),\qquad
+ b_\sg=\frac{\phi(Y_\sg)\Phi(Y_\sg\sqrt{(1-a_\sg)/(1+a_\sg)})}{L_\sg},
+ \qquad C=\sum_\sg w_\sg(\sg-q)b_\sg .
+\]
+Here $\Phi_2$ has standard normal marginals and correlation $a_\sg$.
+The fixed-split pair exponent minus $2\Sigma$ is at most
+\begin{align*}
+ F_s={}&-I+\sum_\sg w_\sg\big[\log L_\sg-2\log\Phi(t)
+    +2b_\sg(t-Y_\sg)-(b_\sg-m)^2-a_\sg b_\sg^2\big]\\
+ &+\frac{\dd(1-P)C^2}{1-q^2}
+ +\frac{(qz+2xC)^2}{2(1+q^2)}
+ +\frac{\dd P(qS_p+pC)^2}{p(1+q^2P)} .
+\end{align*}
+To see this, use the block tilt and Gaussian squares of the even addendum,
+Sec.~2, at the signed overlap. The original contrast coefficient is $sC$.
+For component $k$, put $P_k=(sq)^{k-2}$ and
+$(\omega_2,\omega_p)=(R,\dd)$, $S_2=j$. The two factors $s$ in the
+squared expression disappear on squaring. The component cost is
+\[
+ \frac{\omega_k}{k}\big[Z_k^2+P_k\{q(S_k+Z_k)+kC\}^2\big]
+ +\omega_k(1-P_k)C^2/(1-q^2).
+\]
+The coefficient of $Z_k^2$ inside the brackets is $1+q^2P_k>0$.
+Minimizing separately gives the displayed bound, including when $P_p<0$.
+
+\textbf{Negative overlaps.} When $s=-1$ discard only the final, nonpositive
+term of $F_s$. Retain $P<0$ in both $a_\sg$ and $1-P$. Denote this
+relaxation by $U_-$ and set $U_+=F_+$. All remaining squares have
+nonnegative weights. As in the even addendum, for
+$\ell(Y)=\log\Phi_2(Y,Y;a)$ the bounds $-2/(1+a)\le\ell''\le0$
+imply convexity of $\sup_Y(\ell(Y)-2bY)-(1+a)b^2$ in $b$.
+Thus $U_s$ is jointly convex in $z,b_+,b_-$ at fixed physical $S_p$.
+We interpolate slopes, never contact locations. This step would not
+follow just by replacing the signed overlap by its absolute value.
+
+\newpage
+\section{Small overlaps for $t\le5/2$}
+Here $15/32\le t\le5/2$ and $x\ge1/(\sqrt2 u)>1/4$.
+Use $z=0$ at the lower end and $z=xu$ for $t\le1$ or $z=1+Rr$
+for $t\ge1$ at the upper end. These tests are called low, axis and crit.
+Indeed $u\le1+r$ for $t\le1$ in this range, so $xu\le1+Rr$.
+The physical $S_p=u+(p-2)Rm$ stays fixed at both ends.
+
+For a target $q_*\le1/8$ Taylor expand in $q$ with
+$Y_\sg=t+\sg q(xz/(1+Rr)-Rm)+f_2q^2$. Use $f_2=-x/2$ for crit,
+zero for axis, and the value in \file{unear.py} for low at $p\ge9$
+(zero otherwise). Each auxiliary function below is even, vanishes
+at zero and has quadratic coefficient
+\[
+ A_2=(1-Rr)\{z^2-(1+Rr)^2\}/(2(1+Rr))\le0.
+\]
+This follows by inserting $b_\sg=m-\sg qrxz/(1+Rr)+O(q^2)$.
+Write $[n]_q$ for the $n$th derivative divided by $n!$.
+
+\textbf{Orders 5 and 7.} Set $\lambda=s q_*^{p-4}$, $M=8^{4-p}$.
+Use $P=\lambda q^2$ and replace the last term of $F_s$ by
+$\dd M q^2(qS_p+pC)^2/p$. This dominates the required term at $q_*$ for
+either sign. The resulting function $G$ is checked by \file{small.py}.
+In crit its fourth coefficient is
+\[
+ [4]_0G=B(t,x)+\dd M(S_p-prx)^2/p ,
+\]
+where $B$ is \file{compact6.py}'s \file{fourth}. In the part before
+the replacement term, dependence through degree four is affine in
+$\lambda$ since the correlation perturbation is cubic and $C=O(q)$.
+The rational identities in \file{exact.py} and \file{exact1.py} verify
+the same coefficient at $\lambda=0,1$. The added term uses $C'(0)=-rx$.
+The upper bounds tested are $[4]_qG+32A_2<-1/1024$ for low and axis,
+and $[4]_0G+\max(0,[6]_qG)/64<-1/1024$ for crit.
+Taylor's theorem and $A_2q^2(1-32q^2)\le0$ suffice.
+
+\textbf{Orders at least 9.} Use $P=s q_*^{p-8}q^6$ and set aside
+the last term. Test the same bounds with $-1/32$ in place of $-1/1024$
+and fourth coefficient $B$ for crit. The omitted cost divided by $q_*^4$
+is at most $2.5q_*^4+16q_*^2C^2<1/32$ by Sec.~5 and $|C|<5/16$.
+In every Taylor test the derivative bounds cover the full segment from
+zero, with the frozen coefficient enclosed independently of the segment.
+
+\newpage
+\section{Middle overlaps and endpoint estimates}
+For $t\le5/2$, $1/8\le q\le31/32$, \file{middle.py} freezes
+\[
+ P=s q_*^{p-2},\quad \nu=1/p,\quad
+ K=\begin{cases}pP/(1+q_*^2P)&s=+1,\\0&s=-1.\end{cases}
+\]
+The higher-order cost is represented at the target by
+$\dd K[q(Rm+(u-2Rm)\nu)+C]^2$. For each box choose constant contacts
+by floating-point iteration. Their optimality is immaterial. With these
+contacts and the three frozen parameters, use the value and gradient
+at the center of the $(t,x,q)$ box and interval second derivatives on
+the whole box. This encloses a family of functions, each agreeing with
+the required bound at its target. The identity $S_p/p=Rm+(u-2Rm)/p$
+is used even at the artificial interpolation endpoints.
+
+Run both signs and all three endpoint types for each of
+$\{5\},\{7\},[9,255]_{\rm odd},[257,\infty)_{\rm odd}$.
+A split at an odd $j$ gives $[i,j]$ and $[j+2,k]$ on the odd integers.
+For the infinite range $p q^{p-2}$ decreases since
+$(258/257)(31/32)<1$. Use $|P|\le q_{\rm hi}^{255}$,
+$0\le K\le257q_{\rm hi}^{255}$ and $0\le\nu\le1/257$ with outward
+rounding. No physical exclusions are made in that range.
+For finite groups one may also use
+$pq^{p-2}\le1/(\exp(1)q^2(-\log q))$. The necessary conditions used
+for exclusions, with $W=1/A=R+2\dd/p$, are
+\[
+ u\ge1,\quad R\ge 2/(p+2),\quad j>0,\quad u^2W\ge1,\quad
+ u\ge1/\sqrt W+\dd(p-2)^2m/(2p).
+\]
+The last follows from $u=2\sqrt A e+Lm$ and $c\ge1/2$.
+For orders 5 and 7 we also exclude boxes with strictly positive lower
+bound on $D$. Their $x$ is at least $\sqrt{2/9}>7/16$.
+
+\textbf{Entropy near the endpoints.}
+For $p=5,7$, \file{endpoints.py} encloses $t$ at $e=1/2$ and $D=0$
+by two-sided bisection on 4096 intervals in $c$ for each order.
+Both endpoints lie in $15/32\le t\le5/2$. The lower bounds at $D=0$
+exceed $0.0898$ and $0.1238$, respectively. For $p\ge9$ the critical
+bound in \file{RV-CRITICAL.md} uses only $p\ge6$, with no parity
+assumption in its equations or exclusions. We rerun \file{critical.py}
+and use its analytic tail for $t\ge4.625$. At $e=1/2$, the trial
+$y_2=c/2$ gives $\Sigma\ge\Sigma_{\rm SK}(1/2)>0.18$.
+Concavity gives $\Sigma>0.085$ throughout. Thus the Hamming bound
+applies at both ends since $\HH(1/64)<0.081$.
+
+\newpage
+\section{Large $t$ for $p\ge9$}
+Since $\log\Phi(t)+m^2/2\le0$, we have
+$z^2/2+\dd S_p^2/p<1.21875$. For $q\le Q\le15/32$ the positive
+higher-order cost, divided by $q^4$, is bounded by
+\[
+ (\sqrt{1.21875}\,Q^2+\sqrt8\,Q\sup|C|)^2
+ \le 2.5Q^4+16Q^2\sup|C|^2.
+\]
+Indeed $pq^{p-8}\le8$ and $q^{p-8}\le1$. On the negative side this
+term was already removed. Use the following intervals.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+$t$ range & $Q$ & subdivisions in $h$ & boxes\\
+\hline
+$[2.5,2.625]$ & $15/32$ &16&30720\\
+$[2.625,2.75]$ & $13/32$ &8&6656\\
+$[2.75,3.125]$ & $3/8$ &4&9216\\
+$[3.125,4.625]$ & $5/16$ &2&15360\\
+$[4.625,8]$ & $1/4$ &2&27648\\
+\hline
+\end{tabular}
+\end{center}
+For $Q\le q\le31/32$ drop stability while keeping both energies.
+With $a=q^2/(1+q^2)$ and $b=q^8/(1+q^8)$ the excess is at most
+\[
+ -I+(1+r)^2(a-b)/2+1.21875b-2\log\Phi(t).
+\]
+Here $(sq)^p/(1+(sq)^p)\le b$ on both sides. The left endpoint in
+$t$ gives an upper bound. \file{gauss.py} uses 16384 intervals per row.
+
+For $q\le Q$ set $h=z/(1+Rr)\in[0,1]$ and
+$Y_\sg=t+\sg q(xh-Rm)$. Freeze $P=s q_*^{p-8}q^6$ as before.
+The first row uses $|q_*^{p-8}|\le15/32$ and $x\ge1/(\sqrt2 u)>1/4$.
+Remove the final cost and $-I+z^2q^2/(2(1+q^2))$ from $F_s$ to
+obtain $V$. The total quadratic coefficient before this removal is
+$-(1-R^2r^2)(1-h^2)/2$. Since $r<0.05$, the available fourth-order
+margin is at least
+\[
+ 1/12+h^2/(2(1+Q^2))+0.49(1-h^2)/Q^2 .
+\]
+For each $h$ interval take the running maximum of upper bounds on
+$[4]_qV$ from left to right. This nondecreasing envelope bounds the
+normalized integral remainder at every target by its value averaged
+at $Q$, with weights $(1-l/Q)^4-(1-r_1/Q)^4$ on $[l,r_1]$.
+Add the cost bound above and compare with the margin. The first row
+uses the sharper square and replaces $0.49$ by $0.484375$, evaluating
+the decreasing margin at the upper $h$ endpoint.
+
+\newpage
+\section{The unbounded tail and the local limit}
+For $t\ge8$, $m\le e^{-t^2/2}$ and $u<t+1$. If $q\ge1/(2t)$, drop
+stability and use the total energy alone. Put
+$f=cq^2+(1-c)(sq)^p$. Since $c\ge1/2$, $p\ge9$,
+\[
+ \frac{f}{c(1+f)}\le q^2,\qquad
+ 2\sqrt c\,e=z+2x(A-1)m\le1+3um .
+\]
+For the first inequality replace $(sq)^p$ by $q^6$ and use
+$2q^2\le1+q^4$. The Gaussian excess bound is
+$-I+2e^2 f/(1+f)-2\log\Phi(t)-m^2+Lm^2$.
+Using $Lm\le u$ and $-\log\Phi(t)\le2\phi(t)/t$, this is at most
+$-q^4/12+6um<0$ since $1152(t+1)t^4e^{-t^2/2}<1$.
+
+For $0<q_*\le1/(2t)$ use the frozen even function $V$ of Sec.~5.
+Here $q$ denotes its complex variable. On $|q|\le1/t$,
+$|a_\sg|\le1/t$ and $|Y_\sg-t|\le1/t$.
+The disk estimate in \file{S6-COMPACT.md}, Sec.~2, gives analytic
+branches with $|b_\sg|\le7m$, $|C|\le9m$ and
+$|\log L_\sg|\le24m/t$. In fact the same proof bounds the contrast
+by $(1+1/t)^2\,7m<9m$. Inserting these bounds, $z\le1+r<2$,
+$|1\pm q^2|\ge63/64$ and $|1-P|\le2$ into the formula for $V$
+gives $|V|\le1000(t+1)m$. Its even Taylor remainder beyond order two
+is at most
+\[
+ (4/3)1000(t+1)m\,t^4 q_*^4 < q_*^4/32 .
+\]
+The omitted positive cost is less than $q_*^4/32$ by Sec.~5.
+Together these are below $q_*^4/12$. The quadratic coefficient is
+nonpositive. Both exponential estimates hold at 8 and improve thereafter.
+
+\textbf{Transfer to the count.} Fix $e<E_t$. The unrestricted curvature
+is strictly negative, so Lemma P3 in the v0.2 evidence controls a
+neighborhood of zero for either sign. The signed bounds above give a
+strict gap on the remaining compact intervals by a finite subcover.
+For unequal splits in shrinking windows use the original integral
+before symmetrization. Coercivity and the block boundary estimates give
+an interior convergent subsequence for any putative violation.
+The limiting equal split contradicts the gap. The small positive margin,
+recentering, second moment and concentration steps of the even addendum,
+Sec.~3, then apply. Near $-1$ only the number of Hamming neighbors of
+the opposite configuration is used. No stability of that configuration
+is needed. At $E_t$ use an interior window around $E_t-\eta/2$ of
+radius below $\eta/4$, continuity of $\Sigma$ and the first-moment
+upper bound. No curvature uniform in $e$ is required.
+
+\small
+\textbf{Inputs.} \href{https://github.com/8rulerstar/spherical-complexity/tree/v1.5/K}{B. Jang, Ising $2+p$ manuscript v0.2 and even addendum 0.1},
+including the notes cited above. See the accompanying code and logs for
+the 43 replay jobs and arithmetic assumptions.
+\end{document}

@@ -1,0 +1,74 @@
+Signed-overlap addendum 0.1 | 11 December 2026
+Pre-release mathematical and computational checks
+
+Scope. This is an AI-assisted second pass with a separately implemented
+rational check. The same assistant prepared the draft and conducted this
+pass. No independent human referee has reviewed the result. The checks
+below found no blocking discrepancy in the signed extension. They do not
+establish novelty or formally verify the theorem.
+
+1. Signed covariance and the Gaussian minimization
+
+Write u0=sq for the signed overlap and h2=1-u0^2. Let k independent signs
+have mean u0, product B and centered sum T. Expanding the sums gives
+ E B = u0^k,  E BT = k h2 u0^(k-1),  E T^2 = k h2,
+ E BT^2 = k h2 u0^(k-2) ((k-1)h2-u0^2).
+For the last identity the diagonal term is -k h2 u0^k and the off-diagonal
+term is k(k-1) h2^2 u0^(k-2). These are precisely the limiting block
+moments for distinct indices at fixed k. Relabeling the contrast replaces
+C by sC. After subtracting the two single-state costs, the constant energy
+term before minimization is u0^k S^2, since the self S^2 cancels.
+The Schur complement uses 1+u0^k > 0 in the open overlap interval.
+It gives (1-P)C^2/h2 + P(qS+kC)^2/[k(1+q^2 P)] for P=u0^(k-2),
+before the component weight. At negative overlap and odd k only the
+second term may be dropped for an upper bound. The other occurrences of
+P retain their sign. The relaxed bound is convex in the interpolated
+variables with S_p fixed. This is also why the argument does not require
+a spin-flip symmetry of the sampled odd-order Hamiltonian.
+
+2. Near zero
+
+The independent test differentiates along the contact curve. Put
+L=Phi2(y,y;a), b=(partial_y log L)/2 and g=joint density at (y,y)/L.
+The partial derivative here moves both equal coordinates together.
+With dots denoting the curve derivative, the equations are
+ (log L)' = 2b y' + g a',
+ b' = g[(1-a)y' - y a'/(1+a)] - b[y y' + (log L)'],
+ g'/g = a a'/(1-a^2) - 2y y'/(1+a) + y^2 a'/(1+a)^2 - (log L)'.
+At q=0 use b=m, g=m^2. This avoids the Mehler expansion used in the
+formal certificate. The independent check tests the quadratic coefficient
+and the contrast derivative for all three endpoints. At the critical
+endpoint it tests cancellation of the lambda dependence at degree four.
+For a universal identity, exact.py and exact1.py check the two endpoints
+of the affine polynomial in lambda. Two correlation perturbations already
+have order six. The replacement cost has its own positive fourth term.
+The inequalities in small.py enclose the whole Taylor segment, using
+the cap 1/8 or 1/512 for the frozen coefficient. For p >= 9 the omitted
+cost is bounded by the margin as described in the draft.
+
+3. Coverage and transfer
+
+Checked the 24 middle jobs against the Cartesian product of three choices
+of z endpoint, two signs and four order groups. Odd children end at j
+and start at j+2. The sentinel 257 includes all larger odd orders, has no
+physical exclusions and uses an outward upper bound for 1/257. At negative
+overlap the frozen cost coefficient is zero. The first large-t band uses
+x>1/4 from u<=u(2.625) and c>=1/2. The other bands cover x in [0,1].
+In the analytic tail the frozen degree-six power keeps the auxiliary
+function even. The disk estimates require |a|<=1/t and |Y-t|<=1/t,
+both valid with either sign. The two remainder allowances sum to 1/16,
+less than the available 1/12. The endpoint transfer uses an interior
+energy before the N limit, with no uniform negative curvature at E_t.
+At negative unit overlap the Hamming count only bounds the number of
+partners and makes no claim about their stability.
+
+4. Evidence and limits
+
+All 43 jobs passed on a fresh extraction. The separate 2208-point Decimal
+diagnostic reproduced its archived output. independent.py uses only Python
+standard-library rational arithmetic. Its 72 covariance cases, 216 square
+completions and 378 derivative cases include 18 critical parameter triples.
+These finite tests cannot replace the interval cover. The inherited v0.2
+probability inputs, v1.5 even-order proof and full low-level floating-point
+implementation were not independently re-proved. The claim concerns fixed
+parameters, zero margin, and the specified order of limits.
