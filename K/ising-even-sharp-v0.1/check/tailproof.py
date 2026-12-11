@@ -1,4 +1,4 @@
-"""Analytic tail at a = min g, including its tangency. See results.pdf."""
+"""Analytic tail at a = min g, including its tangency. See sharp.pdf, Sections 7 and 8."""
 from backend import iv,IV
 from fractions import Fraction as F
 from floorz import hi,lo,l,h
