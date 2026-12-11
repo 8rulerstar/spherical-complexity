@@ -1,0 +1,217 @@
+from backend import *
+if not __debug__:raise SystemExit("Assertions required")
+eta=iv.const('0.51')
+def trial(t,x,q,mode,Y=None):
+ R=x*x;m=t.phi()/t.Phi();u=t+m;r=m*u;v=1-r
+ z=[t*0,x*(u-2*(1-R)*m),1+R*r][mode%3]
+ if mode==5:z=q._lift(ZFIX)
+ H0=x*z/(1+R*r); H=H0-R*m
+ if mode==2:H=x-R*m
+ T=-x/2 if mode==2 else 0
+ C=0;F=-2*t.Phi().log()
+ for i,s in enumerate((1,-1)):
+  a=s*q;w=(1+a)/2;corr=a*(R+(1-R)*q*q)
+  y=t+a*H+q*q*T if Y is None else q._lift(Y[i])
+  p=Jet.Phi2(y,y,corr); b=y.phi()*(y*((1-corr)/(1+corr)).sqrt()).Phi()/p
+  C=C+w*(s-q)*b
+  F+=w*(p.log()-(1+a).log()+2*b*(t-y)-(b-m).sqr()-corr*b*b)
+ return F+(1-R)*C*C/(1-q*q)+(q*z+2*x*C).sqr()/2/(1+q*q),C
+def params(t,x,mode):
+ m=iv.phi(t)/iv.Phi(t);u=t+m;r=m*u;R=x.sqr();d=1-R
+ z=[t*0,x*(u-2*(1-R)*m),1+R*r][mode%3]
+ skip=(u.hi<1)|((2*d.sqr()*m).lo>(eta*(u-1+2*(1-R.sqr())*m)).hi)
+ skip|=(x*u).hi<iv.sqrt(1-eta).lo
+ skip|=((1+R)*u.sqr()).hi<2
+ if mode in (1,2):
+  cut=x*(u-2*(1-R)*m)-1-R*r+(.015625 if NEAR else 0)
+  if mode==2:skip|=cut.hi<-.03125
+  if mode==1:skip|=(cut.lo>-.03125)&(t.lo>=1)
+ if mode==5:z=ZFIX
+ return skip,m,r,z
+def near(t,x,q,mode):
+ R=x.sqr();skip,m,r,z=params(t,x,mode)
+ A2=(1-R*r)*(z.sqr()-(1+R*r).sqr())/(2*(1+R*r))
+ def run(Q,n):return trial(Jet.const(t,1,n),Jet.const(x,1,n),Jet.var(0,Q,1,n),mode)
+ if mode==2:
+  F,C=run(q,6); w=fourth(t,x)+(1-R)*R*r*r+IV(np.maximum(0,F.c[6].hi))/64
+ else:
+  F,C=run(q,4);w=F.c[4]
+ pen=eta/(2*(1-eta))*(z+2*x*m+4*x).sqr()
+ if mode==1:
+  h=x*z/(1+R*r)
+  p4=(z+2*x*m+4*x*(-r*h+IV(-.09375,.09375))).abs()
+  cap=IV(np.maximum(p4.hi,((z+4*x*m+6*x)/8).hi))
+  pen=IV(np.minimum((eta/(2*(1-eta))).hi,((1-R)/(4*R)).hi))*cap.sqr()
+  return skip,np.maximum((w+pen+IV(np.minimum(0,A2.hi))*64).hi,C.c[3].abs().hi-6)
+ ub=w+pen+IV(np.minimum(0,A2.hi))*64
+ if mode==2:
+  band=IV(np.where(t.lo<3,.00390625,.015625))
+  v=-x*r+IV(-band.hi,band.hi)
+  p4=(z+2*x*m+4*x*v).sqr()-4*R*v.sqr()
+  prest=(z+4*x*m+6*x)/8
+  cap=IV(np.maximum(p4.hi,prest.sqr().hi))
+  penalty=IV(np.minimum((eta/(2*(1-eta))).hi,((1-R)/(4*R)).hi))
+  ub=w+penalty*cap
+  return skip,np.maximum(ub.hi,C.c[3].abs().hi-64*band.hi)
+ return skip,np.maximum(ub.hi,C.c[1].abs().hi-1)
+def edge(t,x,q):
+ R=x.sqr();m=iv.phi(t)/iv.Phi(t);u=t+m
+ C=IV(np.maximum((1-eta).lo,(2*R/(1+R)).lo))
+ A=C/R
+ a=(1-R).sqr()/eta-1
+ L=IV(np.where(a.lo>=0,(2*(R+A*a)).lo,0.))
+ E2=np.maximum(((1+R*m*u)/(2*iv.sqrt(C))+(iv.sqrt(A)-1/iv.sqrt(A))*m).hi,((1+R*m*u)/2+(1/x-x)*m).hi)
+ U=IV(np.minimum(((u-L*m)/(2*iv.sqrt(A))).hi,E2))
+ base=iv.log(2*iv.Phi(t))+m.sqr()/2-m*u/2
+ def S(e):return base+iv.sqrt(A)*m*e-e.sqr()
+ p=(1-IV(q.lo))/2
+ return (U.hi<.5)|(np.minimum(S(IV(.5)).lo,S(U).lo)>(-p*iv.log(p)-(1-p)*iv.log(1-p)).hi)
+def cover(mode,nearby):
+ global NEAR
+ NEAR=nearby
+ low,high=[(.46875,8),(.46875,1),(1,8)][mode%3]
+ if not nearby:high=5.5
+ elif mode==1:high=8
+ if mode==3:low=1;mode=0
+ if mode==4:low=1;mode=1
+ elif mode in (0,1) and not nearby and low<1:high=1
+ T=np.linspace(low,high,1+int(np.ceil((high-low)*16)))
+ X=np.linspace(0,1,17)
+ Q=np.linspace(0,.125,5) if nearby else np.linspace(.125,.984375 if low==1 else .9375,29)
+ rows=np.array([[a,b,c,d,l,h] for a,b in zip(T,T[1:]) for c,d in zip(X,X[1:]) for l,h in zip(Q,Q[1:])])
+ n=out=0;start=time.time();worst=-np.inf
+ for j in range(36):
+  rem=[]
+  for z in np.array_split(rows,math.ceil(len(rows)/4096)):
+   t,x,q=[IV(z[:,i],z[:,i+1]) for i in (0,2,4)]
+   skip=params(t,x,mode)[0];out+=skip.sum();z=z[~skip]
+   if not len(z):continue
+   t,x,q=[IV(z[:,i],z[:,i+1]) for i in (0,2,4)]
+   if not nearby:
+    drop=edge(t,x,q);out+=drop.sum();z=z[~drop]
+    if not len(z):continue
+    t,x,q=[IV(z[:,i],z[:,i+1]) for i in (0,2,4)]
+   _,u=near(t,x,q,mode) if nearby else mid(t,x,q,mode)
+   ok=np.isfinite(u)&(u<0);n+=ok.sum()
+   if ok.any():worst=max(worst,u[ok].max())
+   zz=z[~ok]
+   i=2*np.argmax((zz[:,1::2]-zz[:,::2])*([1,1.5,3] if nearby else [1,1.2,2]),axis=1)
+   aa=zz.copy();bb=zz.copy();ar=np.arange(len(i))
+   aa[ar,i+1]=bb[ar,i]=(zz[ar,i]+zz[ar,i+1])/2
+   rem.extend((aa,bb))
+  rows=np.concatenate(rem) if rem else []
+  print(mode,nearby,j,n,out,len(rows),worst,round(time.time()-start,1),flush=True)
+  if not len(rows):return
+  if len(rows)>100000:break
+ print(rows[::max(1,len(rows)//5)][:5]);raise SystemExit(1)
+def numeric(t,x,q,mode):
+ m=np.exp(-t*t/2)/np.sqrt(2*np.pi)/ndtr(t);u=t+m;R=x*x
+ z=[0*t,x*(u-2*(1-R)*m),1+R*m*u][mode%3]
+ if mode==5:z=ZFIX.mid()
+ s=np.array([[1.],[-1.]])
+ a=q*s;w=(1+a)/2;r=a*(R+(1-R)*q*q);g=np.sqrt((1-r)/(1+r))
+ y=t+a*(x*z/(1+R*u*m)-R*m)
+ p4=np.minimum(1-R,2*R*float(eta.mid())/(1-float(eta.mid())))
+ if mode==0:p4=p4*0
+ K=(1-R-p4*q*q)/(1-q*q)+2*R/(1+q*q)+4*p4*q*q/(1+q**4)
+ for _ in range(12):
+  P=np.maximum(ndtr(y)-2*owens_t(y,g),1e-100)
+  ph=np.exp(-y*y/2)/np.sqrt(2*np.pi)
+  b=ph*ndtr(g*y)/P
+  db=-y*b+ph*g*np.exp(-.5*(g*y)**2)/np.sqrt(2*np.pi)/P-2*b*b
+  C=((s-q)*w*b).sum(axis=0)
+  L=K*C+x*q*z/(1+q*q)+p4*q**3*(z/x+2*m)/(1+q**4)
+  f=y+(1+r)*b-u-(s-q)*L
+  def J(i,j):return (1+(1+r[i])*db[i] if i==j else 0)-(s[i]-q)*K*(s[j]-q)*w[j]*db[j]
+  A,B,E,D=J(0,0),J(0,1),J(1,0),J(1,1)
+  y-=np.clip(np.array([D*f[0]-B*f[1],A*f[1]-E*f[0]])/(A*D-B*E),-.5,.5)
+ return y
+def mid(t,x,q,mode):
+ global ZFIX
+ skip,res=mid0(t,x,q,mode)
+ if mode!=2:return skip,res
+ bad=~(res<0)
+ if bad.any():
+  def subset(v):return IV(v.lo[bad],v.hi[bad])
+  T,X,Q=map(subset,(t,x,q))
+  m=iv.phi(T)/iv.Phi(T);d=1-X.sqr();u=T+m
+  ZFIX=IV(np.minimum((1+X.sqr()*m*u).hi,(X*(u+2*d*m)-2*(1-eta)*d.sqr()*m/(eta*X)).hi))
+  _,v=mid0(T,X,Q,5)
+  res[bad]=np.minimum(res[bad],v)
+ return skip,res
+def mid0(t,x,q,mode):
+ skip,m,r,z=params(t,x,mode)
+ Y=numeric(t.mid(),x.mid(),q.mid(),mode)
+ def run(v,n):return trial(*[Jet.var(i,b,3,n) for i,b in enumerate(v)],mode,Y)
+ v=[t,x,q]; c=[IV(b.mid()) for b in v];d=[a-b for a,b in zip(v,c)]
+ M,Cm=run(c,1);F,C=run(v,2)
+ D=m+C.c[0]/q
+ # q^((k-4)/2) times [z - 2xm + xkD], k=4,6,...
+ cost=0;alt=0;power=IV(1)
+ slope=0;ex=0
+ for k in range(4,129,2):
+
+  W=((power*(z-2*x*m+x*k*D)).sqr()/(k*(1+q**k)))
+  W-=power.sqr()*x.sqr()*(C.c[0]/q).sqr()/(1-q.sqr())
+  cost=np.maximum(cost,(W*k).hi)
+  alt=np.maximum(alt,W.hi)
+  if k==4:W4=IV(W.hi);wm=W*4
+  else:ex=np.maximum(ex,(k*W-wm).hi)
+  if k==4:pass
+  else:slope=np.maximum(slope,((W-W4)/(k-4)).hi)
+  power=power*q
+ cost=np.maximum(cost,(power*((z-2*x*m).abs()+x*130*D.abs())).sqr().hi)
+ ex=np.maximum(ex,((power*((z-2*x*m).abs()+x*130*D.abs())).sqr()-wm).hi)
+ tail=(power*((z-2*x*m).abs()+x*130*D.abs())).sqr()/130
+ alt=np.maximum(alt,tail.hi)
+ slope=np.maximum(slope,((tail-W4)/126).hi)
+ main=eta/(2*(1-eta))*IV(cost)
+ # Do not evaluate the discarded reciprocal on boxes touching zero.
+ xx=x.sqr()
+ den=IV(np.where(x.lo>0,xx.lo,1.),np.where(x.lo>0,xx.hi,1.))
+ other=(1-xx)*IV(alt)/den
+ penalty=IV(np.where(x.lo>0,np.minimum(main.hi,other.hi),main.hi))
+ amin=IV(np.maximum(((1-eta)/den).lo,(2/(1+den)).lo))
+ def costB(A):return (t+m-iv.sqrt(A))/m+2*(A-1)
+ B=IV(np.maximum(costB(amin).hi,costB(1/den).hi))
+ lp=((1-xx)*W4+IV(slope)*(B-2*(1-xx)))/den
+ penalty=IV(np.where(x.lo>0,np.minimum(penalty.hi,lp.hi),penalty.hi))
+ def taylor(M,F,p):
+  out=M.c[0]+p*c[2]**4
+  for i in range(3):
+   out+=(M.c[i+1]+(4*p*c[2]**3 if i==2 else 0))*d[i]
+   for j in range(i+1):
+    k=F.coef([int(i==l)+int(j==l) for l in range(3)])
+    if i==j==2:k=k+6*p*q.sqr()
+    out+=k*(d[i].sqr() if i==j else d[i]*d[j])
+  return out
+ old=taylor(M,F,penalty)
+ if mode!=2:return skip,old.hi
+ def four(v,C,n):
+  t,x,q=[Jet.var(i,b,3,n) for i,b in enumerate(v)]
+  m=t.phi()/t.Phi();R=x*x;z=1+R*m*(t+m)
+  return q.sqr()*((q*(z+2*x*m)+4*x*C).sqr()/(1+q.sqr().sqr())-4*R*C.sqr()/(1-q.sqr()))
+ scale=eta/(2*(1-eta))
+ m4=four(c,Cm,1);f4=four(v,C,2)
+ # If the 4-reference is negative, a zero weight is also available.
+ ex=np.maximum(ex,(-wm).hi)
+ other=taylor(M+m4*scale,F+f4*scale,scale*IV(ex))
+ return skip,np.minimum(old.hi,other.hi)
+def fourth(t,x):
+ R=x*x;m=iv.phi(t)/iv.Phi(t);u=t+m;r=m*u;v=1-r
+ k=m*(u.sqr()-v);l=m*(3*u+m-u**3-4*m*u.sqr()-m.sqr()*u);z=R*r
+ A=-IV(7)/12+2*z-1.5*z.sqr()-2*(x**3)*k/3+R.sqr()*(l-3*k.sqr()/v)/12
+ A+=R**3*(k.sqr()/(2*v)-r*l/2+k.sqr()/6+x*k*l/3)
+ A+=R**4*(l.sqr()/24+l*r.sqr()/4+r**4/4-r.sqr()*k.sqr()/(4*v))
+ H=x-R*m
+ b20=k*H*H/2+R*(r*r-m*(m*v-u*r))*H+R*R*(t*m*m-t*t*m*r+2*m*m*m*r)/2
+ opt=(-x*v+R*r*x-b20)/v
+ return A+r*v*(opt+x/2).sqr()
+
+if __name__=='__main__':
+ if sys.argv[1:] == ['near']:
+  for mode in [0,1,2]: cover(mode,True)
+ elif sys.argv[1:] == ['mid']:
+  for mode in [2,4,1,0,3]: cover(mode,False)
+ else: raise SystemExit('Select near or mid')
+ print('PASS')

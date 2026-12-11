@@ -1,8 +1,8 @@
-# Quenched complexity in spherical, SK and Ising 2+p spin glasses: three research drafts
+# Quenched complexity in spherical, SK and Ising 2+p spin glasses: research drafts and certificates
 
 Byungkun Jang (장병근)
 
-**Status.** These are research drafts that have not been peer reviewed. AI assistants (OpenAI Codex and Anthropic Claude) were used to derive and check proofs, write the certificates, and assemble the packages. The proofs have so far been checked only with AI assistance; no independent human expert has reviewed them yet. Each manuscript states this in its final section.
+**Status.** These are research drafts that have not been peer reviewed. AI assistants (OpenAI Codex and Anthropic Claude) were used to derive and check proofs, write the certificates, and assemble the packages. The proofs have so far been checked only with AI assistance; no independent human expert has reviewed them yet. See the individual manuscripts for scope and dependencies.
 
 | Manuscript | PDF | Source and replay |
 |---|---|---|
@@ -12,6 +12,7 @@ Byungkun Jang (장병근)
 | One-spin-flip stable states of Ising 2+p spin glasses: annealed counts, a spectral criterion and the quenched transition, version 0.2 (34 pages) | [PDF](K/ising-2p-v0.2/ising-2p.pdf) | [folder](K/ising-2p-v0.2/) |
 | Energy splitting and typical counts in even Ising 2+p mixtures, addendum 0.1 to version 0.2 (4 pages) | [PDF](K/ising-2p-even-v0.1/split-even.pdf) | [folder](K/ising-2p-even-v0.1/) |
 | Energy splitting at signed overlaps in Ising 2+p mixtures, signed-overlap addendum 0.1 (6 pages) | [PDF](K/ising-2p-signed-v0.1/signed.pdf) | [folder](K/ising-2p-signed-v0.1/) |
+| The sharp uniform threshold for the fixed-split pair criterion, working paper 0.1 (14 pages) | [PDF](K/ising-even-sharp-v0.1/sharp.pdf) | [folder](K/ising-even-sharp-v0.1/) |
 | Version 0.1 of the Ising 2+p manuscript, superseded by version 0.2 and kept for reference (23 pages) | [PDF](K/ising-2p-v0.1/ising-2p.pdf) | [folder](K/ising-2p-v0.1/) |
 | Replay with separate implementations, and extensions | [report (Korean)](L/REPORT.md) | [folder](L/) |
 
@@ -27,6 +28,8 @@ Byungkun Jang (장병근)
 
 **Signed overlaps.** The signed-overlap addendum treats odd p ≥ 5. Together with the even-order draft, it claims equality of the typical and annealed local exponents at zero margin for every fixed integer p ≥ 4, 1/2 ≤ c < 1 and 1/2 ≤ e ≤ E_t. This is an unrefereed computer-assisted result. See the [review record](K/ising-2p-signed-v0.1/REVIEW.txt) for checks and dependencies.
 
+**Fixed-split pair criterion.** For fixed finite even Gaussian Ising mixtures at zero margin, the new draft proposes a sharp uniform cutoff c★ ≈ 0.48875934694214 for the quadratic weight in the identical optimal energy-split pair test. It includes the endpoint and gives counterexamples below it. This is a criterion for a pair exponent, with no claim of a sharp threshold for typical counts. See the [proof and replay](K/ising-even-sharp-v0.1/).
+
 **Extension package L.** Like the manuscripts, it is unrefereed and was produced with AI assistance. It replays, with implementations that do not use Arb, the middle-overlap endpoint pair certificate of the SK manuscript (near $e=0.758$) and three core certificates of version 2 of the spherical manuscript. It does not replay the SK transition interval or cubic coefficient, nor the results new in version 3. It extends the matching cubic coefficient for the total count of critical points to $4\le p\le100$ and $c_*(p)<c\le p/(p+1)$, and for $4\le p\le11$ to all of $c_*(p)<c<1$. It shows that for every $p\ge12$ the unconditional pair inequality used in version 2 of the spherical manuscript fails when $c$ is close enough to 1, so the true coefficient there is open. It also gives intervals of strict separation for local maxima for every fixed $p\ge4$ when $c$ is close to 1. The report is in Korean; the programs and their English README are in [L/](L/).
 
 Extensions beyond the results stated above are in preparation and are not part of this release.
@@ -37,7 +40,9 @@ The [signed-overlap addendum](K/ising-2p-signed-v0.1/README.txt) includes 43 rep
 
 The [even-order addendum](K/ising-2p-even-v0.1/README.md) uses `python3 -B replay.py` for its 36 jobs.
 
-Each main manuscript folder has a `reproduce.sh` that verifies file hashes, reruns the certificate checks listed in its README and rebuilds the PDF. See [the spherical README](K/spherical-complexity-v3/README.md), [the SK README](K/sk-stable-counts-v0.5/README.md), [the Ising 2+p README](K/ising-2p-v0.2/README.md) and [the L README](L/README.md) for requirements. The PDFs were built with Tectonic using `SOURCE_DATE_EPOCH=1796688000 FORCE_SOURCE_DATE=1 TZ=UTC` (the Ising 2+p PDF with `SOURCE_DATE_EPOCH=1796774400`).
+The [sharp pair criterion](K/ising-even-sharp-v0.1/) uses `python3 -B replay.py`.
+
+Each of the three original main manuscript folders has a `reproduce.sh` that verifies file hashes, reruns the certificate checks listed in its README and rebuilds the PDF. See [the spherical README](K/spherical-complexity-v3/README.md), [the SK README](K/sk-stable-counts-v0.5/README.md), [the Ising 2+p README](K/ising-2p-v0.2/README.md) and [the L README](L/README.md) for requirements. The three main manuscript PDFs were built with Tectonic using `SOURCE_DATE_EPOCH=1796688000 FORCE_SOURCE_DATE=1 TZ=UTC` (the Ising 2+p PDF with `SOURCE_DATE_EPOCH=1796774400`).
 
 Some evidence notes and logs were written in Korean during the work. Local working-directory prefixes in archived logs were replaced by `<workspace>/`.
 

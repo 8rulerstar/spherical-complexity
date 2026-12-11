@@ -43,3 +43,10 @@ references:
         given-names: Byungkun
     year: 2026
     notes: "Signed-overlap addendum 0.1, computer-assisted research draft, not peer reviewed."
+  - type: unpublished
+    title: "The sharp uniform threshold for the fixed-split pair criterion"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2026
+    notes: "Fixed-split pair criterion, working paper 0.1. Computer-assisted, not peer reviewed."

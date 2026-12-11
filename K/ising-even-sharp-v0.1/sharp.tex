@@ -1,0 +1,683 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,color,hyperref}
+\definecolor{ink}{rgb}{.03,.23,.32}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom\emergencystretch=2em
+\begin{document}
+{\small\color{ink}\textbf{ISING MIXTURES / RESEARCH DRAFT 0.1}\hfill 11 December 2026}\par\hrule
+\bigskip
+{\LARGE\bfseries The sharp uniform threshold\\[3pt] for the fixed-split pair criterion\par}
+\medskip Byungkun Jang \quad $\cdot$ \quad Unrefereed, AI-assisted draft\par
+\head{1. What is being optimized}
+Take fixed finite even orders $k\ge2$ with nonnegative weights and no external field.
+A spin configuration in $\{-1,1\}^N$ is stable if no single flip increases
+the Hamiltonian. Appendix A defines the shrinking energy windows,
+attainable overlaps and pair exponent $\Psi(q,y^*)$. For each fixed mixture
+let $\mathcal P$ mean that $\inf_{[1/2,E_t]}\Sigma>0$ and that
+the identical annealed-optimal component splits have ordered pair
+exponent strictly below $2\Sigma(e)$ at every $0<|q|<1$ and every
+$1/2\le e\le E_t$. Define
+\[
+ c_{\rm pair}=\inf\{a\in(0,1):\mathcal P\text{ holds for every
+ fixed finite even mixture with }a\le c_2<1\}.
+\]
+The gap, energy root, maximum order and number of components are
+model-dependent. This definition does not assume that the infimum
+is attained. Nor does it define the onset of typical complexity.
+
+\textbf{Proposed sharp threshold (computer-assisted).} With the strictly
+convex function $g$ of Section 3, our result is
+\[
+ \boxed{c_{\rm pair}=c_{\rm obs}=c_* =
+ \big(1+2\min_{0<y<1}g(y)\big)^{-1}}.
+\]
+The infimum is attained. The rational enclosure is
+$0.488759346942<c_*<0.488759346943$. For every fixed finite
+even mixture with $c_*\le c_2<1$, the property holds.
+For every $0<c<c_*$ a finite mixture on $2,4,p$ with $c_2=c$
+violates the pair inequality at its own critical depth.
+
+The proof of the upper bound uses the pair integral and the fixed-slope
+comparison in Appendices B and C. The lower bound independently uses a lower
+estimate on the original Gaussian probability. Failure of an upper
+enclosure alone cannot produce such a lower bound.
+
+\textbf{Numerical conventions.} The upper tests use outward interval
+arithmetic with the IEEE assumptions of \texttt{check/iv.py}. Contacts
+computed by floating-point iteration are fixed trials. The obstruction
+constant and the strict excess for the displayed witness are checked
+with rational arithmetic in \texttt{check/floorz.py}. The new proof has not undergone independent human review or formal verification.
+
+\textbf{Notation.} For $\sum c_k=1$, the variance per unordered
+distinct-index coupling is $c_k k!/(2N^{k-1})$. Put
+$A=\sum kc_k/2$, $\omega_k=kc_k/(2A)$, $B=\sum(k-2)\omega_k$,
+$L=B-2(A-1)$, $x=\sqrt{c_2/A}$, $R=x^2$.
+Given the positive depth $e$, solve
+$2\sqrt A e=u-Lm$ with $m=\phi(t)/\Phi(t)$, $u=t+m$, $r=mu$.
+Then $j=u-Bm$, $z=xj$ and $E_t$ is the unique depth where
+$z=1+Rr$. For the pair use $w_s=(1+sq)/2$,
+$a_s=sq(R+(1-R)q^2)$, $\ell(Y,a)=\log\Phi_2(Y,Y;a)$,
+$b_s=\ell_Y(Y_s,a_s)/2$ and $C=\sum w_s(s-q)b_s$.
+\newpage
+\head{2. A lower bound for the true pair exponent}
+Fix $c\in(0,1)$ and an even order $p\to\infty$. Take weights
+$(c,1-c-w,w)$ at $(2,4,p)$ with $w=p^{-3/2}$, ignoring finitely
+many inadmissible initial terms. Each $p$ is fixed before $N\to\infty$.
+At its critical depth $z=xj=1+Rr$, $A\to2-c$ and
+$B\to\infty$. The identity $t+(1-B)m=(1+Rr)/x$ forces $t\to\infty$.
+Here $m=\phi(t)/\Phi(t)$, $u=t+m$, $r=mu$, $R=c/A=x^2$.
+In particular the optimal energies $y_k=c_k S_k/(2\sqrt A)$
+are positive ($S_k=j+(k-2)m$) and $\sum k y_k=\sqrt A\,u$.
+
+At any fixed $0<q<1$, the exponential costs of the energies in a
+single and in an identical-split pair are respectively
+$H_1=\sum y_k^2/c_k$ and $H_2=2\sum y_k^2/[c_k(1+q^k)]$.
+These follow by inverting the scalar and $2$-by-$2$ Gaussian energy
+covariances at each order. The number of pairs has exponent
+$2\log2-I(q)$, $I(q)=\sum_{s=\pm1}(1+sq)\log(1+sq)/2$.
+The one-spin upper bound is $\Sigma\le\log2-H_1$.
+
+\textbf{Why the stability cutoff costs little.} For a site in parity
+block $s$, the conditional mean of either replica field at order $k$
+tends to $ky_k(1+s q^{k-1})/(1+q^k)$.
+Indeed its covariances with its own energy density and the other one,
+times $N$, tend to $kc_k/2$ and $skc_k q^{k-1}/2$ by counting
+distinct-index subsets containing that site. For $s=-1$ the ratio
+is at least $(1-q)/(1+q^2)$ for $k\ge2$, and for $s=+1$ it is
+at least one. Thus both total means are at least
+$M_q=(1-q)\sqrt A\,u/(1+q^2)$ in the volume limit.
+
+Within each parity block, permutation invariance splits the two-vector
+of fields into a block average and an independent centered residual.
+Off-block covariances of residuals vanish. A block residual has exactly
+the law of iid Gaussian two-vectors minus their sample mean: the row
+covariance is diagonal-site covariance less distinct-site covariance.
+Each marginal residual innovation variance tends to $A$ (distinct-site
+covariances are $O_p(1/N)$ at fixed order). Energy conditioning affects
+only block averages. Those averages fluctuate by $O_p(N^{-1/2})$
+at fixed mixture and interior overlap, since their unconditional
+variances are $O(1/N)$ and Gaussian conditioning reduces variance.
+On the event that all innovations have both coordinates within $a\sqrt A$,
+the residual magnitudes are at most $2a\sqrt A$. For any
+$2a\sqrt A<M_q$, stability therefore has conditional lower exponent
+at least $\log(1-4\Phi(-a))$ when this is finite. Small energy windows
+and attainable overlaps tending to $q$ preserve the strict slack.
+This uses the union bound within each two-vector and independence
+across sites before centering.
+\newpage
+\head{3. The obstruction and an explicit finite example}
+Let $p\to\infty$ at fixed $q$. We can send $a\to\infty$ in Section 2.
+Combining its bounds and retaining only the positive energy gains at
+orders two and four gives limiting lower excess at least
+\[
+ L_c(q)=-I(q)+\frac{q^2}{2(1+q^2)}
+              +\frac{1-c}{2c}\frac{q^4}{1+q^4}.
+\]
+Here $2y_2^2/c=z^2/2$, and $2y_4^2/c_4=c_4(z+2xm)^2/(2c)$.
+A positive value implies a violation at some fixed finite order.
+With $y=q^2$ write
+\[
+ g(y)=(1+y^2)\left[\frac1{2(1+y)}
+       +\sum_{n=0}^{\infty}\frac{y^n}{(2n+3)(2n+4)}\right].
+\]
+Then $L_c(q)=q^4[(1-c)/(2c)-g(y)]/(1+q^4)$.
+The rational part of $g$ is strictly convex by polynomial division,
+and the series part has nonnegative coefficients. Its unique minimum
+is interior: the rational bracketing program verifies opposite derivative
+signs on a subinterval of $(1/4,1/3)$. Hence
+\[
+ c_{\rm obs}=\frac1{1+2\min_{0<y<1} g(y)}
+          \ \in\ (0.488759346942,0.488759346943).
+\]
+Here $y_*\simeq .28554905616$ and $q_*\simeq .534368$. The program bounds the omitted positive series and its derivative by
+geometric tails and uses a tangent lower bound at the left endpoint
+to enclose the minimum. For every $c<c_{\rm obs}$ there exists
+$q$ giving $L_c(q)>0$.
+
+\textbf{Finite witness.} Use $c=.4887593469$, $q=.534368$,
+$p=10^{1024}$, $w=10^{-1536}$. Then $A<2$ and $B>10^{510}$.
+If $t\le40$, $m\ge\phi(40)>10^{-355}$ while $u-Bm=j>0$,
+which is impossible (on $t\ge15/32$ we have $u<41$ there).
+Thus $t>40$. In fact $j>0$ also gives $t>45$ by the same argument
+using $\phi(45)>10^{-450}$. Consequently
+$45(1-q)/(1+q^2)>16$ and we may take $a=8$.
+The Gaussian cutoff loss is smaller than $8(3/8)^{32}$ in magnitude,
+using $\Phi(-8)<e^{-32}$ and $\log(1-v)\ge-2v$ for small $v$.
+Since $z>1$, the two retained energy gains already give at least the
+rationally enclosed $q^4[(1-c-w)/(2c)-g(q^2)]/(1+q^4)$.
+Subtracting the loss leaves excess greater than $5\cdot10^{-12}$.
+This witness concerns the two-replica pair criterion, not typical
+equality or a simulation at this very large order.
+
+\newpage
+\head{4. Keeping the dependence on the order}
+Let $c=c_2$, $c\ge c_0=1-\eta$, $d=1-R$ and
+$\omega_k=kc_k/(2A)$, so $\sum_{k>2}\omega_k=d$ and
+$B=\sum_{k>2}(k-2)\omega_k$. Retain $1-q^{k-2}$ in the
+pair bound of Appendix C. With its notation, this gives an upper bound
+\[
+ G+q^4\sum_{k\ge4}\frac{\omega_k}{R} W_k,\qquad
+ W_k=q^{k-4}\left[\frac{D_k^2}{k(1+q^k)}
+       -\frac{R(C/q)^2}{1-q^2}\right].
+\]
+Here $G$ still contains $dC^2/(1-q^2)$. The negative term simply
+restores its exact coefficient. At fixed mixture the combined functional
+is jointly convex in the energy coordinate $z$ and the two slopes, by
+the fixed-slope argument of Appendix C and nonnegative remaining squares.
+The order identity and the cancellation in Section 6 are also
+checked symbolically in \texttt{check/algebra.py}.
+Consequently one may test $z=0$ and any proved upper endpoint and
+interpolate the slopes. Convexity of the bounds below is unnecessary.
+
+For fixed contacts take the least of the following upper bounds for
+the sum multiplying $q^4$:
+\[
+ \frac{\eta}{2c_0}\sup (kW_k)_+,\qquad
+ \frac dR\sup(W_k)_+,\qquad
+ \frac{d V+\lambda(B_{\max}-2d)}R .
+\]
+Here $V\ge W_4$ and $\lambda\ge0$ bounds
+$(W_k-V)/(k-4)$ for $k>4$. From $u\ge\sqrt A+[B-2(A-1)]m$,
+take $B_{\max}$ as the larger of $(u-\sqrt A)/m+2(A-1)$
+at the two bounding values of $A$ (convexity).
+Enclose each even order through 128. For $q\le63/64$ and $k\ge130$,
+$q^{(k-4)/2}(|z-2xm|+kx|m+C/q|)$ decreases, by $132q<130$.
+Dropping the negative term then bounds the entire remaining tail.
+
+The identity $z=x(u-Bm)$ and $B\ge2d$ give the upper endpoint
+$Z_a=x(u-2dm)$. Always $z\le Z_b=1+Rr$.
+When $t<1$ use $Z_a$. For $t\ge1$ use $Z_b$ when
+$Z_a\ge Z_b-\epsilon$ and $Z_a$ otherwise; use
+$\epsilon=3/64$ for the small and $1/32$ for the middle overlaps.
+Cauchy--Schwarz gives $B+2d\ge2Ad^2/\eta$, and hence also
+\[
+ z\le Z_c=x(u+2dm)-2c_0d^2m/(\eta x).
+\]
+For a difficult middle box one may freeze the minimum of interval upper
+endpoints for $Z_b,Z_c$ (optionally including $Z_a$) as a constant. Use new contacts and retest
+with that constant. For each physical point in the box the lower
+endpoint test at zero and either successful upper endpoint suffice.
+
+\newpage
+\head{5. The three overlap ranges}
+Keep the notation and normalized Taylor coefficients of Appendix D.
+For $0<q\le1/8$ use its quadratic contacts and the exact fourth
+coefficient test. In the $Z_a$ trial replace the crude slope estimate by
+\[
+ C'(0)=-rh,\qquad h=xz/(1+Rr),\qquad
+ |C/q+rh|\le 6/64 .
+\]
+The first identity follows by differentiating the Gaussian contact at
+zero. The last inequality uses oddness and the interval test on
+$|C'''|/6$ over the whole segment. At $Z_b$ one has $h=x$;
+the corresponding third-order bound is $1/4$ below $t=3$ and one
+above. The grid splits at 3. Boxes ending at 3 from below
+use the stronger test on the entire closed box.
+For $k=4$ use the resulting interval for $D_4=z+2xm+4xC/q$.
+At the critical endpoint one may subtract $4R(C/q)^2$ from its
+squared upper bound. For $k\ge6$ the square-root bound is
+$(z+4xm+6x)/8$, by $|C/q|\le1$ and geometric decrease.
+Indeed $h\le x$ by the endpoint rule and Appendix D, and $r<.55$ since
+$r$ is decreasing from $t=15/32$ onwards: $u$ increases and
+$u^2+r>1$ there (for $u\le1$ use $u>.98$ and $m\ge m(1)$).
+The endpoint bound is also checked in \texttt{algebra.py}.
+Multiply the maximum squared bound by
+$\min(\eta/(2c_0),d/(4R))$. The zero trial uses the simpler
+mass bound and a direct $|C'|\le1$ check. Use the $q^4$ or $q^6$
+Taylor remainder as in Appendix D. The trial and its split selection in
+this range are independent of the point at which the derivative
+remainder is evaluated.
+
+For $q\ge1/8$ within the finite grid, choose contacts by a numerical
+iteration and hold them fixed over each box. Evaluate a centered
+second-order interval bound for $G+q^4P$ with constant upper $P$
+from Section 4. A second option at $Z_b$ uses the smooth term
+$4a q^4 W_4$, $a=\eta/(2c_0)$, and bounds the residual by
+$a q^4\max(0,-4W_4,\sup_{k>4}(kW_k-4W_4))$.
+This follows by writing the higher-order term in the $c_k/(2c)$
+weights and allowing unused mass. The signed term is Taylor
+expanded together with $G$.
+
+For the last overlap interval use the Hamming partner count from Appendix C.
+Write $A_- = \max(c_0/R,2/(1+R))$, $A_+=1/R$ (or the smaller
+maximum permitted in a bounded $c$ band). Bound the energy by
+$U_1=(u-L_0m)/(2\sqrt{A_-})$ as in Appendix D and by the larger endpoint
+value of $(1+Rr)/(2x\sqrt A)+(\sqrt A-1/\sqrt A)m$.
+As a function of $v=\sqrt A$ this is $mv+b/v$, either convex
+or increasing. Take the minimum $U$ of the two ceilings. Substitution
+of $[B-2(A-1)]m=u-2\sqrt A e$ in the first moment gives
+\[
+ \Sigma=\log(2\Phi(t))+m^2/2-r/2+\sqrt A\,me-e^2 .
+\]
+Use $A_-$ in the positive term and concavity in $e$ on $[1/2,U]$.
+If the interval is empty, discard the box. Otherwise if the entropy
+of the largest Hamming ball needed in the box is strictly smaller
+than this lower bound, its overlaps are settled. The scalar checks
+also give $z>0$ using $z\ge\sqrt{c_0}-2(1-c_0/u^2)r$.
+\newpage
+\head{6. Resolving the near-equality cases}
+Write $a_* = \min g$ and $c_*=(1+2a_*)^{-1}$. On the thin band
+$c_*\le c\le .49$ we have $\sum_{k>2}c_k/(2c)\le a_*$.
+An extra estimate is available for the mass above order four:
+\[
+ \gamma:=\sum_{k>4}\frac{c_k}{2c}
+ \ge \frac{[(A-2+c)_+]^2}{c A B}.
+\]
+Indeed $\sum_{k>4}(k-4)c_k=2A-4+2c$ and
+$\sum_{k>4}(k-4)^2c_k\le 2AB$. Apply Cauchy--Schwarz.
+If $4W_4\ge0$ and $4W_4-kW_k\ge\Delta>0$ for all $k>4$,
+the higher-order sum in Section 4 is at most $4a W_4-\gamma\Delta$
+for every $a\ge(1-c)/(2c)$. We may use this saving in the
+smooth test of Section 5.
+
+\textbf{Subtracting the known base.} The compact thin-band tests
+use $c_0=.488759346942<c_*$ and $a=(1-c_0)/(2c_0)$.
+For $z=Z_b$ the program also bounds $G+4a q^4 W_4$ after subtracting
+\[
+ L(q)=-I(q)+\frac{q^2}{2(1+q^2)}+\frac{a q^4}{1+q^4}
+ =\frac{q^4}{1+q^4}(a-g(q^2)).
+\]
+It uses $Y_s=t+h_s$ with shifts fixed on each box. Differences
+of squares are factored before interval evaluation. For $g$ take
+the greater of the global lower bound from Section 3 and the
+degree-14 partial series inside its brackets, including the rational
+term. Bound the positive residual as in Section 5.
+
+\textbf{Cancellation trial.} Set
+\[
+ D=\frac{xqz}{1+q^2}+\frac{4axq^3(z+2xm)}{1+q^4},\qquad
+ Y_s=t+(s-q)D .
+\]
+Then $2\sum w_s b_s(t-Y_s)=-2CD$ cancels the linear terms in
+the two squares. Discarding negative squares and the negative
+correction to $W_4$, the excess is bounded by
+\begin{align*}
+ L(q)&+\sum_s w_s[\ell(Y_s,a_s)-2\log\Phi(t)-a_s b_s^2]
+ +\left(\frac{d}{1-q^2}+\frac{2R}{1+q^2}
+ +\frac{16aR q^2}{1+q^4}\right)C^2\\
+ &+\frac{q^2(z^2-1)}{2(1+q^2)}
+ +\frac{a q^4((z+2xm)^2-1)}{1+q^4}-q^4\gamma\Delta .
+\end{align*}
+For $q\le.65$ bound every $kW_k$, $k\ge6$, above by
+$q^2(z+4xm+6x|C/q|)^2$ by geometric decrease.
+When the physical $z\ge.999$, use $B\le(u-.999/x)/m$ in
+the saving, testing $Z_b$ by convexity. Otherwise use a separately
+verified endpoint at or just above $.999$. The compact cancellation
+test is used only if both branches pass.
+
+\newpage
+\head{7. Large $t$ away from the tangency}
+For $q\in[1/8,Q]$, $Q=63/64$, first try $Y_s=t$ at the physical
+$z$. Use upper bounds $m\le M$, $|C|\le C_0$, $0<z\le Z$,
+$-\log\Phi(t)\le D_0$. Take $2C_0$ to bound
+$\phi(t)/(2\Phi(t)-1)$. Relative to $-I(q)+q^2/[2(1+q^2)]$
+the core error divided by $q^4$ is at most
+\[
+ E=\frac{D_0+4C_0^2}{q^4}+\frac{Z^2-1}{2q^2}
+ +\frac{2ZC_0}{q^3}+\frac{2C_0^2}{q^4}
+ +\frac{C_0^2}{(1-Q^2)q^4}.
+\]
+For $t\ge5.5$, $c\ge.49$, \texttt{tail49.py} bounds the high
+squares on rational intervals, treating the tail from 130 as in
+Section 4. The first three terms after the quadratic of $I$ suffice.
+
+On the thin band take $t\ge6.5$. Now use $a=a_*$.
+For every $k\ge4$, $q^{(k-4)/2}/\sqrt{1+q^k}\le1/\sqrt{1+q^4}$
+and $kq^{(k-4)/2}\le130$. Thus the extra error beyond $L(q)$,
+divided by $q^4$, is at most $E+a(2\epsilon+\epsilon^2)$, where
+$\epsilon=Z-1+130(M+8C_0)$. Take $M=3\cdot10^{-10}$, $C_0=M/2$,
+$Z=1+2\cdot10^{-9}$, $D_0=10^{-10}$ by the upper Mills bound.
+The total error is below $9\cdot10^{-7}$.
+Since $g''(y)\ge2/(1+y)^3\ge1/4$, outside $[.525,.545]$ the
+available gap is at least $\operatorname{dist}(y_*,q^2)^2/16$
+with $y_*=\arg\min g$. This suffices by the rational brackets
+of Section 3. For $z\le.999$ one may also subtract
+$(1-.999^2)/4$ from the normalized error by the quadratic square
+alone. Only $q\in[.525,.545]$, $z\ge.999$ remains.
+
+For $t\ge8$ and $q\le1/8$ use the Appendix E disk estimate with the
+physical $z$. After the nonpositive quadratic term the base divided
+by $q^4$ is at most $-1/12-32 z^2/65$. The disk remainder contributes
+at most $256\cdot10^{-7}(4/3)$, and the higher orders at most
+$.524(z+10^{-6})^2$ by Appendix E’s bounds on $m,r,|C/q|$ and geometric
+decrease. Using $0<z<1.001$ proves negativity. For $q\ge Q$
+the entropy test applies also in the tail since
+$2\sqrt c\, e\le1+2r$ and $\Sigma\ge\log(2\Phi(t))-r/2-e^2$.
+Even symmetry treats $q<0$.
+
+\newpage
+\head{8. A strict estimate at the limiting tangency}
+Assume $t\ge6.5$, $.525\le q\le.545$, $z\ge.999$, and
+$c_*\le c\le.49$. Use the cancellation trial of Section 6 at
+the physical $z$ with $a=a_*$. Then $L(q)\le0$ exactly.
+Write $v=xt$, $K=(1+q)D/x$ and $Y_-=t-Kx$.
+Here $x<.57$, $1.05<K<1.14$, $Kx\le\min(.65,.18v)$ and
+$Y_-\ge5.85$. The slopes are at most $b_0=1.001\phi(t-.65)$,
+by the union bound for the bivariate probability. In particular
+$|C|\le b_0<2\cdot10^{-8}$. The order-six geometric bound gives
+$q^4\Delta>.045$, including the negative term of $W_4$.
+
+Multiply the excess bound by $t/\phi(t)$. All positive terms in
+$b_s^2,C^2$ are bounded by $8b_0^2t/\phi(t)<.001$.
+This follows by maximizing $t\phi(t)e^{1.3t}$ at the left endpoint.
+The two energy corrections are at most $.32v^2+.18v$, using
+$z-1\le Rr$, $(1+m/t)/\Phi(t)<1.000001$ and
+$z+2xm<1.000001$. The normalizing term costs
+$-2\log\Phi(t)\,t/\phi(t)\le2/\Phi(t)$. Together these positive
+terms cost less than $2.01+.32v^2+.18v$.
+
+The positive block has log probability at most zero. The negative
+block has $P_-\le\Phi(Y_-)^2$ by negative correlation. By the lower
+Mills bound $\Phi(-y)\ge\phi(y)y/(1+y^2)$ this saves at least
+\[
+ .441\exp\{1.05v-\min(.22,(.18v)^2/2)\}
+\]
+in the scaled expression. Indeed $(1-q)tY_-/(1+Y_-^2)>.441$.
+For $v\ge3$ this alone exceeds the cost, by checking 3 and
+comparing logarithmic derivatives ($2/v<1.05$).
+For $v\le3$ put $X=v/6.5$. We also save at least
+\[
+ .045\,\frac{(1-3.11X^2)^2}{X^2(1.00001-.999/v)}
+\]
+by Section 6, $B=(u-z/x)/m$, $x\le X$ and $(2-c)/c<3.11$.
+On feasible points only, the denominator is positive since $xu\ge z$, which also gives
+$v>.998$. The rational test in \texttt{tailproof.py} covers
+$[.998,1]$ followed by steps of $.001$ to 3. It uses the larger
+endpoint for $X$, the denominator and cost, and the lower endpoint
+for the positive linear exponent. The degree-14 positive Taylor
+sum for the exponential gives a remaining margin above $.1$.
+This proves strictness even though the limiting base touches zero.
+\newpage
+\head{9. Certificate ledger and conclusion}
+The two compact checks cover $.49\le c<1$ and $c_*\le c\le.49$.
+In the latter case the compact calculation uses the rounded-down
+$.488759346942$, $R\le.49/(2-.49)$, and $A_+=.49/R$.
+The unbounded tail in Sections 7--8 uses the exact $a_*$.
+No rounding of the answer into a putative sufficient endpoint is
+required.
+
+For completeness the feasibility tests from Appendix D use
+$u\ge1$, $xu\ge\sqrt{c_0}$, $(1+R)u^2\ge2$ and
+$2d^2m\le\eta[u-1+2(1-R^2)m]$. Use
+$L_0=2R+2A_-(d^2/\eta-1)$ if $d^2\ge\eta$, and zero otherwise.
+The two entropy cutoffs are $15/16$ up to $t=1$ and $63/64$ above.
+For both bands the scalar interval tests give $z>.144$ and
+$\Sigma>.1432$ in the first part, $z>.176$ and $\Sigma>.0501$
+in the second compact part. The respective Hamming entropies are
+below $.1391$ and $.0457$. The bounds use the actual box ceilings,
+before any rounding for display.
+
+\begin{center}
+\begin{tabular}{llrrr}
+Band & Overlap & Accepted & Set aside & Open\\\hline
+$[.49,1)$ & small & 22,693 & 17,462 & 0\\
+ & middle & 80,598 & 78,910 & 0\\
+$[c_*,.49]$ & small & 12,588 & 21,108 & 0\\
+ & middle & 64,903 & 100,622 & 0\\\hline
+Total && 180,782 & 218,102 & 0
+\end{tabular}
+\end{center}
+Set-aside boxes fail necessary conditions, fall under the other
+endpoint choice, or already satisfy the entropy comparison.
+These counts refer to interval boxes, not independent samples.
+The recorded binary partitions are checked by \texttt{check/audit.py}.
+The compact middle calculations end at $5.5$ and $6.5$ respectively,
+and the small-overlap calculation ends at $8$ in both cases.
+The included programs and logs specify the initial grids and all tests.
+
+Thus the sufficient range includes its endpoint, and Section 3 rules
+out every smaller uniform cutoff. This establishes optimality for
+the property in Section 1 assuming the stated pair bound and interval
+arithmetic. The order and mixture are fixed before the thermodynamic
+limit. No common convergence rate, common energy window above the
+root, or threshold for a different energy split follows.
+No transfer to a typical exponent or cubic transition is claimed here.
+\newpage
+\head{Appendix A. Windows, block means and the first moment}
+For $\sigma\in\{-1,1\}^N$ write $H_k(\sigma)=\sum_{|I|=k}J_I\prod_{i\in I}\sigma_i$ with independent
+centered Gaussian couplings of the variances in Section 1. Set $H=\sum_k H_k$. The aligned
+field $F_{i,k}$ is the same sum restricted to $I\ni i$. Thus
+$\sum_i F_{i,k}=kH_k$. We count local maxima of $\sum H_k$,
+equivalently local minima of its negative. Omitting zero weights, set
+$y_k=H_k/N$. Let $Z_N(e,\delta)$ count stable
+configurations with $|\sum y_k-e|\le\delta$. For two configurations
+let $Z_N^{(2)}(q_N,y,\delta)$ count ordered stable pairs at overlap
+$q_N=N^{-1}\sum_i\sigma_i\tau_i$ with each replica's component densities
+within $\delta$ of the specified vector $y$ in maximum norm.
+Define
+\[
+ \Sigma(e)=\lim_{\delta\downarrow0}\limsup_N N^{-1}\log\E Z_N(e,\delta),
+ \quad
+ \Psi(q,y)=\sup_{q_N\to q}\lim_{\delta\downarrow0}\limsup_N
+ N^{-1}\log\E Z_N^{(2)}(q_N,y,\delta).
+\]
+Use attainable overlaps only. For the lower bound of Section 2 the
+same estimate holds with a liminf along each such sequence.
+
+For a single configuration the mean field is $\sum k y_k$.
+The centered Gaussian field is independent of the component energies
+by exchangeability. It is distributed as iid Gaussian variables minus
+their sample mean, with innovation variance tending to $A$ by counting
+subsets. For iid standard normals with their mean removed, the
+exponent of all residuals being at least $-u$ is
+$J(u)=m^2/2+\log\Phi(t)$, $u=t+m>0$.
+Indeed the residuals are independent of the sample mean. Restricting
+its absolute value to $\epsilon$ costs a factor tending to one.
+Bound the joint event above and below using uncentered cutoffs
+$-u-\epsilon$ and $-u+\epsilon$, respectively. For cutoff $-v$
+tilt by $-m_v$, where $t_v+m_v=v$. The tilted normal truncated at
+$-v$ has mean zero, so the restricted mean event has probability
+tending to one under this law. Undoing the tilt costs at most
+$m_v\epsilon$ in either direction in the exponent. Let $\epsilon$
+decrease to zero. Monotonicity handles convergent means and variances.
+At $u\le0$ the limiting rate is $-\infty$ by the positive-side limit.
+
+Gaussian densities and compact truncation give
+\[
+\Sigma=\log 2+\max_{\sum y_k=e}\{J(\sum k y_k/\sqrt A)-\sum y_k^2/c_k\}.
+\]
+Use finite boxes and monotonicity for the upper bound and a small
+interior box for the lower bound. Since $dJ/du=m$ and $dm/dt=-r$, the saddle is unique and Lagrange multipliers give
+$y_k^*=c_k[j+(k-2)m]/(2\sqrt A)$ and Section 1's equations.
+Here $1-r>0$ is a truncated variance and $L=\operatorname{Var}_c(k)/(2A)$.
+Thus $2\sqrt A\,de/dt=1-r+Lr>0$. On $e\ge1/2$ we have $u\ge\sqrt A$,
+$j'=1-r+Br>0$, $r'=m(1-r-u^2)<0$. At $e=1/2$,
+$z=2\sqrt{c_2}e-2x(A-1)m<1$, and $z$ tends to infinity.
+This proves existence and uniqueness of the root.
+\newpage
+\head{Appendix B. A pair upper bound without a density inversion}
+Fix an interior positive overlap. In this appendix first use the
+actual correlations $\rho_s=s\sum\omega_k q^{k-1}$.
+In parity block $s$ the centered two-vector of total aligned fields
+is independent of all block averages and energies by permutation
+invariance, as in Section 2. Its innovation covariance tends to
+$A\left(\begin{smallmatrix}1&\rho_s\\\rho_s&1\end{smallmatrix}\right)$:
+the same-site cross term counts subsets with $k-1$ remaining indices,
+and distinct-site terms are $O(1/N)$. Normalize first by the exact
+innovation standard deviations. For normalized block means $u_1,u_2$,
+the conditional log probability per block site is at most
+\[
+ \ell(Y_s,\rho_s)+b_s(u_1+u_2-2Y_s)-(1+\rho_s)b_s^2+o(1)
+\]
+on compact sets, with the slope evaluated at the actual correlation.
+Indeed restrict the iid innovation means to $[-\epsilon,\epsilon]^2$,
+independently of residuals. Tilt both coordinates by $-b_s$.
+The upper bound before taking the tangent is $(1+\rho_s)b_s^2+
+2b_s\epsilon$ plus the log bivariate CDF at thresholds
+$u_i+\epsilon-(1+\rho_s)b_s$, up to vanishing errors. Its tangent at
+$(Y_s,Y_s)$ gives the claim by log concavity, followed by
+$\epsilon\downarrow0$. Large block means are exponentially negligible
+at arbitrarily large rates by Gaussian tails.
+
+Put $h=\sqrt{1-q^2}$, $\bar b=\sum w_sb_s$, $S_k=j+(k-2)m$.
+In each replica let $T_{k,s}$ denote the block sum of $F_{i,k}$ divided
+by $N$, and $X_k=(T_{k,+}-T_{k,-}-qk y_k)/h$ (use $q_N$ at finite $N$).
+Then $\sum b_s T_{k,s}=\bar b k y_k+C X_k/h$.
+After factoring out $c_k/2$, the limits of $N$ times the self and
+cross covariances of $(y_k,X_k)$ are respectively
+\[
+ \operatorname{diag}(1,k),\qquad
+ \begin{pmatrix} q^k&kq^{k-1}h\\kq^{k-1}h&
+ kq^{k-2}((k-1)h^2-q^2)\end{pmatrix}.
+\]
+These follow by differentiating the tensor kernel $(a\cdot b)^k$
+along $(b-qa)/h,(a-qb)/h$ for unit spin vectors $a,b$.
+Excluding repeated indices changes these normalized fixed-order
+sums by $O(N^{-1})$ since all coordinates are $O(N^{-1/2})$.
+
+Choose the energy coefficient $(S_k+Z_k)/\sqrt A$ in both replicas
+by adding its difference from $k\bar b/\sqrt A$ times $y_k-y_k^*$,
+at cost $O(\delta)$. The contrast coefficient is $C/(h\sqrt A)$.
+With $U=S_k+Z_k$, the Gaussian log moment per site is
+\[
+ \frac{c_k}{2A}\left[(1+q^k)U^2+2kq^{k-1}UC+
+ k C^2\{1+q^{k-2}((k-1)h^2-q^2)\}/h^2\right].
+\]
+\newpage
+\head{Appendix C. From the moment bound to the tested expression}
+Subtract $2(U-k\bar b)y_k^*/\sqrt A$ for the added constant and
+add $2(y_k^*)^2/c_k$ from the single rates. Sum over orders, use
+$\sum k y_k^*=\sqrt A u$ and include the pair counting entropy
+$-I(q)$ relative to independent spins. Completing squares gives
+\begin{align*}
+ \Psi-2\Sigma &\le F_0(\rho)+\sum_k\omega_k\left[
+ \frac{1-q^{k-2}}{1-q^2}C^2+
+ \frac{Z_k^2+q^{k-2}(q(S_k+Z_k)+kC)^2}{k}\right],\\
+ F_0(\rho)&=\sum_s w_s\big[\ell(Y_s,\rho_s)-2\log\Phi(t)-\log(1+sq)\\
+ &\hspace{34mm}+2b_s(t-Y_s)-(b_s-m)^2-\rho_s b_s^2\big].
+\end{align*}
+Minimizing gives $Z_k=-q^{k-1}(q S_k+k C)/(1+q^k)$, leaving
+$q^{k-2}(qS_k+kC)^2/[k(1+q^k)]$ in place of the second fraction.
+The argument is valid even for singular joint covariances.
+
+For the comparison set $w_s=(1+sq)/2$ for $s=\pm1$.
+Write $P(Y,a)=\Phi_2(Y,Y;a)$, $\ell=\log P$, $b=\ell_Y/2$ and
+\[
+ U(b,a)=\sup_Y(\ell(Y,a)-2bY)-(1+a)b^2.
+\]
+Translation of the Gaussian and log concavity give
+$-2/(1+a)\le\ell_{YY}\le0$. The slope decreases strictly from infinity
+to zero by analyticity and Gaussian tails. Thus $U$ is convex in $b>0$
+since its derivative $-2Y(b)-2(1+a)b$ is increasing.
+
+\textbf{Correlation comparison.} At fixed $b$, the envelope derivative is
+\[
+ U_a=\frac{\phi_2(Y,Y;a)}{P(Y,a)}-b^2
+     =\partial_1\partial_2\log\Phi_2(Y,Y;a).
+\]
+The sign is that of $a$. Indeed for the joint density $f$, the numerator
+after multiplying by $P^2$ is the integral over $v,w\le Y$ of
+$f(Y,Y)f(v,w)-f(Y,w)f(v,Y)$. The ratio of the two products is
+$\exp[a(Y-v)(Y-w)/(1-a^2)]$. The derivative formula follows by
+integrating $\partial_a f=\partial_1\partial_2 f$ and using the unique
+contact. Thus we can replace $s\sum\omega_k q^{k-1}$ by the more
+extreme correlation $a_s=sq(R+dq^2)$ for each sign, keeping $b_s$
+fixed. The two inverse contacts for the original correlations exist.
+Keeping the numerical $Y_s$ fixed instead would not justify this step.
+
+In particular $F_0(a)$ is a sum of convex functions of the slopes
+plus affine terms. With $d=1-R$ the core and the order numerator used
+throughout the paper are
+\[
+ G=F_0(a)+\frac{d C^2}{1-q^2}
+   +\frac{(qz+2xC)^2}{2(1+q^2)},\qquad
+ D_k=z-2xm+xk(m+C/q).
+\]
+Substitute $S_k=z/x+(k-2)m$ to obtain Section 4. At large overlaps
+there is also a simpler bound. From a first configuration one can
+choose at most $\binom N{N(1-q_N)/2}$ partners. The first component
+windows imply a total window of width at most the support size times
+$\delta$. Hence $\Psi\le\Sigma+\mathcal H((1-q)/2)$ for binary
+entropy $\mathcal H(p)=-p\log p-(1-p)\log(1-p)$.
+
+\newpage
+\head{Appendix D. Derivative and feasibility tests}
+For the core use $Y_s=t+sqH+q^2 T$ with $H=xz/(1+Rr)-Rm$ and
+$T=-x/2$ in the critical trial, zero otherwise. Then $G$ is even,
+$G(0)=0$ and, writing $h=xz/(1+Rr)$, the quadratic terms of
+$F_0$ and the remaining two squares are respectively
+\[
+ -1/2+r(1-r)h^2+R^2r^2/2,\qquad
+ (1-R)r^2h^2+(z-2xrh)^2/2 .
+\]
+These follow by differentiating at zero using $b_s=m-sqrh+O(q^2)$.
+Their sum is $A_2=(1-Rr)(z^2-(1+Rr)^2)/(2(1+Rr))$.
+For $t\le1$, $xu-x^2r\le1$: if $m\le1/2$ maximize at $x=1$
+and use $u-1-r=t-1-m(u-1)\le0$, otherwise use $u/(4m)<1$.
+Thus all required endpoints have $A_2\le0$.
+
+With the order remainder bounded by $q^4 p$ as in Section 5
+(use $p=\eta(z+2xm+4x)^2/(2c_0)$ at zero), check on every box
+\[
+ 64\min(0,\sup A_2)+\sup G^{(4)}/24+\sup p<0
+\]
+for the lower and noncritical upper trials. In the critical trial
+$A_2=0$, so check $\sup A_4+\max(0,\sup G^{(6)}/720)/64+\sup p<0$,
+where $A_4=[q^4]G$. All suprema here mean outward upper enclosures.
+For each fixed feasible $t,x$, the checks cover every possible Taylor
+remainder point between zero and $q$. In particular the bounds on
+$C/q$ used in $p$ hold over the entire segment. The function
+\texttt{fourth} plus $(1-R)Rr^2$ gives $A_4$.
+\verb|identity.py| verifies this expression by expanding
+\[
+ \frac{P(t+y,a)}{\Phi(t)^2}=
+ \sum_{i=0}^4\frac{a^i}{i!}
+ \left(\frac{\Phi^{(i)}(t+y)}{\Phi(t)}\right)^2+O(a^5).
+\]
+This follows from repeated correlation differentiation at zero.
+The slope numerator replaces one factor by its derivative.
+The script clears $1-r$ and compares polynomial coefficients over the rationals.
+
+For the exclusions in Section 9, $A\ge2-c$ implies
+$A\ge2/(1+R)$. Also $u\ge\sqrt A+Lm$ and $A\le1/R$.
+Cauchy--Schwarz gives $2Ad^2\le(1-c)(B+2d)$. Multiply by
+$m/A$ and use
+$(B+2d)m/A\le(u-\sqrt A)/A+2(1-R/A)m$
+to get the stated feasibility test. Subtracting $2(A-1)$ from the
+lower bound for $B$ gives $L\ge2R+2A(d^2/\eta-1)$.
+Finally $x(A-1)\le d\sqrt A\le du$ and $R\ge c_0/u^2$ give
+the lower bound on $z$. The scalar grids start below the feasible
+range since $u(15/32)<1$ and $x\ge\sqrt{c_0}/u$.
+\newpage
+\head{Appendix E. Complex disk estimate for the small-overlap tail}
+For $t\ge8$ and physical $z$ take Appendix D's $H$ with $T=0$.
+Then $|H|\le1$ and for $|q|\le1/4$ we have $|Y_s-t|\le1/4$ and
+$|a_s|\le1/4$. Suppress the sign index. The maps
+$(1-a)/(1+a)$ and $1/(1+a)$ have image disks with
+(center, radius) $(17/15,8/15)$ and $(16/15,4/15)$.
+Since $\Re(Y^2)\ge60$ and $|Y^2|-\Re(Y^2)\le1/8$, the real parts
+of their products with $Y^2$ exceed 32 and 44, respectively.
+Use the branches positive at zero. Correlation differentiation and
+horizontal integration give
+\[
+ P=\Phi(Y)^2+\int_0^a\frac{e^{-Y^2/(1+s)}}{2\pi\sqrt{1-s^2}}\,ds,\qquad
+ |1-\Phi(w)|\le \frac{e^{-\Re(w^2)/2}}{\sqrt{2\pi}\Re w}\quad(\Re w>0).
+\]
+These estimates give $|P-1|<10^{-9}$ and
+$|b|<10^{-11}$ using
+\linebreak[3] $b=\phi(Y)\Phi(Y\sqrt{(1-a)/(1+a)})/P$.
+Thus $|C|<10^{-10}$, and Schwarz's lemma gives $|C/q|\le4\cdot10^{-10}$.
+Together with $m,r<10^{-12}$ and $z\le1+r$, direct substitution
+bounds the even analytic difference $G+I(q)-q^2 z^2/[2(1+q^2)]$
+by $10^{-7}$ in modulus. Cauchy's coefficient bound beyond degree
+two is therefore $256\cdot10^{-7}q^4/(1-1/4)$ for real $q\le1/8$.
+
+\head{Context and verification status}
+This note extends the fixed-energy-split test of B. Jang,
+\emph{Energy splitting and typical counts in even Ising $2+p$ mixtures}
+(2026, addendum 0.1) to arbitrary fixed finite even supports.
+See also the Gaussian block method in the same author's
+\emph{One-spin-flip stable states of Ising $2+p$ spin glasses}
+(version 0.2). Both are available in the
+\href{https://github.com/8rulerstar/spherical-complexity/tree/abb68d7/K}{companion repository}.
+The current claim concerns the pair criterion alone. The derivation,
+writing, code and checks used AI assistance (OpenAI Codex). This
+computer-assisted draft has not been peer reviewed, independently
+verified by a human expert or formally verified.
+\end{document}
