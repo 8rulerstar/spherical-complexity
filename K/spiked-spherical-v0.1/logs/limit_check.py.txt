@@ -1,0 +1,1 @@
+symbolic p: reduced Psi + Q_Ros (rational parts) = 0

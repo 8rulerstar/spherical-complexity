@@ -1,0 +1,2 @@
+p=3 pure ground state 1.656998363527473
+p=5 slice maximum <= 1.7989330545491211

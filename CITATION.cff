@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "These are unrefereed research drafts. If you use them, please cite the manuscripts."
 type: software
-title: "Quenched complexity in spherical, SK and Ising 2+p spin glasses: manuscripts and certificates"
+title: "Quenched complexity in spherical, spiked, SK and Ising 2+p spin glasses: manuscripts and certificates"
 authors:
   - family-names: Jang
     given-names: Byungkun
@@ -50,3 +50,10 @@ references:
         given-names: Byungkun
     year: 2026
     notes: "Fixed-split pair criterion, working paper 0.1. Computer-assisted, not peer reviewed."
+  - type: unpublished
+    title: "Critical points of spiked spherical models: the expected count is too large, and the replica value is an upper bound at small overlap"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2026
+    notes: "Version 0.1, research draft, not peer reviewed."

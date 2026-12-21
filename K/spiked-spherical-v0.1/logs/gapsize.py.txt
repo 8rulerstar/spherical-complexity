@@ -1,0 +1,6 @@
+(3, '.05', '1.5', '1.2') annealed-replica, pinned-replica: ('7.485e-9', '5.212e-11')
+(4, '.2', '-1', '1.6') annealed-replica, pinned-replica: ('4.057e-6', '1.131e-7')
+(3, '.1', '2', '.5') annealed-replica, pinned-replica: ('6.958e-9', '2.349e-9')
+(3, '-.1', '1.5', '1.2') annealed-replica, pinned-replica: ('1.442e-6', '8.563e-8')
+(3, '.5', '1.5', '.4') annealed-replica, pinned-replica: ('0.02742', '0.007274')
+(3, '.5', '1.5', '.8') annealed-replica, pinned-replica: ('0.01313', '0.002434')

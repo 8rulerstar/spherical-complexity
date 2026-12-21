@@ -1,0 +1,11 @@
+0.30 -0.4 q 0.1243 v 0.23630 | eqs 8e-09 F-v +4e-12 sup-F +0.00e+00 pair -3.99e-11 radius 0.277
+0.30 -0.2 q 0.1130 v 0.25974 | eqs 6e-09 F-v -8e-12 sup-F +0.00e+00 pair -8.65e-11 radius 0.243
+0.30 0.0 q 0.1050 v 0.27310 | eqs 2e-08 F-v +6e-12 sup-F +0.00e+00 pair -2.51e-10 radius 0.219
+0.30 0.2 q 0.0994 v 0.27638 | eqs 3e-08 F-v +2e-12 sup-F +0.00e+00 pair -1.28e-10 radius 0.203
+0.30 0.4 q 0.0954 v 0.26963 | eqs 4e-08 F-v -4e-12 sup-F +0.00e+00 pair -1.02e-09 radius 0.191
+0.30 0.6 q 0.0928 v 0.25284 | eqs 6e-08 F-v +5e-12 sup-F +0.00e+00 pair -3.83e-09 radius 0.182
+0.30 0.8 q 0.0915 v 0.22602 | eqs 1e-08 F-v +3e-12 sup-F +0.00e+00 pair -1.72e-09 radius 0.177
+0.30 1.0 q 0.0915 v 0.18918 | eqs 1e-07 F-v -5e-13 sup-F +0.00e+00 pair -3.02e-08 radius 0.174
+0.30 1.2 q 0.0931 v 0.14231 | eqs 6e-08 F-v -2e-12 sup-F +0.00e+00 pair -1.58e-07 radius 0.175
+0.30 1.4 q 0.0974 v 0.08541 | eqs 1e-07 F-v -3e-12 sup-F +0.00e+00 pair -4.31e-08 radius 0.180
+0.30 1.6 q 0.1071 v 0.01847 | eqs 5e-06 F-v -5e-11 sup-F +0.00e+00 pair -7.75e-05 radius 0.276

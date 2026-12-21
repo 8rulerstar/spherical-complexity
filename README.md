@@ -1,4 +1,4 @@
-# Quenched complexity in spherical, SK and Ising 2+p spin glasses: research drafts and certificates
+# Quenched complexity in spherical, spiked, SK and Ising 2+p spin glasses: research drafts and certificates
 
 Byungkun Jang (장병근)
 
@@ -12,6 +12,7 @@ Byungkun Jang (장병근)
 | One-spin-flip stable states of Ising 2+p spin glasses: annealed counts, a spectral criterion and the quenched transition, version 0.2 (34 pages) | [PDF](K/ising-2p-v0.2/ising-2p.pdf) | [folder](K/ising-2p-v0.2/) |
 | Energy splitting and typical counts in even Ising 2+p mixtures, addendum 0.1 to version 0.2 (4 pages) | [PDF](K/ising-2p-even-v0.1/split-even.pdf) | [folder](K/ising-2p-even-v0.1/) |
 | Energy splitting at signed overlaps in Ising 2+p mixtures, signed-overlap addendum 0.1 (6 pages) | [PDF](K/ising-2p-signed-v0.1/signed.pdf) | [folder](K/ising-2p-signed-v0.1/) |
+| Critical points of spiked spherical models: the expected count is too large, and the replica value is an upper bound at small overlap, version 0.1 (20 pages) | [PDF](K/spiked-spherical-v0.1/spiked.pdf) | [folder](K/spiked-spherical-v0.1/) |
 | The sharp uniform threshold for the fixed-split pair criterion, working paper 0.1 (14 pages) | [PDF](K/ising-even-sharp-v0.1/sharp.pdf) | [folder](K/ising-even-sharp-v0.1/) |
 | Version 0.1 of the Ising 2+p manuscript, superseded by version 0.2 and kept for reference (23 pages) | [PDF](K/ising-2p-v0.1/ising-2p.pdf) | [folder](K/ising-2p-v0.1/) |
 | Replay with separate implementations, and extensions | [report (Korean)](L/REPORT.md) | [folder](L/) |
@@ -19,6 +20,8 @@ Byungkun Jang (장병근)
 ## Main results
 
 **Spherical mixtures.** For the spherical Gaussian field with covariance $\xi(q)=0.7q^2+0.3q^6$, the typical (quenched) and annealed exponents of the number of critical points at energy $E$ agree for $0\le E\le E_t=1.5579424386\ldots$. At $E_t+\delta$ their difference is $0.7356148809\ldots\,\delta^3+o(\delta^3)$, for both the lower and the upper typical exponent. On an open interval, local maxima are exponentially numerous with high probability and both their lower and upper typical exponents are strictly below the annealed one. For general $2+p$ mixtures the manuscript identifies when the spectral condition gives separation below the ground-state depth; that parameter boundary coincides with the boundary of the one-step replica-symmetry-breaking ground-state phase. Version 3 adds a sixth-order result. Conditioning on the quadratic spectrum gives an intermediate upper bound $U$; the manuscript proves $S_+<U$ for every $E_t<E\le P$, where $P=1.6871511348\ldots$ is the ground-state depth, and $U-S_\pm=1.8035109984\ldots\,\delta^6+o(\delta^6)$. Both typical exponents vanish at $P$. It also gives certified intervals containing both typical exponents at $E=1.60$, $1.63$ and $1.66$; at $1.60$ the interval is $[0.060835217058539,\,0.060835709548552]$.
+
+**Spiked spherical models.** The draft counts critical points at a given overlap $m$ with a planted signal and a given energy $E$. For finite mixtures, conditioning on the noise at the signal gives an upper bound for the exponent of the typical count that is strictly below that of the expected count for every $m\ne0$ off an explicit curve; in the cubic spiked tensor model with signal strength $3/2$ there is a window around $(m,E)=(1/2,0)$ where the expected number is exponentially large while a typical sample has none. For the spiked pure $p$-spin model with $p\ge3$, the replica symmetric value of Ros, Ben Arous, Biroli and Cammarota (arXiv:1804.02686) is identified, under a positivity condition, with a conditional first-moment exponent, and the draft gives a proof, not yet checked by a human expert, that it is an upper bound for the typical exponent at small nonzero overlap. No matching lower bound is proved, the range of $m$ is not explicit, and at small $m$ the improvement over the expected count is not proved and is tiny in floating point. This draft is unrefereed, was written with substantial AI assistance, and has had no human expert review.
 
 **SK model.** For one-spin-flip stable states (local maxima on the Ising cube) of the Gaussian SK Hamiltonian, wherever the annealed complexity is positive (and $e>b/2$), the energy-resolved typical exponent equals the annealed one exactly when $2e+V\le2$, where $V$ is the one-site variance under the matching tilt. At zero margin the transition energy $e_c$ lies between $0.6721329756$ and $0.6721329764$, and the deficit at $e_c+\delta$ is $14.4060970328743897\ldots\,\delta^3+o(\delta^3)$. Version 0.5 extends the earlier draft in the repository [gaussian-sk-energy-boundary](https://github.com/8rulerstar/gaussian-sk-energy-boundary); [published-to-v0.5.diff](K/sk-stable-counts-v0.5/published-to-v0.5.diff) records the changes from the public source.
 
@@ -35,6 +38,8 @@ Byungkun Jang (장병근)
 Extensions beyond the results stated above are in preparation and are not part of this release.
 
 ## Reproduce
+
+The [spiked spherical draft](K/spiked-spherical-v0.1/) uses `python3 -B replay.py` (20 checks, mostly of numbers quoted in the text; the proofs are by hand).
 
 The [signed-overlap addendum](K/ising-2p-signed-v0.1/README.txt) includes 43 replay jobs and two separate diagnostics.
 

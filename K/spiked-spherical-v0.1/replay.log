@@ -1,0 +1,21 @@
+traps.py                             0.0s PASS
+replica.py                           0.3s PASS
+slice.py                             0.4s PASS
+jlm.py                               0.3s PASS
+gapsize.py                           0.4s PASS
+maxima.py                            0.1s PASS
+counter.py                           0.9s PASS
+proofcheck.py                        2.3s PASS
+limit_check.py                       7.5s PASS
+limit_grid.py_0.35                  16.0s PASS
+limit_grid.py_0.40                  10.8s PASS
+limit_grid.py_0.30                  21.2s PASS
+limit_grid.py_0.25                  22.1s PASS
+limit_grid.py_0.50                   5.9s PASS
+iterate.py_frame_.1_1.5_1.2          0.8s PASS
+iterate.py_frame_.2_-1_1.6           1.0s PASS
+limit_grid.py_0.53                   3.7s PASS
+limit_grid.py_0.55                   3.8s PASS
+limit_grid.py_0.45                   8.5s PASS
+grid points 71 PASS
+20 of 20 checks passed

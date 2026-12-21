@@ -1,0 +1,4 @@
+0.55 0.8 q 0.5114 v 0.00372 | eqs 5e-10 F-v +6e-12 sup-F +0.00e+00 pair +8.43e-03 radius 0.968
+0.55 1.0 q 0.4482 v 0.02094 | eqs 7e-10 F-v +8e-12 sup-F +0.00e+00 pair -4.84e-12 radius 0.876
+0.55 1.2 q 0.4027 v 0.02433 | eqs 2e-10 F-v -9e-12 sup-F +0.00e+00 pair -4.45e-12 radius 0.796
+0.55 1.4 q 0.3700 v 0.01544 | eqs 4e-10 F-v -4e-12 sup-F +0.00e+00 pair -2.88e-12 radius 0.723

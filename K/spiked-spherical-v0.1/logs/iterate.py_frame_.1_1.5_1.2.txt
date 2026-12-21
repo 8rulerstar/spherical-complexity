@@ -1,0 +1,3 @@
+m=0.1 r=1.5 E=1.2 k=1 data=1 Psi=-0.0035607067 F(x_k)-Psi=-1.26e-04 |grad|=1.6e-02 max found-Psi=8.24e-11
+m=0.1 r=1.5 E=1.2 k=2 data=3 Psi=-0.0035607067 F(x_k)-Psi=-3.38e-06 |grad|=2.6e-03 max found-Psi=-3.76e-14
+m=0.1 r=1.5 E=1.2 k=3 data=5 Psi=-0.0035607067 F(x_k)-Psi=-6.22e-08 |grad|=3.6e-04 max found-Psi=-3.74e-12

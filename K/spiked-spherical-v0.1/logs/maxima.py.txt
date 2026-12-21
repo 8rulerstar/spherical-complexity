@@ -1,0 +1,12 @@
+3 gap r=1.15 m=0.42 E=1.6346 x=2.002 A=0.00028 pinned=-0.00010 theta*s=0.932
+3 phantom r=1.20 m=0.40 E=1.6379 x=2.006 A=0.00014 pinned=-0.00013 theta*s=0.914
+4 gap r=1.30 m=-0.58 E=1.7372 x=2.006 A=0.00032 pinned=-0.00101 theta*s=0.930
+4 phantom r=1.35 m=-0.54 E=1.7407 x=2.010 A=0.00046 pinned=-0.00056 theta*s=0.874
+5 gap r=1.35 m=0.66 E=1.7906 x=2.002 A=0.00175 pinned=-0.00071 theta*s=0.937
+5 phantom r=1.45 m=0.62 E=1.8014 x=2.014 A=0.00085 pinned=-0.00081 theta*s=0.845
+6 gap r=1.40 m=-0.72 E=1.8312 x=2.006 A=0.00054 pinned=-0.00282 theta*s=0.918
+6 phantom r=1.45 m=-0.70 E=1.8349 x=2.010 A=0.00162 pinned=-0.00114 theta*s=0.880
+8 gap r=1.45 m=-0.80 E=1.8764 x=2.006 A=0.00105 pinned=-0.00378 theta*s=0.948
+8 phantom r=1.45 m=-0.74 E=1.8764 x=2.006 A=0.00152 pinned=-0.00185 theta*s=0.746
+10 gap r=1.45 m=-0.82 E=1.8993 x=2.002 A=0.00087 pinned=-0.00477 theta*s=0.881
+10 phantom r=1.55 m=-0.82 E=1.9106 x=2.014 A=0.00208 pinned=-0.00254 theta*s=0.875
