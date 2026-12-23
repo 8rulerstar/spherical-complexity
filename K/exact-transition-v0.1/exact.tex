@@ -1,0 +1,194 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,url}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\newtheorem{claim}{Draft theorem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Hess}{Hess}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\note}[1]{\texttt{#1}}
+\title[The exact transition energy]{Draft results on the exact transition energy for the typical number of critical points in some mixed spherical spin glasses}
+\author{Byungkun Jang}
+\date{December 23, 2026. Research draft, version 0.1. Not refereed.}
+\subjclass[2020]{Primary 82B44; Secondary 60G60, 60B20}
+\keywords{spherical spin glass, quenched complexity, critical points, Kac--Rice formula, replica symmetry breaking}
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{abstract}
+We propose proofs of results on the number of critical points of mixed spherical spin glasses at a given energy, on the exponential scale. For six explicit mixtures of degrees $2$, $3$ and $k$ the draft proofs give a single energy $E_{\rm c}$ below which the typical exponent equals the annealed one and above which it is strictly smaller, as long as the annealed exponent is positive and the energy is in the bulk range. This energy is a zero of an explicit function obtained from a branch of the one-step replica expression; for $0.6q^2+0.36q^3+0.04q^8$ it is $1.5722852148$ up to $10^{-9}$. Just above $E_{\rm c}$ the typical exponent is $\Sigma(E)-c\,(E-E_{\rm c})^2$ to second order, with an explicit $c$, and on some interval above $E_{\rm c}$ it equals the one-step value on the branch that starts at $E_{\rm c}$. A smoothed volume of near-critical points around a typical critical point changes its behaviour at $E_{\rm c}$, which suggests the onset of clustering. The first result uses interval arithmetic. The others also use nondegeneracy conditions that have been checked only in floating point. This text states the results, the hypotheses and the structure of the proofs. The full proofs are research notes, written in Korean and included here. They were written and checked with AI assistance only, and no human expert has reviewed them.
+\end{abstract}
+\maketitle
+
+\section{Results}
+\subsection*{Status of this text}
+Everything called a draft theorem below has a written proof in the accompanying notes. Those proofs were written by AI assistants. Most of the notes were examined by separate AI reviewers. Some notes, and several corrected versions, have not been reviewed again; each note states its status. No independent human expert has checked them, so the statements should be read as claims with a proposed proof. Table~\ref{tab:status} says for each hypothesis whether it is verified by interval arithmetic or only in floating point.
+
+\subsection{Setting}
+Let $\xi(q)=\sum_kc_kq^k$ be a polynomial with $c_k\ge0$, $c_2>0$ and $c_k>0$ for some $k\ge3$. Let $F=\sum_kF_k$ be the centred Gaussian field on $S^{N-1}$ whose homogeneous components are independent with $N\,\E F_k(u)F_k(v)=c_k(u\cdot v)^k$. Let $Z_N(I)$ be the number of critical points of $F$, of any index, with value in $I$, and $X_N(I)=N^{-1}\log(1+Z_N(I))$. With $I_\eta=(E-\eta,E+\eta)$ put
+\[
+ S_-(E)=\lim_{\eta\downarrow0}\sup\{x:\P(X_N(I_\eta)\ge x)\to1\},\quad
+ S_+(E)=\lim_{\eta\downarrow0}\inf\{x:\P(X_N(I_\eta)\le x)\to1\},
+\]
+and let $\Sigma(E)=\lim_{\eta\downarrow0}\lim_NN^{-1}\log\E Z_N(I_\eta)$ be the annealed exponent. Write $A=\xi'(1)$, $B=\xi''(1)$, $\hat\beta=(\xi(1)+A^2/(B-A))^{-1}$, $\hat\delta=A\hat\beta/(B-A)$ and $E_b=1/(\hat\delta\sqrt B)$. For $0<E<E_b$,
+\begin{equation}\label{eq:Sigma}
+ \Sigma(E)=\tfrac12\log\tfrac BA-\tfrac12\hat\beta E^2,
+\end{equation}
+and the dominant critical points have $F_k(u)\approx y^*_k(E)=c_k(\hat\beta+k\hat\delta)E$.
+
+\subsection{The one-step expression}
+For an integer $x\ge2$ and $y=(y_k)$ let $s(x,q;y)$ be the exponential rate of the expected number of $x$-tuples of critical points with mutual overlaps $q$ and with $F_k=y_k$ at each point. Put $\mu=\sum_kky_k$ and assume $\mu^2<4B$. The Kac--Rice formula gives
+\begin{equation}\label{eq:s}
+ s=x\Big(\tfrac12\log\tfrac BA+\tfrac{\mu^2}{4B}\Big)+\tfrac12L_x(q)-\tfrac12L_x\Big(\tfrac{\xi'(q)}A\Big)-\tfrac12v^{\mathsf T}C^{-1}v,
+\end{equation}
+where $L_x(t)=(x-1)\log(1-t)+\log(1+(x-1)t)$. The last term is the quadratic form of the observables $\sum_aF_k(u_a)$ and $\sum_{a\ne b}\partial_{u_b}F(u_a)$, the latter divided by $x-1$. Thus $v=(xy_k,\,x\mu q)$ and, with $g(t;a,b)=\xi'(t)a+\xi''(t)b$,
+\begin{align*}
+ C_{kk}&=xc_k\big(1+(x-1)q^k\big),\\
+ C_{k*}&=xkc_k\big(q+q^{k-1}(1+(x-2)q)\big),\\
+ C_{**}&=\tfrac x{x-1}\big[g(1;1,q^2)+(x-2)g(1;q,q^2)+g(q;q,1)\\
+ &\qquad+(x-2)\big(2g(q;q,q)+g(q;1,q^2)\big)+(x-2)(x-3)g(q;q,q^2)\big],
+\end{align*}
+and all other entries vanish. The expression extends analytically to real $x$ near $1$, where $C^{-1}$ has a limit although $C_{**}$ has a pole, and $s(1,q;y)=\Sigma(y)$ is the annealed exponent at fixed $y$, for every $q$. Let
+\begin{equation}\label{eq:Ec}
+ G(q;E)=\partial_xs(x,q;y^*(E))\big|_{x=1}-\Sigma(E).
+\end{equation}
+We follow a branch $q_*(E)$ of nondegenerate stationary points of $q\mapsto G(q;E)$, and $E_{\rm c}$ denotes the zero of $E\mapsto G(q_*(E);E)$. The certificates enclose the zero of the planted value described in Section 2.1, which solves a finite system of equations. That this is the same number follows from \note{VAR\_ID.md}, formula (3.1), under a nondegeneracy condition that is checked only in floating point, and not separately for the mixtures E and F of Table~\ref{tab:models}. For all six mixtures the two numbers agree in all digits shown in the table. Draft theorem~\ref{th:Ec} refers to the zero of the planted value. The one-step value near $E_{\rm c}$ is
+\begin{equation}\label{eq:Sstar}
+ S_*(E)=\max_{y:\,\sum y_k=E}\ \frac{s(x,q;y)}x,
+\end{equation}
+where $(x,q)$ is the stationary point of $s(x,q;y)/x$ on the branch that starts from $(1,q_*(E_{\rm c}))$, and $y$ stays near $y^*(E_{\rm c})$. In the replica method one minimizes over all $x\in(0,1]$ and $q$. We do not prove that the branch gives this global minimum.
+
+\subsection{The transition}
+\begin{claim}[computer assisted]\label{th:Ec}
+For each of the six mixtures $c_2q^2+c_3q^3+c_kq^k$ in Table~\ref{tab:models} there is exactly one zero $E_{\rm c}$ in the interval treated by the certificate, and
+\begin{align*}
+ S_-(E)=S_+(E)&=\Sigma(E)&&\text{for }0<E<E_{\rm c},\\
+ S_+(E)&<\Sigma(E)&&\text{for }E_{\rm c}<E<E_b\text{ with }\Sigma(E)>0 .
+\end{align*}
+\end{claim}
+The energy $E=E_{\rm c}$ itself is not treated. Above the ground state energy the second line is trivial, because $\Sigma$ can be positive where there are no critical points. A companion draft \cite{Bracket}, included in this release, proves by a different and simpler argument that $E_{\rm c}$ lies in a window, for the first mixture $(1.565,1.576)$. The new part is the closing of this window.
+
+\begin{table}[ht]
+\begin{tabular}{clllccc}
+ & $(c_2,c_3,c_k;k)$ & $E_{\rm c}$ & $q_*$ & $\Sigma(E_{\rm c})$ & $G_E$ & $c$\\\hline\rule{0pt}{2.6ex}%
+A & $(.60,.36,.04;8)$ & $1.572285215$ & $.53683$ & $.00370$ & $.089901$ & $1.37961$\\
+B & $(.50,.45,.05;12)$ & $1.596338388$ & $.45443$ & $.04177$ & $.071591$ & $.567303$\\
+C & $(.30,.56,.14;20)$ & $1.646318397$ & $.50968$ & $.30411$ & $.116122$ & $.300850$\\
+D & $(.33,.55,.12;12)$ & $1.698150622$ & $.57459$ & $.06345$ & $.143294$ & $.521866$\\
+E & $(.39,.55,.06;12)$ & $1.643796551$ & $.62611$ & $.03183$ & $.164520$ & $1.09691$\\
+F & $(.39,.55,.06;16)$ & $1.614473508$ & $.53739$ & $.10810$ & $.118223$ & $.626544$
+\end{tabular}
+\medskip
+\caption{The six mixtures. $G_E=\frac{d}{dE}G(q_*(E);E)$ at $E_{\rm c}$, and $c$ is the coefficient in \eqref{eq:quad}. The numbers are rounded high-precision floating point values computed from \eqref{eq:s} by \note{check/formula.py}. The certificates enclose $E_{\rm c}$ separately. For E and F only Draft theorem~\ref{th:Ec} is claimed.}\label{tab:models}
+\end{table}
+
+\subsection{The exponent just above the transition}
+Let $\Sigma(y)$ be the annealed exponent at fixed $y$, $H=-\Sigma''$ on $\{\sum_ky_k=E_{\rm c}\}$ at $y^*$, $Q=\partial_x^2s(x,q_*;y^*)|_{x=1}$, and let $G_y$ be the gradient in $y$ along that plane of $\partial_xs|_{x=1}-\Sigma(y)$. Put
+\begin{equation}\label{eq:c}
+ c=\frac{G_E^2}{2\,(Q+G_y^{\mathsf T}H^{-1}G_y)} .
+\end{equation}
+\begin{claim}\label{th:quad}
+Let $c_2,c_3>0$. Under the hypotheses (U1)--(U4), (D1), (D2) listed in Section~\ref{sec:hyp}, as $d\downarrow0$,
+\begin{equation}\label{eq:quad}
+ S_-(E_{\rm c}+d)=\Sigma(E_{\rm c}+d)-c\,d^2+o(d^2),\qquad S_+(E_{\rm c}+d)=\Sigma(E_{\rm c}+d)-c\,d^2+o(d^2).
+\end{equation}
+\end{claim}
+\begin{claim}\label{th:interval}
+Under the same hypotheses there is $d_1>0$ such that
+\[
+ S_-(E)=S_+(E)=S_*(E)<\Sigma(E)\qquad\text{for }E_{\rm c}<E\le E_{\rm c}+d_1 .
+\]
+\end{claim}
+No value of $d_1$ is given. It may be small: for mixture A a floating point search finds that the condition behind the lower bound fails at another overlap already for $d$ near $8\cdot10^{-5}$. We do not know whether this is only a limit of the method. For the mixtures A, B, C and D, (D1), (U2), (U4) and part of (U1) are verified by interval arithmetic, and the remaining conditions only in floating point. Draft theorems \ref{th:quad} to \ref{th:cluster} are therefore conditional for every explicit mixture. The hypotheses, except for the identities that hold for all mixtures, are strict inequalities and nondegeneracy conditions. For fixed degrees they persist for nearby coefficients, and $E_{\rm c}$ and $c$ are then real analytic functions of the coefficients (\note{GENERAL.md}, \note{GENERAL\_C.md}).
+
+\subsection{Clusters}
+Fix a small band $I_*$ around $q_*(E_{\rm c})$. Cover the space of component values by finitely many small windows. For a critical point $u$ let $y=y(u)$ be the centre of the window that contains $(F_k(u))_k$. For $K>0$ let $V_K(R)$ be the integral over $R\subset S^{N-1}$ of $\exp(-\frac{NK}2(|\nabla F|^2+\sum_k(F_k-y_k)^2))$, a smoothed volume of near-critical points. Let $h_K(u)$ be $V_K(\{v:u\cdot v\in I_*\})$ divided by $e^{Na_K}$, where $a_K=\lim N^{-1}\log\E V_K(S^{N-1})$, both with $y=y(u)$. Since $V_K(S^{N-1})\le e^{N(a_K+\epsilon')}$ with high probability for every $\epsilon'>0$, $h_K(u)$ is up to this factor a lower bound for the actual share of the band.
+\begin{claim}\label{th:cluster}
+Under the same hypotheses and $E_{\rm c}<E_{\rm loc}$, for every $\eta>0$ there is $d_0>0$ such that for $0<d<d_0$ and $K=d^{-3/2}$ the following hold with probability tending to one, for all critical points $u$ except a fraction at most $e^{-c'N}$, with $c'>0$ depending on $d$, $\eta$ and $\epsilon$.
+\begin{enumerate}
+\item At $E=E_{\rm c}-d$: $e^{-N(G_E+\eta)d}\le h_K(u)\le e^{-N(G_E-\eta)d}$. Moreover, for fixed $\epsilon>0$ the fraction of pairs of critical points with $\epsilon\le|u\cdot v|\le1-\epsilon$ is exponentially small.
+\item At $E=E_{\rm c}+d$: $h_K(u)\ge e^{-N\eta d}$.
+\end{enumerate}
+\end{claim}
+Here $E_{\rm loc}$ is the energy at which the quadratic coefficient at overlap zero changes sign \cite{Bracket}. We do not prove that the actual share of the band is small below $E_{\rm c}$. Part (2) is about the smoothed volume. We do not convert it into a count of true critical points in the band, and pairs closer than $1-\epsilon$ are not counted in part (1).
+
+\subsection{What is not claimed}
+The draft does not determine the typical exponent on the whole range between $E_{\rm c}$ and the ground state energy. An extension to a longer range is in progress and has gaps. There is no theorem for all mixtures. The replica prediction is known in physics, and only the proposed proof is new.
+
+\subsection{Relation to earlier work}
+Annealed exponents for spherical mixtures are due to Auffinger and Ben Arous \cite{ABA}. For pure models the typical count follows the expected one at low energies \cite{Subag17}, and at all energies for large degree \cite{SZ}; see \cite{BSZ} for perturbations of pure models and \cite{BS} for local maxima in mixtures. Kent-Dobias and Kurchan solved the replica equations for the quenched complexity of mixtures \cite{KDK}, and Kent-Dobias studied when the average is typical \cite{KD}. These works predict, without rigorous proof, that the two exponents differ in mixtures and what replaces the annealed one. McKenna and Wu \cite{MW} write in their Remark~3.6 that they know of no rigorous computation of the quenched complexity of a spherical spin glass where it differs from the annealed complexity. Draft theorems \ref{th:quad} and \ref{th:interval} propose such a computation near the transition. An earlier draft of the author, already public, treats $0.7q^2+0.3q^6$, where the transition comes from overlap zero and the deficit is of third order \cite{Core}. Here the transition comes from a positive overlap $q_*$ and the deficit is of second order. Planting the solution of mean-field equations and verifying the remaining numerical conditions by interval arithmetic has a precedent in work on the capacity of the Ising perceptron \cite{DS,Huang,Shmalo}. The search of the literature was not exhaustive.
+
+\section{Structure of the proofs}
+\subsection{Planting a fixed point}
+Fix a critical point $u$. Its neighbours at overlap $q$ are organized by a pair $M=(m,\nu)$ of vectors with $m\cdot u=q$ that solves a system of mean-field equations (a critical point of a function $\mathcal F$ of the field). Given the field near $u$ and $m$, the expected number of critical points $v$ whose projection on ${\rm span}(u,m,\nu)$ is $z$ has an explicit rate $\Sigma+R(z)$. The first identity is
+\[
+ R(m)=G(q_*(E);E),\qquad \nabla R(m)=0,\qquad\text{for the fixed point at overlap } q=q_*(E)
+\]
+(\note{PLANT\_ID.md}, \note{LOCAL.md}). Thus the conditional first moment, at the solution of the mean-field equations, has the rate given by the replica expression.
+
+\subsection{Existence of the fixed point}
+Under the law of the field given that $u$ is critical, a good solution $M$ exists with probability $1-e^{-cN}$. This compares the true law with the law in which $M$ is planted. It uses an iteration whose overlaps converge (\note{CONV.md}), finite-step state evolution and a spectral gap (\note{SE.md}), and Gaussian concentration (\note{EXIST.md}).
+
+\subsection{Below the transition}
+Up to a first energy the criterion of \cite{Bracket} applies. From there to $E_{\rm c}$, each overlap is covered either by the two-point condition $\Delta<0$ of \cite{Bracket} or by $R(z)<0$ for all projections $z$, for a fixed point planted at a suitable overlap. By Markov's inequality a typical critical point then has fewer than $e^{N\Sigma}$ neighbours, although the unconditional expectation may be larger. Critical points with too many neighbours are removed, and the second moment of the remaining weighted count gives $S_-\ge\Sigma$ (\note{REVEAL.md}, \note{COUNT.md}). Close to $E_{\rm c}$ the supremum of $R$ tends to zero at one point, where the identity above is used in place of a numerical margin (\note{LOCAL.md}).
+
+\subsection{Above the transition}
+If $G(q_*;E)>0$, a typical planted critical point carries a smoothed volume of near-critical points larger than the expected total volume. This is shown by a second moment for neighbours given the data of $M$. A comparison of the planted and the original law gives $S_+<\Sigma$ (\note{UPPER\_EC.md}). This is used on a short interval $(E_{\rm c},E_1]$. For $E_1\le E<E_b$ the bound follows from $\Phi(E_1)>0$ for the functional $\Phi$ of \cite{Bracket}, without the planted fixed point.
+
+\subsection{The coefficient}
+Let ${\rm Ev}(a)\le0$ be the rate of the expected number of fixed points with data $a$ and $v(a)$ the rate of the neighbours given $a$, relative to $\Sigma$. The upper bound comes from the cost of $v(a)\le0$, the lower bound from counting only critical points whose data make $v(a)$ slightly smaller than ${\rm Ev}(a)$. After optimizing over $y$ both give $c$ in \eqref{eq:c}, because the variance of $v$ under $\rm Ev$ equals $Q$ exactly (\note{VAR\_ID.md}, \note{ABOVE\_UP.md}, \note{ABOVE\_LOW.md}).
+
+\subsection{The interval}
+At a stationary point $(x,q)$ of $s(x,q;y)/x$ on the branch there are data $a$ with
+\[
+ {\rm Ev}(a)=v(a)=\frac{s(x,q;y)}x-\Sigma(y)
+\]
+exactly (\note{INTERVAL.md}). Counting critical points with data close to $a$ gives $S_-\ge S_*$. For the upper bound, suppose the smoothed volume is at most $e^{N(a_K-L)}$ with high probability. Then the cost of having few neighbours improves $L$ to $f(L)$ with $f'=1-x<1$, and the iteration converges to $L=\Sigma(y)-s/x$ (\note{INTERVAL\_UP.md}).
+
+\section{Hypotheses and their verification}\label{sec:hyp}
+\begin{enumerate}
+\item[(U1)] The fixed point at $E_{\rm c}$ exists and is nondegenerate, the iteration contracts ($s<1$ for its linearization), and the Hessian of $\mathcal F$ has a spectral gap.
+\item[(U2)] The excess rate of pairs of neighbours given the data is negative, including the limit at overlap one, except at conditional overlap zero, where its second derivative is negative; $E_{\rm c}<E_b$ and $\Sigma(E_{\rm c})>0$.
+\item[(U3)] $\rm Ev$ has a negative definite Hessian at the typical data.
+\item[(U4)] $G_E>0$.
+\item[(D1)] At $E_{\rm c}$, every overlap outside a fixed band around $q_*$ and a neighbourhood of zero is covered, with a margin, by $\Delta<0$ or by $R<0$ for a fixed point planted at some overlap. Inside the band, for the fixed point at $q_*$, $R<0$ except at $z=m$, where the Hessian is negative definite.
+\item[(D2)] A spectral condition on the degree-two component restricted to ${\rm span}(u,m,\nu)$.
+\end{enumerate}
+\begin{table}[ht]
+\begin{tabular}{lll}
+Item & Mixtures & Method\\\hline\rule{0pt}{2.6ex}%
+Draft theorem \ref{th:Ec}, hypotheses for $E<E_{\rm c}$ & A--F & interval arithmetic\\
+Draft theorem \ref{th:Ec}, hypotheses for $E>E_{\rm c}$ & A--F & interval arithmetic\\
+(U1): fixed point, $s<1$, gap; (U2); (D1) & A--D & interval arithmetic\\
+(U4) & A--D & interval arithmetic\\
+(U1): remaining nondegeneracy; (U3); (D2) & A--D & floating point only\\
+Zero of \eqref{eq:Ec} equals certified zero & A--F & floating point only\\
+Identities in Sections 2.1, 2.5, 2.6 & & notes, numerical checks
+\end{tabular}
+\medskip
+\caption{Verification status. Interval arithmetic uses \texttt{mpmath.iv} and, in the box searches, outward-rounded double precision under the assumption that the relative error of the C library logarithm is below $10^{-14}$. The certificates have been run on one machine only.}\label{tab:status}
+\end{table}
+
+\subsection*{Use of AI tools}
+AI assistants (Anthropic Claude and OpenAI Codex) were used to find and check the proofs, to write the programs and to prepare the text. The proofs have so far been checked only with AI assistance.
+
+\begin{thebibliography}{99}
+\bibitem{ABA} A. Auffinger and G. Ben Arous, Complexity of random smooth functions on the high-dimensional sphere, \emph{Ann. Probab.} \textbf{41} (2013), 4214--4247. \href{https://doi.org/10.1214/13-AOP862}{doi:10.1214/13-AOP862}.
+\bibitem{BS} D. Belius and M. A. Schmidt, Complexity of local maxima of given radial derivative for mixed $p$-spin Hamiltonians, \href{https://arxiv.org/abs/2207.14361}{arXiv:2207.14361} (2022).
+\bibitem{BSZ} G. Ben Arous, E. Subag, and O. Zeitouni, Geometry and temperature chaos in mixed spherical spin glasses at low temperature: the perturbative regime, \emph{Comm. Pure Appl. Math.} \textbf{73} (2020), 1732--1828. \href{https://doi.org/10.1002/cpa.21875}{doi:10.1002/cpa.21875}.
+\bibitem{DS} J. Ding and N. Sun, Capacity lower bound for the Ising perceptron, \href{https://arxiv.org/abs/1809.07742}{arXiv:1809.07742} (2018).
+\bibitem{Huang} B. Huang, Capacity threshold for the Ising perceptron, \href{https://arxiv.org/abs/2404.18902}{arXiv:2404.18902} (2024).
+\bibitem{Core} B. Jang, Cubic and sixth-order deficits in the quenched complexity of a spherical spin glass, version 3, research draft (2026), \url{https://github.com/8rulerstar/spherical-complexity}.
+\bibitem{Bracket} B. Jang, Bracketing the energy at which the typical number of critical points falls below its mean in mixed spherical spin glasses, research draft (2026), folder \texttt{K/bracket-v0.1} of the same repository.
+\bibitem{KD} J. Kent-Dobias, When is the average number of saddle points typical?, \emph{EPL} \textbf{143} (2023), 61003. \href{https://doi.org/10.1209/0295-5075/acf521}{doi:10.1209/0295-5075/acf521}.
+\bibitem{KDK} J. Kent-Dobias and J. Kurchan, How to count in hierarchical landscapes: a full solution to mean-field complexity, \emph{Phys. Rev. E} \textbf{107} (2023), 064111. \href{https://doi.org/10.1103/PhysRevE.107.064111}{doi:10.1103/PhysRevE.107.064111}.
+\bibitem{MW} B. McKenna and Q. Wu, A simple approach to the complexity of mean field Ising spin glasses, \href{https://arxiv.org/abs/2611.08374}{arXiv:2611.08374} (2026).
+\bibitem{Shmalo} Y. Shmalo, The storage capacity of the Ising perceptron: verification of the outstanding numerical conditions, \href{https://arxiv.org/abs/2607.11010}{arXiv:2607.11010} (2026).
+\bibitem{Subag17} E. Subag, The complexity of spherical $p$-spin models: a second moment approach, \emph{Ann. Probab.} \textbf{45} (2017), 3385--3450. \href{https://doi.org/10.1214/16-AOP1139}{doi:10.1214/16-AOP1139}.
+\bibitem{SZ} E. Subag and O. Zeitouni, Concentration of the complexity of spherical pure $p$-spin models at arbitrary energies, \emph{J. Math. Phys.} \textbf{62} (2021), 123301. \href{https://doi.org/10.1063/5.0070582}{doi:10.1063/5.0070582}.
+\end{thebibliography}
+\end{document}

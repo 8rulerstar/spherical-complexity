@@ -1,0 +1,465 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,url}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\title[Bracketing the failure of the annealed count]{Bracketing the energy at which the typical number of critical points falls below its mean in mixed spherical spin glasses}
+\author{Byungkun Jang}
+\date{December 22, 2026. Working draft, not independently refereed.}
+\subjclass[2020]{Primary 82B44; Secondary 60G60, 60B20}
+\keywords{spherical spin glass, quenched complexity, critical points, Kac--Rice formula, Parisi formula}
+\allowdisplaybreaks[2]
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{abstract}
+We compare the typical number of critical points of a mixed spherical spin glass at a given energy with its expectation, on the exponential scale. We give two criteria, each in terms of finitely many explicit functions of the mixture. The first implies that the two exponential rates agree. It is a second moment argument that fixes the quadratic part of the Hamiltonian, the spectral profile of each critical point and the value of every homogeneous component. The second implies that the typical rate is strictly smaller. It compares the free energy of the model with that of the model conditioned to have a critical point. For the mixture $0.6q^2+0.36q^3+0.04q^8$ interval arithmetic verifies the first criterion for energies $0<E\le1.565$ and the second for $1.576\le E\le1.5799$, where the annealed rate is still positive. The ground state energy is numerically $1.5796$. The first failure of the annealed count is therefore confined to a window of width $0.011$. The local stability condition at overlap zero, which locates the transition in some other mixtures, would give $1.588$, which is above the ground state energy. We verify both criteria, with wider windows, for $53$ mixtures with three terms. We conjecture that the transition is where a one-step replica expression changes sign, and give numerical evidence.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{sec:intro}
+
+\subsection{Setting}
+Let $\xi(q)=\sum_{k\ge2}c_kq^k$ be a polynomial with $c_k\ge0$ and at least two nonzero coefficients. Let $F=F_N$ be the centred Gaussian field on the unit sphere $S^{N-1}$ with
+\[
+ N\,\E F(u)F(v)=\xi(u\cdot v),
+\]
+that is, $F(u)=H_N(\sqrt Nu)/N$ for the mixed spherical Hamiltonian $H_N$ with covariance $N\xi$. For an open interval $I$ let $Z_N(I)$ be the number of critical points $u$ of $F$, of any index, with $F(u)\in I$. Put $X_N(I)=N^{-1}\log(1+Z_N(I))$ and, with $I_\eta=(E-\eta,E+\eta)$,
+\begin{align*}
+ S_-(E)&=\lim_{\eta\downarrow0}\sup\{x:\P(X_N(I_\eta)\ge x)\to1\},\\
+ S_+(E)&=\lim_{\eta\downarrow0}\inf\{x:\P(X_N(I_\eta)\le x)\to1\}.
+\end{align*}
+Then $S_-\le S_+$. The annealed exponent is $\Sigma(E)=\lim_{\eta\downarrow0}\lim_NN^{-1}\log\E Z_N(I_\eta)$. By Markov's inequality $S_+(E)\le\max(0,\Sigma(E))$. We ask for which $E$ with $\Sigma(E)>0$ there is equality.
+
+Write $A=\xi'(1)$ and $B=\xi''(1)$, so that $B>A$. Put
+\begin{equation}\label{eq:mult}
+ \hat\beta=\Big(\xi(1)+\frac{A^2}{B-A}\Big)^{-1},\qquad \hat\delta=\frac{A\hat\beta}{B-A},\qquad E_b=\frac{1}{\hat\delta\sqrt B}.
+\end{equation}
+For $0<E<E_b$, which we call the bulk range, Section~\ref{sec:one} gives
+\begin{equation}\label{eq:Sigmabulk}
+ \Sigma(E)=\tfrac12\log\frac BA-\tfrac12\hat\beta E^2 .
+\end{equation}
+Let $F=\sum_kF_k$ be the decomposition into homogeneous components, $N\E F_k(u)F_k(v)=c_k(u\cdot v)^k$. In the bulk range the critical points that dominate $\E Z_N$ have $F_k(u)\approx y_k$ with
+\begin{equation}\label{eq:y}
+ y_k=c_k(\hat\beta+k\hat\delta)E .
+\end{equation}
+
+\subsection{Where the annealed count is correct}
+For $0<|q|<1$ let
+\begin{gather}
+ \Delta(q;E)=\frac12\log\frac{1-q^2}{1-(\xi'(q)/A)^2}+\sum_k\frac{y_k^2}{c_k}\,\frac{q^k}{1+q^k}-\frac{G(q)^2}{V(q)},\label{eq:Delta}\\
+ G(q)=\sqrt{1-q^2}\,\sum_k\frac{k\,y_kq^{k-1}}{1+q^k},\nonumber\\
+ V(q)=\sum_kc_kk\Big[1+(k-1)q^{k-2}(1-q^2)-q^k-\frac{kq^{2k-2}(1-q^2)}{1+q^k}\Big],\nonumber
+\end{gather}
+where the sums run over $k$ with $c_k>0$. The function $\Delta$ extends continuously to $q=1$. It is the exponential rate of pairs of dominant critical points at overlap $q$, relative to independent pairs.
+
+\begin{theorem}\label{thm:lower}
+Let $c:=c_2>0$ and $0<E<E_b$. Suppose that
+\begin{enumerate}
+\item[(H1)] $\Sigma(E)>0$;
+\item[(H2)] $(\hat\beta+2\hat\delta)E<\dfrac{A+2c}{\sqrt{2c}\,A}$;
+\item[(H3)] $\Delta(q;E)<0$ for all $q\in(-1,1]\setminus\{0\}$.
+\end{enumerate}
+Then $S_-(E)=S_+(E)=\Sigma(E)$, and the same holds at every $E'\in(0,E]$.
+\end{theorem}
+
+We denote by $E_{\rm loc}$ the energy with equality in (H2). Beyond it the coefficient of $q^2$ in $\Delta$ is positive. Thus (H2) is, up to the case of equality, a consequence of (H3); it is stated separately because it has its own role in the proof, where it guarantees a bounded spectral profile.
+
+\subsection{Where the annealed count is too large}
+For a polynomial $\zeta$ on $[0,1]$ with nonnegative coefficients, constant term ignored, and $b>0$ let
+\begin{equation}\label{eq:CS}
+ \mathcal P(\zeta,b)=\inf_x\frac12\bigg[b^2\int_0^1\zeta'(t)x(t)\,dt+\int_0^{\hat t}\frac{dt}{\int_t^1x(s)ds}+\log(1-\hat t)\bigg].
+\end{equation}
+The infimum is over distribution functions $x$ on $[0,1]$ with $x(\hat t)=1$ for some $\hat t<1$. This is the Crisanti--Sommers form of the Parisi formula. The value does not depend on the choice of $\hat t$. For $0<q<1$ put
+\begin{equation}\label{eq:zeta}
+ \zeta_q(t)=\xi\big(q^2+(1-q^2)t\big)-\frac{\xi'(q)^2}{A}(1-q^2)\,t .
+\end{equation}
+The function $\Sigma(E,\mu)$ is the annealed exponent of critical points with energy $E$ and radial derivative $\mu$. It is strictly concave in $\mu$ (Lemma~\ref{lem:unique}). Let $\mu(E)$ be its maximizer and
+\begin{equation}\label{eq:m}
+ (\beta,\delta)^\T=\begin{pmatrix}\xi(1)&A\\A&A+B\end{pmatrix}^{-1}\binom E{\mu(E)},\qquad m_E(q)=\beta\xi(q)+\delta q\xi'(q).
+\end{equation}
+In the bulk range $(\beta,\delta)=(\hat\beta E,\hat\delta E)$. Define
+\begin{equation}\label{eq:Phi}
+ \Phi(E)=\sup_{b>0,\,0<q<1}\Big\{\tfrac12\log(1-q^2)+b\,m_E(q)+\mathcal P(\zeta_q,b)-\mathcal P(\xi,b)\Big\}.
+\end{equation}
+
+\begin{theorem}\label{thm:upper}
+If $\Phi(E)>0$ and $\Sigma(E)>0$, then $S_+(E)<\Sigma(E)$. Moreover
+\begin{enumerate}
+\item if $\Phi(E_1)>0$ and $0<E_1<E_b$, then $\Phi(E)>0$ for all $E\in[E_1,E_b)$;
+\item for a fixed set of degrees, the set of $((c_k),E)$ with $\Phi(E)>0$ is open.
+\end{enumerate}
+\end{theorem}
+
+The quantity in braces in \eqref{eq:Phi} bounds from below the increase of the free energy at inverse temperature $b$ when a typical critical point of energy $E$ is planted. Above the ground state energy the conclusion of Theorem~\ref{thm:upper} is trivial, because $Z_N(I)=0$ with high probability while $\Sigma$ may still be positive. It has content only below that energy.
+
+\subsection{A window for the transition}
+
+\begin{theorem}[computer assisted]\label{thm:window}
+Let $\xi(q)=0.6q^2+0.36q^3+0.04q^8$. Then $\Sigma(E)=\frac12\log\frac{28}{13}-\frac{75}{488}E^2$ for $0<E<E_b=1.5862\ldots$, and
+\begin{align*}
+ &S_-(E)=S_+(E)=\Sigma(E)&&\text{for }0<E\le1.565,\\
+ &S_+(E)<\Sigma(E)&&\text{for }1.576\le E<E_b\text{ with }\Sigma(E)>0 .
+\end{align*}
+Here $\Sigma(1.576)>0$ and $E_{\rm loc}=1.5880\ldots>E_b$.
+\end{theorem}
+
+The computer assistance consists of interval arithmetic for (H3) and for a lower bound of $\Phi(1.576)$; see Section~\ref{sec:cert}. The ground state energy is $1.5796$ according to a floating point evaluation of the zero temperature variational formula, so the second line has content on $[1.576,1.5796)$. This last number is not certified and is not used in the proof.
+
+We verified the hypotheses of both theorems for $53$ mixtures of the types $2+3+p$ with $p\in\{8,12,20,40\}$ and $2+4+p$ with $p\in\{20,40\}$. They were selected from a grid of $288$ mixtures by the requirement that a numerical threshold for $\Phi$ lies below $E_{\rm loc}$ and $E_b$ and that the certificate succeeds, so the sample is not representative. For each of them there are $E_0<E_1<E_{\rm loc}$ with $S_\pm=\Sigma$ on $(0,E_0]$ and $S_+<\Sigma$ at $E_1$, with $E_1-E_0$ between $0.015$ and $0.119$ (for the mixture of Theorem~\ref{thm:window} the uniform search gave $1.563$ and $1.578$, which we then refined), and $E_1$ is numerically below the ground state energy. Table~\ref{tab} shows four of them. By Theorem~\ref{thm:upper}(2) the second conclusion persists for nearby mixtures.
+
+\begin{table}[ht]
+\begin{tabular}{lccccc}
+$\xi$ & $E_0$ & $E_{\rm c}$ (conj.) & $E_1$ & $E_{\rm loc}$ & $E_b$\\\hline\rule{0pt}{2.6ex}%
+$0.6q^2+0.36q^3+0.04q^8$ & 1.565 & 1.5723 & 1.576 & 1.5880 & 1.5863\\
+$0.5q^2+0.45q^3+0.05q^{12}$ & 1.580 & 1.5963 & 1.599 & 1.6222 & 1.6955\\
+$0.3q^2+0.56q^3+0.14q^{20}$ & 1.601 & 1.6463 & 1.648 & 1.8063 & 2.0279\\
+$0.3q^2+0.63q^4+0.07q^{20}$ & 1.781 & 1.8043 & 1.809 & 1.8864 & 1.9014
+\end{tabular}
+\medskip
+\caption{The rates agree on $(0,E_0]$ and differ at $E_1$ (both by interval arithmetic). The other columns are rounded numerical values. $E_{\rm c}$ is the conjectural transition of Section~\ref{sec:conj}. A value of $E_{\rm loc}$ above $E_b$ is an extrapolation of the bulk formula.}\label{tab}
+\end{table}
+
+\subsection{Relation to earlier work}
+Annealed exponents for spherical mixtures are due to Auffinger and Ben Arous \cite{ABA}. For pure models the typical count follows the expected one at sufficiently low energies \cite{Subag17}, and at arbitrary energies for large degree \cite{SZ}; see the survey \cite{Survey}, and \cite{BSZ} for perturbations of pure models. Belius and Schmidt \cite{BS} matched exponential moments for local maxima with a prescribed radial derivative. For full mixtures in the sense of \cite{ABA} the expected number of critical points can be exponentially large at levels where typically there are none \cite[Corollary~4.1]{ABA}. We are interested in energies at which both rates are positive.
+
+That annealed and quenched complexities differ in mixtures is well known in physics. Kent-Dobias and Kurchan \cite{KDK} solved the replica equations and gave two examples: a $3+16$ model whose complexity has one-step replica symmetry breaking, and a $2+4$ model with full replica symmetry breaking that sets in continuously. The line given by equality in (H2) is their equation (68) for the boundary of the latter phase; see also \cite[Eq.~(14)]{KD}. Kent-Dobias \cite{KD} determined where one-step solutions branch off the annealed one in $3+s$ models. De Chirico and Leuzzi \cite{DL2} test for both a discontinuous and a continuous appearance of clusters in the Sherrington--Kirkpatrick model and find a continuous transition. The phenomenon and the local condition are therefore not new. We are not aware of earlier proofs that $S_\pm=\Sigma$ up to an energy close to a transition that the condition at overlap zero does not detect, or that $S_+<\Sigma$ at an energy below $E_{\rm loc}$ where critical points exist. For $\xi=0.7q^2+0.3q^6$ a companion draft \cite{Core} treats the continuous case, where the transition is exactly at $E_{\rm loc}$.
+
+The methods have precedents. The combination of the Kac--Rice formula, conditional free energies and the Cauchy--Schwarz inequality for the determinant is used in \cite{BSZ}. Second moments restricted to typical points are used in \cite{HS} for ground states, and the sphere is divided according to eigendirections of the quadratic part in \cite{BBF}. Section~\ref{sec:lower} follows the scheme of \cite{Core}. The new points there are that all homogeneous components are fixed, that mixtures of both parities and components of degree three are allowed below $E_{\rm loc}$, and that no property of $\Delta$ other than its sign is used. The arguments below do not rely on \cite{Core}.
+
+\subsection*{Use of AI tools}
+AI assistants (Anthropic Claude and OpenAI Codex) were used to find and check the proofs, to write the verification programs and to prepare the text. The proofs have so far been checked only with AI assistance and have not been reviewed by an independent human expert.
+
+\section{One-point formulas}\label{sec:one}
+
+\subsection{Notation}
+``Rate'' means the limit of $N^{-1}\log$. The area of $S^{N-1}$ has rate $\frac12\log(2\pi e/N)$ up to $o(1)$. A GOE matrix has independent centred Gaussian entries on and above the diagonal, of variance $1/N$ off the diagonal and $2/N$ on it. Let $\rho$ be the semicircle law on $[-2,2]$ and $\Omega(x)=\int\log|x-y|\rho(dy)$. Then $\Omega$ is $C^1$, $\Omega(x)=x^2/4-1/2$ on $[-2,2]$, and $\Omega''<0$ outside.
+
+\subsection{Value, gradient and Hessian}
+Extend $F$ to $\R^N$ by $N\E F(x)F(y)=\xi(x\cdot y)$. At a unit vector $u$ let $\nabla F(u)$ be the tangential gradient and $\partial_rF(u)=\sum_kkF_k(u)$ the radial derivative. Differentiating the covariance shows that $(F(u),\partial_rF(u))$, $\nabla F(u)$ and the tangential part $T_u$ of the Euclidean Hessian are independent. The $N$-covariance of the first pair is the matrix in \eqref{eq:m}, $\nabla F(u)$ has $N$-covariance $A\,I$, and $T_u$ is $\sqrt B$ times a GOE matrix on $u^\perp$ (with entries normalized by $N$). The covariant Hessian is $\Hess F(u)=T_u-\partial_rF(u)I$.
+
+\begin{lemma}\label{lem:det}
+Let $W$ be a GOE matrix of size $N-1$ or $N$, normalized by $N$, and $x$ in a compact set. Then $\E|\det(W-x)|^2\le e^{2N\Omega(x)+o(N)}$ and $\E|\det(W-x)|\ge e^{N\Omega(x)-o(N)}$, uniformly in $x$.
+\end{lemma}
+\begin{proof}
+For $\theta>0$ the function $l_\theta(y)=\frac12\log(y^2+\theta^2)\ge\log|y|$ is Lipschitz with constant $1/\theta$. By the Hoffman--Wielandt inequality $\sum_il_\theta(\lambda_i(W)-x)$ is a Lipschitz function of independent standard Gaussian variables with constant $C/\theta$, uniformly in $N$. Gaussian concentration gives
+\[
+ \E\exp\Big(2\sum_il_\theta(\lambda_i(W)-x)\Big)\le\exp\Big(2\,\E\sum_il_\theta(\lambda_i(W)-x)+\frac{C}{\theta^2}\Big).
+\]
+Let $N\to\infty$, using the semicircle law, and then $\theta\downarrow0$. The convergence is uniform on compact sets by equicontinuity and Dini's theorem. The lower bound is contained in \cite{BBM}.
+\end{proof}
+
+By the Kac--Rice formula \cite[Ch.~6]{AW} and Lemma~\ref{lem:det}, $\Sigma(E)=\max_\mu\Sigma(E,\mu)$ with
+\begin{equation}\label{eq:Sigma2}
+ \Sigma(E,\mu)=\tfrac12\Big(1+\log\frac BA\Big)+\Omega\Big(\frac\mu{\sqrt B}\Big)-\frac12\binom E\mu^\T\begin{pmatrix}\xi(1)&A\\A&A+B\end{pmatrix}^{-1}\binom E\mu .
+\end{equation}
+For large $|\mu|$ one uses $\E|\det(\sqrt BW-\mu)|\le C^N(1+|\mu|)^N$ and the Gaussian density of $\partial_rF(u)$.
+
+\begin{lemma}\label{lem:unique}
+$\Sigma(E,\cdot)$ is strictly concave with second derivative bounded away from zero. If $0<E<E_b$, its maximizer is $\mu(E)=2B\hat\delta E\in(0,2\sqrt B)$, the multipliers in \eqref{eq:m} are $(\hat\beta E,\hat\delta E)$, and \eqref{eq:Sigmabulk} holds.
+\end{lemma}
+\begin{proof}
+The second derivative of $\mu\mapsto\Omega(\mu/\sqrt B)$ is at most $1/(2B)$, and that of the quadratic form is $-\xi(1)/D$ with $D=\xi(1)(A+B)-A^2$. Here $D>0$, since $A^2\le\xi(1)\sum k^2c_k=\xi(1)(A+B)$ with equality only for pure models. The sum is negative if and only if $\xi(1)(B-A)+A^2>0$, which holds. In the bulk the equation for the maximizer is $\delta=\mu/(2B)$. With $E=\xi(1)\beta+A\delta$ and $\mu=A\beta+(A+B)\delta$ this gives $(B-A)\delta=A\beta$ and then \eqref{eq:mult}. Moreover $\mu<2\sqrt B$ is equivalent to $E<E_b$. The value of the maximum is
+\[
+ \tfrac12\log\tfrac BA+\tfrac{\mu^2}{4B}-\tfrac12(\beta E+\delta\mu)=\tfrac12\log\tfrac BA-\tfrac12\beta E .\qedhere
+\]
+\end{proof}
+The numbers $y_k$ in \eqref{eq:y} minimize $\sum_ky_k^2/(2c_k)$ subject to $\sum y_k=E$ and $\sum ky_k=\mu(E)$, and the minimum is the quadratic form in \eqref{eq:Sigma2}. So
+\begin{equation}\label{eq:Sigmay}
+ \Sigma(E)=\tfrac12\Big(1+\log\frac BA\Big)+\Omega\Big(\frac{\mu(E)}{\sqrt B}\Big)-\sum_k\frac{y_k^2}{2c_k}.
+\end{equation}
+
+\section{Planting a critical point: proof of Theorem~\ref{thm:upper}}\label{sec:upper}
+
+Let $f_N(b)=N^{-1}\log\int e^{bNF(v)}dv$, with $dv$ the uniform probability on the sphere. As a function of the Gaussian coefficients of $F$, $f_N(b)$ is Lipschitz with constant $Cb/\sqrt N$. By the Parisi formula for spherical mixtures \cite{Tal,Chen,HS}, $\E f_N(b)\to\mathcal P(\xi,b)$. Suppose that the quantity in braces in \eqref{eq:Phi} is at least $4\eta>0$ for some $b,q$, which we fix. Then
+\begin{equation}\label{eq:null}
+ \P\big(f_N(b)\ge\mathcal P(\xi,b)+\eta\big)\le e^{-c_1N}.
+\end{equation}
+
+\subsubsection*{The conditioned field}
+Fix a unit vector $u$ and condition on $F(u)=E'$, $\nabla F(u)=0$, $\partial_rF(u)=\mu'$. For $v=pu+\sqrt{1-p^2}\,w$ with $w\in u^\perp$, $|w|=1$, the conditional mean of $F(v)$ is $\beta'\xi(p)+\delta'p\xi'(p)$, where $(\beta',\delta')$ corresponds to $(E',\mu')$ as in \eqref{eq:m}. For two points with the same $p$ the conditional $N$-covariance is $\zeta_p(w\cdot w')$ minus a constant $\kappa_p\ge0$. The coefficients of $\zeta_p$ of order at least one are nonnegative. This is clear for order at least two. For the first one it says that $\xi'(p)^2\le A\,\xi'(p^2)$, which is the Cauchy--Schwarz inequality for $\sum_kkc_kp^{k-1}$. The constant part of $\zeta_p-\kappa_p$ is the variance of a single Gaussian variable divided by $N$, and it does not affect the free energy in the limit.
+
+Restrict the integral in $f_N(b)$ to $|v\cdot u-q|\le\epsilon$. The density of $v\cdot u$ at $p$ is $(1-p^2)^{(N-3)/2}$ up to a factor polynomial in $N$. Except with exponentially small probability the conditioned field is Lipschitz on the sphere with a constant $C$, so replacing $p$ by $q$ changes $F$ by at most $C\epsilon$. The Parisi formula, now for $\zeta_q$, which may have a linear term \cite{Chen,HS}, then gives
+\[
+ \liminf_N\E\big[f_N(b)\mid u;E',\mu'\big]\ge\tfrac12\log(1-q^2)+b\big(\beta'\xi(q)+\delta'q\xi'(q)\big)+\mathcal P(\zeta_q,b).
+\]
+The law of the noise does not depend on $(E',\mu')$, and the mean is continuous in these variables. Hence there is a neighbourhood $U$ of $(E,\mu(E))$ on which the conditional expectation of $f_N(b)$ is at least $\mathcal P(\xi,b)+2\eta$ for large $N$. By concentration,
+\begin{equation}\label{eq:planted}
+ \P\big(f_N(b)\le\mathcal P(\xi,b)+\eta\ \big|\ u;E',\mu'\big)\le e^{-c_2N},\qquad(E',\mu')\in U .
+\end{equation}
+
+\subsubsection*{Conclusion}
+Let $\mathcal L=\{f_N(b)<\mathcal P(\xi,b)+\eta\}$, so $\P(\mathcal L)\to1$ by \eqref{eq:null}. Let $I\ni E$ be a small interval. By the Kac--Rice formula with the mark $\ind_{\mathcal L}$,
+\[
+ \E[Z_N(I)\ind_{\mathcal L}]=|S^{N-1}|\int_I\!dE'\!\int\!d\mu'\,\varphi_N(E',\mu')\,\E\big[|\det\Hess F(u)|\ind_{\mathcal L}\,\big|\,u;E',\mu'\big],
+\]
+with $\varphi_N$ the density of $(\nabla F,F,\partial_rF)(u)$ at $(0,E',\mu')$. If $I$ is small, then on the part where $(E',\mu')\notin U$ the rate is at most $\Sigma(E)-c_3$, by Lemma~\ref{lem:unique} and the bound for large $|\mu'|$. On $U$ the Cauchy--Schwarz inequality, \eqref{eq:planted} and Lemma~\ref{lem:det} show that the last expectation is at most $e^{-c_2N/2+o(N)}\E|\det(T_u-\mu'I)|$. Therefore, for all sufficiently small $I\ni E$ and a constant $c_4>0$ that does not depend on $I$,
+\[
+ \limsup_NN^{-1}\log\E[Z_N(I)\ind_{\mathcal L}]\le\sup_{E'\in I}\Sigma(E')-c_4 .
+\]
+Markov's inequality, $\P(\mathcal L)\to1$ and $I\downarrow\{E\}$ give $S_+(E)\le\max(0,\Sigma(E)-c_4)<\Sigma(E)$.
+
+\subsubsection*{Structure}
+(1) In the bulk range $m_E(q)=E(\hat\beta\xi(q)+\hat\delta q\xi'(q))$ is increasing in $E$, and the other terms in \eqref{eq:Phi} do not depend on $E$. (2) For fixed $b,q$ the expression in braces is continuous in $((c_k),E)$, because $\mathcal P(\zeta,b)$ is the limit of free energies and hence Lipschitz in the coefficients of $\zeta$, and $\mu(E)$ is continuous by strict concavity. A supremum of continuous functions is positive on an open set.\qed
+
+\section{Two points}\label{sec:pairs}
+
+\begin{lemma}\label{lem:nondeg}
+Let $c>0$ and $P^-(q)=A+q\xi'(q)-(1-q^2)\xi''(q)$. Then for $-1<q<1$
+\[
+ V(q)\ge\frac{4c(1-q^2)}{1+q^2},\qquad P^-(q)\ge4cq^2,\qquad P^-(0)=A-2c>0 .
+\]
+\end{lemma}
+\begin{proof}
+Let $e_u=(v-qu)/\sqrt{1-q^2}$ and $e_v=(u-qv)/\sqrt{1-q^2}$. For each $k$ the $k$-th summand of $V$ is the conditional $N$-variance of $(\partial_{e_u}F_k(u)+\partial_{e_v}F_k(v))/\sqrt2$ given $F_k(u)+F_k(v)$, and the $k$-th part of $P^-$ is the $N$-variance of the normalized difference; both follow from \eqref{eq:cov} below. Hence they are nonnegative. The terms with $k=2$ are the stated bounds.
+\end{proof}
+
+A mark is a nonnegative Borel function $w(u)=w(u,F)$. Let $\ell_0=\frac12\log B+\Omega(\mu(E)/\sqrt B)$.
+
+\begin{lemma}\label{lem:pairs}
+Suppose that $w(u)=0$ unless $|F_k(u)-y_k|\le\omega$ for all $k$ with $c_k>0$, and that $w(u)|\det\Hess F(u)|\le e^{N\ell}$. For every compact $Q\subset(-1,1]$ the expectation of $\sum w(u)w(v)$ over ordered pairs of critical points with $u\cdot v\in Q$ and $1-(u\cdot v)^2\ge N^{-7}$ is at most
+\[
+ \exp N\Big(2\Sigma(E)+2(\ell-\ell_0)+\sup_{q\in Q}\Delta(q;E)+C\omega+o(1)\Big),
+\]
+with $\Delta(0;E)=0$ and $C$ depending on $\xi,E,Q$.
+\end{lemma}
+\begin{proof}
+For tangent vectors $x$ at $u$ and $x'$ at $v$, and $q=u\cdot v$,
+\begin{equation}\label{eq:cov}
+ \begin{aligned}
+ N\Cov(\partial_xF(u),\partial_{x'}F(v))&=\xi'(q)\,x\cdot x'+\xi''(q)(x\cdot v)(u\cdot x'),\\
+ N\Cov(F(u),\partial_{x'}F(v))&=\xi'(q)\,u\cdot x',
+ \end{aligned}
+\end{equation}
+and similarly for each $F_k$. In each of the $N-2$ directions orthogonal to $u$ and $v$ the two derivatives have $N$-covariance matrix with diagonal $A$ and off-diagonal $\xi'(q)$. In the plane of $u,v$ use $e_u,e_v$ from the previous proof. As $e_u\cdot e_v=-q$ and $e_u\cdot v=e_v\cdot u=\sqrt{1-q^2}$, the normalized sum $s$ and difference of $\partial_{e_u}F(u)$ and $\partial_{e_v}F(v)$ are independent. The difference has variance $P^-(q)$, bounded below on $[-1,1]$, and $s$ has variance
+\[
+ P^+(q)=\sum_kc_kk\big[1+(k-1)q^{k-2}(1-q^2)-q^k\big]\ge V(q).
+\]
+The density at $0$ of the two gradients is at most $N^C(N/2\pi)^{N-1}(A^2-\xi'(q)^2)^{-(N-2)/2}$ when $1-q^2\ge N^{-7}$. The vector $((F_k(u)+F_k(v))/\sqrt2)_k$ has $N$-covariance $D=\diag(c_k(1+q^k))$, its covariance with $s$ is the vector with entries $c_kkq^{k-1}\sqrt{1-q^2}$, and it is independent of the other gradient components. If both marks are nonzero, it is within $2\omega$ of $\sqrt2\,y$. By completing squares, the exponent of the joint density of this vector and $s$ at $(\sqrt2\,y,0)$, without the prefactors, is
+\[
+ -\sum_k\frac{y_k^2}{c_k(1+q^k)}-\frac{G(q)^2}{V(q)} ,
+\]
+since the regression of $s$ on the vector has mean $\sqrt2\,G(q)$ and residual variance $V(q)$. Changing $y$ by $O(\omega)$ changes the exponent by $O(\omega)$, uniformly on $Q$: $G^2/V$ is bounded there by Lemma~\ref{lem:nondeg}, and it is a quadratic form in $y$. The product of the marks and determinants in the two-point Kac--Rice formula is at most $e^{2N\ell}$, and pairs contribute the volume $|S^{N-1}||S^{N-2}|(1-q^2)^{(N-3)/2}dq$. Collecting rates and using \eqref{eq:Sigmay} together with $1-\frac1{1+q^k}=\frac{q^k}{1+q^k}$ gives the claim.
+\end{proof}
+
+\section{The lower bound: proof of Theorem~\ref{thm:lower}}\label{sec:lower}
+
+\subsection{Reduction}
+Write $\Delta(q;E)=L(q)+E^2K(q)$. For $0<|q|<1$ we have $|\xi'(q)|<A|q|$, because $\xi$ is not pure quadratic, so $L(q)<0$, and $L(1)=\frac12\log(A/B)<0$. Hence $\Delta(q;E)<0$ implies $\Delta(q;E')<0$ for $E'<E$. The left side of (H2) is increasing in $E$ and $\Sigma$ is decreasing on $(0,E_b)$. So it suffices to prove $S_-(E)\ge\Sigma(E)$ under (H1)--(H3).
+
+Let $M$ be the GOE matrix with $F_2(u)=g\,u^\T Mu$, $g=\sqrt{c/2}$, and $F_>=\sum_{k\ge3}F_k$, which is independent of $M$. Put
+\begin{gather*}
+ A_>=A-2c>0,\qquad \gamma=\frac{2c}{A_>},\qquad s=\frac{A_>}A=\frac1{1+\gamma},\qquad m=\frac{y_2}g=\sqrt{2c}\,(\hat\beta+2\hat\delta)E,\\
+ m_u=u^\T Mu,\qquad r_u=Mu-m_uu,\qquad v_u=|r_u|^2 .
+\end{gather*}
+Then $\nabla F(u)=2gr_u+\nabla F_>(u)$, and (H2) says that $0<m<2-s$.
+
+\subsection{The profile}
+\begin{lemma}\label{lem:profile}
+For $x=2\cos\varphi\in[-2,2]$ and $z=e^{i\varphi}$ let $f(x)=s\,|1-mz+(1-s)z^2|^{-2}$. Then $f$ is bounded above and below by positive constants,
+\[
+ \int f\,d\rho=1,\qquad\int xf\,d\rho=m,\qquad\int x^2f\,d\rho-m^2=s,\qquad\int\log f\,d\rho=\log s-\tfrac{m^2}2+1-s .
+\]
+\end{lemma}
+\begin{proof}
+Let $R(z)=1-mz+(1-s)z^2$. Its zeros lie outside the closed unit disc if and only if $1-s<1$ and $m<1+(1-s)$. This gives the bounds on $f$. The law $\rho$ is the image of $\frac12|1-z^2|^2\frac{d\varphi}{2\pi}$, and $(1-z^2)\overline{R(z)}+(1-\bar z^2)R(z)=s|1-z^2|^2$ on $|z|=1$. So $f\rho$ is the image of $\operatorname{Re}\frac{1-z^2}{R(z)}\frac{d\varphi}{2\pi}$, and $\frac{1-z^2}{R(z)}=1+mz+(m^2+s-2)z^2+\cdots$ converges near the closed disc. The first three identities follow from $x=2\cos\varphi$ and $x^2=2+2\cos2\varphi$. For the last one, $\log R(z)=-mz+(1-s-\frac{m^2}2)z^2+\cdots$ and $\frac12|1-z^2|^2=1-\cos2\varphi$, so $\int\log|R|^2d\rho=-(1-s-\frac{m^2}2)$.
+\end{proof}
+
+Divide $[-2,2]$ into finitely many intervals $B_j$ of length at most $\omega$. Let $\rho_j=\rho(B_j)$, $w_j=\int_{B_j}f\,d\rho$, so $w_j\le\|f\|_\infty\rho_j$. Let $\Pi_j$ be the spectral projection of $M$ for $B_j$, eigenvalues outside $[-2,2]$ being assigned to the nearest interval, and let
+\[
+ \mathcal T=\big\{u\in S^{N-1}:\big||\Pi_ju|^2-w_j\big|\le\omega w_j\text{ for all }j\big\}.
+\]
+Let $g_1\le\dots\le g_N$ be the quantiles of $\rho$ at the levels $(j-\frac12)/N$. For a suitable sequence $e_N\downarrow0$ the event
+\[
+ \mathcal G=\big\{\|M\|\le2+e_N,\ \tfrac1N\textstyle\sum_j(\lambda_j(M)-g_j)^2\le e_N\big\}
+\]
+has probability tending to one. Below, $M\in\mathcal G$, and statements for fixed $M$ are uniform on $\mathcal G$. On $\mathcal T$ we have $m_u=m+O(\omega)$ and $v_u=s+O(\omega)$, up to $o(1)$. The vector $(|\Pi_ju|^2)_j$ for uniform $u$ has a Dirichlet law with parameters $\frac12\operatorname{rank}\Pi_j\sim\frac12N\rho_j$. By Jensen's inequality on each $B_j$ the uniform probability of $\mathcal T$ satisfies
+\begin{equation}\label{eq:shell}
+ \P_u(\mathcal T)\ge\exp N\big(\tfrac12{\textstyle\int}\log f\,d\rho-o(1)\big).
+\end{equation}
+
+\begin{lemma}\label{lem:tail}
+Let $u,v$ be independent and uniform on $\mathcal T$, and $t=(u\cdot v,\,u\cdot Mv,\,u\cdot M^2v)$. There are $C,c_5>0$ depending only on $\|f\|_\infty$ such that $\P(|t|\ge x)\le Ce^{-c_5Nx^2}$ for all $x>0$ and large $N$.
+\end{lemma}
+\begin{proof}
+Fix $u$ and the lengths $|\Pi_jv|$. The directions of the $\Pi_jv$ are independent and uniform on spheres of dimension $\operatorname{rank}\Pi_j-1\ge\frac14N\rho_j$, and $u\cdot M^iv=\sum_j(\Pi_jM^iu)\cdot(\Pi_jv)$. Each summand is sub-Gaussian with variance proxy at most $C|\Pi_jM^iu|^2|\Pi_jv|^2/(N\rho_j)\le C'w_j^2/(N\rho_j)$. The sum of these is at most $C'\|f\|_\infty/N$.
+\end{proof}
+
+\subsection{The weighted count}
+Given $M$, let $p_1(u,e)$ be the density of $(\nabla F(u),(F_k(u))_{k\ge3})$ at $(0,e)$:
+\[
+ p_1(u,e)=\Big(\frac N{2\pi A_>}\Big)^{\frac{N-1}2}\prod_{k\ge3}\Big(\frac N{2\pi c_k}\Big)^{\frac12}\exp\Big(-\frac{N\gamma}2v_u-\sum_{k\ge3}\frac{Ne_k^2}{2c_k}\Big).
+\]
+Let $J=\prod_{k\ge3}[y_k-\omega,y_k+\omega]$, let $p_*$ be the infimum of $p_1$ on $\mathcal T\times J$, and $\Lambda_0=e^{N(\ell_0-\epsilon)}$ with $\epsilon>0$. For a critical point $u\in\mathcal T$ with $e(u)=(F_k(u))_{k\ge3}\in J$ put
+\begin{multline*}
+ w(u)=\frac{p_*}{p_1(u,e(u))}\min\Big(1,\frac{\Lambda_0}{|\det\Hess F(u)|}\Big)\\
+ \times\ind\big\{\sigma_{\min}(\Hess F(u))\ge N^{-3},\ \max_k\|F_k\|_{C^3(S^{N-1})}\le K\big\},
+\end{multline*}
+and $w(u)=0$ otherwise. Here $\sigma_{\min}$ is the smallest absolute value of an eigenvalue, and $K$ depends only on $\xi$ and $E$. Let $W=\sum w(u)$. As $0\le w\le1$ and $F(u)=E+O(\omega)+o(1)$ when $w(u)>0$, we have $Z_N(I)\ge W$ for every open $I\ni E$ if $\omega$ is small.
+
+\begin{lemma}\label{lem:first}
+Let $\Lambda=p_*\Lambda_0|S^{N-1}|\,\P_u(\mathcal T)\,|J|$. If $K$ is large, and $\omega$ is small depending on $\epsilon$, then $\E[W\mid M]=(1+o(1))\Lambda$ and $\Lambda\ge\exp N(\Sigma(E)-2\epsilon)$ for large $N$, uniformly on $\mathcal G$.
+\end{lemma}
+\begin{proof}
+By the Kac--Rice formula given $M$, and the choice of the first factor of $w$,
+\[
+ \E[W\mid M]=p_*|S^{N-1}|\int_{\mathcal T}du\int_Jde\ \E\big[\min(|\det H|,\Lambda_0)\ind\{\sigma_{\min}(H)\ge N^{-3},\max_k\|F_k\|_{C^3}\le K\}\big].
+\]
+The expectation is conditional on $M$, $\nabla F(u)=0$ and $e(u)=e$. Here $H=\tilde T_u-\mu_uI$ with $\mu_u=2gm_u+\sum_{k\ge3}ke_k$ and $\tilde T_u=2gP_uMP_u+\sqrt{B-2c}\,W'$, where $P_u$ is the projection on $u^\perp$ and $W'$ is a GOE matrix independent of the conditioning. So $\E[W\mid M]\le\Lambda$, and we have to show that the events $|\det H|\ge\Lambda_0$, $\sigma_{\min}(H)\ge N^{-3}$ and $\|F_k\|_{C^3}\le K$ have probability $1-o(1)$ on average over $e\in J$, uniformly in $u\in\mathcal T$.
+
+Fix all coordinates of $e$ but one. Then $\mu_u$ runs through an interval of fixed length, and the law of $\tilde T_u$ does not change. For a given spectrum, the set of $\mu$ for which an eigenvalue of $H$ is smaller than $N^{-3}$ in absolute value has length at most $2N^{-2}$. For the determinant, interlacing and Hoffman--Wielandt show that on $\mathcal G$ the matrix $P_uMP_u$ may be replaced by $\diag(g_j)$, and then by a GOE matrix independent of $W'$, at the cost of $o(1)$ in $\frac1N\sum_il_\theta(\lambda_i(H))$ for fixed $\theta$. Since $4g^2+B-2c=B$, that average is close to $\int l_\theta(\sqrt Bx-\mu_u)\rho(dx)\ge\ell_0-C\omega$, up to $o(1)$, with probability $1-o(1)$ by concentration. Moreover $\int_\R(l_\theta(y)-\log|y|)dy=\pi\theta$, so by Markov's inequality in $\mu$, $\frac1N\log|\det H|\ge\ell_0-\epsilon$ except on a proportion $O(\theta/(\epsilon\omega))+o(1)$ of the interval. Let $N\to\infty$, then $\theta\downarrow0$.
+
+For the $C^3$ norms, $\|M\|\le3$ bounds $F_2$. Conditionally on its value and gradient at $u$, whose lengths are bounded, $F_k$ is the sum of a bounded smooth function and an independent field that is a bounded linear image of an unconditioned copy of $F_k$. The norm of the copy is bounded with probability $1-e^{-cN}$ by a net argument. Given $M$ and $\nabla F(u)=0$ only $\sum_{k\ge3}\nabla F_k(u)=-2gr_u$ is prescribed; the individual gradients are then Gaussian with bounded means and variances $O(1/N)$ in each direction, so their lengths are also bounded with probability $1-e^{-cN}$.
+
+For the size of $\Lambda$ collect the rates. By \eqref{eq:shell}, Lemma~\ref{lem:profile} and $\gamma s=1-s$, the rate of $|S^{N-1}|p_*\P_u(\mathcal T)$ is, up to $O(\omega)$, at least
+\begin{align*}
+ &\tfrac12(1-\log A_>)-\tfrac{\gamma s}2+\tfrac12\Big(\log s-\tfrac{m^2}2+1-s\Big)-\sum_{k\ge3}\frac{y_k^2}{2c_k}\\
+ &\qquad=\tfrac12(1-\log A)-\frac{m^2}4-\sum_{k\ge3}\frac{y_k^2}{2c_k}.
+\end{align*}
+As $\frac{m^2}4=\frac{y_2^2}{2c}$, adding $\ell_0-\epsilon$ and comparing with \eqref{eq:Sigmay} gives $\Sigma(E)-\epsilon-O(\omega)$.
+\end{proof}
+
+\subsection{The second moment}
+\subsubsection*{Order of constants}
+First $f$ and $K$ are fixed; they depend on $\xi$ and $E$. If $\xi$ has an odd component $k$, the marks require $F_k(u),F_k(v)\ge y_k/2>0$, while $F_k(-u)=-F_k(u)$, so $y_k\le|F_k(v)-F_k(-u)|\le K'|u+v|$ with $K'$ depending on $K$. Thus there is $q_-<1$, depending on $\xi$ and $E$, with
+\begin{equation}\label{eq:qminus}
+ w(u)w(v)>0\ \Longrightarrow\ u\cdot v\ge-q_- .
+\end{equation}
+If $\xi$ is even, then $F$, $\mathcal T$ and $w$ are even and we may restrict to $q\ge0$, counting pairs $\pm v$ together. Next we choose $q_1>0$ as in \eqref{eq:q1}. By (H3) and continuity, $\theta_0=-\sup\Delta(q;E)>0$, where the supremum is over $q_1\le|q|$, $-q_-\le q\le1$ (over $q_1\le q\le1$ if $\xi$ is even). Finally $\epsilon$ is small compared with $\theta_0$ and $\Sigma(E)$, $\omega$ is small depending on $\epsilon$, and $N\to\infty$.
+
+\subsubsection*{Coincident and nearly coincident points}
+Pairs with $v=u$ (and $v=-u$ if $\xi$ is even) contribute at most $2\Lambda=o(\Lambda^2)$, since $\Lambda$ is exponentially large by (H1). There are no other pairs with $w(u)w(v)>0$ and $1-q^2<N^{-7}$. Indeed, by \eqref{eq:qminus}, or by symmetry, $v$ is at a small distance $\varrho>0$ from $u$. Taylor's formula for the gradient along the geodesic gives $N^{-3}\varrho\le C\varrho^2$, so $1-q^2\ge c'N^{-6}$.
+
+\subsubsection*{Small overlap, $|q|\le q_1$}
+This is the step in which degree three needs care. Work conditionally on $M$. Let $p_2$ be the joint density of $(\nabla F,(F_k)_{k\ge3})$ at $u$ and $v$ at the point $(0,e,0,e')$. Let $X$ be the vector of the values $-2gr_u$, $e$, $-2gr_v$, $e'$, divided by the respective standard deviations times $\sqrt N$, and let $I+\mathcal R$ be the corresponding normalized covariance. For $q_1$ small $\|\mathcal R\|\le\frac12$. Since $(I+\mathcal R)^{-1}\ge I-\mathcal R$,
+\begin{equation}\label{eq:ratio}
+ \log\frac{p_2}{p_1(u,e)p_1(v,e')}\le\frac N2X^\T\mathcal RX-\frac12\log\det(I+\mathcal R).
+\end{equation}
+With $z_u=-2gr_u$ and $\xi_>=\sum_{k\ge3}c_kq^k$, \eqref{eq:cov} gives
+\begin{multline*}
+ \tfrac12X^\T\mathcal RX=\sum_{k\ge3}\frac{e_ke_k'}{c_k}q^k+\sum_{k\ge3}\frac{kq^{k-1}}{A_>}\big(e_k\,z_v\cdot u+e_k'\,z_u\cdot v\big)\\
+ +\frac{\xi_>''(q)(z_u\cdot v)(z_v\cdot u)+\xi_>'(q)\,z_u\cdot z_v}{A_>^2}.
+\end{multline*}
+The numbers $z_u\cdot v$, $z_v\cdot u$ and $z_u\cdot z_v$ are linear combinations of the entries of $t$ in Lemma~\ref{lem:tail} with bounded coefficients. As $\xi_>''(q)=O(q)$ and $\xi_>'(q)=O(q^2)$, the right side is at most $C|q||t|^2$. The blocks of $I+\mathcal R$ are the $N-2$ directions orthogonal to $u,v$, with off-diagonal entry $\xi_>'(q)/A_>=O(q^2)$, and a block of bounded size with off-diagonal entries $O(q)$. So the last term in \eqref{eq:ratio} is at most $C(Nq^4+|q|)$, and altogether
+\begin{equation}\label{eq:couple}
+ \frac{p_2}{p_1(u,e)p_1(v,e')}\le\exp\big(C_1N|q||t|^2+C_1|q|\big),\qquad|q|\le q_1 ,
+\end{equation}
+where we used $q^4\le|q||t|^2$. The constant $C_1$ depends only on $\xi$ and $E$. We choose
+\begin{equation}\label{eq:q1}
+ C_1q_1\le\tfrac12c_5 .
+\end{equation}
+By the definition of the weight $w(u)|\det\Hess F(u)|\le\Lambda_0p_*/p_1(u,e(u))$. In the two-point Kac--Rice formula given $M$ the factors $p_1$ cancel against those in \eqref{eq:couple}, and the contribution of this range to $\E[W^2\mid M]$ is at most
+\[
+ \Lambda^2\,\E\big[\exp(C_1N|q||t|^2+C_1|q|)\ind\{|q|\le q_1\}\big]
+\]
+with $u,v$ independent and uniform on $\mathcal T$. On $|t|\le N^{-2/5}$ the exponent is $O(N^{-1/5})$. On $|t|>N^{-2/5}$ it is at most $\frac12c_5N|t|^2+C$, and Lemma~\ref{lem:tail} and integration by parts bound this part by $CN\exp(-c N^{1/5})$. The contribution is at most $(1+o(1))\Lambda^2$.
+
+\subsubsection*{Large overlap, $|q|\ge q_1$ and $1-q^2\ge N^{-7}$}
+Here we also take the expectation over $M\in\mathcal G$. On $\mathcal T$, $F_2(u)=gm_u=y_2+O(\omega)$, so Lemma~\ref{lem:pairs} applies with $\ell=\ell_0+O(\omega)$, because $w|\det\Hess F|\le\Lambda_0$. By \eqref{eq:qminus} the expected contribution is at most $\exp N(2\Sigma(E)-\theta_0+O(\omega)+o(1))$. By Lemma~\ref{lem:first}, $\Lambda^2\ge\exp N(2\Sigma(E)-4\epsilon)$ on $\mathcal G$. With $\epsilon$ and $\omega$ small compared with $\theta_0$, Markov's inequality shows that with probability $1-o(1)$ over $M$ this contribution is at most $e^{-N\theta_0/4}\Lambda^2$.
+
+\subsubsection*{Conclusion}
+With probability tending to one over $M$, $\E[W^2\mid M]\le(1+o(1))\Lambda^2$ and $\E[W\mid M]=(1+o(1))\Lambda$. By Chebyshev's inequality $W\ge\frac12\Lambda\ge\exp N(\Sigma(E)-3\epsilon)$ with probability tending to one. As $\epsilon$ is arbitrary, $S_-(E)\ge\Sigma(E)$.\qed
+
+\section{Verification for given mixtures}\label{sec:cert}
+
+All parameters below are rational, and all inequalities were checked with the interval arithmetic of the library mpmath \cite{mpmath}.
+
+\subsubsection*{Condition (H3)}
+Both $1-q^2$ over $1-(\xi'(q)/A)^2$ and $V(q)$ are divided by $1-q$ exactly, as integer polynomials, so that the endpoint $q=1$ is regular. For $|q|\le\frac1{20}$ we use $\log(1-x)\le-x$ and verify that
+\[
+ \frac{\Delta(q;E)}{q^2}\le-\frac12\,\frac{1-\varsigma(q)^2}{1-(\xi'(q)/A)^2}+\frac1{q^2}\Big(\sum_k\frac{y_k^2}{c_k}\frac{q^k}{1+q^k}-\frac{G^2}V\Big),\qquad\varsigma(q)=\frac{\xi'(q)}{Aq},
+\]
+has a negative upper bound; the right side is a rational function without a singularity at $0$. If $\xi$ has odd components and $q\le-0.97$, we drop the nonpositive terms $L(q)$ and $-G^2/V$ and use that $q^k/(1+q^k)$ is increasing in $q$ for odd $k$ and at most $\frac12$ for even $k$. The interval $[-1,1]$, or $[0,1]$ for even $\xi$, is subdivided adaptively. For the mixture of Theorem~\ref{thm:window} at $E=1.565$ this took about $3\cdot10^4$ subintervals. As a control, the same program fails at $E=1.567$, beyond the numerical threshold $1.5655$.
+
+\subsubsection*{The bound for $\Phi$}
+Since $\mathcal P(\xi,b)\le b^2\xi(1)/2$ by Jensen's inequality, it is enough to bound $\mathcal P(\zeta_q,b)$ from below. The functional in \eqref{eq:CS} is convex in $x$. We linearize it at $x_0=\ind_{[t_0,1]}$. If $a(u)$ is its directional derivative at $x_0$ towards $\ind_{[u,1]}$, then
+\[
+ \mathcal P(\zeta_q,b)\ge P(x_0)+\min\big(0,\inf_{0\le u<1}a(u)\big),
+\]
+with
+\[
+ P(x_0)=\tfrac12\Big[b^2(\zeta_q(1)-\zeta_q(t_0))+\frac{t_0}{1-t_0}+\log(1-t_0)\Big],
+\]
+and $2a(u)=h(u)-h(t_0)$, where
+\[
+ h(u)=-b^2\zeta_q(u)+\begin{cases}\dfrac{u^2}{2(1-t_0)^2},&u\le t_0,\\[2mm]\dfrac{t_0^2}{2(1-t_0)^2}+\Big(\dfrac{t_0}{(1-t_0)^2}-\dfrac1{1-t_0}\Big)(u-t_0)-\log\dfrac{1-u}{1-t_0},&u\ge t_0 .\end{cases}
+\]
+The infimum is bounded by interval arithmetic on a uniform grid with a separate estimate near $u=1$. For Theorem~\ref{thm:window} we take $E=1.576$, $b=\frac{237}{250}$, $q=\frac{169}{500}$, $t_0=0.142337$ and a grid of $6\cdot10^4$ cells. The resulting lower bound for $\Phi(1.576)$ is $1.18\cdot10^{-5}$. Together with $\Sigma(1.576)>0$ and Theorem~\ref{thm:upper} this proves the second line of Theorem~\ref{thm:window}. The first line follows from Theorem~\ref{thm:lower}, since (H1) and (H2) at $E=1.565$ are verified in the same way.\qed
+
+The programs, the inputs for all $53$ mixtures and their output accompany this paper. They include comparisons of the interval bounds with direct evaluations of \eqref{eq:Delta} and \eqref{eq:CS}, and controls that must be rejected.
+
+\section{A conjecture for the transition}\label{sec:conj}
+
+This section is not rigorous. For integer $n\ge1$ let $\Psi_n(q;E)$ be the exponential rate of the expected number of $n$-tuples of critical points with all pairwise overlaps equal to $q$, energy $E$ and radial derivative $\mu(E)$. It is given by an explicit formula that is analytic in $n$. Let
+\[
+ D(q;E)=\partial_n\Psi_n(q;E)\big|_{n=1}-\Sigma(E),\qquad E_{\rm c}=\sup\{E:\ D(q;E')\le0\text{ for all }q\in[0,1),\ E'\le E\}.
+\]
+This is the slope at $x=1$ of the one-step replica symmetry breaking expression, the quantity used in the replica literature to detect a transition \cite{KDK,DL2}.
+
+\begin{conjecture}\label{conj}
+For the mixtures of Section~\ref{sec:intro}, $S_-(E)=S_+(E)=\Sigma(E)$ for $0<E<E_{\rm c}$. If $E_{\rm c}$ is below the ground state energy and $\Sigma(E_{\rm c})>0$, then $S_+(E)<\Sigma(E)$ for $E$ slightly larger than $E_{\rm c}$.
+\end{conjecture}
+
+The numerical evidence is as follows.
+
+\subsubsection*{From above}
+The lower bound for $\Phi$ in Section~\ref{sec:cert} becomes positive at an energy $E_F$ that is close to $E_{\rm c}$. For the third mixture in Table~\ref{tab}, $E_F-E_{\rm c}\approx2\cdot10^{-5}$. For seven mixtures that we computed the difference was positive and between $8\cdot10^{-6}$ and $2.5\cdot10^{-3}$. We do not have an explanation for the smallest of these differences.
+
+\subsubsection*{From below}
+Theorem~\ref{thm:lower} stops at the energy where $\Delta$ vanishes for some $q\ne0$. There the expected number of neighbours of a dominant critical point at overlap $q$ reaches $e^{N\Sigma}$. The expectation may be carried by rare critical points with atypically many neighbours. We computed the typical number of neighbours with a replica symmetric ansatz, with an additional overlap $r$ between neighbours, and minimized over $r$. The energy at which this number reaches $e^{N\Sigma}$ at some $q\neq0$ is, for the four mixtures of Table~\ref{tab}, $1.5722$, $1.5963$, $1.6464$ and $1.8047$, which agrees with $E_{\rm c}$ within the resolution of the computation. This is a consistency check within the replica method and not independent evidence.
+
+A proof of the first half of the conjecture along these lines would need a rigorous upper bound for the typical number of neighbours, for critical points of arbitrary index. We do not know such a bound.
+
+\begin{thebibliography}{99}
+\bibitem{ABA} A. Auffinger and G. Ben Arous, Complexity of random smooth functions on the high-dimensional sphere, \emph{Ann. Probab.} \textbf{41} (2013), 4214--4247. \href{https://doi.org/10.1214/13-AOP862}{doi:10.1214/13-AOP862}.
+
+\bibitem{AW} J.-M. Aza\"is and M. Wschebor, \emph{Level Sets and Extrema of Random Processes and Fields}, Wiley, 2009, Chapter 6, pp.~160--183. \href{https://doi.org/10.1002/9780470434642.ch6}{Rice formulas for random fields}.
+
+\bibitem{BBF} D. Belius, S. Briend, and V. Fomichov, TAP variational formula for 2-spin models with general interaction matrix and marginality, \href{https://arxiv.org/abs/2610.13670}{arXiv:2610.13670} (2026).
+
+\bibitem{BS} D. Belius and M. A. Schmidt, Complexity of local maxima of given radial derivative for mixed \(p\)-spin Hamiltonians (2022), \href{https://arxiv.org/abs/2207.14361}{arXiv:2207.14361}.
+
+\bibitem{BBM} G. Ben Arous, P. Bourgade, and B. McKenna, Exponential growth of random determinants beyond invariance, \emph{Probab. Math. Phys.} \textbf{3} (2022), 731--789. \href{https://arxiv.org/abs/2105.05000}{arXiv:2105.05000}.
+
+\bibitem{BSZ} G. Ben Arous, E. Subag, and O. Zeitouni, Geometry and temperature chaos in mixed spherical spin glasses at low temperature: the perturbative regime, \emph{Comm. Pure Appl. Math.} \textbf{73} (2020), 1732--1828. \href{https://doi.org/10.1002/cpa.21875}{doi:10.1002/cpa.21875}. \href{https://arxiv.org/abs/1804.10573}{arXiv:1804.10573}.
+
+\bibitem{Chen} W.-K. Chen, The Aizenman--Sims--Starr scheme and Parisi formula for mixed \(p\)-spin spherical models, \emph{Electron. J. Probab.} \textbf{18} (2013), no.~94, 1--14. \href{https://doi.org/10.1214/EJP.v18-2580}{doi:10.1214/EJP.v18-2580}.
+
+\bibitem{DL2} T. De Chirico and L. Leuzzi, Marginal all the way down to equilibrium: full replica symmetry breaking among excited metastable states in the landscape of the Sherrington--Kirkpatrick spin glass, \href{https://arxiv.org/abs/2612.23434}{arXiv:2612.23434} (2026).
+
+\bibitem{HS} B. Huang and M. Sellke, A constructive proof of the spherical Parisi formula, \href{https://arxiv.org/abs/2311.15495}{arXiv:2311.15495} (2023).
+
+\bibitem{Core} B. Jang, Where the typical number of critical points leaves the annealed count in a spherical spin glass, working draft (2026).
+
+\bibitem{KD} J. Kent-Dobias, When is the average number of saddle points typical?, \emph{EPL} \textbf{143} (2023), 61003. \href{https://doi.org/10.1209/0295-5075/acf521}{doi:10.1209/0295-5075/acf521}.
+
+\bibitem{KDK} J. Kent-Dobias and J. Kurchan, How to count in hierarchical landscapes: a full solution to mean-field complexity, \emph{Phys. Rev. E} \textbf{107} (2023), 064111. \href{https://doi.org/10.1103/PhysRevE.107.064111}{doi:10.1103/PhysRevE.107.064111}.
+
+\bibitem{mpmath} The mpmath development team, mpmath: a Python library for arbitrary-precision floating-point arithmetic, \url{https://mpmath.org}.
+
+\bibitem{Subag17} E. Subag, The complexity of spherical \(p\)-spin models: a second moment approach, \emph{Ann. Probab.} \textbf{45} (2017), 3385--3450. \href{https://doi.org/10.1214/16-AOP1139}{doi:10.1214/16-AOP1139}.
+
+\bibitem{Survey} E. Subag, Geometry of spherical spin glasses, \href{https://arxiv.org/abs/2601.15966}{arXiv:2601.15966} (2026), \emph{Proceedings of the International Congress of Mathematicians 2026}, Vol.~6. \href{https://doi.org/10.1137/25M1806557}{doi:10.1137/25M1806557}.
+
+\bibitem{SZ} E. Subag and O. Zeitouni, Concentration of the complexity of spherical pure \(p\)-spin models at arbitrary energies, \emph{J. Math. Phys.} \textbf{62} (2021), 123301. \href{https://doi.org/10.1063/5.0070582}{doi:10.1063/5.0070582}. \href{https://arxiv.org/abs/2109.03163}{arXiv:2109.03163}.
+
+\bibitem{Tal} M. Talagrand, Free energy of the spherical mean field model, \emph{Probab. Theory Related Fields} \textbf{134} (2006), 339--382. \href{https://doi.org/10.1007/s00440-005-0433-8}{doi:10.1007/s00440-005-0433-8}.
+\end{thebibliography}
+\end{document}

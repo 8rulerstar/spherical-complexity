@@ -57,3 +57,17 @@ references:
         given-names: Byungkun
     year: 2026
     notes: "Version 0.1, research draft, not peer reviewed."
+  - type: unpublished
+    title: "Bracketing the energy at which the typical number of critical points falls below its mean in mixed spherical spin glasses"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2026
+    notes: "Version 0.1, computer-assisted research draft, not peer reviewed."
+  - type: unpublished
+    title: "Draft results on the exact transition energy for the typical number of critical points in some mixed spherical spin glasses"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2026
+    notes: "Version 0.1, computer-assisted research draft, proofs in Korean working notes, not peer reviewed."
