@@ -6,7 +6,7 @@ S = Sigma on the RS branch and S < Sigma on the FRSB branch for random three-ter
 Floating point, not certified. Exits nonzero if a sampled point violates a statement.
 """
 import sys
-from mpmath import mp,mpf,quad,findroot,sqrt,log,diff
+from mpmath import mp,mpf,quad,findroot,sqrt,log,diff,nstr
 mp.dps=30
 class Mix:
     def __init__(s,c):  # c: dict p->weight of xi'(t) term t^(p-1)
@@ -112,4 +112,18 @@ if __name__=='__main__':
             prev=q
     print(cnt,'min FRSB gap',mn)
     assert not bad and cnt['F']+cnt['RS+F']>15
+    for p, l, want in ((4, mpf(7)/10, 1.9e-4), (4, mpf(84)/100, 1.0e-8)):   # lengths of (E_th, E_0) quoted after Table 1
+        r = lambda t: sqrt(l + (1-l)*(p-1)*t**(p-2)); x1 = lambda t: l*t + (1-l)*t**(p-1); x = lambda t: l*t*t/2 + (1-l)*t**p/p
+        def pt(tc):
+            Fc = 1/r(tc); d = 1-tc; g = 1-x1(tc); A = x(1)-x(tc)-d*x1(tc); L = d/(g*Fc); b = (Fc-L)/d
+            return L*L*r(1)**2-1, quad(r, [0, tc])+b*A+L*g, log(Fc/L)-1+L/Fc-b*b*A
+        def zero(i, a, b):
+            assert pt(a)[i] > 0 > pt(b)[i]
+            for _ in range(120):
+                c = (a+b)/2; a, b = (c, b) if pt(c)[i] > 0 else (a, c)
+            return pt(a)[1]
+        tb = (2*(p-3)*l/(p*(p-1)*(1-l)))**(mpf(1)/(p-2)); lo, hi = mpf(0), tb*mpf('0.99999')
+        eth, e0 = zero(0, lo, hi), zero(2, lo, hi); alg = quad(r, [0, 1])
+        print('interval', p, nstr(l, 4), nstr(e0-eth, 6), 'algorithmic value strictly inside', eth < alg < e0)
+        assert abs((e0-eth)/want-1) < 0.05 and eth < alg < e0
     print('OK')

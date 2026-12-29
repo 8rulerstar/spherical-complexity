@@ -12,4 +12,6 @@ lam* 8 0.84848485 [True, False]
 lam* 12 0.88 [True, False]
 p3 E0*sqrt3 1.656998364 (known 1.65699)
 {'RS': 21, 'notI': 12, 'RS+F': 2, 'F': 24} min FRSB gap {'gap': mpf('0.00000000396246260366912733338751346592133')}
+interval 4 0.7 0.000193379 algorithmic value strictly inside True
+interval 4 0.84 1.02317e-8 algorithmic value strictly inside True
 OK

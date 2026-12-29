@@ -1,14 +1,16 @@
 # The typical number of critical points near the ground state of spherical spin glasses with one inflection
 
-Byungkun Jang · Working draft, version 0.1 · 29 December 2026
+Byungkun Jang · Working draft, version 0.2 · 29 December 2026
 
 [Manuscript](near-ground.pdf) (45 pages) · [TeX](near-ground.tex) · [Programs](check/) · [Reference output](logs/)
 
-This is an unrefereed draft. The results were derived and written with substantial AI assistance (Anthropic Claude). The proofs have been checked only by AI reviewers and by numerical computation. No human expert has reviewed them, and nothing is formally verified. The search for earlier results is not complete, and no claim of priority is made.
+This is an unrefereed draft. Version 0.2 changes explanations only: it names conventions, says more on one uniformity step in Section 4 and states how short the energy interval can be. The theorems are those of version 0.1, which is in [release v1.9](https://github.com/8rulerstar/spherical-complexity/tree/v1.9/K/near-ground-v0.1).
+
+The results were derived and written with substantial AI assistance (Anthropic Claude). The proofs have been checked only by AI reviewers and by numerical computation. No human expert has reviewed them, and nothing is formally verified. The search for earlier results is not complete, and no claim of priority is made.
 
 ## What is claimed
 
-The model is the Gaussian field on the sphere |u|² = N with covariance N ξ(u·v/N), where ξ is a finite mixture normalized by ξ'(1) = 1. The function φ = (ξ'')^(-1/2) is assumed to be first concave and then convex on [0,1]. This is condition (I).
+The model is the Gaussian field on the sphere |u|² = N with covariance N ξ(u·v/N), where ξ is a finite mixture normalized by ξ'(1) = 1. The pure quadratic model is excluded. The function φ = (ξ'')^(-1/2) is assumed to be first concave and then convex on [0,1]. This is condition (I).
 
 * **Upper bound (Theorem 1.2(a)).** There are a threshold E_th below the ground state energy E_0 and an explicit function S > 0 on (E_th, E_0) such that, with probability tending to one, the number of critical points near energy E is at most exp(N(S(E) + o(1))).
 * **Exact exponent (Theorem 1.2(b)).** If ξ also satisfies a condition (I⁺) on its continuation beyond [0,1], the number of local maxima near energy E is at least exp(N(S(E) - o(1))). So S(E) is the exponent of the typical number, both of local maxima and of all critical points.
@@ -28,8 +30,9 @@ Python with NumPy, SciPy and mpmath. The recorded run used Python 3.15.2, NumPy 
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS
+python3 -m pip install numpy scipy mpmath   # in a virtual environment
 python3 -B replay.py
-tectonic near-ground.tex
+tectonic --outdir /tmp near-ground.tex   # does not overwrite the PDF listed in SHA256SUMS
 ~~~
 
 All programs use floating point or uncertified high precision. None of the proofs uses their output.
@@ -37,7 +40,7 @@ All programs use floating point or uncertified high precision. None of the proof
 | Program | What it checks |
 |---|---|
 | `branch_values.py` | Table 1 and the example in Section 6.5 |
-| `branch_scan.py` | A second implementation of Table 1, and the inequalities of Theorems 1.2 and 1.4 at sampled points of random three-term mixtures (`--full` for more) |
+| `branch_scan.py` | A second implementation of Table 1, the interval lengths and the comparison with ∫√ξ'' quoted in the text, and the inequalities of Theorems 1.2 and 1.4 at sampled points of random three-term mixtures (`--full` for more) |
 | `chain_bound.py` | Covariance formulas of Section 3 on finite vectors, and convergence of the chain bound to S |
 | `window.py` | The identities and the window inequality of Section 4 for eleven sample parents. The inequality is sampled, which is not a proof |
 

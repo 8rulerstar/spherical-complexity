@@ -13,7 +13,7 @@ We multiply \(H\) by a constant so that \(\xi'(1)=1\), and write
  X=\xi(1),\qquad B=\xi''(1),\qquad \phi=(\xi'')^{-1/2}.
 \]
 We assume \(B>1\), which excludes only the pure quadratic model. Energies are \(E=H/N\), and
-\(E_0=\lim_N N^{-1}\E\max_{S_N}H\) is the ground state energy. The interesting energies are positive and close to \(E_0\).
+\(E_0=\lim_N N^{-1}\E\max_{S_N}H\) is the ground state energy. The interesting energies are positive and close to \(E_0\). In the physics literature one often minimizes. As \(-H\) has the law of \(H\), our local maxima near \(E\) correspond to local minima near \(-E\).
 
 For \(\delta>0\) let \(\mathcal N_\delta(E)\) and \(\mathcal N^{\max}_\delta(E)\) be the numbers of critical points and of local maxima \(u\) of \(H|_{S_N}\) with \(|H(u)/N-E|<\delta\).
 
@@ -35,7 +35,7 @@ Two families of parameters describe the answer.
  \beta=\frac1L-L,\qquad E=L+\beta X,\qquad S=\tfrac12\bigl[-2\log L-1+L^2-\beta^2X\bigr].
 \end{equation}
 
-\emph{Full (FRSB) branch.} For \(0<t_c<t_b\) put \(F_c=\phi(t_c)\), \(d=1-t_c\), \(g=1-\xi'(t_c)\), \(A=X-\xi(t_c)-d\,\xi'(t_c)\) and
+\emph{Full (FRSB) branch.} The name refers to the continuous part \([0,t_c]\) of the overlap structure, which is followed by a gap. For \(2+p\) mixtures this branch lies in the \(1\)-FRSB phase of \cite{AZ} or, if the ground state is still \(1\)-RSB, does not occur. In their FRSB phase we claim nothing (Section~\ref{sec:examples}). For \(0<t_c<t_b\) put \(F_c=\phi(t_c)\), \(d=1-t_c\), \(g=1-\xi'(t_c)\), \(A=X-\xi(t_c)-d\,\xi'(t_c)\) and
 \begin{equation}\label{eq:FRSB}
 \begin{gathered}
  L=\frac{d}{gF_c},\qquad \beta=\frac{F_c-L}{d},\qquad E=\int_0^{t_c}\sqrt{\xi''(t)}\,dt+\beta A+Lg,\\
@@ -47,7 +47,7 @@ To a point of either branch we attach the function \(\Gamma\) that equals \(\phi
 \begin{itemize}
 \item[\textbf{(I\(^+\))}] At the given point of the branch, \(\Gamma(t)<\phi(t)\) for \(1<t<1+L/\beta\).
 \end{itemize}
-It holds at every point if \(\phi\) is convex on \([t_b,\infty)\).
+It holds at every point if \(\phi\) is convex on \([t_b,\infty)\). The part of the FRSB branch that is used is an interval of values \(t_c\), determined in Proposition~\ref{prop:branch}.
 
 \begin{theorem}\label{thm:main}
 Assume \textup{(I)}. There are \(\Eth<E_0\) and a continuous function \(S\colon(\Eth,E_0)\to(0,\infty)\), given parametrically by \eqref{eq:RS} and \eqref{eq:FRSB}, with \(S'(E)=-\beta<0\) and \(S(E)\to0\) as \(E\uparrow E_0\), such that the following hold for every \(E\in(\Eth,E_0)\).
@@ -58,7 +58,7 @@ Assume \textup{(I)}. There are \(\Eth<E_0\) and a continuous function \(S\colon(
 If \(\xi''(0)B<1\), then \(\Eth=\Eb:=(1+X(B-1))/\sqrt B\), and as \(E\) increases from \(\Eth\) the point runs through the RS branch and then, unless \(S\) vanishes first, passes to the FRSB branch at \(L=\sqrt{\xi''(0)}\), \(t_c=0\). If \(\xi''(0)B\ge1\), the whole interval belongs to the FRSB branch and \(\Eth\) is the energy at which \(L^2B=1\) (the limit \(t_c\downarrow0\) of the branch if \(\xi''(0)B=1\)).
 \end{theorem}
 
-The threshold has a spectral meaning. The first moment in our upper bound is carried by critical points with radial derivative \(1/L+BL\), which suggests that this is the typical value (we do not prove it). The upper edge of the spectrum of the Hessian before the radial shift is \(2\sqrt B\), and the two meet exactly when \(L^2B=1\). We make no claim about \(E<\Eth\), where typical critical points are expected to be saddles.
+The threshold has a spectral meaning. The first moment in our upper bound is carried by critical points with radial derivative \(1/L+BL\), which suggests that this is the typical value (we do not prove it). The upper edge of the spectrum of the Hessian before the radial shift is \(2\sqrt B\), and the two meet exactly when \(L^2B=1\). We make no claim about \(E<\Eth\), where typical critical points are expected to be saddles. The threshold \(\Eth\) should not be confused with \(\int_0^1\sqrt{\xi''}\), the energy reached by known optimization algorithms. For the four mixtures of Table~\ref{tab:values} the latter lies strictly between \(\Eth\) and \(E_0\) numerically. The parameter \(\beta=-S'(E)\) is not a physical inverse temperature. It is the effective one that selects the energy \(E\).
 
 \begin{corollary}[\(2+p\) mixtures]\label{cor:2p}
 Let \(p\ge3\) and \(\xi'(t)=\lambda t+(1-\lambda)t^{p-1}\) with
