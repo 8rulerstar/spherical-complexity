@@ -1,0 +1,189 @@
+\section{The two branches}\label{sec:branch}
+
+This section is deterministic up to its last step. We derive the formulas \eqref{eq:RS} and \eqref{eq:FRSB}, show that they define a single decreasing function \(S\) of the energy, and identify the energy at which \(S\) vanishes with \(E_0\). Assumption (I) is in force throughout. We write \(c_*=\xi''(0)=2c_2\).
+
+\subsection{Preliminaries on \texorpdfstring{\(\phi\)}{phi}}
+Since \(\sum_p pc_p=1\) and \(B=\sum_p p(p-1)c_p>1\), some \(c_p\) with \(p\ge3\) is positive. Hence \(\xi'''>0\) on \((0,\infty)\), the function \(\xi''\) is strictly increasing, \(\phi\) is strictly decreasing on \((0,\infty)\), and \(0\le c_*<1\).
+
+\begin{lemma}\label{lem:phi}
+\textup{(i)} \(\phi\) is not affine on any subinterval of \((0,\infty)\). \textup{(ii)} If \(t_b>0\), then \(c_*>0\), so \(\phi\) is smooth on \([0,1]\).
+\end{lemma}
+\begin{proof}
+(i) If \(\phi(t)=a+bt\) on an interval, then \(\xi''(t)(a+bt)^2=1\) as polynomials, so \(b=0\) and \(\xi''\) is constant. (ii) If \(c_*=0\), then \(\xi''(t)=ct^m(1+O(t))\) at \(0\) with \(c>0\) and \(m\ge1\), so \(\phi''(t)\sim c^{-1/2}\tfrac m2(\tfrac m2+1)t^{-m/2-2}>0\) near \(0\), and \(\phi\) is not concave on \((0,t_b]\).
+\end{proof}
+
+\subsection{The data and the functional}
+A \emph{datum} is one of the following pairs \((t_c,L)\).
+\begin{itemize}
+\item RS: \(t_c=0\) and \(L\in(0,1)\) with \(L\ge\sqrt{c_*}\). Put \(\beta=1/L-L\).
+\item FRSB: \(0<t_c<t_b\), and \(L=d/(gF_c)\), \(\beta=(F_c-L)/d\) with \(F_c,d,g\) as in \eqref{eq:FRSB}.
+\end{itemize}
+No relation between \(L\) and \(B^{-1/2}\) is imposed yet. The function \(\Gamma\) equals \(\phi\) on \([0,t_c)\) and \(L+\beta(1-t)\) on \([t_c,1+L/\beta]\). In the RS case \(\Gamma(0)=L+\beta=1/L\), and in the FRSB case \(\Gamma(t_c)=L+\beta d=F_c\), so \(\Gamma\) is continuous. We have \(\beta>0\). This is clear for an RS datum. For an FRSB datum, \(g=\int_{t_c}^1\xi''>d\,\xi''(t_c)=d/F_c^2\), which says \(L<F_c\).
+
+When \(t_b>0\) the FRSB formulas make sense at \(t_c=0\), and give there \(F_c=1/\sqrt{c_*}\), \(d=g=1\), \(A=X\), \(L=\sqrt{c_*}\). This is the RS datum with \(L=\sqrt{c_*}\), and the values of \(\beta\), \(E\) and \(S\) in \eqref{eq:RS} and \eqref{eq:FRSB} agree. We call it the \emph{junction}.
+
+Put
+\begin{equation}\label{eq:f}
+ f(t)=\xi'(t)-\int_0^t\frac{ds}{\Gamma(s)^2},\qquad F(t)=\int_0^tf(s)\,ds ,
+\end{equation}
+and
+\begin{equation}\label{eq:Q}
+ Q(\Gamma)=\frac12\int_0^1\Bigl(\xi''(t)\Gamma(t)+\frac1{\Gamma(t)}\Bigr)dt .
+\end{equation}
+
+\begin{lemma}\label{lem:SQ}
+For every datum, \(f=0\) on \([0,t_c]\), \(f(1)=0\), and
+\begin{equation}\label{eq:SQ}
+ E=\int_0^1\xi''\Gamma\,dt,\qquad S=\beta\bigl(Q(\Gamma)-E\bigr)=-\frac{\beta^2}2F(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On \([0,t_c]\) we have \(\Gamma^{-2}=\xi''\), so \(f=0\) there. An affine function satisfies \(\int_a^b\Gamma^{-2}=(b-a)/(\Gamma(a)\Gamma(b))\). For an RS datum this gives \(f(1)=1-1/(\Gamma(0)L)=0\). For an FRSB datum it gives \(f(1)=g-d/(F_cL)=0\). These are the equations that determine \(\beta\) and \(L\).
+
+Next, \(\int_{t_c}^1\xi''=g\) (with \(g=1\) if \(t_c=0\)) and, by parts, \(\int_{t_c}^1(1-t)\xi''(t)\,dt=-d\,\xi'(t_c)+X-\xi(t_c)=A\) (with \(A=X\) if \(t_c=0\)). Since \(\xi''\phi=\sqrt{\xi''}\),
+\[
+ \int_0^1\xi''\Gamma=\int_0^{t_c}\sqrt{\xi''}+Lg+\beta A=E .
+\]
+Therefore \(Q(\Gamma)-E=\frac12\int_0^1(\Gamma^{-1}-\xi''\Gamma)=-\frac12\int_0^1\Gamma f'\). We integrate by parts, using \(f(0)=f(1)=0\), then \(f=0\) on \([0,t_c]\) and \(\Gamma'=-\beta\) on \([t_c,1]\), and obtain \(Q(\Gamma)-E=\frac12\int_0^1\Gamma'f=-\frac\beta2F(1)\). (If \(c_*=0\) then \(t_c=0\) and \(\Gamma\) is affine on \([0,1]\), so no boundary term is singular.)
+
+It remains to compute \(F(1)\). Let \(\Gamma_0=\Gamma(t_c)\), which is \(1/L\) or \(F_c\). As \(f(t_c)=0\),
+\[
+ F(1)=\int_{t_c}^1\bigl(\xi'(t)-\xi'(t_c)\bigr)dt-\int_{t_c}^1\frac{1-t}{\Gamma(t)^2}\,dt
+ =A-\frac1{\beta^2}\Bigl[\log\frac{\Gamma_0}L+\frac L{\Gamma_0}-1\Bigr],
+\]
+where the last integral is \(\int_0^d s(L+\beta s)^{-2}ds\). Thus \(-\frac{\beta^2}2F(1)=\frac12[\log(\Gamma_0/L)-1+L/\Gamma_0-\beta^2A]\), which is \(S\) in \eqref{eq:RS} and in \eqref{eq:FRSB}.
+\end{proof}
+
+\subsection{Signs}
+Let \(h=\Gamma-\phi\) on \([t_c,1]\) (on \((0,1]\) if \(t_c=0\) and \(c_*=0\)). Since \(f'=\xi''-\Gamma^{-2}\), the sign of \(f'\) is the sign of \(h\). By (I) the function \(h\) is convex on \([t_c,t_b]\) and concave on \([t_b,1]\), and by Lemma~\ref{lem:phi} its zeros are isolated. Also \(h(1)=L-B^{-1/2}\) has the sign of \(L^2B-1\).
+
+If \(t_c>0\), or if \(t_c=0\) and \(L=\sqrt{c_*}>0\), then \(\Gamma(t_c)=\phi(t_c)\), and we put
+\[
+ u=\beta+\phi'(t_c)=-h'(t_c) .
+\]
+A datum is \emph{regular} if it is RS with \(L>\sqrt{c_*}\), or if \(\Gamma(t_c)=\phi(t_c)\) and \(u>0\). Otherwise \(\Gamma(t_c)=\phi(t_c)\) and \(u\le0\), and the datum is \emph{irregular}.
+
+\begin{lemma}\label{lem:signs}
+\begin{enumerate}
+\item[(i)] For a regular datum there are \(t_c<z\le1\) such that \(f<0\) on \((t_c,z)\) and \(f>0\) on \((z,1)\). If \(L^2B\ge1\), then \(z=1\) and \(S>0\). If \(S\ge0\), then \(F<0\) on \((t_c,1)\).
+\item[(ii)] For an irregular datum, \(L^2B<1\) and \(S<0\).
+\item[(iii)] If \(t_b=0\) and \(c_*>0\), the datum \(t_c=0\), \(L=\sqrt{c_*}\) is irregular. In particular \(c_*B\ge1\) implies \(t_b>0\).
+\item[(iv)] If \(t_b>0\), then \(u<0\) for all \(t_c<t_b\) close to \(t_b\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Here \(h<0\) on \((t_c,t_c+\epsilon)\) for some \(\epsilon>0\), and \(h(t_c)\le0\) (or \(h(0+)=-\infty\)). By convexity, \(\{h>0\}\cap(t_c,t_b]\) is empty or of the form \((a,t_b]\). By concavity, \(\{h>0\}\cap[t_b,1]\) is an interval, and it contains \(t_b\) if the first set is not empty. So \(\{h>0\}\cap(t_c,1)\) is an interval. It is not empty, since \(f\) decreases near \(t_c\) and \(f(t_c)=f(1)=0\). Let \(a<\omega\) be its end points. Then \(f\) is strictly decreasing on \([t_c,a]\), strictly increasing on \([a,\omega]\) and strictly decreasing on \([\omega,1]\). This gives the sign pattern of \(f\), with \(z=1\) if \(\omega=1\) and \(z\in(a,\omega)\) if \(\omega<1\).
+
+We have \(\omega>t_b\). If \(\omega<1\), then \(h(\omega)=0\), and \(h>0\) at points of \([t_b,\omega)\) near \(\omega\), so \(h(1)<0\) by concavity. Hence \(h(1)\ge0\) forces \(\omega=z=1\), so \(f<0\) on \((t_c,1)\), \(F(1)<0\), and \(S>0\) by \eqref{eq:SQ}. Finally \(F(t_c)=0\), and \(F\) decreases on \([t_c,z]\) and increases on \([z,1]\). If \(S\ge0\), then \(F(1)\le0\), and \(F<0\) on \((t_c,1)\).
+
+(ii) Now \(h(t_c)=0\) and \(h'(t_c)\ge0\). If \(t_b=t_c=0\) and \(h'(0)=0\), then \(h\le0\) by concavity, with isolated zeros, and \(f(1)<0\). So there is no such datum, and we exclude this case. By convexity \(h\ge0\) on \([t_c,t_b]\). If \(h(1)\ge0\), then \(h\ge0\) on \([t_b,1]\) by concavity, and \(f\) is strictly increasing on \([t_c,1]\), against \(f(t_c)=f(1)=0\). So \(h(1)<0\), that is, \(L^2B<1\). Since \(h(t_b)\ge0>h(1)\) and \(h\) is concave on \([t_b,1]\), \(h\) changes sign exactly once on \([t_c,1]\), from plus to minus. So \(f\) first increases and then decreases, \(f>0\) on \((t_c,1)\), \(F(1)>0\) and \(S<0\).
+
+(iii) Here \(h\) is concave on \([0,1]\) with \(h(0)=0\). If \(u>0\), then \(h'(0)<0\), so \(h<0\) on \((0,1]\) and \(f(1)<0\), a contradiction. By (ii) this irregular datum satisfies \(c_*B=L^2B<1\).
+
+(iv) The FRSB formulas extend continuously to \(t_c=t_b<1\), and \(f(1)=0\) and \(\beta>0\) persist there. With \(t_c=t_b\) the function \(h\) is concave on \([t_b,1]\) and \(h(t_b)=0\). If \(h'(t_b)=-u\le0\), then \(h\le0\) with isolated zeros and \(f(1)<0\), a contradiction. So \(u<0\) at \(t_c=t_b\), and \(u\) is continuous in \(t_c\).
+\end{proof}
+
+\subsection{Monotonicity}
+\begin{lemma}\label{lem:mono}
+\begin{enumerate}
+\item[(i)] Along the RS data, \(dS/dL=-\beta\,dE/dL\) and \(dE/dL=1-X-X/L^2\). This is negative for \(L\le B^{-1/2}\), except when \(\xi\) is pure and \(L=B^{-1/2}\), where it is zero.
+\item[(ii)] Along the FRSB data, as functions of \(t_c\in[0,t_b)\),
+\begin{equation}\label{eq:derivs}
+ L'=-\frac{L}{F_c}u,\qquad \beta'=\frac ud\Bigl(1+\frac L{F_c}\Bigr),\qquad
+ E'=\frac{u}{F_cd}\Bigl[(F_c+L)A-\frac{d^2}{F_c}\Bigr],\qquad S'=-\beta E' .
+\end{equation}
+If \(L^2B\le1\), the bracket is positive.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We begin with an inequality. For \(0\le t_c<1\) write \(\xi(t_c+r)-\xi(t_c)-r\xi'(t_c)=\sum_{p\ge2}a_pr^p\), where \(a_p=\xi^{(p)}(t_c)/p!\ge0\). Then
+\[
+ A=\sum_{p\ge2} a_pd^p,\qquad dg=\sum_{p\ge2} pa_pd^p,\qquad d^2B+dg=\sum_{p\ge2} p^2a_pd^p ,
+\]
+and the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:CS}
+ A\ge\frac{d\,g^2}{dB+g},
+\end{equation}
+with equality only if exactly one \(a_p\) is nonzero. For \(t_c>0\) this never happens, because \(a_2,a_3>0\). For \(t_c=0\) it happens only for pure \(\xi\).
+
+(i) We have \(d\beta/dL=-1/L^2-1\). So \(dE/dL=1-X(1+1/L^2)\) and
+\[
+ \frac{dS}{dL}=-\frac1L+L-\beta X\frac{d\beta}{dL}=-\beta\Bigl(1+X\frac{d\beta}{dL}\Bigr)=-\beta\frac{dE}{dL}.
+\]
+By \eqref{eq:CS} with \(t_c=0\), \(X(1+B)\ge1\). If \(L^2\le1/B\), then \(X(1+1/L^2)\ge X(1+B)\ge1\), and equality in both places requires \(L^2=1/B\) and pure \(\xi\).
+
+(ii) We use \(d'=-1\), \(g'=-1/F_c^2\), \(A'=-d/F_c^2\), \(F_c'=\phi'(t_c)=u-\beta\) and \(1/(gF_c)=L/d\). First,
+\[
+ \frac{L'}L=-\frac1d+\frac1{gF_c^2}-\frac{F_c'}{F_c}=-\frac{F_c-L}{dF_c}-\frac{F_c'}{F_c}=-\frac{\beta+F_c'}{F_c}=-\frac u{F_c}.
+\]
+Then \(\beta'=(F_c'-L')/d+\beta/d=(u+Lu/F_c)/d\). Since \(Lg=d/F_c\),
+\[
+ E'=\frac1{F_c}+\beta'A-\frac{\beta d}{F_c^2}-\frac1{F_c}-\frac{dF_c'}{F_c^2}=\beta'A-\frac{du}{F_c^2},
+\]
+which is the stated formula. For \(S\), the ratio \(r=F_c/L\) satisfies \(r'/r=(F_c'+u)/F_c\), and \(1-1/r=\beta d/F_c\), so
+\[
+ S'=\frac12\Bigl[\frac{\beta d}{F_c^2}(F_c'+u)-2\beta\beta'A+\frac{\beta^2d}{F_c^2}\Bigr]
+ =\frac\beta2\Bigl[\frac{2du}{F_c^2}-2\beta'A\Bigr]=-\beta E' .
+\]
+
+For the bracket, \eqref{eq:CS} shows that \((F_c+L)A>d^2/F_c\) follows from
+\[
+ g^2F_c(F_c+L)\ge d(dB+g),
+\]
+the inequality being strict in \eqref{eq:CS} if \(t_c>0\), and also if \(t_c=0\), since \(c_*>0\) and \(B>1\) exclude pure \(\xi\). As \(gF_c=d/L\), the left side equals \(d^2/L^2+gd\). So the condition is \(L^2B\le1\).
+\end{proof}
+
+\subsection{The branch}
+\begin{proposition}\label{prop:branch}
+Assume \textup{(I)}. The data with \(L^2B\le1\) and \(S\ge0\) that are regular, ordered by increasing \(E\), form one continuous curve, described as follows.
+\begin{enumerate}
+\item[(a)] Let \(c_*B<1\). The curve starts at the RS datum \(L=B^{-1/2}\), whose energy is \(\Eb=(1+X(B-1))/\sqrt B\), and \(L\) decreases along it. Either \(S\) vanishes at some RS datum \(L\ge\sqrt{c_*}\), \(L>0\), and the curve ends there, or \(S>0\) at the junction \(L=\sqrt{c_*}\). In the second case \(t_b>0\), and the curve continues along the FRSB data \(0\le t_c\le t_*\), where \(t_*\in(0,t_b)\) and \(S\) vanishes at \(t_*\).
+\item[(b)] Let \(c_*B\ge1\). Then \(t_b>0\), and the curve consists of the FRSB data \(t_{\mathrm{th}}\le t_c\le t_*\), where \(0\le t_{\mathrm{th}}<t_*<t_b\). Here \(t_{\mathrm{th}}\) is the only \(t_c\in[0,t_b)\) with \(L^2B=1\), and \(S\) vanishes at \(t_*\). We have \(t_{\mathrm{th}}=0\) if and only if \(c_*B=1\).
+\end{enumerate}
+Along the curve \(E\) is strictly increasing. Let \(\Eth\) and \(E_*\) be the energies of its first and last point. Then \(S\) is a \(C^1\) function of \(E\in(\Eth,E_*)\), \(S'(E)=-\beta<0\), \(S>0\) on \([\Eth,E_*)\) and \(S(E_*)=0\). Moreover each point of the curve has the following properties.
+\begin{enumerate}
+\item[(i)] \(L^2B\le1\), with equality only at \(\Eth\).
+\item[(ii)] The function \(x\) equal to \(-\phi'/\beta\) on \([0,t_c)\) and to \(1\) on \([t_c,1+L/\beta)\) is nondecreasing with values in \([0,1]\), and \(\Gamma'=-\beta x\) off \(t_c\). It has a jump \(u/\beta>0\) at \(t_c\) if \(t_c>0\).
+\item[(iii)] \(\Gamma^2\xi''=1\) and \(f=0\) on \([0,t_c]\) if \(t_c>0\). In all cases \(f(1)=0\), and \(f\) is negative and then positive on \((t_c,1)\), or negative on all of it. \(F=0\) on \([0,t_c]\), \(F<0\) on \((t_c,1)\), and \(F(1)=-2S/\beta^2\).
+\item[(iv)] If \textup{(I\(^+\))} holds at the point, then \(f<0\) and \(F<F(1)\le0\) on \((1,1+L/\beta)\).
+\item[(v)] If \(\phi\) is convex on \([t_b,\infty)\), then \textup{(I\(^+\))} holds at the point.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:signs}(ii), irregular data have \(S<0\). So all data with \(S\ge0\) are regular, and all data with \(L^2B\ge1\) are regular with \(S>0\).
+
+\emph{FRSB data.} Let \(t_b>0\) and consider \(t_c\in[0,t_b)\). At a point where \(L^2B=1\) we have \(u>0\), hence \(L'<0\). So \(L^2B-1\) can change sign only from plus to minus, and it has at most one zero. At a point where \(S=0\) we have \(u>0\) and \(L^2B<1\), so \(S'=-\beta E'<0\) by Lemma~\ref{lem:mono}. So \(S\) also can change sign only from plus to minus and has at most one zero. Near \(t_b\), Lemma~\ref{lem:signs}(iv) and (ii) give \(L^2B<1\) and \(S<0\).
+
+(b) Let \(c_*B\ge1\). Then \(t_b>0\) by Lemma~\ref{lem:signs}(iii). At \(t_c=0\) we have \(L^2B=c_*B\ge1\), so there is exactly one \(t_{\mathrm{th}}\in[0,t_b)\) with \(L^2B=1\), and \(t_{\mathrm{th}}=0\) exactly when \(c_*B=1\). There \(S>0\), so \(S\) has exactly one zero \(t_*\in(t_{\mathrm{th}},t_b)\). The data with \(L^2B\le1\) and \(S\ge0\) are those with \(t_{\mathrm{th}}\le t_c\le t_*\). They have \(u>0\), so \(E'>0\). No RS datum other than the junction has \(L^2B\le1\) here, since \(L\ge\sqrt{c_*}\ge B^{-1/2}\).
+
+(a) Let \(c_*B<1\). The RS datum \(L=B^{-1/2}\) satisfies \(L>\sqrt{c_*}\), so it is regular with \(L^2B=1\), and \(S>0\). Its energy is \(L+(1/L-L)X=\Eb\). As \(L\) decreases, \(E\) increases strictly and \(S\) decreases strictly, by Lemma~\ref{lem:mono}(i). If \(c_*=0\), then \(S\to-\infty\) as \(L\downarrow0\), because \(\beta^2X\sim X/L^2\) dominates \(-2\log L\), and \(S\) has exactly one zero. If \(c_*>0\) and \(S\le0\) at \(L=\sqrt{c_*}\), there is again exactly one zero in \([\sqrt{c_*},B^{-1/2})\). In these cases there are no further data with \(S\ge0\): if \(t_b>0\), then \(S\le0\) at \(t_c=0\), and \(S<0\) for \(0<t_c<t_b\) by the statement on sign changes. If \(c_*>0\) and \(S>0\) at \(L=\sqrt{c_*}\), then this datum is regular, so \(t_b>0\) by Lemma~\ref{lem:signs}(iii). At \(t_c=0\) we have \(L^2B<1\), so \(L^2B<1\) for all \(t_c\in[0,t_b)\), and \(S\) has exactly one zero \(t_*\in(0,t_b)\). The data with \(0\le t_c\le t_*\) have \(u>0\) and \(E'>0\).
+
+The two parametrizations agree at the junction, so \(E\) is continuous and strictly increasing along the curve. In the interior of the curve the derivatives of \(E\) in Lemma~\ref{lem:mono} do not vanish, so \(dS/dE=-\beta\) on each piece. Since \(\beta\) is continuous along the curve, \(S\) is \(C^1\) across the junction.
+
+(i) was shown along the way. For (ii), let \(t_c>0\). On \([0,t_c)\) the function \(-\phi'\) is nonnegative, and nondecreasing since \(\phi\) is concave on \([0,t_b]\). At \(t_c\) it equals \(\beta-u<\beta\). (iii) is Lemma~\ref{lem:SQ} and Lemma~\ref{lem:signs}(i) with \(S\ge0\). For (iv), \textup{(I\(^+\))} gives \(\Gamma<\phi\), hence \(f'<0\), on \((1,1+L/\beta)\). As \(f(1)=0\), \(f<0\) there, and \(F\) decreases from \(F(1)\le0\).
+
+(v) Now \(h=\Gamma-\phi\) is concave on \([t_b,1+L/\beta]\). In the proof of Lemma~\ref{lem:signs}(i) we found \(\omega\in(t_b,1]\) with \(h>0\) at points of \([t_b,\omega)\) near \(\omega\). Moreover \(h(\omega)=0\): this was noted for \(\omega<1\), and for \(\omega=1\) we have \(h(1)\ge0\) by continuity and \(h(1)\le0\) from \(L^2B\le1\). By concavity \(h<0\) on \((\omega,1+L/\beta]\).
+\end{proof}
+
+\subsection{The end point}
+We use the theorem of Chen and Sen \cite{CS} on the ground state energy, for zero external field. Let \(\mathcal K\) be the set of pairs \((\Lambda,\alpha)\) with \(\Lambda>0\) and \(\alpha\) a nonnegative, nondecreasing, right-continuous function on \([0,1)\) with \(\int_0^1\alpha<\Lambda\). To such a pair attach \(G(t)=\Lambda-\int_0^t\alpha\) and
+\[
+ \mathcal Q(\Lambda,\alpha)=\frac12\Bigl(\xi'(1)\Lambda-\int_0^1\xi''(t)\Bigl(\int_0^t\alpha\Bigr)dt+\int_0^1\frac{dt}{G(t)}\Bigr)=\frac12\int_0^1\Bigl(\xi''G+\frac1G\Bigr)dt .
+\]
+Then \cite[Theorems~1 and~2]{CS} state the following.
+\begin{itemize}
+\item \(E_0=\min_{\mathcal K}\mathcal Q\), and the minimizer is unique.
+\item Put \(\bar g(t)=\xi'(t)-\int_0^tG^{-2}\), and let \(\nu\) be the measure on \([0,1)\) with \(\nu([0,t])=\alpha(t)\). The pair \((\Lambda,\alpha)\in\mathcal K\) is the minimizer if and only if \(\bar g(1)=0\), \(\int_t^1\bar g\ge0\) for all \(t\in[0,1]\), and \(\nu\) is carried by the set of \(t\in[0,1)\) where \(\int_t^1\bar g=0\).
+\end{itemize}
+
+\begin{proposition}\label{prop:ground}
+The last point of the curve in Proposition~\ref{prop:branch} has energy \(E_*=E_0\).
+\end{proposition}
+\begin{proof}
+At this point \(S=0\). Take \(\Lambda=\Gamma(0)\), which is finite since \(\Gamma(0)=1/L\) if \(t_c=0\) and \(\Gamma(0)=c_*^{-1/2}\) if \(t_c>0\), and take \(\alpha=\beta x\) on \([0,1)\). By Proposition~\ref{prop:branch}(ii), \(\alpha\) is nonnegative, nondecreasing and right-continuous, and \(G=\Gamma\). As \(\Gamma(1)=L>0\), the pair lies in \(\mathcal K\). Moreover \(\bar g=f\), so \(\bar g(1)=0\). By \eqref{eq:SQ}, \(F(1)=0\), hence \(\int_t^1\bar g=F(1)-F(t)=-F(t)\). By Proposition~\ref{prop:branch}(iii) this is nonnegative on \([0,1]\) and vanishes on \([0,t_c]\). The measure of \(\alpha\) is carried by \([0,t_c]\), because \(\alpha\) is constant on \([t_c,1)\). So the pair is the minimizer, and \(E_0=Q(\Gamma)\). By Lemma~\ref{lem:SQ}, \(0=S=\beta(Q(\Gamma)-E_*)\), and \(E_*=Q(\Gamma)=E_0\).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:main}}]
+Let \(\Eth\) and \(S\) be as in Proposition~\ref{prop:branch}. By Proposition~\ref{prop:ground} the curve ends at \(E_0\). So \(S\) is defined, continuous and positive on \((\Eth,E_0)\), with \(S'=-\beta<0\) and \(S(E)\to0\) as \(E\uparrow E_0\). The description of \(\Eth\) and the order of the branches are parts (a) and (b) of Proposition~\ref{prop:branch}. Let \(E\in(\Eth,E_0)\). The bound \(\Sbig(E)\le S(E)\) is Theorem~\ref{thm:upper} at the point of energy \(E\). If \textup{(I\(^+\))} holds at this point, Proposition~\ref{prop:verify} provides the hypotheses of Theorem~\ref{thm:lower}, which gives \(\Ssmall(E)\ge S(E)>0\). Since \(\Ssmall(E)\le\Sbig(E)\) when \(\Ssmall(E)\ge0\), all three numbers are equal.
+\end{proof}

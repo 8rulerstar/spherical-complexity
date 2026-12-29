@@ -1,0 +1,32 @@
+FRSB 2+4 beta 0.494 q 0.3853 q* 0.1310 S 0.00005 L2B 0.996
+  k=5  F-P 1.1e-16  sumTr 8.74e-07  Lam 1.11e-09  D/2 8.73e-07(chk 1.0e-15) | E-Ehat(q) 0.0e+00  max(etr-Ehat) -1.19e-04  idT 5.9e-15 idJ 5.8e-15  minI*Pi/D2 0.910 hardy>=1.9e-07 E err 0.0e+00
+  k=10  F-P 1.1e-16  sumTr 1.09e-07  Lam 6.58e-11  D/2 1.09e-07(chk 2.4e-16) | E-Ehat(q) 0.0e+00  max(etr-Ehat) -4.12e-05  idT 1.3e-14 idJ 1.3e-14  minI*Pi/D2 0.910 hardy>=6.8e-06 E err 0.0e+00
+  k=20  F-P 1.1e-16  sumTr 1.36e-08  Lam 4.00e-12  D/2 1.36e-08(chk 7.1e-16) | E-Ehat(q) 0.0e+00  max(etr-Ehat) -1.31e-04  idT 8.7e-14 idJ 8.9e-14  minI*Pi/D2 0.909 hardy>=7.4e-05 E err 0.0e+00
+  k=40  F-P 1.1e-16  sumTr 1.70e-09  Lam 2.46e-13  D/2 1.70e-09(chk 3.9e-16) | E-Ehat(q) 0.0e+00  max(etr-Ehat) -7.99e-04  idT 2.3e-13 idJ 2.3e-13  minI*Pi/D2 0.909 hardy>=4.8e-04 E err 0.0e+00
+FRSB 2+3+4+7 beta 1.108 q 0.6397 q* 0.4324 S 0.00005 L2B 0.994
+  k=5  F-P 0.0e+00  sumTr 1.59e-05  Lam 1.48e-07  D/2 1.57e-05(chk 9.3e-16) | E-Ehat(q) 1.1e-16  max(etr-Ehat) -9.00e-04  idT 1.2e-14 idJ 1.2e-14  minI*Pi/D2 0.327 hardy>=3.5e-06 E err 0.0e+00
+  k=10  F-P 0.0e+00  sumTr 1.93e-06  Lam 8.87e-09  D/2 1.92e-06(chk 1.0e-15) | E-Ehat(q) 1.1e-16  max(etr-Ehat) -2.78e-04  idT 3.2e-14 idJ 4.3e-14  minI*Pi/D2 0.327 hardy>=4.1e-05 E err 0.0e+00
+  k=20  F-P 0.0e+00  sumTr 2.38e-07  Lam 5.43e-10  D/2 2.38e-07(chk 3.4e-16) | E-Ehat(q) 1.1e-16  max(etr-Ehat) -7.25e-04  idT 1.4e-13 idJ 1.4e-13  minI*Pi/D2 0.327 hardy>=5.3e-04 E err 0.0e+00
+  k=40  F-P 0.0e+00  sumTr 2.96e-08  Lam 3.36e-11  D/2 2.96e-08(chk -1.7e-15) | E-Ehat(q) 1.1e-16  max(etr-Ehat) -4.28e-03  idT 4.0e-13 idJ 4.0e-13  minI*Pi/D2 0.327 hardy>=3.2e-03 E err 0.0e+00
+FRSB 2+5 beta 0.876 q 0.5669 q* 0.2324 S 0.00035 L2B 0.986
+  k=5  F-P -1.1e-16  sumTr 3.33e-06  Lam 9.38e-09  D/2 3.32e-06(chk -2.3e-17) | E-Ehat(q) 0.0e+00  max(etr-Ehat) -2.40e-04  idT 8.9e-15 idJ 9.8e-15  minI*Pi/D2 0.451 hardy>=2.8e-06 E err 1.1e-16
+  k=10  F-P -1.1e-16  sumTr 4.14e-07  Lam 5.58e-10  D/2 4.13e-07(chk -2.1e-16) | E-Ehat(q) 0.0e+00  max(etr-Ehat) -6.02e-05  idT 3.9e-14 idJ 4.6e-14  minI*Pi/D2 0.451 hardy>=3.0e-05 E err 1.1e-16
+  k=20  F-P -1.1e-16  sumTr 5.16e-08  Lam 3.39e-11  D/2 5.15e-08(chk -9.1e-16) | E-Ehat(q) 0.0e+00  max(etr-Ehat) -3.52e-04  idT 1.4e-13 idJ 1.3e-13  minI*Pi/D2 0.451 hardy>=2.6e-04 E err 1.1e-16
+  k=40  F-P -1.1e-16  sumTr 6.43e-09  Lam 2.09e-12  D/2 6.43e-09(chk 1.5e-15) | E-Ehat(q) 0.0e+00  max(etr-Ehat) -2.21e-03  idT 3.4e-13 idJ 4.3e-13  minI*Pi/D2 0.451 hardy>=1.6e-03 E err 1.1e-16
+1RSB {3: 1.0, 80: 0.24421317108223028, 2: 0.1675346379065559} beta 3.120 q 0.9902 q* 0.8825 S 0.07863 L2B 0.674
+  k=1  F-P 6.2e-13  sumTr -1.22e-13  Lam -1.22e-13  D/2 1.06e-24(chk -2.2e-16) | E-Ehat(q) 1.0e-14  max(etr-Ehat) -1.08e-06  idT 9.1e-13 idJ 1.1e-12  minI*Pi/D2 0.009 hardy>=7.4e-09 
+1RSB {4: 1.0, 80: 0.596313377769084, 2: 0.03522467611791573} beta 2.128 q 0.9925 q* 0.8810 S 0.03105 L2B 0.541
+  k=1  F-P -1.4e-11  sumTr 7.13e-12  Lam 7.13e-12  D/2 5.87e-22(chk -2.2e-16) | E-Ehat(q) -7.0e-12  max(etr-Ehat) -1.05e-06  idT 1.4e-12 idJ 1.4e-12  minI*Pi/D2 0.005 hardy>=3.3e-12 
+1RSB {4: 1.0, 61: 0.2768336830382199, 2: 0.21699335200383058} beta 2.651 q 0.9829 q* 0.9051 S 0.00580 L2B 0.777
+  k=1  F-P 1.6e-11  sumTr -5.54e-12  Lam -5.54e-12  D/2 1.46e-22(chk 2.2e-16) | E-Ehat(q) 1.3e-12  max(etr-Ehat) -6.12e-08  idT 6.8e-13 idJ 6.8e-13  minI*Pi/D2 0.020 hardy>=8.2e-11 
+1RSB {5: 1.0, 61: 0.8131344604592039} beta 1.654 q 0.9860 q* 0.8850 S 0.03988 L2B 0.707
+  k=1  F-P -1.5e-12  sumTr 1.39e-12  Lam 1.39e-12  D/2 4.79e-24(chk -4.4e-16) | E-Ehat(q) 3.0e-12  max(etr-Ehat) -7.66e-07  idT 6.8e-13 idJ 6.8e-13  minI*Pi/D2 0.005 hardy>=1.8e-08 
+1RSB {3: 1.0, 61: 0.8409961404177958, 2: 0.22664094769077434} beta 1.885 q 0.9916 q* 0.7953 S 0.03153 L2B 0.473
+  k=1  F-P -9.7e-13  sumTr 3.38e-13  Lam 3.38e-13  D/2 3.50e-24(chk -3.5e-24) | E-Ehat(q) -1.8e-14  max(etr-Ehat) -1.48e-05  idT 9.1e-13 idJ 6.8e-13  minI*Pi/D2 0.004 hardy>=2.0e-10 
+RS {3: 0.2, 4: 0.05} beta 0.993 q 0.6156 q* 0.0000 S 0.01620 L2B 0.865
+  k=0  F-P 0.0e+00  sumTr 0.00e+00  Lam 0.00e+00  D/2 0.00e+00(chk 0.0e+00) | E-Ehat(q) 0.0e+00  max(etr-Ehat) 2.22e-16  idT 0.0e+00 idJ 0.0e+00  minI*Pi/D2 9.000 hardy>=9.0e+00 E err 0.0e+00
+RS {2: 0.05, 3: 0.2, 7: 0.05} beta 1.418 q 0.7329 q* 0.0000 S 0.00633 L2B 0.865
+  k=0  F-P 0.0e+00  sumTr 0.00e+00  Lam 0.00e+00  D/2 0.00e+00(chk 0.0e+00) | E-Ehat(q) -1.1e-16  max(etr-Ehat) 1.11e-16  idT 0.0e+00 idJ 0.0e+00  minI*Pi/D2 9.000 hardy>=9.0e+00 E err -2.2e-16
+RS {3: 0.3333333333333333} beta 0.863 q 0.5675 q* 0.0000 S 0.01123 L2B 0.865
+  k=0  F-P 0.0e+00  sumTr 0.00e+00  Lam 0.00e+00  D/2 0.00e+00(chk 0.0e+00) | E-Ehat(q) 1.1e-16  max(etr-Ehat) 1.11e-16  idT 0.0e+00 idJ 0.0e+00  minI*Pi/D2 9.000 hardy>=9.0e+00 E err 0.0e+00
+OK

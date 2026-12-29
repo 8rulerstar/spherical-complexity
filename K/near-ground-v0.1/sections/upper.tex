@@ -1,0 +1,345 @@
+\section{The upper bound}\label{sec:upper}
+
+In this section \(h=H/N\), \(a_j=\xi'(t_j)\), \(b_j=\xi''(t_j)\) and \(X_j=\xi(t_j)\) for numbers \(t_j\in[0,1]\), and
+\[
+ Q_t(\Gamma)=\frac12\int_0^t\Bigl(\xi''\Gamma+\frac1\Gamma\Bigr)ds ,\qquad Q(\Gamma)=Q_1(\Gamma).
+\]
+
+\begin{theorem}\label{thm:upper}
+Assume \textup{(I)}. Let \(E\) be the energy of a point of the RS branch, or of a point of the FRSB branch with \(0<t_c<t_b\), \(\beta+\phi'(t_c)\ge0\) and \(L^2B\le1\). Then \(\Sbig(E)\le S(E)\). In particular, by Proposition~\ref{prop:branch}, \(\Sbig(E)\le S(E)\) for every \(E\in[\Eth,E_0)\).
+\end{theorem}
+
+All critical points are counted, whatever their index. The energies below \(\Eb\) and the endpoint \(L^2B=1\) are included, and \textup{(I\(^+\))} is not used.
+
+\subsection{Chains}\label{ssec:chains}
+
+\emph{Step data} consist of \(n\ge1\), \(0=t_0<t_1<\dots<t_n\le1\), \(\beta>0\), \(0\le m_1\le\dots\le m_n\) with \(m_n>0\), and \(G_n>0\). They are fixed independently of \(N\), and \(N>n\) throughout. Put \(d_j=t_j-t_{j-1}\) and define \(G_{n-1},\dots,G_0\) by \(G_{j-1}=G_j+\beta m_jd_j\). Let \(x=m_j\) on \((t_{j-1},t_j)\), and let \(\Gamma\) be the piecewise linear function on \([0,t_n]\) with \(\Gamma(t_j)=G_j\), so that \(\Gamma'=-\beta x\). Put
+\[
+ w_j=\frac{(a_j-a_{j-1})G_{j-1}G_j}{d_j},\qquad r_j=w_j-1-\log w_j\ge0,\qquad \gamma_j=\beta(m_{j+1}-m_j)\ge0\quad(j<n).
+\]
+We call \(\bar h\in\R\) an \emph{admissible level} at \(t\in(0,1]\) if \(\P(\max_{|z|^2=tN}h(z)\le\bar h+\varepsilon)\to1\) for every \(\varepsilon>0\).
+
+\begin{proposition}\label{prop:chain}
+Let step data satisfy \(G_j^2b_j\le1\) for \(1\le j\le n\), and let \(\bar h_j\) be an admissible level at \(t_j\) for \(1\le j<n\). For \(E\in\R\) put
+\begin{equation}\label{eq:M}
+ M(E)=\frac12\log\frac{G_0}{G_n}+\frac\beta2\int_0^{t_n}x\,\xi''\Gamma\,dt+\frac12\sum_{j\le n}r_j+\sum_{j<n}\gamma_j\bar h_j-\beta m_nE .
+\end{equation}
+\begin{enumerate}
+\item[(A)] If \(t_n=1\) and \(m_n=1\), then, with \(L=G_n\),
+\begin{equation}\label{eq:pen}
+ \Sbig(E)\le M(E)+\frac{(2\sqrt B-\hat y)_+^2}{2(B-1)},\qquad \hat y=\beta+L(1+B)-\sum_{j<n}\gamma_ja_jt_j .
+\end{equation}
+\item[(B)] If \(M(E)<0\), then \(\P(\max_{|z|^2=t_nN}h(z)\ge E)\to0\).
+\end{enumerate}
+\end{proposition}
+
+Since \(\log(G_0/G_n)=\int_0^{t_n}\beta x/\Gamma\) and \(\beta(m_n-x(t))=\sum_{j<n,\,t_j>t}\gamma_j\) for \(t\) off the grid, \eqref{eq:M} can be written as
+\begin{equation}\label{eq:Mclosed}
+ M(E)=\beta m_n\bigl(Q_{t_n}(\Gamma)-E\bigr)+\frac12\sum_{j\le n}r_j+\sum_{j<n}\gamma_j\bigl(\bar h_j-Q_{t_j}(\Gamma)\bigr).
+\end{equation}
+
+Subsections \ref{ssec:ancestors} to \ref{ssec:sum} prove the proposition. Case (A) concerns the critical points \(z_n=u\) of \(H|_{S_N}\) with \(|h(u)-E|<\delta\), and case (B) the event that a maximizer \(z_n\) of \(H\) on \(\{|z|^2=t_nN\}\) has \(h(z_n)\ge E\).
+
+\subsection{Forced ancestors}\label{ssec:ancestors}
+Given \(z_n\), choose successively for \(j=n-1,\dots,1\) a maximizer \(z_j\) of \(H\) on
+\[
+ K_j=\{z\in\R^N:|z|^2=t_jN,\ z\cdot z_i=t_jN\ (j<i\le n)\}.
+\]
+The point \((t_j/t_{j+1})z_{j+1}\) satisfies the linear constraints, so \(K_j\) is a sphere with this center, of squared radius \(Nt_jd_{j+1}/t_{j+1}>0\) and dimension \(N-1-(n-j)\). It is compact and a maximizer exists; if there are several we choose one. Put \(z_0=0\) and \(e_j=z_j-z_{j-1}\). From \(z_i\cdot z_j=t_{\min(i,j)}N\) we get that the \(e_j\) are orthogonal and \(|e_j|^2=d_jN\). Let
+\[
+ W=\spn(e_1,\dots,e_n),\qquad T_j=\spn(z_j,\dots,z_n)^\perp,\qquad
+ p_j=\frac{e_j}{d_j}-\frac{e_{j+1}}{d_{j+1}}\ (j<n),\quad p_n=\frac{e_n}{d_n}.
+\]
+Then \(T_j\) is the tangent space of \(K_j\) at \(z_j\) (of \(\{|z|^2=t_nN\}\) if \(j=n\)), and
+\begin{equation}\label{eq:pj}
+ p_j\cdot z_j=N,\qquad p_j\cdot z_i=0\quad(i>j).
+\end{equation}
+Define \(F_j=P_{T_j}\nabla H(z_j)\) and \(F=(F_1,\dots,F_n)\). For \(j<n\) put \(\mu_j=p_j\cdot\nabla H(z_j)/N\), and put \(\mu_n=z_n\cdot\nabla H(z_n)/(t_nN)\). These definitions do not require \(F=0\). If \(F=0\), then \(\nabla H(z_j)\) lies in the span of \(z_j,\dots,z_n\), and by \eqref{eq:pj} its coefficient at \(z_j\) is \(\mu_j\); this holds for \(j=n\) too, and then \(\mu_n=p_n\cdot\nabla H(z_n)/N\) as well. Finally let
+\[
+ M_j=P_{T_j}\bigl(\nabla^2H(z_j)-\mu_j\bigr)P_{T_j}\quad\text{on }T_j .
+\]
+
+Our choices give \(F=0\). The function \(z\mapsto H(z)-\frac12\mu_j|z|^2-(\text{a linear function})\) has a critical point at \(z_j\) and differs from \(H\) by a constant on \(K_j\), so \(M_j\) is the Hessian of \(H|_{K_j}\) at \(z_j\). Hence \(M_j\le0\) for \(j<n\), and also for \(j=n\) in case (B).
+
+There is a constant \(C_0\) such that with probability tending to one \(|h|\) and \(|\nabla H|/\sqrt N\) are at most \(C_0\) on \(\{|z|^2\le N\}\). This follows for a finite mixture from the Borell--TIS inequality and a net argument \cite{AT}. Since \(|p_j|/\sqrt N\) depends only on the data, we may enlarge \(C_0\) so that also \(|\mu_j|\le C_0\).
+
+Let \(\varepsilon>0\). We say that a tuple \((z_1,\dots,z_n)\) with \(z_i\cdot z_j=t_{\min(i,j)}N\) is a \emph{marked chain} if \(F=0\); \(h(z_j)\le\bar h_j+\varepsilon\) for \(j<n\); \(|h(z_j)|\), \(|\nabla H(z_j)|/\sqrt N\) and \(|\mu_j|\) are at most \(C_0\); \(M_j\le0\) for \(j<n\), and for \(j=n\) in case (B); and \(|h(z_n)-E|\le\delta\) in case (A), \(h(z_n)\ge E\) in case (B). Distinct \(z_n\) give distinct chains. So with probability tending to one the number of critical points in case (A), and the indicator of the event in case (B), are at most the number of marked chains. It remains to bound the expectation of the latter.
+
+\subsection{A Kac--Rice inequality}
+Let \(\mathcal M\) be the set of all \((z_1,\dots,z_n)\) with \(z_i\cdot z_j=t_{\min(i,j)}N\). It is a compact manifold without boundary, an iterated sphere bundle, and we give it the iterated volume: the volume of \(\{|z_n|^2=t_nN\}\) followed by those of \(K_{n-1},\dots,K_1\). Its dimension \(\sum_j\dim T_j\) is the number of components of \(F\). The orthogonal group acts transitively on \(\mathcal M\) and preserves the volume.
+
+Fix \(\eta\in(0,1)\). Let \(\Psi\) be a continuous function with values in \([0,1]\) of the numbers \(h(z_j)\), \(\mu_j\), \(|\nabla H(z_j)|/\sqrt N\) and \(\lambda_{\max}(M_j)\), equal to \(1\) when all the inequalities defining a marked chain hold, and equal to \(0\) when one of them (for \(M_j\le0\): \(\lambda_{\max}(M_j)\le0\)) is violated by more than \(\eta\).
+
+\begin{lemma}\label{lem:KR}
+Let \(p_F\) be the density of \(F\) at a point of \(\mathcal M\). Then
+\begin{equation}\label{eq:KR}
+ \E\#\{\text{marked chains}\}\le\operatorname{vol}(\mathcal M)\,p_F(0)\,\E\Bigl[\prod_{j=1}^n|\det M_j|\,\Psi\Bigm|F=0\Bigr],
+\end{equation}
+where the right side is evaluated at any point of \(\mathcal M\).
+\end{lemma}
+\begin{proof}
+The field \(H\) is a linear function of a standard Gaussian vector \(J\) of finite dimension. The law of \(F\) at a point of \(\mathcal M\) is nondegenerate by Lemma~\ref{lem:cov}(i),(ii) below, so \(J\mapsto F\) is onto at every point. We cover \(\mathcal M\) by finitely many open sets on which \(T_1,\dots,T_n\) have smooth orthonormal frames, and take a subordinate partition of unity \((\chi_\alpha)\). In such a frame \(F\) is a map into a Euclidean space of dimension \(\dim\mathcal M\). By parametric transversality \cite{GP}, for almost every \(J\) the value \(0\) is regular, so the zeros of \(F\) are nondegenerate and finite in number.
+
+At a zero, \(|\det DF|=\prod_j|\det M_j|\). Indeed \(F_j\) does not depend on \(z_i\), \(i<j\), so \(DF\) is block triangular. For the diagonal block move \(z_j\) in \(K_j\) with \(z_i\), \(i>j\), fixed. The vector field \(V(z)=\nabla H(z)-\mu_jz-\sum_{i>j}\nu_iz_i\), with \(\mu_j\) and \(\nu_i\) frozen at their values at the zero, vanishes at \(z_j\), and \(P_{T_j(z)}V(z)=P_{T_j(z)}\nabla H(z)\). Its derivative in the direction \(v\in T_j\), after projection, is therefore \(P_{T_j}(\nabla^2H(z_j)-\mu_j)v=M_jv\), and the derivative of the frame does not contribute.
+
+Let \(\theta_s\) be the uniform probability density on the ball of radius \(s\) about \(0\). For almost every \(J\) the inverse function theorem gives
+\[
+ \sum_{F(\mathbf z)=0}\chi_\alpha\Psi=\lim_{s\to0}\int_{\mathcal M}\chi_\alpha|\det DF|\,\Psi\,\theta_s(F)\,d\mathrm{vol}.
+\]
+By Fatou's lemma the expectation of the left side is at most the lower limit of
+\[
+ \int_{\mathcal M}\chi_\alpha\int\theta_s(v)\,p_F(v)\,\E\bigl[|\det DF|\,\Psi\bigm|F=v\bigr]\,dv\,d\mathrm{vol}.
+\]
+In a fixed frame \(\det DF\) is a polynomial in \(J\) with coefficients depending smoothly on the point. For \(v\ne0\) it need not equal the product of the \(\det M_j\), but we only need continuity. Given \(F=v\), the vector \(J\) is Gaussian with mean linear in \(v\) and covariance independent of \(v\), so the inner conditional expectation is continuous in \(v\) and in the point, and the integral converges to its value at \(v=0\) as \(s\to0\). There \(|\det DF|=\prod_j|\det M_j|\) in every frame. Summing over \(\alpha\) we get the integral over \(\mathcal M\) of the right side of \eqref{eq:KR} without the volume factor. This integrand is constant, because the law of \(H\), \(\Psi\) and \(|\det M_j|\) are invariant under the transitive action of the orthogonal group.
+\end{proof}
+
+\subsection{Covariances and volume}
+For vectors \(v,v'\) and points \(z,z'\) with \(R=z\cdot z'/N\),
+\begin{equation}\label{eq:cov}
+\begin{gathered}
+ \Cov(H(z),H(z'))=N\xi(R),\qquad \Cov(\partial_vH(z),H(z'))=\xi'(R)\,v\cdot z',\\
+ \Cov(\partial_vH(z),\partial_{v'}H(z'))=\xi'(R)\,v\cdot v'+\xi''(R)\,\frac{(v\cdot z')(v'\cdot z)}N .
+\end{gathered}
+\end{equation}
+We fix a point of \(\mathcal M\) and split \(F\) into \(F_\perp=(P_{W^\perp}\nabla H(z_j))_{j\le n}\) and \(F_\parallel\), the components of \(F_j\) in \(W\cap T_j\), a space of dimension \(j-1\).
+
+\begin{lemma}\label{lem:cov}
+\begin{enumerate}
+\item[(i)] \(F_\perp\) has covariance \((a_{\min(i,j)})_{i,j}\otimes I_{N-n}\), of determinant \(\prod_j(a_j-a_{j-1})^{N-n}>0\). It is independent of all \(H(z_j)\) and all \(\partial_wH(z_j)\), \(w\in W\).
+\item[(ii)] \(F_\parallel\) is nondegenerate, and its covariance in the orthonormal basis \(e_i/\sqrt{d_iN}\) of \(W\) does not depend on \(N\).
+\item[(iii)] \(\operatorname{vol}(\mathcal M)\,p_F(0)=e^{o(N)}\prod_{j\le n}\bigl(e\,d_j/(a_j-a_{j-1})\bigr)^{N/2}\).
+\item[(iv)] If \(t_n=1\), then \(y:=\mu_n=z_n\cdot\nabla H(z_n)/N\) is independent of \(F\), and \(\Var(y)=(1+B)/N\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) If \(v\in W^\perp\), then \(v\cdot z_i=0\) and \(v\cdot w=0\) for \(w\in W\), and \eqref{eq:cov} gives both statements. The determinant is computed by row differences, and \(a_j>a_{j-1}\).
+
+(ii) Let \(v_j\in W\cap T_j\). For \(i\le j\) we have \(v_i\cdot z_j=0\), so the second term in the last formula of \eqref{eq:cov} vanishes for every pair and
+\[
+ \Var\Bigl(\sum_jv_j\cdot\nabla H(z_j)\Bigr)=\sum_{i,j}a_{\min(i,j)}v_i\cdot v_j=\sum_l(a_l-a_{l-1})\Bigl|\sum_{j\ge l}v_j\Bigr|^2,
+\]
+which is positive unless all \(v_j=0\).
+
+(iii) A sphere of dimension \(N-O(1)\) and squared radius \(\rho_0N\) has volume \((2\pi e\rho_0)^{N/2}e^{o(N)}\). The product of the squared radii divided by \(N\) is \(t_n\prod_{j<n}t_jd_{j+1}/t_{j+1}=t_1\prod_{j\ge2}d_j=\prod_jd_j\). By (i) and (ii), \(p_F(0)=e^{o(N)}\prod_j(2\pi(a_j-a_{j-1}))^{-N/2}\).
+
+(iv) For \(v\in T_j\) we have \(v\cdot z_n=0\), so \(\Cov(z_n\cdot\nabla H(z_n),\partial_vH(z_j))=a_jz_n\cdot v+b_j(z_n\cdot z_j)(v\cdot z_n)/N=0\). The variance is \(N^{-2}(\xi'(1)N+\xi''(1)N)\).
+\end{proof}
+
+\subsection{Determinants}
+Let \(\GOE_n(\sigma^2)\) denote the law of a symmetric \(n\times n\) matrix with independent centered Gaussian entries of variance \(\sigma^2\) off the diagonal and \(2\sigma^2\) on it. For \(b>0\) let \(\mathrm{sc}_b\) be the semicircle law of variance \(b\), supported on \([-2\sqrt b,2\sqrt b]\), and let
+\[
+ \Theta_b(\mu)=\int\log|\mu-x|\,\mathrm{sc}_b(dx).
+\]
+
+\begin{lemma}\label{lem:linstat}
+Let \(M\sim\GOE_{n'}(b/N)\) with \(n'=N-O(1)\), \(n'\le N\), and for a function \(g\) with Lipschitz constant \(\ell\) let \(\mathcal S=\sum_ig(\lambda_i(M))\). Then
+\[
+ \E e^{r(\mathcal S-\E\mathcal S)}\le e^{r^2\ell^2b}\ (r\in\R),\qquad \P(|\mathcal S-\E\mathcal S|>s)\le2e^{-s^2/(4\ell^2b)}\ (s>0),
+\]
+and \(\frac1N\E\mathcal S\to\int g\,d\mathrm{sc}_b\). The convergence is uniform over the translates \(g(\cdot-\mu)\), \(|\mu|\le C\).
+\end{lemma}
+\begin{proof}
+By the Hoffman--Wielandt inequality \(\mathcal S\) is Lipschitz in \(M\) with constant \(\ell\sqrt{n'}\) for the Frobenius norm, hence Lipschitz with constant \(\ell\sqrt{n'}\sqrt{2b/N}\le\ell\sqrt{2b}\) in independent standard Gaussian coordinates. Gaussian concentration gives the two inequalities. The limit is Wigner's theorem together with a uniform bound on \(\frac1N\E\tr M^2\). The means are equicontinuous in \(\mu\), which gives uniformity. See \cite{AGZ} for these facts.
+\end{proof}
+
+For \(\kappa\in(0,1)\) put \(g_\kappa(x)=\frac12\log(x^2+\kappa^2)\), a function with Lipschitz constant \(1/(2\kappa)\).
+
+\begin{lemma}\label{lem:det}
+\begin{enumerate}
+\item[(i)] Let \(M\) be as in Lemma~\textup{\ref{lem:linstat}}. For fixed \(r\ge1\) and \(C\), uniformly in \(|\mu|\le C\),
+\[
+ \frac1{rN}\log\E\exp\Bigl(r\sum_ig_\kappa(\lambda_i(M)-\mu)\Bigr)\le\Theta_b(\mu)+\frac\kappa{\sqrt b}+o(1).
+\]
+\item[(ii)] Let \(M\) be a symmetric matrix and \(M'\) its compression to a subspace of codimension \(q\). Then
+\[
+ \sum_ig_\kappa(\lambda_i(M))\le\sum_ig_\kappa(\lambda_i(M'))+q\log\frac{1+\kappa^2+\|M\|^2}\kappa .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By Lemma~\ref{lem:linstat} the left side is at most \(\int g_\kappa(x-\mu)\,\mathrm{sc}_b(dx)+o(1)+r/(4\kappa^2N)\cdot b\). The density of \(\mathrm{sc}_b\) is at most \(1/(\pi\sqrt b)\), and \(\int_\R\frac12\log(1+\kappa^2/x^2)dx=\pi\kappa\).
+
+(ii) Order the eigenvalues \(\lambda_i\) of \(M\) and \(\nu_i\) of \(M'\) decreasingly, and let \(n'\) be the size of \(M\). Interlacing gives \(\lambda_{i+q}\le\nu_i\le\lambda_i\). We pair \(\lambda_i\ge0\), \(i>q\), with \(\nu_{i-q}\ge\lambda_i\), and \(\lambda_i<0\), \(i\le n'-q\), with \(\nu_i\le\lambda_i\). The pairing is injective, and \(g_\kappa(\lambda)\le g_\kappa(\nu)\) for each pair. At most \(2q\) of the \(\lambda_i\) are unpaired, and each of them contributes at most \(\frac12\log(1+\kappa^2+\|M\|^2)\). At most \(q\) of the \(\nu_i\) are unused, and for them \(g_\kappa(\nu_i)\ge\log\kappa\).
+\end{proof}
+
+Let \(\mathcal J\) be the set of indices for which \(M_j\le0\) is among the marks: \(\mathcal J=\{1,\dots,n-1\}\) in case (A) and \(\mathcal J=\{1,\dots,n\}\) in case (B). Let \(D\) be the event that the constraints on \(h(z_j)\) and \(\mu_j\) in the definition of a marked chain hold up to an error \(\eta\), and that \(\mu_j\ge2\sqrt{b_j}-3\eta\) for \(j\in\mathcal J\).
+
+\begin{lemma}\label{lem:detcond}
+For fixed \(\kappa\) and \(\eta\) there are \(c>0\) and \(C\), with \(C\) independent of \(\kappa\) and \(\eta\), such that
+\begin{equation}\label{eq:detcond}
+ \E\Bigl[\prod_j|\det M_j|\,\Psi\Bigm|F=0\Bigr]\le e^{N(C\kappa+o(1))}\,\E\Bigl[e^{N\sum_j\Theta_{b_j}(\mu_j)}\mathbf 1_D\Bigm|F=0\Bigr]+e^{-cN^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(\mathcal G\) be the \(\sigma\)-field of all \(H(z_i)\) and \(\nabla H(z_i)\), and let \(M_j^\circ=P_{W^\perp}\nabla^2H(z_j)P_{W^\perp}\). Differentiating \eqref{eq:cov}, one sees that for \(v,v'\in W^\perp\) every term in the covariance of \(\partial_v\partial_{v'}H(z_j)\) with \(H(z_i)\) or with a first derivative at \(z_i\) contains a factor \(v\cdot z_i\) or \(v'\cdot z_i\), which vanishes. Thus \(M_j^\circ\) is independent of \(\mathcal G\), and the same computation for second derivatives shows \(M_j^\circ\sim\GOE_{N-n}(b_j/N)\). Here \(b_j>0\) because \(t_j>0\). The matrix \(M_j^\circ-\mu_j\) is the compression of \(M_j\) to \(W^\perp\), of codimension \(j-1\). By Lemma~\ref{lem:det}(ii) we have \(|\det M_j|\le\mathcal X_j\mathcal Y_j\) with
+\[
+ \mathcal X_j=\exp\sum_ig_\kappa\bigl(\lambda_i(M_j^\circ)-\mu_j\bigr),\qquad \mathcal Y_j=\Bigl(\frac{1+\kappa^2+\|M_j\|^2}\kappa\Bigr)^{n}.
+\]
+The numbers \(\mu_j\) are \(\mathcal G\)-measurable. By Lemma~\ref{lem:det}(i), for fixed \(r\) and on \(|\mu_j|\le C_0+1\),
+\(\E[\mathcal X_j^r|\mathcal G]^{1/r}\le\exp N(\Theta_{b_j}(\mu_j)+\kappa b_j^{-1/2}+o(1))\).
+
+Next we show that \(\E[\mathcal Y_j^r|\mathcal G]\) is bounded, uniformly in \(N\), when \(F=0\) and \(\Psi\ne0\). Given \(\mathcal G\), the matrix \(\nabla^2H(z_j)\) is the sum of its conditional mean and an independent centered fluctuation. If the covariance of \(\mathcal G\) is degenerate, as for pure models, we use a generalized inverse in the regression. By \eqref{eq:cov} the entries of \(\nabla^2H(z_j)\) in \(W\times W\) are correlated only with \(H(z_i)\) and \(\partial_wH(z_i)\), \(w\in W\), those in \(W\times W^\perp\) only with \(P_{W^\perp}\nabla H(z_i)\), and those in \(W^\perp\times W^\perp\) with none of the data. On \(F=0\) the second group of data vanishes. So the conditional mean lives on \(W\times W\), and it is a linear function of \(h(z_i)\) and \(\partial_wH(z_i)/\sqrt N\), \(|w|=1\), with coefficients that do not depend on \(N\). It is bounded where \(\Psi\ne0\). By Jensen's inequality the \(s\)-th moment of the norm of the fluctuation is at most \(\E\|\nabla^2H(z_j)\|^s\), which is bounded in \(N\).
+
+Now consider the signs. Let \(j\in\mathcal J\), \(\Psi\ne0\) and \(\mu_j<2\sqrt{b_j}-3\eta\). Then \(\lambda_{\max}(M_j)\le\eta\), and by compression \(\lambda_{\max}(M_j^\circ)\le\mu_j+\eta<2\sqrt{b_j}-2\eta\). Let \(g\ge0\) be Lipschitz, bounded, not zero, and supported in \([2\sqrt{b_j}-2\eta,2\sqrt{b_j}]\). The event forces \(\sum_ig(\lambda_i(M_j^\circ))=0\), while this sum has mean at least \(c'N\). By Lemma~\ref{lem:linstat} the event \(\{\lambda_{\max}(M_j^\circ)<2\sqrt{b_j}-2\eta\}\), which is independent of \(\mathcal G\), has probability at most \(2e^{-c''N^2}\).
+
+The matrices \(M_j\) with different \(j\) are correlated. We apply Hölder's inequality conditionally on \(\mathcal G\) to the at most \(2n+1\) factors \(\mathcal X_j\), \(\mathcal Y_j\) and the indicator of the sign event. Where \(\mu_j\ge2\sqrt{b_j}-3\eta\) for all \(j\in\mathcal J\) we obtain the first term of \eqref{eq:detcond}. Elsewhere we obtain at most \(e^{CN}e^{-c'''N^2}\).
+\end{proof}
+
+\subsection{A dual inequality}
+\begin{lemma}\label{lem:dual}
+Let \(b>0\), \(G>0\), \(G^2b\le1\) and \(\mu\in\R\). Then
+\begin{equation}\label{eq:dual}
+ \Theta_b(\mu)\le\mu G-1-\log G-\frac{bG^2}2+\frac{(2\sqrt b-\mu)_+^2}{4b},
+\end{equation}
+with equality if \(\mu=1/G+bG\).
+\end{lemma}
+\begin{proof}
+Let \(q(\mu,G)=\mu G-1-\log G-bG^2/2\). It is convex in \(G\in(0,b^{-1/2}]\). For \(\mu\ge2\sqrt b\) we have \(\Theta_b'(\mu)=m(\mu)\), where \(m=m(\mu)\le b^{-1/2}\) is the smaller root of \(bm^2-\mu m+1=0\). Since \(\partial_Gq(\mu,G)=\mu-1/G-bG\) vanishes at \(G=m(\mu)\), the functions \(\Theta_b(\mu)\) and \(q(\mu,m(\mu))\) have the same derivative, and both are \(\log\mu+o(1)\) as \(\mu\to\infty\). Hence \(\Theta_b(\mu)=q(\mu,m(\mu))=\min_Gq(\mu,G)\). This proves the claim for \(\mu\ge2\sqrt b\), including the case of equality.
+
+For \(\mu<2\sqrt b\),
+\begin{equation}\label{eq:inner}
+ \Theta_b(\mu)\le\frac{\mu^2}{4b}-\frac12+\frac12\log b,
+\end{equation}
+with equality for \(|\mu|\le2\sqrt b\). For \(\mu<-2\sqrt b\) this holds because \(\Theta_b\) is even and \(\Theta_b'(|\mu|)=m(|\mu|)\le b^{-1/2}\le|\mu|/(2b)\). On the other side \(\partial_Gq\le\mu-2\sqrt b<0\), so \(q(\mu,G)\ge q(\mu,b^{-1/2})=\mu b^{-1/2}-\frac32+\frac12\log b\). Adding \((2\sqrt b-\mu)^2/(4b)=1-\mu b^{-1/2}+\mu^2/(4b)\) gives the right side of \eqref{eq:inner}.
+\end{proof}
+
+\subsection{The linear functional}
+With \(H(z_0)=0\) and \(\nabla H(z_0)=0\) let
+\[
+ \Lambda=\sum_{j=1}^n\Bigl\{\beta m_j\bigl[H(z_j)-H(z_{j-1})\bigr]+\frac1{d_j}\bigl[G_j\nabla H(z_j)-G_{j-1}\nabla H(z_{j-1})\bigr]\cdot e_j\Bigr\}.
+\]
+
+\begin{lemma}\label{lem:functional}
+\begin{enumerate}
+\item[(i)] On \(F=0\),
+\(\displaystyle \Lambda/N=\sum_{j\le n}G_j\mu_j+\beta m_nh(z_n)-\sum_{j<n}\gamma_jh(z_j)\).
+\item[(ii)] \(\displaystyle \Var(\Lambda)/N=\sum_{j\le n}b_jG_j^2+\beta\int_0^{t_n}x\,\xi''\Gamma\,dt+\sum_{j\le n}w_j\).
+\item[(iii)] If \(t_n=1\), \(m_n=1\) and \(L=G_n\), then \(\Cov(y,\Lambda)=\hat y\), with \(\hat y\) as in \eqref{eq:pen}.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Collecting terms, \(\Lambda=\beta m_nH(z_n)-\sum_{j<n}\gamma_jH(z_j)+\sum_jG_jp_j\cdot\nabla H(z_j)\), and \(p_j\cdot\nabla H(z_j)=N\mu_j\) on \(F=0\).
+
+(ii) The summands of \(\Lambda\) with different \(j\) are independent. For \(i<j\), \(z\in\{z_i,z_{i-1}\}\) and \(z'\in\{z_j,z_{j-1}\}\) the overlap \(z\cdot z'\) does not depend on the choice of \(z'\), and \(e_j\cdot z=0\), \(e_i\cdot e_j=0\), so by \eqref{eq:cov} all covariances between the two summands vanish. For a single \(j\) write \(m=m_j\), \(G=G_j\), \(G'=G_{j-1}\), \(a=a_j\), \(a'=a_{j-1}\), \(d=d_j\). From \(e_j\cdot z_j=d_jN\), \(e_j\cdot z_{j-1}=0\) and \eqref{eq:cov}, the variance of the \(j\)-th summand divided by \(N\) is
+\[
+ \beta^2m^2(X_j-X_{j-1})+2\beta m(Ga-G'a')+G^2b_j+\frac1d\bigl[G^2a+G'^2a'-2GG'a'\bigr].
+\]
+Integration by parts gives \(\int_{t_{j-1}}^{t_j}\xi''\Gamma=Ga-G'a'+\beta m(X_j-X_{j-1})\). We use this for the first term and half of the second, and \(\beta m=(G'-G)/d\) for the other half. The variance becomes
+\[
+ G^2b_j+\beta m\int_{t_{j-1}}^{t_j}\xi''\Gamma+\frac1d\bigl[(G'-G)(Ga-G'a')+G^2a+G'^2a'-2GG'a'\bigr],
+\]
+and the last bracket equals \(GG'(a-a')\).
+
+(iii) Put \(u=z_n\). By \eqref{eq:cov}, \(\Cov(u\cdot\nabla H(u),H(z_j))=a_jt_jN\), and
+\(\Cov(u\cdot\nabla H(u),p_j\cdot\nabla H(z_j))=a_ju\cdot p_j+b_j(u\cdot z_j)(p_j\cdot u)/N\), which is \(0\) for \(j<n\) and \((1+B)N\) for \(j=n\), by \eqref{eq:pj}. The representation of \(\Lambda\) in (i) gives the claim.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:chain}}\label{ssec:sum}
+On \(D\) we have \(h(z_n)\ge E-\delta-\eta\) in both cases, \(h(z_j)\le\bar h_j+\varepsilon+\eta\) for \(j<n\), and \(\mu_j\ge2\sqrt{b_j}-3\eta\) for \(j\in\mathcal J\). Since \(\gamma_j\ge0\) and \(\beta m_n>0\), Lemma~\ref{lem:functional}(i) gives on \(D\cap\{F=0\}\)
+\[
+ \sum_jG_j\mu_j\le\frac\Lambda N-\beta m_nE+\sum_{j<n}\gamma_j\bar h_j+O(\varepsilon+\delta+\eta).
+\]
+For \(j\in\mathcal J\) the last term in \eqref{eq:dual} with \(b=b_j\), \(\mu=\mu_j\) is \(O(\eta^2)\) on \(D\). So \eqref{eq:dual} with \(G=G_j\) yields, on \(D\cap\{F=0\}\),
+\begin{equation}\label{eq:sumdual}
+\begin{aligned}
+ \sum_j\Theta_{b_j}(\mu_j)\le{}&\frac\Lambda N+\pi(y)-\beta m_nE+\sum_{j<n}\gamma_j\bar h_j\\
+ &-\sum_j\Bigl(1+\log G_j+\frac{b_jG_j^2}2\Bigr)+O(\varepsilon+\delta+\eta),
+\end{aligned}
+\end{equation}
+where \(\pi(y)=(2\sqrt B-y)_+^2/(4B)\) in case (A) and \(\pi=0\) in case (B).
+
+\emph{The exponential moment.} In case (B), \(\E[e^\Lambda|F=0]\le e^{\Var(\Lambda)/2}\), since conditioning a centered Gaussian vector does not increase variances. In case (A), \(y\) is independent of \(F\) by Lemma~\ref{lem:cov}(iv), so conditioning on \(F=0\) changes neither \(\Var(y)=(1+B)/N\) nor \(\Cov(y,\Lambda)=\hat y\). Under the law tilted by \(e^\Lambda\), given \(F=0\), \(y\) is therefore Gaussian with mean \(\hat y\) and variance \((1+B)/N\), and
+\[
+ \E\bigl[e^{\Lambda+N\pi(y)}\bigm|F=0\bigr]\le e^{\Var(\Lambda)/2}\,\E\exp\Bigl(N\pi\bigl(\hat y+\sqrt{(1+B)/N}\,\mathsf n\bigr)\Bigr),
+\]
+where \(\mathsf n\) is standard normal. Because \(B>1\), \(1/(4B)<1/(2(1+B))\), so the last expectation is finite and equals \(e^{N(\sigma+o(1))}\) with
+\[
+ \sigma=\sup_{y\in\R}\Bigl\{\frac{(2\sqrt B-y)_+^2}{4B}-\frac{(y-\hat y)^2}{2(1+B)}\Bigr\}=\frac{(2\sqrt B-\hat y)_+^2}{2(B-1)} .
+\]
+Indeed, if \(s=2\sqrt B-\hat y>0\) the supremum is attained at \(y=\hat y-s(1+B)/(B-1)\), and if \(s\le0\) it is \(0\).
+
+\emph{Collecting the exponents.} We combine \eqref{eq:KR}, Lemma~\ref{lem:cov}(iii), \eqref{eq:detcond}, \eqref{eq:sumdual} and Lemma~\ref{lem:functional}(ii), and insert \(d_j/(a_j-a_{j-1})=G_{j-1}G_j/w_j\). Apart from \(\sigma\) in case (A), the exponent is
+\begin{align*}
+ &\frac12\sum_j\bigl(1+\log G_{j-1}+\log G_j-\log w_j\bigr)-\sum_j\Bigl(1+\log G_j+\frac{b_jG_j^2}2\Bigr)\\
+ &\quad-\beta m_nE+\sum_{j<n}\gamma_j\bar h_j+\frac12\Bigl(\sum_jb_jG_j^2+\beta\int_0^{t_n}x\,\xi''\Gamma+\sum_jw_j\Bigr)=M(E).
+\end{align*}
+Consequently, with \(\sigma\) replaced by \(0\) in case (B),
+\[
+ \E\#\{\text{marked chains}\}\le\exp N\bigl(M(E)+\sigma+O(\kappa+\varepsilon+\delta+\eta)+o(1)\bigr)+e^{-c'N^2}
+\]
+as \(N\to\infty\) with the other parameters fixed, where the constant in \(O(\cdot)\) depends only on the data. We choose \(\kappa,\varepsilon,\delta,\eta\) small and use Markov's inequality. This gives (A) by Definition~\ref{def:exponents}, and (B) when \(M(E)<0\). \qed
+
+\subsection{The levels, by induction}
+The same estimate supplies the admissible levels.
+
+\begin{proposition}\label{prop:maxbound}
+Let step data satisfy \(m_1>0\) and \(G_j^2b_j\le1\) for \(1\le j\le n\). Then for every \(j\le n\)
+\[
+ \bar h_j=Q_{t_j}(\Gamma)+\frac1{2\beta}\sum_{i\le j}\frac{r_i}{m_i}
+\]
+is an admissible level at \(t_j\).
+\end{proposition}
+\begin{proof}
+Suppose this holds for all indices \(i<j\); for \(j=1\) nothing is assumed. The data \((t_1,\dots,t_j;\beta;m_1,\dots,m_j;G_j)\) are step data with the same \(G_i\), \(w_i\) and \(\Gamma|_{[0,t_j]}\). We apply Proposition~\ref{prop:chain}(B) to them with the levels \(\bar h_i\), \(i<j\). By \eqref{eq:Mclosed}, and since \(\sum_{l=i}^{j-1}\gamma_l=\beta(m_j-m_i)\),
+\[
+ M(E')=\beta m_j(Q_{t_j}(\Gamma)-E')+\frac12\sum_{i\le j}r_i+\frac12\sum_{i<j}\frac{r_i}{m_i}(m_j-m_i)=\beta m_j(\bar h_j-E').
+\]
+This is negative for \(E'=\bar h_j+\varepsilon\), so \(\P(\max_{|z|^2=t_jN}h\ge\bar h_j+\varepsilon)\to0\).
+\end{proof}
+
+\begin{corollary}\label{cor:kstep}
+Let \(k\ge0\), and let step data with \(n=k+1\), \(t_{k+1}=1\), \(m_{k+1}=1\), \(m_1>0\) and \(L=G_{k+1}\) satisfy \(G_j^2b_j\le1\) for \(j\le k\) and \(L^2B\le1\). Then for every \(E\in\R\)
+\begin{equation}\label{eq:kstep}
+ \Sbig(E)\le\beta\bigl(Q(\Gamma)-E\bigr)+\frac12\sum_{j=1}^{k+1}\frac{r_j}{m_j}+\frac{(2\sqrt B-\hat y)_+^2}{2(B-1)},\qquad \hat y=\beta+L(1+B)-\sum_{j\le k}\gamma_ja_jt_j .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{prop:chain}(A) with the levels of Proposition~\ref{prop:maxbound}. In \eqref{eq:Mclosed} the terms with \(r_j\) add up to \(\frac12\sum_{j\le k+1}r_j+\frac12\sum_{j\le k}(r_j/m_j)(1-m_j)\).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:upper}}
+By Lemma~\ref{lem:SQ}, \(S=\beta(Q(\Gamma)-E)\) at every point of the two branches.
+
+\emph{RS branch.} Take \(k=0\) in Corollary~\ref{cor:kstep}, with \(\beta=1/L-L>0\). Then \(G_0=L+\beta=1/L\), \(w_1=G_0L=1\) and \(r_1=0\). Moreover \(\hat y=\beta+L(1+B)=1/L+BL\ge2\sqrt B\). Hence \(\Sbig(E)\le\beta(Q(\Gamma)-E)=S(E)\).
+
+\emph{FRSB branch.} Here \(t_b>0\), so \(\xi''(0)>0\) and \(\phi\) is analytic on \([0,1]\) by Lemma~\ref{lem:phi}(ii). Since \(B>1\), \(\xi'''>0\) and \(\phi'<0\) on \((0,1]\). In particular \(\beta\ge-\phi'(t_c)>0\). On \([0,t_b]\) the function \(-\phi'\) is nondecreasing, and near \(0\) it is asymptotic to \(ct^q\) with \(c>0\) and an integer \(q\ge0\). Hence
+\[
+ C_2=\sup_{0<t\le t_c}\frac{\phi'(t)}{\phi'(t/2)}<\infty .
+\]
+
+Let \(\Gamma\) be the function attached to the point, and for \(k\ge1\) let \(\tau=t_c/k\). Consider the step data
+\[
+ t_j=j\tau,\quad G_j=\phi(t_j)\quad(j\le k),\qquad t_{k+1}=1,\quad G_{k+1}=L,\qquad m_j=\frac{G_{j-1}-G_j}{\beta d_j},
+\]
+with the \(\beta\) and \(L\) of the point, for every \(k\). Let \(\Gamma_k\) and \(x_k\) be the corresponding functions. We check the hypotheses of Corollary~\ref{cor:kstep}.
+
+\begin{itemize}
+\item \(m_{k+1}=1\), since \(\beta=(F_c-L)/(1-t_c)\) in \eqref{eq:FRSB}.
+\item For \(j\le k\), \(m_j\) is the average of \(-\phi'/\beta\) over \((t_{j-1},t_j)\). So \(0<m_1\le\dots\le m_k\le-\phi'(t_c)/\beta\le1\), the last inequality because \(\beta+\phi'(t_c)\ge0\).
+\item \(G_j^2b_j=1\) for \(1\le j\le k\), and \(L^2B\le1\).
+\item \(w_{k+1}=(1-\xi'(t_c))F_cL/(1-t_c)=1\) by \eqref{eq:FRSB}, so \(r_{k+1}=0\).
+\end{itemize}
+
+\emph{The terms \(r_j\), \(j\le k\).} Let \(l\) be the affine function equal to \(\phi\) at \(t_{j-1}\) and \(t_j\), and let \(\delta_j=\phi'(t_{j-1})-\phi'(t_j)\ge0\). Since \(\phi\) is concave on \([t_{j-1},t_j]\), it lies above \(l\) and below its two end tangents, so \(0\le\phi-l\le\tau\delta_j/4\). From \(\int_{t_{j-1}}^{t_j}l^{-2}=\tau/(G_{j-1}G_j)\) and \(a_j-a_{j-1}=\int_{t_{j-1}}^{t_j}\phi^{-2}\),
+\[
+ 0\le1-w_j=\frac{G_{j-1}G_j}\tau\int_{t_{j-1}}^{t_j}\Bigl(\frac1{l^2}-\frac1{\phi^2}\Bigr)dt\le C_1\tau\delta_j,\qquad C_1=\frac{\phi(0)^2}{2F_c^3},
+\]
+because \(l^{-2}-\phi^{-2}=(\phi-l)(\phi+l)/(l^2\phi^2)\le2(\phi-l)/F_c^3\). For large \(k\) this is at most \(\frac12\), and then \(r_j\le(1-w_j)^2\). On the right half of \((t_{j-1},t_j)\) we have \(t\ge t_j/2\), so \(\beta m_j\ge\frac12|\phi'(t_j/2)|\ge|\phi'(t_j)|/(2C_2)\). Also \(\delta_j\le|\phi'(t_j)|\) and \(\sum_{j\le k}\delta_j\le|\phi'(t_c)|\). Therefore
+\begin{equation}\label{eq:extra}
+ \sum_{j\le k}\frac{r_j}{m_j}\le2\beta C_1^2C_2\,\tau^2\sum_{j\le k}\delta_j\le\frac{2\beta C_1^2C_2|\phi'(t_c)|\,t_c^2}{k^2}\longrightarrow0 .
+\end{equation}
+
+\emph{The main term.} \(\Gamma_k=\Gamma\) on \([t_c,1]\), and \(\Gamma_k\to\Gamma\) uniformly on \([0,1]\), with all these functions at least \(L\). Hence \(Q(\Gamma_k)\to Q(\Gamma)\).
+
+\emph{The last term.} Let \(\theta(t)=t\xi'(t)\) and \(\mathsf A(t)=\int_0^t\Gamma^{-2}\). Summation by parts gives
+\[
+ \sum_{j\le k}\gamma_ja_jt_j=\beta\Bigl(1-\int_0^1x_k\theta'\,dt\Bigr)\longrightarrow\beta-\beta\int_0^1x\,\theta'\,dt,\qquad x=-\Gamma'/\beta,
+\]
+because \(x_k\to x\) in \(L^1\). On \([0,t_c]\) we have \(\Gamma^{-2}=\xi''\), so \(\mathsf A=\xi'\). Also \(\mathsf A(1)=\xi'(t_c)+(1-t_c)/(F_cL)=1=\xi'(1)\) by \eqref{eq:FRSB}. Thus \(\theta=t\mathsf A\) on \([0,t_c]\) and at \(t=1\). As \(x\) is constant on \((t_c,1)\), we may replace \(\theta\) by \(t\mathsf A\) in the integral:
+\begin{align*}
+ \beta\int_0^1x\,\theta'\,dt&=-\int_0^1\Gamma'\mathsf A\,dt-\int_0^1\Gamma'\,t\,\Gamma^{-2}dt\\
+ &=\Bigl(-L+\int_0^1\frac{dt}\Gamma\Bigr)+\Bigl(\frac1L-\int_0^1\frac{dt}\Gamma\Bigr)=\frac1L-L .
+\end{align*}
+Hence \(\hat y_k\to\beta+L(1+B)-\beta+\frac1L-L=\frac1L+BL\ge2\sqrt B\), and the last term of \eqref{eq:kstep} tends to \(0\).
+
+So the right side of \eqref{eq:kstep} for the \(k\)-th data converges to \(\beta(Q(\Gamma)-E)=S(E)\). It bounds the number \(\Sbig(E)\), which does not depend on \(k\), for every large \(k\). Hence \(\Sbig(E)\le S(E)\). \qed

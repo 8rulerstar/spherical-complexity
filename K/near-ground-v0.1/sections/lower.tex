@@ -1,0 +1,673 @@
+\section{The lower bound}\label{sec:lower}
+
+\subsection{Setting and statement}\label{sub:lowerstate}
+In this section \(\xi\) is a finite mixture with \(\xi'(1)=1\) and \(B>1\). Write \(R(x,y)=x\cdot y/N\) and \(\mathbb S_r=\{x\in\R^N:|x|^2=rN\}\).
+
+\emph{The parent model.} Fix \(q\in(0,1)\) and put \(\zeta(s)=\xi(s/q)\). We replace \(H\) by the field \(x\mapsto H(x/\sqrt q)\) on the ball \(\{|x|^2\le N\}\) and keep the letter \(H\). Its covariance is \(N\zeta(R(x,y))\). The original sphere \(S_N\) has become the interior sphere \(\mathbb S_q\), and the map \(u\mapsto\sqrt q\,u\) carries the local maxima of the original \(H|_{S_N}\) to those of the new \(H|_{\mathbb S_q}\), with the same values. For \(\beta>0\) let
+\[
+ G(d\sigma)=Z^{-1}e^{\beta H(\sigma)}d\sigma\quad\text{on }\mathbb S_1,\qquad \mathcal F=\lim_N N^{-1}\E\log Z ,
+\]
+where \(d\sigma\) is the uniform probability measure on \(\mathbb S_1\). Let \(\nu\) be a probability measure on \([0,1)\) with \(q_*=\max\supp\nu<1\), and put
+\begin{equation}\label{eq:parent}
+\begin{gathered}
+ x(s)=\nu([0,s]),\qquad \Pi(s)=\int_s^1x(r)\,dr,\qquad K(s)=\int_0^s\frac{dr}{\Pi(r)^2},\\
+ \Psi(s)=\beta^2\zeta'(s)-K(s),\qquad \psi(s)=\int_0^s\Psi(r)\,dr .
+\end{gathered}
+\end{equation}
+Then \(\Pi'=-x\), \(\Pi\) is concave, \(\Pi(s)\le1-s\), and \(\Pi(s)=1-s\) for \(s\ge q_*\). The Parisi measure of a mixture is recalled in Section~\ref{sub:facts}.
+
+\begin{theorem}\label{thm:lower}
+Let \(\beta>0\), \(q\in(0,1)\) and \(\nu\) satisfy the following.
+\begin{enumerate}
+\item[\textup{(H1)}] \(\nu\) is the Parisi measure of the mixture \(\zeta\) at inverse temperature \(\beta\), and \(q_*<q\).
+\item[\textup{(H2)}] \(\Psi(q)=0\).
+\item[\textup{(H3)}] \(\beta^2(1-q)^2\zeta''(q)<1\).
+\item[\textup{(H4)}] \(\psi(s)\le\psi(q)\) for \(q\le s<1\), and \(\psi(q)<0\).
+\end{enumerate}
+Put
+\begin{equation}\label{eq:ESparent}
+ E=\beta\Bigl[(1-q)\zeta'(q)+\int_0^qx(s)\zeta'(s)\,ds\Bigr],\qquad S=-\tfrac12\psi(q)>0 .
+\end{equation}
+Then \(\Ssmall(E)\ge S\).
+\end{theorem}
+
+\emph{Dictionary.} The data of Sections~\ref{sec:intro} and \ref{sec:branch} live on the unit scale \(t=s/q\). Given \((\beta,q,\nu)\) as above, put \(\rho=(1-q)/q\), \(L=\beta\rho\) and, for \(0\le t\le1/q=1+\rho\),
+\begin{equation}\label{eq:dict}
+ \Gamma(t)=\frac\beta q\,\Pi(qt) .
+\end{equation}
+Since \(\zeta'(s)=\xi'(s/q)/q\) and \(\zeta''(s)=\xi''(s/q)/q^2\), a change of variables gives, if \(q_*<q\),
+\begin{equation}\label{eq:dict2}
+\begin{gathered}
+ -\Gamma'(t)/\beta=x(qt),\qquad \Gamma(1)=L,\qquad \Gamma(1+\rho)=0,\qquad \Gamma(t)^2\xi''(t)=\beta^2\Pi(qt)^2\zeta''(qt),\\
+ f(t)=\xi'(t)-\int_0^t\Gamma^{-2}=\frac q{\beta^2}\Psi(qt),\qquad F(t)=\int_0^tf=\frac1{\beta^2}\psi(qt),\qquad L^2B=\beta^2(1-q)^2\zeta''(q).
+\end{gathered}
+\end{equation}
+So (H2) says \(f(1)=0\), (H3) says \(L^2B<1\), and \(S=-\beta^2F(1)/2\). Conversely, a function \(\Gamma\) with \(\Gamma(1+L/\beta)=0\) as in Section~\ref{sec:branch} gives \(q=1/(1+L/\beta)\), and \(\nu\) through \(x(qt)=-\Gamma'(t)/\beta\).
+
+\begin{lemma}\label{lem:lowS}
+Under \textup{(H1)} and \textup{(H2)}, \(E=\int_0^1\xi''\Gamma\,dt\) and \(S=\beta(Q(\Gamma)-E)\) with \(Q\) as in \eqref{eq:Q}. For a point of the curve of Proposition~\ref{prop:branch}, with \(\nu\) defined by the dictionary, the numbers \eqref{eq:ESparent} are the \(E\) and \(S\) of \eqref{eq:RS} and \eqref{eq:FRSB}.
+\end{lemma}
+\begin{proof}
+By parts and since \(\Pi(q)=1-q\), \(\beta\int_0^q\zeta''\Pi=\beta[(1-q)\zeta'(q)+\int_0^qx\zeta']=E\), and the left side is \(\int_0^1\xi''\Gamma\,dt\). Next, \(\beta\int_0^1\Gamma^{-1}dt=\int_0^qds/\Pi=(1-q)K(q)+\int_0^qxK\). Insert \(K=\beta^2\zeta'-\Psi\) and \(\Psi(q)=0\) to get \(\beta E-\int_0^qx\Psi\). Hence \(\beta(Q(\Gamma)-E)=-\frac12\int_0^qx\Psi=-\frac12\psi(q)+\frac12\int\psi\,d\nu\), and the last integral vanishes because \(\psi=0\) on \(\supp\nu\) (Lemma~\ref{lem:parent}(i) below). For a point of the curve, \(E=\int_0^1\xi''\Gamma\) and \(S=-\beta^2F(1)/2\) by Lemma~\ref{lem:SQ}, and these are the numbers \eqref{eq:ESparent} by the first computation and \eqref{eq:dict2}.
+\end{proof}
+
+\begin{proposition}\label{prop:verify}
+Assume \textup{(I)}, let \(E\in(\Eth,E_0)\), and assume that \textup{(I\(^+\))} holds at \(E\). Let \(\beta,L,\Gamma\) belong to the point of the curve of Proposition~\textup{\ref{prop:branch}} of energy \(E\), and define \(q\) and \(\nu\) by the dictionary. Then \textup{(H1)--(H4)} hold, and \eqref{eq:ESparent} gives \(E\) and \(S(E)\).
+\end{proposition}
+\begin{proof}
+We use the properties (i) to (iv) in Proposition~\ref{prop:branch}. By (ii), \(x(qt)=-\Gamma'(t)/\beta\) is nondecreasing with values in \([0,1]\) and equals \(1\) for \(t\ge t_c\). So \(\nu\) is a probability measure with support in \([0,qt_c]\), and \(q_*\le qt_c<q\). As \(\Gamma(1+L/\beta)=0\), \eqref{eq:dict} and \eqref{eq:dict2} hold.
+
+By (iii), \(F=0\) on \([0,t_c]\) and \(F<0\) on \((t_c,1)\), and \(F(1)=-2S(E)/\beta^2<0\). By (iv), \(F<F(1)\) on \((1,1+L/\beta)\). So \(\psi(s)=\beta^2F(s/q)\) satisfies \(\sup_{[0,1)}\psi=0\), and \(\psi=0\) on \([0,qt_c]\supset\supp\nu\). By Lemma~\ref{lem:crit} below, \(\nu\) is the Parisi measure. This is (H1). (H2) is \(f(1)=0\) in (iii), and (H3) is \(L^2B<1\) in (i), as \(E>\Eth\). (H4) is \(F<F(1)<0\) on \((1,1+L/\beta)\). The last statement is Lemma~\ref{lem:lowS}.
+\end{proof}
+
+\begin{remark}
+Condition (H1) at the overlaps \(s\in(q,1)\) and the first half of (H4) involve \(\xi\) on \((1,1/q)\), that is, outside the unit ball. They are conditions of the method. If only the first half of (H4) fails and \(M=\sup_{[q,1)}\psi<0\), the proof below gives \(\Ssmall(E)\ge-M/2\).
+\end{remark}
+
+\emph{Plan of the proof.} We attach to a Gibbs sample \(\sigma\) the maximum \(y(\sigma)\) of \(H\) over a thin window \(\{u\in\mathbb S_q:|R(u,\sigma)-q|\le\delta_w\}\). We show that \(y(\sigma)\) is typically an interior maximum of energy close to \(NE\), and that the Gibbs mass near \(\sigma\) at overlap at least \(q-\eta\) is at most \(e^{-N(S-o(1))}\). Samples sharing the same \(y\) have large mutual overlap, so few of them, in Gibbs mass, share one \(y\). To compute the law of \(H\) around \(\sigma\) we condition on a chain of near-maximal points below \(\sigma\), supplied by the tree of \cite{SubagFE}.
+
+\subsection{Facts that we use}\label{sub:facts}
+Here \(\zeta(s)=\sum_{p\ge1}\gamma_p^2s^p\) is any mixture with \(\sum_p2^p\gamma_p^2<\infty\). A term with \(p=1\), that is, a Gaussian linear field, is allowed where stated.
+
+\emph{Parisi formula.} Let \(\mathcal X\) be the set of distribution functions \(x\) of probability measures on \([0,1)\) with support bounded away from \(1\), and for \(x\in\mathcal X\) with \(x=1\) on \([\hat q,1]\), \(\hat q<1\), let
+\begin{equation}\label{eq:P}
+ \mathcal P(x)=\frac12\Bigl(\beta^2\int_0^1x\zeta'\,ds+\int_0^{\hat q}\frac{ds}{\Pi(s)}+\log(1-\hat q)\Bigr),\qquad \Pi(s)=\int_s^1x .
+\end{equation}
+The value does not depend on \(\hat q\). By \cite[Theorem~1]{ChenSph}, which allows \(p\ge1\), and the form \cite[(1.5)]{SubagFE} of the functional,
+\begin{equation}\label{eq:Pformula}
+ \mathcal F=\inf_{x\in\mathcal X}\mathcal P(x).
+\end{equation}
+For even \(p\) this is due to Talagrand \cite{TalagrandSph}. The following criterion also goes back to \cite{TalagrandSph}, see \cite[Proposition~9]{SubagFE}. We include a proof.
+
+\begin{lemma}\label{lem:crit}
+Let \(\zeta\) be a mixture, \(p=1\) allowed, and \(\beta>0\).
+\begin{enumerate}
+\item[(i)] \(\mathcal P\) has exactly one minimizer in \(\mathcal X\). Its measure, the \emph{Parisi measure}, is supported in \([0,1-c]\) whenever \(0<c<1\) and \((1-c)/c>\beta^2\zeta'(1)\).
+\item[(ii)] \(\nu\) is the Parisi measure if and only if \(\supp\nu\subset\{s\in[0,1):\psi(s)=\sup_{[0,1)}\psi\}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have \(\int_0^{\hat q}\frac{ds}\Pi+\log(1-\hat q)=\int_0^1\bigl(\frac1{\Pi(s)}-\frac1{1-s}\bigr)ds\), where the integrand vanishes on \([\hat q,1)\). Since \(x\mapsto\Pi\) is affine and injective and \(1/\Pi\) is strictly convex in \(\Pi\), \(\mathcal P\) is strictly convex on the convex set \(\mathcal X\). So there is at most one minimizer.
+
+Let \(x,x'\in\mathcal X\) belong to \(\nu,\nu'\), and let \(\Psi,\psi\) be formed with \(\nu\). The difference \(x'-x\) vanishes near \(1\), and by Fubini
+\begin{align}
+ \frac d{d\theta}\Big|_{\theta=0^+}\mathcal P(x+\theta(x'-x))
+ &=\frac12\Bigl[\beta^2\int_0^1(x'-x)\zeta'-\int_0^1\frac{1}{\Pi(s)^2}\int_s^1(x'-x)(r)\,dr\,ds\Bigr]\notag\\
+ &=\frac12\int_0^1(x'-x)\Psi\,ds=-\frac12\int\psi\,d(\nu'-\nu).\label{eq:Pderiv}
+\end{align}
+The last step is \(\int_0^{\hat q}x\Psi=\psi(\hat q)-\int\psi\,d\nu\) for \(\hat q\) above the support, and the same for \(x'\).
+
+(ii) By convexity \(\nu\) is a minimizer if and only if \eqref{eq:Pderiv} is nonnegative for all \(\nu'\), that is, \(\int\psi\,d\nu'\le\int\psi\,d\nu\). With \(\nu'=\delta_s\) this says \(\psi(s)\le\int\psi\,d\nu\) for all \(s\in[0,1)\), which holds if and only if \(\psi=\sup\psi\) at \(\nu\)-almost every point, hence, by continuity, on \(\supp\nu\).
+
+(i) Let \(c\) be as stated, \(x\in\mathcal X\) and \(\tilde x=\max(x,1_{[1-c,1]})\in\mathcal X\). Denote the functions formed with \(\tilde x\) by \(\tilde\Pi,\tilde\Psi\). For \(s\in[1-c,1)\), \(\tilde\Pi(r)\le1-r\) gives \(\tilde\Psi(s)\le\beta^2\zeta'(1)-\frac s{1-s}<0\). By convexity and \eqref{eq:Pderiv}, \(\mathcal P(x)\ge\mathcal P(\tilde x)+\frac12\int_{1-c}^1(x-\tilde x)\tilde\Psi\ge\mathcal P(\tilde x)\), with strict inequality unless \(x=\tilde x\). So we may minimize over the measures on \([0,1-c]\). This set is weakly compact. Weak convergence of measures in it implies uniform convergence of \(\Pi\), and \(\Pi\ge c\) on \([0,1-c]\), so \(\mathcal P\) is continuous on it and attains its minimum.
+\end{proof}
+
+\emph{Ground states of inner spheres.} Let \(\mathsf e(r)=\lim_N N^{-1}\E\max_{\mathbb S_r}H\). We use the zero temperature formula of Chen and Sen \cite[Theorems~1 and 2]{CS} without external field, as stated before Proposition~\ref{prop:ground}, for the mixture \(\hat\zeta(t)=\zeta(rt)\). In the notation \(c=\Lambda-\int_0^1\alpha>0\) it says that \(\mathsf e(r)\) is the minimum over \((\alpha,c)\) of
+\begin{equation}\label{eq:Pinf}
+ \mathcal P_\infty(\alpha,c;\hat\zeta)=\frac12\Bigl(\hat\zeta'(1)\Bigl(\int_0^1\!\alpha+c\Bigr)-\int_0^1\hat\zeta''(t)\Bigl(\int_0^t\!\alpha\Bigr)dt+\int_0^1\frac{dt}{\int_t^1\alpha+c}\Bigr).
+\end{equation}
+
+\begin{lemma}[{\cite[Proposition~11]{SubagFE}}]\label{lem:Z}
+Let \(\zeta\) have no linear term, let \(\nu\) be its Parisi measure, and let \(0<r<1\) with \(\psi(r)=\sup\psi\). The minimizer in \eqref{eq:Pinf} is \(\alpha(t)=\beta x(rt)\), \(c=\beta\Pi(r)/r\).
+\end{lemma}
+\begin{proof}
+Here \(\int_t^1\alpha+c=\frac\beta r\Pi(rt)\). The function \(\bar g\) of \cite[Theorem~2]{CS} is \(\hat\zeta'(t)-\int_0^t\frac{r^2}{\beta^2\Pi(rs)^2}ds=\frac r{\beta^2}\Psi(rt)\). Since \(\psi\) has an interior maximum at \(r\), \(\bar g(1)=0\). Moreover \(\int_t^1\bar g=\beta^{-2}(\psi(r)-\psi(rt))\ge0\), with equality if \(rt\in\supp\nu\). These are the conditions for a minimizer.
+\end{proof}
+
+\begin{lemma}\label{lem:RS0}
+Let \(\hat\zeta\) be a mixture, \(p=1\) allowed, with \(\hat\zeta''(1)\le\hat\zeta'(1)\). The normalized expected maximum over \(\mathbb S_1\) of the field with covariance \(N\hat\zeta(R)\) tends to \(\hat\zeta'(1)^{1/2}\).
+\end{lemma}
+\begin{proof}
+\emph{Upper bound}, for any mixture. Since \(|\hat\zeta'|\le\hat\zeta'(1)\) on \([-1,1]\), \(\hat\zeta(1)-\hat\zeta(w)\le\hat\zeta'(1)(1-w)\). So the increments are at most those of the linear field \(\hat\zeta'(1)^{1/2}\langle\mathbf g,\sigma\rangle\), \(\mathbf g\) a standard Gaussian vector. Apply the Sudakov--Fernique inequality.
+
+\emph{Lower bound.} For \(b>0\) the normalized expected maximum is at least \(\mathcal F(b)/b\), with \(\mathcal F(b)\) the free energy at inverse temperature \(b\). Let \(x\) be the minimizer in \eqref{eq:Pformula} for \(b\). By Lemma~\ref{lem:crit}(i), \(x=1\) on \([1-c,1]\) with \(c=(1+2b^2\hat\zeta'(1))^{-1}\). Let \(A(s)=b\int_s^1x\), which is nonincreasing, and \(w=\hat\zeta'(1)^{1/2}\). By parts, and by \(1/A\ge2w-w^2A\),
+\begin{align*}
+ \frac{\mathcal F(b)}b&=\frac12\Bigl[\hat\zeta'(0)A(0)+\int_0^1\hat\zeta''A+\int_0^{1-c}\frac{ds}A\Bigr]+\frac{\log c}{2b}\\
+ &\ge\frac12\Bigl[\hat\zeta'(0)A(0)+\int_0^1(\hat\zeta''(s)-\hat\zeta'(1))A(s)\,ds\Bigr]+w(1-c)+\frac{\log c}{2b}.
+\end{align*}
+Since \(\hat\zeta''\le\hat\zeta'(1)\) on \([0,1]\) and \(A\le A(0)\), the integral is at least \(A(0)(\hat\zeta'(1)-\hat\zeta'(0)-\hat\zeta'(1))\). So the bracket is nonnegative. Let \(b\to\infty\).
+\end{proof}
+
+\emph{The ultrametric tree} \cite[Corollaries~14 and 15]{SubagFE}, which rest on the results of \cite{JagannathUlt} for random measures on the unit ball of a Hilbert space. A mixture is \emph{generic} if
+\[
+ \sum_{p\text{ odd}}\frac1p1\{\gamma_p\ne0\}=\sum_{p\text{ even}}\frac1p1\{\gamma_p\ne0\}=\infty .
+\]
+Let \(\zeta\) be generic and let the support of its Parisi measure \(\nu\) have more than one point. For every \(c_N\to0\) that decays slowly enough there are \(\epsilon_N\to0\), a random rooted tree with vertex set \(V\subset\{|v|^2<N\}\) and leaves \(m_1,\dots,m_{K_N}\), and disjoint sets \(B_i\subset\mathbb S_1\), such that with probability tending to one the following hold for all \(i,j\) and all \(u,v\in V\). Here \(u\wedge v\) is the least common ancestor, and a vertex counts as its own ancestor.
+\begin{enumerate}
+\item[(C1)] \(G(\bigcup_iB_i)>1-\epsilon_N\) and \(\min_iG(B_i)>c_N\).
+\item[(C2)] If \(v\) is an ancestor of \(m_i\) then \(|R(\sigma,v)-R(v,v)|\le\epsilon_N\) for all \(\sigma\in B_i\).
+\item[(C3)] \(|R(u,v)-R(u\wedge v,u\wedge v)|<\epsilon_N\).
+\item[(C4)] \(G^{\otimes2}\bigl(|R(\sigma_1,\sigma_2)-R(m_i\wedge m_j,m_i\wedge m_j)|<\epsilon_N\bigm|\sigma_1\in B_i,\sigma_2\in B_j\bigr)>1-\epsilon_N\).
+\item[(C5)] \(\bigl|N^{-1}H(v)-N^{-1}\max_{|m|=|v|}H(m)\bigr|\le\epsilon_N\).
+\end{enumerate}
+We take \(c_N\) with \(N^{-1}\log c_N\to0\).
+
+\emph{Ghirlanda--Guerra identities} \cite[Section~3.7]{PanchenkoBook}, see also \cite[Section~7]{SubagFE}. If \(\zeta\) is generic, every limit in law of the overlap array \((R_{ij})\) of independent samples from \(G\) satisfies, for bounded measurable functions \(g\) of \((R_{ij})_{i,j\le n}\) and \(\chi\) of one variable,
+\[
+ \E g\,\chi(R_{1,n+1})=\frac1n\E g\int\chi\,d\nu+\frac1n\sum_{j=2}^n\E g\,\chi(R_{1j}),
+\]
+and \(R_{12}\) has law \(\nu\). For the last claim, the limit free energy \eqref{eq:Pformula} is differentiable in each \(\gamma_p\), because the minimizer is unique. By convexity its derivative is the limit of the derivatives at finite \(N\), and this gives \(\E\langle R_{12}^p\rangle\to\int s^p\,d\nu\) whenever \(\gamma_p\ne0\). For a generic mixture these powers and the constants span a dense subspace of \(C([-1,1])\) by the M\"untz theorem.
+
+\emph{Gaussian facts} \cite{AT}. We use the Borell--TIS inequality, the concentration of Lipschitz functions of Gaussian vectors, the Sudakov--Fernique comparison, and the bound
+\begin{equation}\label{eq:reg}
+ \P\Bigl(\sup_{|x|^2\le N}\|\nabla^jH(x)\|_{\mathrm{op}}\le C_AN^{1-j/2},\ 0\le j\le3\Bigr)\ge1-e^{-AN}
+\end{equation}
+for every \(A>0\) and \(N\ge N_0(A)\), with \(C_A\) depending on \(A\) and \(\zeta\) only. If \(H\) is conditioned on finitely many of its linear functionals (or on finitely many of its derivatives), \eqref{eq:reg} holds for the centered part of the conditional field, with other constants depending on \(A\) and \(\zeta\) only. Indeed \(H\) is the sum of this centered part and an independent centered field, so by Jensen's inequality the expected suprema can only be smaller, and so are the variances in the Borell--TIS inequality.
+
+\subsection{Properties of the parent}\label{sub:parent}
+From now on (H1)--(H4) are in force.
+
+\begin{lemma}\label{lem:parent}
+\textup{(i)} \(0\in\supp\nu\), \(\sup\psi=\psi(0)=0\), and on \(\supp\nu\) we have \(\psi=\Psi=0\) and \(\beta^2\Pi^2\zeta''\le1\).
+\textup{(ii)} If \(s<s'\) are in \(\supp\nu\) then \(\beta^2(\zeta'(s')-\zeta'(s))=\int_s^{s'}\Pi^{-2}\).
+\textup{(iii)} For \(q_*\le s<1\),
+\begin{equation}\label{eq:psitop}
+ \psi(s)=\beta^2[\zeta(s)-\zeta(q_*)-(s-q_*)\zeta'(q_*)]+\log\frac{1-s}{1-q_*}+\frac{s-q_*}{1-q_*},
+\end{equation}
+and \textup{(H2)} reads
+\begin{equation}\label{eq:H2top}
+ \beta^2(\zeta'(q)-\zeta'(q_*))=\frac{q-q_*}{(1-q)(1-q_*)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(q_0=\min\supp\nu\) and suppose \(q_0>0\). Then \(\Pi\) is constant on \([0,q_0]\). By Lemma~\ref{lem:crit}(ii) \(\psi\) has an interior maximum at \(q_0\), so \(\Psi(q_0)=0\) and \(\Pi(0)^{-2}=\beta^2\zeta'(q_0)/q_0\). Thus \(\Psi(s)=\beta^2s[\zeta'(s)/s-\zeta'(q_0)/q_0]\) on \((0,q_0]\). Since \(B>1\), some \(c_p\) with \(p\ge3\) is positive and \(\zeta'(s)/s\) is strictly increasing. So \(\psi(q_0)<0=\psi(0)\), a contradiction. Hence \(0\in\supp\nu\) and \(\sup\psi=\psi(0)=0\). At a point of \(\supp\nu\) other than \(0\), \(\psi\) has an interior maximum, so \(\Psi=0\) and \(\Psi'=\beta^2\zeta''-\Pi^{-2}\le0\). At \(0\) we have \(\Psi(0)=0\), and \(\Psi'(0)\le0\) since otherwise \(\psi>0\) near \(0\). Part (ii) is \(\Psi(s)=\Psi(s')=0\). For (iii), \(\Psi(q_*)=0\) and \(\Pi(s)=1-s\) give \(\Psi(s)=\beta^2(\zeta'(s)-\zeta'(q_*))-\frac1{1-s}+\frac1{1-q_*}\), which we integrate from \(q_*\), where \(\psi=0\).
+\end{proof}
+
+Parts (i) and (ii) hold, with the same proof, for the Parisi measure of every mixture without linear term that is not a pure quadratic. The same is true of the next two lemmas, which collect the ground state data of the inner spheres.
+
+\begin{lemma}\label{lem:inner}
+Let \(r\in\supp\nu\), \(r>0\). Then
+\begin{align}
+ \mathsf e(r)&=\beta\Bigl[\Pi(r)\zeta'(r)+\int_0^rx\zeta'\Bigr]=\frac1\beta\int_0^r\frac{ds}{\Pi(s)},\label{eq:er}\\
+ \mu(r)&:=2\mathsf e'(r)=\beta\Pi(r)\zeta''(r)+\frac1{\beta\Pi(r)}\ge2\sqrt{\zeta''(r)},\label{eq:mur}\\
+ \mathcal U(r)&:=\int\log|\mu(r)-\lambda|\,\mathrm{sc}_{\zeta''(r)}(d\lambda)=\tfrac12\beta^2\Pi(r)^2\zeta''(r)-\log(\beta\Pi(r)),\label{eq:Ur}
+\end{align}
+where \(\mathsf e\) is differentiable at \(r\) and \(\mathrm{sc}_b\) is the semicircle law of variance \(b\).
+\end{lemma}
+\begin{proof}
+\emph{\eqref{eq:er}.} Put the minimizer of Lemma~\ref{lem:Z} into \eqref{eq:Pinf}. With \(\int_0^t\alpha=\frac\beta r(\Pi(0)-\Pi(rt))\) and \(\int_0^1\alpha+c=\frac\beta r\Pi(0)\), and since \(\zeta'(0)=0\),
+\[
+ \mathsf e(r)=\frac12\Bigl[\beta\int_0^r\zeta''\Pi+\frac1\beta\int_0^r\frac{ds}\Pi\Bigr].
+\]
+By parts, \(\beta\int_0^r\zeta''\Pi=\beta[\Pi(r)\zeta'(r)+\int_0^rx\zeta']\) and \(\frac1\beta\int_0^r\frac{ds}\Pi=\frac1\beta[\Pi(r)K(r)+\int_0^rxK]\). Here \(K=\beta^2\zeta'-\Psi\), \(\Psi(r)=0\), and \(\int_0^rx\Psi=x(r)\psi(r)-\int_{[0,r]}\psi\,d\nu=0\). So the two terms are equal.
+
+\emph{\eqref{eq:mur}.} Fix the minimizer \((\alpha,c)\) for \(r\) and let \(g(r')=\mathcal P_\infty(\alpha,c;\zeta(r'\cdot))\). Then \(\mathsf e(r')\le g(r')\) near \(r\), with equality at \(r\), and \(g\) is \(C^1\). For fixed \(x\) with \(|x|^2=N\) the function \(r'\mapsto N^{-1}H(\sqrt{r'}x)\) has second derivative at least \(-C\) near \(r\) on the event \eqref{eq:reg}, so \(N^{-1}\max_{\mathbb S_{r'}}H+Cr'^2\) is convex there, and so is the limit \(\mathsf e(r')+Cr'^2\). A convex function that is touched from above at \(r\) by a \(C^1\) function is differentiable at \(r\) with the same derivative. It remains to compute \(g'(r)\). An integration by parts gives
+\[
+ g(r')=\frac12\Bigl(c\,r'\zeta'(r')+\int_0^1r'\zeta'(r't)\alpha(t)\,dt+\mathrm{const}\Bigr).
+\]
+Since \(\partial_{r'}[r'\zeta'(r't)]=\partial_t[t\zeta'(rt)]\) at \(r'=r\),
+\begin{align*}
+ 2g'(r)&=c(\zeta'(r)+r\zeta''(r))+\int_0^1\partial_t[t\zeta'(rt)]\alpha(t)\,dt\\
+ &=\beta\Pi(r)\zeta''(r)+\frac\beta r\Bigl[\Pi(r)\zeta'(r)+rx(r)\zeta'(r)-\int_{[0,r]}s\zeta'(s)\,\nu(ds)\Bigr].
+\end{align*}
+On \(\supp\nu\) we have \(\beta^2\zeta'=K\). By parts, with \((1/\Pi)'=x/\Pi^2\),
+\[
+ \int_{[0,r]}sK\,d\nu=rx(r)K(r)-\int_0^rxK-\int_0^r\frac{xs}{\Pi^2}\,ds,\qquad
+ \int_0^r\frac{xs}{\Pi^2}\,ds=\frac r{\Pi(r)}-\int_0^r\frac{ds}\Pi,
+\]
+and \(\int_0^rxK=\int_0^r\frac{ds}\Pi-\Pi(r)K(r)\). So \(\int_{[0,r]}sK\,d\nu=rx(r)K(r)+\Pi(r)K(r)-r/\Pi(r)\), and the bracket equals \(r/(\beta^2\Pi(r))\). The inequality in \eqref{eq:mur} is that of the arithmetic and geometric means.
+
+\emph{\eqref{eq:Ur}.} If \(\mu=w+b/w\) with \(w\ge\sqrt b\), the Stieltjes transform of \(\mathrm{sc}_b\) at \(\mu\) is \(1/w\), and integration in \(\mu\) from infinity gives \(\int\log|\mu-\lambda|\,\mathrm{sc}_b(d\lambda)=\log w+b/(2w^2)\). Take \(w=1/(\beta\Pi(r))\), \(b=\zeta''(r)\). Then \(w^2\ge b\) by Lemma~\ref{lem:parent}(i).
+\end{proof}
+
+\begin{lemma}\label{lem:nearmax}
+Let \(r\in\supp\nu\), \(r>0\), and \(\epsilon_N\to0\). There is \(\epsilon_N'\to0\) such that, with probability tending to one, every \(z\in\mathbb S_r\) with \(H(z)\ge N(\mathsf e(r)-\epsilon_N)\) satisfies \(|\nabla H(z)-\mu(r)z|\le\epsilon_N'\sqrt N\).
+\end{lemma}
+\begin{proof}
+We work on the event \eqref{eq:reg}, where moreover \(|N^{-1}\max_{\mathbb S_{r'}}H-\mathsf e(r')|\le\epsilon_N\) for \(r'\) near \(r\) (increase \(\epsilon_N\)). If \(g\) is the tangential gradient at \(z\), moving a distance \(\theta\sqrt N\) along the sphere in its direction raises \(H\) by at least \(\theta\sqrt N|g|-C\theta^2N\). This is at most \(2\epsilon_NN\), so \(|g|\le C\epsilon_N^{1/2}\sqrt N\). For the radial part let \(D(r')=N^{-1}H(\sqrt{r'/r}\,z)\). Then \(D(r+\tau)-D(r)\ge D'(r)\tau-C\tau^2\) and \(D(r+\tau)-D(r)\le\mathsf e(r+\tau)-\mathsf e(r)+2\epsilon_N\) for small \(\tau\) of either sign. As \(\mathsf e\) is differentiable at \(r\), \(D'(r)=\mathsf e'(r)+o(1)\). Finally \(z\cdot\nabla H(z)=2rND'(r)=(\mu(r)+o(1))|z|^2\).
+\end{proof}
+
+\subsection{Perturbation, grid and chains}\label{sub:chain}
+The results on the tree need a generic mixture, and \(\zeta\) is not generic. For \(\varepsilon\in(0,1]\) let
+\[
+ \zeta_\varepsilon(s)=\zeta(s)+\varepsilon(e^s-1-s),\qquad H_\varepsilon=H+\sqrt\varepsilon H',
+\]
+where \(H'\) is independent of \(H\) with covariance \(N(e^{R(x,y)}-1-R(x,y))\). The mixture \(\zeta_\varepsilon\) is generic and has no linear term. We keep \(\beta\) and \(q\), and mark by \(\varepsilon\) the quantities that belong to \(\zeta_\varepsilon\), its Parisi measure \(\nu_\varepsilon\) and its Gibbs measure \(G_\varepsilon\). \emph{Quantities without this mark belong to \(\varepsilon=0\)}, unless the contrary is said.
+
+\begin{lemma}\label{lem:eps}
+As \(\varepsilon\to0\), \(\nu_\varepsilon\to\nu\) weakly, \(\Pi_\varepsilon\to\Pi\) uniformly and \(\mathcal F_\varepsilon\to\mathcal F\). The numbers \(\max\supp\nu_\varepsilon\) stay away from \(1\). If \(r\in\supp\nu\), there are \(r_\varepsilon\in\supp\nu_\varepsilon\) with \(r_\varepsilon\to r\), and if \(r>0\) then \(\mathsf e_\varepsilon(r_\varepsilon)\to\mathsf e(r)\), \(\mu_\varepsilon(r_\varepsilon)\to\mu(r)\) and \(\mathcal U_\varepsilon(r_\varepsilon)\to\mathcal U(r)\).
+\end{lemma}
+\begin{proof}
+Choose \(c\) with \((1-c)/c>\beta^2\zeta_1'(1)\). By Lemma~\ref{lem:crit}(i) all \(\nu_\varepsilon\), \(\varepsilon\in[0,1]\), are supported in \([0,1-c]\). On measures on \([0,1-c]\) the functional \(\mathcal P_\varepsilon\) is weakly continuous, jointly with \(\varepsilon\). Let \(\nu'\) be a limit point of \(\nu_\varepsilon\). From \(\mathcal P_\varepsilon(\nu_\varepsilon)\le\mathcal P_\varepsilon(\nu)\) we get \(\mathcal P(\nu')\le\mathcal P(\nu)\), and \(\nu'=\nu\) by uniqueness. The rest follows from weak convergence and the formulas \eqref{eq:er}, \eqref{eq:mur}, \eqref{eq:Ur}.
+\end{proof}
+
+\emph{Grid.} Let \(\ell>0\). If \(q_*>0\), we choose points \(0=q_0<q_1<\dots<q_k=q_*\) of \(\supp\nu\) such that every cell \([q_{j-1},q_j]\) either is a \emph{gap}, meaning that \((q_{j-1},q_j)\cap\supp\nu=\emptyset\), or has length at most \(\ell\). Given \(q_{j-1}\), take \(q_j=\max(\supp\nu\cap(q_{j-1},q_{j-1}+\ell])\) if this set is not empty, and otherwise \(q_j=\min(\supp\nu\cap(q_{j-1},1))\). Two consecutive steps advance by more than \(\ell\), unless the end is reached, so \(k\le2/\ell+2\). If \(q_*=0\), that is \(\nu=\delta_0\), then \(k=0\), there is no chain, and we take \(\varepsilon=0\) throughout.
+
+For \(k\ge1\) and small \(\varepsilon>0\) let \(s_j=s_j(\varepsilon)\in\supp\nu_\varepsilon\) with \(s_j\to q_j\) as \(\varepsilon\to0\), \(s_0=0\).
+
+\begin{lemma}\label{lem:anc}
+Let \(\varepsilon>0\) be small and \(s\in\supp\nu_\varepsilon\), and consider the tree and the sets \(B_i\) for \(\zeta_\varepsilon\). There are \(\epsilon'_N\to0\) and a random set \(I_N\) of leaf indices such that, with probability tending to one, \(G_\varepsilon(\bigcup_{i\in I_N}B_i)\ge1-\epsilon'_N\), and for every \(i\in I_N\) the leaf \(m_i\) has an ancestor \(v\) with \(|R(v,v)-s|\le\epsilon'_N\).
+\end{lemma}
+\begin{proof}
+Let \(\epsilon>0\) and let \(A\ni s\) be an open interval of length at most \(\epsilon\) whose end points are not atoms of \(\nu_\varepsilon\). So \(a:=\nu_\varepsilon(A)>0\). Put \(W(\sigma)=G_\varepsilon(\{\sigma':R(\sigma,\sigma')\in A\})\). For a limit in law of the overlap array let \(p_n=\P(R_{1j}\notin A,\,2\le j\le n+1)\). By the Ghirlanda--Guerra identities,
+\[
+ p_n=\tfrac1n(1-a)p_{n-1}+\tfrac{n-1}np_{n-1}=\bigl(1-\tfrac an\bigr)p_{n-1},
+\]
+so \(p_n\to0\), at a rate that does not depend on the limit law. Since \(\E G_\varepsilon(W\le\theta)\le(1-\theta)^{-n}\,\E\int(1-W)^ndG_\varepsilon\) and the limit points of the last expectation are of the form \(p_n\), taking \(\theta=1/n\) and \(n\to\infty\) gives
+\begin{equation}\label{eq:Wsmall}
+ \lim_{\theta\to0}\limsup_{N\to\infty}\E G_\varepsilon(W\le\theta)=0 .
+\end{equation}
+Call \(i\) defective if no ancestor \(v\) of \(m_i\) has \(|R(v,v)-s|<2\epsilon\). Let \(i\) be defective, \(\sigma\in B_i\), \(\sigma'\in B_j\) and \(R(\sigma,\sigma')\in A\). Since \(m_i\wedge m_j\) is an ancestor of \(m_i\), \(|R(\sigma,\sigma')-R(m_i\wedge m_j,m_i\wedge m_j)|\ge\epsilon\). By (C1) and (C4) the set of such pairs, together with the pairs that are not in \((\bigcup B_i)^2\), has \(G_\varepsilon^{\otimes2}\)-mass at most \(3\epsilon_N\) once \(\epsilon_N<\epsilon\). Thus \(\int_DW\,dG_\varepsilon\le3\epsilon_N\) for the union \(D\) of the defective \(B_i\), and \(G_\varepsilon(D)\le G_\varepsilon(W\le\theta)+3\epsilon_N/\theta\). By \eqref{eq:Wsmall}, \(G_\varepsilon(D)\to0\) in probability. Let \(\epsilon\to0\) slowly with \(N\).
+\end{proof}
+
+\begin{remark}\label{rem:allleaves}
+Lemma~\ref{lem:anc} is all that we use. For the tree as constructed in \cite[Section~7]{SubagFE} the conclusion holds for \emph{all} leaves, by the following argument. The construction starts from points \(0=b_0<b_1<\dots<b_{r+1}=1\), where \(b_1,\dots,b_r\) carry no mass, that cut \([0,1]\) into intervals of positive \(\nu_\varepsilon\)-mass. A pair of leaves that separates at depth \(n\) has overlap within \(o(1)\) of the convex hull \(J_n\) of \(\supp\nu_\varepsilon\cap[b_n,b_{n+1}]\) (for \(n=r\) one lets \(b_r\uparrow\max\supp\nu_\varepsilon\) with \(N\)). A vertex \(v\) of depth \(n\) is the average of the leaves below it, so \(R(v,v)\) is the average of the overlaps of pairs of these leaves, and all but a fraction \(1/d_N\to0\) of the pairs separate exactly at \(v\), where \(d_N\) is the degree of the tree. Hence \(R(v,v)\) is within \(o(1)\) of \(J_n\) for every vertex of depth \(n\). Choose the \(b_n\) in a fine mesh, avoiding the atoms and the countably many end points of the components of the complement of \(\supp\nu_\varepsilon\), and delete points to remove intervals of mass zero. Such an interval does not meet \(\supp\nu_\varepsilon\), so the deletions do not enlarge the hulls \(J_n\), whose lengths are at most the mesh. Every \(s\in\supp\nu_\varepsilon\) lies in some \(J_n\), and every leaf has an ancestor of depth \(n\). A diagonal argument in the mesh ends the proof.
+\end{remark}
+
+\begin{lemma}\label{lem:chain}
+Let \(k\ge1\) and let \(\varepsilon>0\) be small and fixed. There are \(\delta_N\to0\) and \(c_N=e^{-o(N)}\) such that with probability tending to one there are disjoint sets \(B_i\subset\mathbb S_1\) and points \(z_1^i,\dots,z_k^i\) with the following properties.
+\begin{enumerate}
+\item[(1)] \(G_\varepsilon(\bigcup_iB_i)\ge1-\delta_N\) and \(\min_iG_\varepsilon(B_i)\ge c_N\).
+\item[(2)] \(|z_j^i|^2=s_jN\), \(|R(z_j^i,z_{j'}^i)-s_{\min(j,j')}|\le\delta_N\), and \(|R(\sigma,z_j^i)-s_j|\le\delta_N\) for \(\sigma\in B_i\).
+\item[(3)] \(|N^{-1}H_\varepsilon(z_j^i)-\mathsf e_\varepsilon(s_j)|\le\delta_N\) and \(|\nabla H_\varepsilon(z_j^i)-\mu_\varepsilon(s_j)z_j^i|\le\delta_N\sqrt N\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For small \(\varepsilon\), \(\supp\nu_\varepsilon\) has points near \(0\) and near \(q_*>0\), so the results on the tree apply to \(\zeta_\varepsilon\). Keep the \(B_i\) with \(i\) in the sets \(I_N\) of Lemma~\ref{lem:anc} for all of \(s_1,\dots,s_k\). Let \(v_j\) be an ancestor of \(m_i\) with \(R(v_j,v_j)=s_j+o(1)\), and \(z_j=\sqrt{s_j/R(v_j,v_j)}\,v_j\). For \(j<j'\), one of \(v_j,v_{j'}\) is an ancestor of the other. If it were \(v_{j'}\), (C3) would give \(R(v_j,v_{j'})=s_{j'}+o(1)>\sqrt{s_js_{j'}}+o(1)\), which is impossible. So \(v_j\wedge v_{j'}=v_j\) and (C3) gives the overlap. The rest of (2) is (C2). By \eqref{eq:reg} the rescaling changes \(H_\varepsilon\) by \(o(N)\), so (3) follows from (C5), the continuity of \(\mathsf e_\varepsilon\) and Lemma~\ref{lem:nearmax} for \(\zeta_\varepsilon\).
+\end{proof}
+
+\subsection{The transfer lemma}\label{sub:transfer}
+Fix \(k\ge1\) and \(\varepsilon>0\). Up to \eqref{eq:Lambda} we drop the mark \(\varepsilon\): there \(H,\zeta,G,Z,\mathcal F,\mathsf e,\mu,\mathcal U\) stand for \(H_\varepsilon,\zeta_\varepsilon\) and so on. Put
+\[
+ d_j=s_j-s_{j-1},\quad \Delta_j=\zeta'(s_j)-\zeta'(s_{j-1}),\quad \mu_j=\mu(s_j),\quad \mathcal U_j=\mathcal U(s_j)\qquad(1\le j\le k),
+\]
+and \(d_{k+1}=1-s_k\).
+\(C\) and \(c\) denote positive constants that depend on \((\xi,\beta,\nu,q)\) only, and \(C(k,\varepsilon)\) may also depend on the grid and on \(\varepsilon\).
+
+\emph{Neighborhoods.} Let \(0<\kappa_1<\frac14\) and \(0<\delta<\kappa_1\). For a chain \(z=(z_1,\dots,z_k)\) from Lemma~\ref{lem:chain} let \(D_j=\nabla^2H(z_j)-\mu_jI\), \(a_0=(1-2\kappa_1)\delta\), \(r_0=(\kappa_1\delta/C)^{1/2}\), and
+\[
+ \mathrm{Nb}(z)=\prod_{j=1}^k\Bigl\{z_j+w:\ \frac{|D_jw|^2}{a_0^2}+\frac{|w|^2}{r_0^2}\le N\Bigr\}\subset(\R^N)^k .
+\]
+If \(v\in\mathrm{Nb}(z)\) and \(w=v_j-z_j\), Taylor's formula and \eqref{eq:reg} give
+\[
+ \nabla H(v_j)-\mu_jv_j=[\nabla H(z_j)-\mu_jz_j]+D_jw+O(|w|^2/\sqrt N),
+\]
+which has norm at most \((\delta_N+(1-2\kappa_1)\delta+\kappa_1\delta)\sqrt N\le\delta\sqrt N\) for \(N\) large, if \(C\) in \(r_0\) is large enough. Overlaps and values of \(N^{-1}H\) change by at most \(C(\kappa_1\delta)^{1/2}\) when \(z\) is replaced by \(v\), so they are within \(\mathrm{tol}:=2C(\kappa_1\delta)^{1/2}+\delta\) of their nominal values. Thus \(\mathrm{Nb}(z^i)\subset\mathrm{Tol}(\sigma)\) for every \(\sigma\in B_i\), where \(\mathrm{Tol}(\sigma)\) is the set of \(v\in(\R^N)^k\) with
+\[
+ |R(v_j,v_{j'})-s_{\min(j,j')}|,\ |R(v_j,\sigma)-s_j|,\ |N^{-1}H(v_j)-\mathsf e(s_j)|\le\mathrm{tol},\qquad |\nabla H(v_j)-\mu_jv_j|\le\delta\sqrt N .
+\]
+
+\begin{lemma}\label{lem:vol}
+There is \(\kappa_3=\kappa_3(\delta/\kappa_1,k,\varepsilon)\), tending to \(0\) as \(\delta/\kappa_1\to0\), such that with probability tending to one all chains of Lemma~\ref{lem:chain} satisfy
+\[
+ \frac1N\log\mathrm{vol}\,\mathrm{Nb}(z)\ \ge\ \sum_{j=1}^k\bigl[\tfrac12\log(2\pi e)+\log a_0-\mathcal U_j\bigr]-\kappa_3=:\frac1N\log V_{\min}.
+\]
+\end{lemma}
+\begin{proof}
+If \(\lambda_{j,i}\) are the eigenvalues of \(\nabla^2H(z_j)\), the volume of the ellipsoids gives
+\[
+ \frac1N\log\mathrm{vol}\,\mathrm{Nb}(z)=\sum_j\Bigl[\tfrac12\log(2\pi e)+\log a_0-\frac1{2N}\sum_i\log\bigl((\lambda_{j,i}-\mu_j)^2+\kappa_2^2\bigr)\Bigr]+o(1),
+\]
+with \(\kappa_2=a_0/r_0\le C(\delta/\kappa_1)^{1/2}\). Let \(g(\lambda)=\frac12\log((\lambda-\mu_j)^2+\kappa_2^2)\). At a fixed point \(z\in\mathbb S_{s_j}\), \(\nabla^2H(z)\) restricted to \(z^\perp\) is a GOE matrix whose spectral law tends to \(\mathrm{sc}_{\zeta''(s_j)}\) \cite{AGZ}, and removing the direction \(z\) changes \(N^{-1}\tr g\) by \(O(1/N)\) by interlacing, with a constant depending on \(\kappa_2\), on the event \eqref{eq:reg}. The function \(g\) is Lipschitz, so \(N^{-1}\tr g(\nabla^2H(z)|_{z^\perp})\) deviates from its mean by more than \(\epsilon\) with probability at most \(e^{-c(\epsilon,\kappa_2)N^2}\) for \(N\) large \cite[Section~2.3]{AGZ}. A net of \(e^{C(\epsilon')N}\) points of mesh \(\epsilon'\sqrt N\) and the bound on \(\nabla^3H\) give \(N^{-1}\tr g(\nabla^2H(z))\le\int g\,d\,\mathrm{sc}_{\zeta''(s_j)}+2\epsilon\) for all \(z\in\mathbb S_{s_j}\) at once. Finally \(\int g\,d\,\mathrm{sc}_{\zeta''(s_j)}\downarrow\mathcal U_j\) as \(\kappa_2\downarrow0\).
+\end{proof}
+
+The two parameters must not be sent to zero together: \(\kappa_1\) is fixed first, and then \(\delta/\kappa_1\to0\).
+
+\emph{From the sum over leaves to an integral.} Let \(\mathrm{Bad}\) be a measurable set of triples \((H,\sigma,v)\). We call \(\sigma\in B_i\) \emph{bad} if \((H,\sigma,v)\in\mathrm{Bad}\) for almost every \(v\in\mathrm{Nb}(z^i)\). The sets \(B_i\) and the chains \(z^i\) need not depend measurably on \(H\), so \(\E\) of a quantity built from them is read as an outer expectation, and statements with probability tending to one as statements about inner probability. This does not affect the bounds below, whose right sides are measurable. Since \(\sigma\) lies in at most one \(B_i\), on the events of Lemmas~\ref{lem:chain} and \ref{lem:vol}
+\[
+ G(\text{bad})\le V_{\min}^{-1}\int G(d\sigma)\int dv\,1\{v\in\mathrm{Tol}(\sigma),\ (H,\sigma,v)\in\mathrm{Bad}\} .
+\]
+Let \(\kappa_4>0\). By concentration \(Z\ge e^{N(\mathcal F-\kappa_4)}\) with probability tending to one. On the exceptional events we bound the Gibbs mass by \(1\). Let \(\P^\sigma\) be the law under which \(H\) has the same covariance and mean \(\beta N\zeta(R(\cdot,\sigma))\). Since \(\E[e^{\beta H(\sigma)}\Phi(H)]=e^{N\beta^2\zeta(1)/2}\E^\sigma\Phi(H)\),
+\begin{equation}\label{eq:transfer1}
+ \E G(\text{bad})\le o(1)+V_{\min}^{-1}e^{-N(\mathcal F-\kappa_4)+N\beta^2\zeta(1)/2}\int d\sigma\int dv\,\P^\sigma\bigl(v\in\mathrm{Tol}(\sigma),\ (H,\sigma,v)\in\mathrm{Bad}\bigr).
+\end{equation}
+
+\emph{The planted law in blocks.} Let \(e_1,\dots,e_{k+1}\) be the Gram--Schmidt vectors of \(v_1,\dots,v_k,\sigma\), let \(\mathcal L\) be their span, \(v_0=0\), \(\Delta v_j=v_j-v_{j-1}\). Note \(H(0)=0\) and \(\nabla H(0)=0\), since \(\zeta\) has no linear term. Let \(Y\) consist of
+\begin{itemize}
+\item[(i)] the vectors \(P_{\mathcal L^\perp}\nabla H(v_j)\), \(1\le j\le k\);
+\item[(ii)] the numbers \(\langle e_m,\nabla H(v_j)\rangle\), \(1\le j<m\le k+1\);
+\item[(iii)] the pairs \(Y_j=(Y_j^0,Y_j^1)\), \(1\le j\le k\), with
+\[
+ Y^0_j=H(v_j)-H(v_{j-1})-\langle\Delta v_j,\nabla H(v_{j-1})\rangle,\qquad Y^1_j=\langle\Delta v_j,\nabla H(v_j)-\nabla H(v_{j-1})\rangle .
+\]
+\end{itemize}
+\emph{Exact overlaps.} Suppose first that all overlaps have their nominal values, \(R(v_j,v_{j'})=s_{\min(j,j')}\) and \(R(v_j,\sigma)=s_j\). Then \(\Delta v_1,\dots,\Delta v_k,\sigma-v_k\) are orthogonal with squared norms \(Nd_1,\dots,Nd_{k+1}\). For \(v\perp v_1,\dots,v_{j-1}\) let
+\begin{equation}\label{eq:Tt}
+ T(t)=H(v_{j-1}+tv)-H(v_{j-1})-t\langle v,\nabla H(v_{j-1})\rangle .
+\end{equation}
+For \(y\in\R^N\),
+\[
+ \E T(t)H(y)=N[\zeta(R(v_{j-1}+tv,y))-\zeta(R(v_{j-1},y))-tR(v,y)\zeta'(R(v_{j-1},y))].
+\]
+This vanishes, together with its gradient in \(y\), at every \(y\perp v\). Its derivative at \(y\) in a direction \(e\perp v_{j-1},v\) vanishes at every \(y\). So \(T(t)\) is independent of \(H(v_m)\) and \(\nabla H(v_m)\) for \(m\le j-1\), and of the derivatives of \(H\) in directions orthogonal to \(v_{j-1}\) and \(v\). Take \(v=\Delta v_j\), and note that \(Y_j^0=T(1)\) and \(Y_j^1=T'(1)\). If \(e\perp v_{j'}\), then \(\Cov(\partial_eH(v_j),\partial_{e'}H(v_{j'}))=(e\cdot e')\zeta'(s_{\min(j,j')})\). It follows that the following blocks are independent: (i), the numbers in (ii) for each \(m\), and the pair \(Y_j\) for each \(j\). For the covariances, \(\E T(t)T(t')=N[\zeta(s_{j-1}+tt'd_j)-\zeta(s_{j-1})-tt'd_j\zeta'(s_{j-1})]\), hence \(\Cov(Y_j)=NM_j\) with
+\begin{equation}\label{eq:Mj}
+ M_j=\begin{pmatrix}m^{0}_j&d_j\Delta_j\\ d_j\Delta_j&d_j\Delta_j+d_j^2\zeta''(s_j)\end{pmatrix},\qquad m^0_j=\zeta(s_j)-\zeta(s_{j-1})-d_j\zeta'(s_{j-1}),
+\end{equation}
+and each coordinate of (i), and each \(m\) in (ii), has covariance \([\zeta'(s_{\min(j,j')})]_{j,j'}\) in \(j\). Under \(\P^\sigma\) the means are \(\beta\,\Cov(\cdot,H(\sigma))\), that is, \(0\) for (i), \(\beta\zeta'(s_j)\sqrt{Nd_m}\) for (ii), and \(\beta NM_j(1,0)^T\) for (iii).
+
+If \(v\in\mathrm{Tol}(\sigma)\), then (i) has norms at most \(\delta\sqrt N\), the numbers (ii) are at most \(\delta\sqrt N\) since \(e_m\perp v_j\) for \(m>j\), and
+\[
+ Y_j=N(b_j+O(\mathrm{tol})),\qquad b_j=(\mathsf e(s_j)-\mathsf e(s_{j-1}),\ \mu_jd_j)^T .
+\]
+We call such values \(y\) of \(Y\) \emph{admissible}.
+
+\emph{Overlaps within \(\mathrm{tol}\).} For \(\varepsilon>0\) all Taylor coefficients \(\zeta^{(p)}(s_{j-1})\), \(p\ge2\), are positive. So \(\Var(\alpha Y_j^0+\alpha'Y_j^1)=N\sum_{p\ge2}\frac{d_j^p}{p!}\zeta^{(p)}(s_{j-1})(\alpha+p\alpha')^2\) is positive for \((\alpha,\alpha')\ne0\), and the finite blocks (ii), (iii) are nondegenerate. The exponents of their densities are continuous functions of the overlaps. Block (i) is \(N\)-dimensional and is treated separately. For any overlaps, if \(e\in\mathcal L^\perp\) then \(\langle e,\nabla H(v_j)\rangle\) has covariance zero with \(H(y)\), \(y\in\mathcal L\), and with \(\langle e',\nabla H(y)\rangle\), \(e',y\in\mathcal L\). So (i) stays independent of (ii) and (iii), has mean zero under \(\P^\sigma\), and has covariance \([\zeta'(R(v_j,v_{j'}))]\otimes I_{\mathcal L^\perp}\). The exponent of the maximum of its density changes by \(\frac12\) times the change of a log-determinant.
+
+\emph{The exponent.} We collect the factors in \eqref{eq:transfer1} at the scale \(\frac1N\log\).
+\begin{itemize}
+\item The volume of the \(v\) with the right overlaps. Choose \(v_k,v_{k-1},\dots,v_1\) in this order. The squared norm of the part of \(v_j\) orthogonal to \(\sigma\) and the previous choices is \(Ns_jd_{j+1}/s_{j+1}\) (with \(s_{k+1}=1\)), and the product of these numbers over \(j\) is \(N^k\prod_{j=1}^{k+1}d_j\). The exponent is \(\frac12\log(1-s_k)+\sum_{j\le k}\frac12\log(2\pi ed_j)\).
+\item Block (i). Since \(\det[\zeta'(s_{\min(j,j')})]=\prod_j\Delta_j\), the probability that all norms are at most \(\delta\sqrt N\) has exponent at most \(\sum_j[\frac12\log(2\pi e)+\log\delta-\frac12\log(2\pi\Delta_j)]\).
+\item Block (ii). For given \(m\), the mean is \(\beta\sqrt{Nd_m}\) times the last column of the covariance matrix \([\zeta'(s_{\min(j,j')})]_{j,j'<m}\), so the density at the origin has exponent \(-\frac12\beta^2d_m\zeta'(s_{m-1})\).
+\item Block (iii). With \(\mathbf e=(1,0)^T\), the exponent is \(-\frac12(b_j-\beta M_j\mathbf e)^TM_j^{-1}(b_j-\beta M_j\mathbf e)=-\frac12b_j^TM_j^{-1}b_j+\beta(\mathsf e(s_j)-\mathsf e(s_{j-1}))-\frac12\beta^2m_j^0\).
+\end{itemize}
+Since \(\sum_{j\le k}(m_j^0+d_j\zeta'(s_{j-1}))=\zeta(s_k)\), division by \(V_{\min}\) and addition of \(-\mathcal F+\frac12\beta^2\zeta(1)\) give the total
+\begin{align}
+ \Lambda&=\Bigl[-\mathcal F+\beta\mathsf e(s_k)+\tfrac12\log(1-s_k)+\tfrac12\beta^2\bigl(\zeta(1)-\zeta(s_k)-(1-s_k)\zeta'(s_k)\bigr)\Bigr]+\sum_{j=1}^k\Theta_j,\label{eq:Lambda}\\
+ \Theta_j&=\tfrac12+\tfrac12\log\frac{d_j}{\Delta_j}+\mathcal U_j-\tfrac12b_j^TM_j^{-1}b_j ,\notag
+\end{align}
+up to the errors \(\kappa_4+\kappa_3\), \(-k\log(1-2\kappa_1)\) from \(\log\delta-\log a_0\), \(C(k,\varepsilon)\,\mathrm{tol}\), and \(o(1)\).
+
+\emph{Trial multipliers.} The matrices \(M_j\) become degenerate for fine grids, and a bound on \(\Lambda\) that is uniform in \(k\) needs a detour. With the data of \(\varepsilon=0\) put \(\Pi_j=\Pi(q_j)\), let \(m_j=(\Pi_{j-1}-\Pi_j)/(q_j-q_{j-1})\) be the average of \(x\) over the cell, and
+\[
+ \lambda_j=\Bigl(\beta m_j,\ \frac{\beta\Pi_j}{q_j-q_{j-1}}\Bigr)^T .
+\]
+For a positive definite \(M\) write \(|a|_M^2=a^TMa\). Then \(-\frac12b^TM^{-1}b=-\lambda^Tb+\frac12|\lambda|_M^2-\frac12|M^{-1}b-\lambda|_M^2\), so
+\begin{equation}\label{eq:Dev}
+ \Lambda=\Lambda^{\mathrm{tr}}-\tfrac12\mathcal D,\qquad \mathcal D=\sum_{j=1}^k|M_j^{-1}b_j-\lambda_j|_{M_j}^2\ge0,
+\end{equation}
+where \(\Lambda^{\mathrm{tr}}\) has \(-\lambda_j^Tb_j+\frac12\lambda_j^TM_j\lambda_j\) in place of \(-\frac12b_j^TM_j^{-1}b_j\). No inverse matrix occurs in \(\Lambda^{\mathrm{tr}}\), so by Lemma~\ref{lem:eps} it converges, for a fixed grid and \(\varepsilon\to0\), to its value at \(\varepsilon=0\), \(s_j=q_j\).
+
+\begin{lemma}\label{lem:trial}
+At \(\varepsilon=0\), \(s_j=q_j\), the bracket in \eqref{eq:Lambda} vanishes, and \(\Lambda^{\mathrm{tr}}\le C\ell\).
+\end{lemma}
+\begin{proof}
+All quantities are those of \(\varepsilon=0\), \(s_j=q_j\).
+
+\emph{The bracket.} By \eqref{eq:P}, \(\mathcal F=\frac12\{\beta^2\int_0^1x\zeta'+\int_0^{q_*}ds/\Pi+\log(1-q_*)\}\). By \eqref{eq:er}, \(\int_0^{q_*}ds/\Pi=\beta\mathsf e(q_*)\) and \(\beta^2\int_0^{q_*}x\zeta'=\beta\mathsf e(q_*)-\beta^2(1-q_*)\zeta'(q_*)\). So
+\begin{equation}\label{eq:TAP}
+ \mathcal F=\beta\mathsf e(q_*)+\tfrac12\log(1-q_*)+\tfrac12\beta^2[\zeta(1)-\zeta(q_*)-(1-q_*)\zeta'(q_*)].
+\end{equation}
+
+\emph{The sum.} Let \(\varrho_j=\beta^2\Pi_j^2\Delta_j/d_j\). By \eqref{eq:er},
+\begin{equation}\label{eq:einc}
+ \mathsf e(q_j)-\mathsf e(q_{j-1})=\beta\Pi_j\Delta_j+\beta\int_{q_{j-1}}^{q_j}x\,(\zeta'-\zeta'(q_{j-1}))\,ds ,
+\end{equation}
+where we used \(\Pi_{j-1}=\Pi_j+\int_{q_{j-1}}^{q_j}x\). By \eqref{eq:mur} and \eqref{eq:Ur}, \(\beta\Pi_j\mu_j=1+\beta^2\Pi_j^2\zeta''(q_j)\) and \(\mathcal U_j=\frac12\beta^2\Pi_j^2\zeta''(q_j)-\log(\beta\Pi_j)\). All terms with \(\zeta''(q_j)\) cancel in \(\Theta_j^{\mathrm{tr}}=\frac12+\frac12\log(d_j/\Delta_j)+\mathcal U_j-\lambda_j^Tb_j+\frac12\lambda_j^TM_j\lambda_j\), and
+\[
+ \Theta_j^{\mathrm{tr}}=\tfrac12(\varrho_j-1-\log\varrho_j)-\beta^2m_j\int_{q_{j-1}}^{q_j}x\,(\zeta'-\zeta'(q_{j-1}))\,ds+\tfrac12\beta^2m_j^2m_j^0 .
+\]
+
+\emph{Gaps.} On a gap \(x=m_j\), and \(m_j=\nu([0,q_{j-1}])>0\) because \(0\in\supp\nu\) (if \(q_{j-1}=0\), then \(0\) is isolated in \(\supp\nu\), hence an atom). So \(\Pi\) is affine there, and Lemma~\ref{lem:parent}(ii) gives \(\beta^2\Delta_j=d_j/(\Pi_{j-1}\Pi_j)\) and \(\varrho_j=\Pi_j/\Pi_{j-1}\). The middle term is \(-\beta^2m_j^2m_j^0\). Since \(\psi(q_{j-1})=\psi(q_j)\) and \(\Psi(q_{j-1})=0\),
+\[
+ \beta^2m_j^0=\int_{q_{j-1}}^{q_j}(K-K(q_{j-1}))\,ds=\int_{q_{j-1}}^{q_j}\frac1{m_j}\Bigl(\frac1\Pi-\frac1{\Pi_{j-1}}\Bigr)ds=\frac1{m_j^2}\bigl(\varrho_j-1-\log\varrho_j\bigr).
+\]
+Thus \(\Theta_j^{\mathrm{tr}}=0\).
+
+\emph{Short cells.} By Lemma~\ref{lem:parent}(ii), \(\beta^2\Delta_j/d_j\) is the mean of \(\Pi^{-2}\) over the cell, so \(\varrho_j\in[\Pi_j^2/\Pi_{j-1}^2,1]\subset[1-Cd_j,1]\), and \(\varrho_j\ge(1-q_*)^2\). So the first term is at most \(Cd_j^2\). The middle term is at most \(0\), and \(m_j^0\le Cd_j^2\). Hence \(\Theta_j^{\mathrm{tr}}\le Cd_j^2\le C\ell d_j\), and the sum over the short cells is at most \(C\ell\).
+\end{proof}
+
+We restore the marks. Let \(\omega_k(\varepsilon)\) denote quantities that depend on the grid and tend to \(0\) as \(\varepsilon\to0\) with the grid fixed.
+
+\begin{lemma}[Transfer]\label{lem:transfer}
+Suppose that \(\P^\sigma(\mathrm{Bad}\mid Y=y)\le p\) for all \((\sigma,v)\) with overlaps within \(\mathrm{tol}\) of the nominal ones and all admissible \(y\). Then
+\begin{gather*}
+ \E G_\varepsilon(\text{\textup{bad}})\le o(1)+p\exp\bigl\{N\bigl[C\ell+\omega_k(\varepsilon)-\tfrac12\mathcal D+C(k,\varepsilon)\,\mathrm{tol}+\kappa'+o(1)\bigr]\bigr\},\\
+ \kappa'=\kappa_4+\kappa_3-k\log(1-2\kappa_1).
+\end{gather*}
+Moreover \(\frac12\mathcal D\le C\ell+\omega_k(\varepsilon)\). If \(k=0\) and \(\varepsilon=0\), then \(\E G(\mathrm{bad})\le o(1)+pe^{N\kappa_4}\).
+\end{lemma}
+\begin{proof}
+The first bound combines \eqref{eq:transfer1}, \eqref{eq:Lambda}, \eqref{eq:Dev} and Lemma~\ref{lem:trial}. Take for \(\mathrm{Bad}\) the set of all triples and \(p=1\). The left side then tends to \(1\) by Lemma~\ref{lem:chain}(1), so the bracket is at least \(-o(1)\) as \(N\to\infty\). The number \(\mathcal D\) does not depend on \(N\), \(\delta\), \(\kappa_1\), \(\kappa_4\). Let \(N\to\infty\), then \(\delta\to0\), then \(\kappa_1,\kappa_4\to0\). For \(k=0\) there is no chain, the measure in \eqref{eq:transfer1} is \(d\sigma\) alone, and \(\mathcal F=\frac12\beta^2\zeta(1)\) by \eqref{eq:P} with \(x\equiv1\).
+\end{proof}
+
+\emph{Conditional mean.} Let \(u\) be a point with \(a=R(u,\sigma)\), \(h_j=R(u,v_j)\), \(h_0=0\). For exact overlaps and the value \(y\) with (i), (ii) equal to \(0\) and \(Y_j=Nb_j\),
+\begin{equation}\label{eq:condmean}
+\begin{gathered}
+ \frac1N\E^\sigma[H_\varepsilon(u)\mid Y=y]=\beta[\zeta_\varepsilon(a)-\zeta_\varepsilon(h_k)-(a-h_k)\zeta_\varepsilon'(h_k)]+\sum_{j=1}^k(M_j^{-1}b_j)^T(\alpha_j,\alpha_j')^T,\\
+ \alpha_j=\zeta_\varepsilon(h_j)-\zeta_\varepsilon(h_{j-1})-(h_j-h_{j-1})\zeta_\varepsilon'(h_{j-1}),\qquad \alpha_j'=(h_j-h_{j-1})(\zeta_\varepsilon'(h_j)-\zeta_\varepsilon'(h_{j-1})).
+\end{gathered}
+\end{equation}
+Indeed \(N(\alpha_j,\alpha_j')=\Cov(H_\varepsilon(u),Y_j)\) by the formula after \eqref{eq:Tt}. The variable \(H_\varepsilon(\sigma)-H_\varepsilon(v_k)-\langle\sigma-v_k,\nabla H_\varepsilon(v_k)\rangle\) is of the form \eqref{eq:Tt} and independent of \(Y\), and the rest of \(H_\varepsilon(\sigma)\) lies in the span of \(Y\), because \(H_\varepsilon(v_k)=\sum_j(Y_j^0+\langle\Delta v_j,\nabla H_\varepsilon(v_{j-1})\rangle)\) and \(\Delta v_j\) is a multiple of \(e_j\). So the shift \(\beta\Cov(H_\varepsilon(u),H_\varepsilon(\sigma))\) of the mean contributes, after conditioning, \(\beta\) times the covariance of \(H_\varepsilon(u)\) with that variable, which is the first term.
+
+Let \(m^{\mathrm{tr}}(a,h)\) be the right side of \eqref{eq:condmean} with \(\zeta\) in place of \(\zeta_\varepsilon\) and \(\lambda_j\) in place of \(M_j^{-1}b_j\). Replacing \(M_j^{-1}b_j\) by \(\lambda_j\) changes the mean by \(N^{-1}\Cov(H_\varepsilon(u),\Xi)\) with \(\Xi=\sum_j(M_j^{-1}b_j-\lambda_j)^TY_j\) and \(\Var\Xi=N\mathcal D\). By the Cauchy--Schwarz inequality this is at most \((\zeta_\varepsilon(R(u,u))\mathcal D)^{1/2}\), whatever \(k\) and the size of \(M_j^{-1}\) are. Together with the continuity in the overlaps and in \(y\),
+\begin{equation}\label{eq:meanerr}
+ \Bigl|\frac1N\E^\sigma[H_\varepsilon(u)\mid Y=y]-m^{\mathrm{tr}}(a,h)\Bigr|\le(C\mathcal D)^{1/2}+\omega_k(\varepsilon)+C(k,\varepsilon)\,\mathrm{tol}
+\end{equation}
+for overlaps within \(\mathrm{tol}\), all admissible \(y\) and \(|u|^2\le N\). For \(k=0\) the sum is absent and \(m^{\mathrm{tr}}(a)=\beta\zeta(a)\).
+
+\subsection{The window}\label{sub:window}
+For \(\sigma\in\mathbb S_1\) let \(\mathcal W(\sigma)=\{u\in\mathbb S_q:|R(u,\sigma)-q|\le\delta_w\}\). In this subsection \(d_j=q_j-q_{j-1}\) and \(\Delta_j=\zeta'(q_j)-\zeta'(q_{j-1})\) for \(j\le k\), \(d_{k+1}=1-q_*\). For \((a,h)\), with \(h_0=0\), \(h_{k+1}=a\), put \(h_j^\Delta=h_j-h_{j-1}\), \(\zeta_j^\Delta=\zeta'(h_j)-\zeta'(h_{j-1})\) and
+\[
+ \tau(a,h)=\sum_{j=1}^{k+1}\frac{(h_j^\Delta)^2}{d_j},\qquad g(h)=\sum_{j=1}^k\frac{(\zeta_j^\Delta)^2}{\Delta_j},\qquad
+ e^{\mathrm{tr}}(a,h)=m^{\mathrm{tr}}(a,h)+\bigl[(q-\tau)(\zeta'(q)-g)\bigr]^{1/2}.
+\]
+
+\emph{Slices.} Consider the slice of \(u\in\mathbb S_q\) with \(R(u,\sigma)=a\) and \(R(u,v_j)=h_j\) for all \(j\), first for \(\varepsilon=0\) and exact overlaps \(q_{\min(j,j')}\). The part of \(u\) in \(\mathcal L\) has squared norm \(N\tau\), so \(\tau\le q\). By the Cauchy--Schwarz inequality, \(|h_j|\le\sqrt{\tau q_j}\le\sqrt{qq_j}\). If \(u,u'\) are in the slice and \(Ns\) is the inner product of their parts orthogonal to \(\mathcal L\), then
+\begin{equation}\label{eq:slicecov}
+ \Cov^\sigma(H(u),H(u')\mid Y)=N[\zeta(\tau+s)-g\,s-\mathrm{const}] .
+\end{equation}
+Indeed the covariance of \(H(u)\) with \(P_{\mathcal L^\perp}\nabla H(v_j)\) is \(\zeta'(h_j)\) times the orthogonal part of \(u\), so conditioning on (i) removes \(Ns\,c^T[\zeta'(q_{\min(j,j')})]^{-1}c=Nsg\) with \(c_j=\zeta'(h_j)\). The covariances of \(H(u)\) with (ii) and (iii) depend on \((a,h)\) only.
+
+We have \(g\le\zeta'(\tau)\le\zeta'(q)\). For this apply \(\zeta'\), whose Taylor coefficients are nonnegative, entrywise to the matrix of overlaps of \(v_1,\dots,v_k\) and the \(\mathcal L\)-part of \(u\). The result is positive semidefinite by Schur's product theorem, and \(\zeta'(\tau)-g\) is a Schur complement in it.
+
+Let \(w=\tau+s=R(u,u')\). As \(|\zeta'(t)|\le\zeta'(q)\) for \(|t|\le q\), \(\zeta(q)-\zeta(w)\le\zeta'(q)(q-w)\). So the increments of the conditional field on the slice satisfy
+\[
+ \Var^\sigma(H(u)-H(u')\mid Y)=2N[\zeta(q)-\zeta(w)-g(q-w)]\le2N(\zeta'(q)-g)(q-w)=(\zeta'(q)-g)|u-u'|^2 ,
+\]
+and the Sudakov--Fernique inequality, with the field \((\zeta'(q)-g)^{1/2}\langle\mathbf g,u\rangle\), \(\mathbf g\) a standard Gaussian vector, bounds the expected maximum of the centered conditional field by \(N[(q-\tau)(\zeta'(q)-g)]^{1/2}\). With the trial mean the bound for the slice is \(Ne^{\mathrm{tr}}(a,h)\).
+
+\emph{Slices that occur.} In the application the field is \(H_\varepsilon\) and the overlaps of \((v,\sigma)\) are those built from \(s_j(\varepsilon)\), up to \(\mathrm{tol}\). By the discussion of block (i) above, \eqref{eq:slicecov} keeps its form with \(\zeta_\varepsilon\) and with \(\tau',g'\) that depend continuously on the overlaps and on \(\varepsilon\), and \(g'\le\zeta_\varepsilon'(\tau')\) as before. The mean is controlled by \eqref{eq:meanerr}. The square root is H\"older continuous of order \(\frac12\), and a slice with \(\tau'\le q\) corresponds, after moving \((a,h)\) by \(\omega_k(\varepsilon)+C(k,\varepsilon)\mathrm{tol}\), to one with \(\tau\le q\). Hence the normalized expected maximum over a slice that occurs is at most
+\begin{equation}\label{eq:sliceerr}
+ \sup e^{\mathrm{tr}}(a',h')+\mathrm{err},\qquad \mathrm{err}=(C\mathcal D)^{1/2}+\omega_k(\varepsilon)+C(k,\varepsilon)\,\mathrm{tol}^{1/2},
+\end{equation}
+where the supremum is over \((a',h')\) with \(\tau(a',h')\le q\) and \(|a'-a|\le\mathrm{err}\).
+
+\emph{The central slice.} Let \(a=q\) and \(h_j=q_j\) for all \(j\), which we abbreviate \(h=\mathrm{id}\). Then
+\[
+ \tau=q_*+\frac{(q-q_*)^2}{1-q_*},\qquad g=\zeta'(q_*),\qquad q-\tau=\frac{(q-q_*)(1-q)}{1-q_*} .
+\]
+Let \(u_{\mathcal L}\) be the common \(\mathcal L\)-part of the points of the slice. By \eqref{eq:slicecov}, which holds also for \(u'=u_{\mathcal L}\) with \(s=0\), the centered part of \(H(u)-H(u_{\mathcal L})\) has conditional covariance \(N[\zeta(\tau+s)-\zeta(\tau)-\zeta'(q_*)s]\) and is conditionally independent of \(H(u_{\mathcal L})\), whose fluctuation is \(O(\sqrt N)\). With \(s=(q-\tau)t\) it is a spherical model with mixture \(\hat\zeta(t)=\zeta(\tau+(q-\tau)t)-\zeta(\tau)-\zeta'(q_*)(q-\tau)t\), whose linear coefficient is nonnegative because \(\tau\ge q_*\). By \eqref{eq:H2top} and (H3)
+\[
+ \frac{\hat\zeta''(1)}{\hat\zeta'(1)}=\frac{(q-\tau)\zeta''(q)}{\zeta'(q)-\zeta'(q_*)}=\beta^2(1-q)^2\zeta''(q)<1 .
+\]
+By Lemma~\ref{lem:RS0} its ground state energy is
+\[
+ \hat\zeta'(1)^{1/2}=[(q-\tau)(\zeta'(q)-\zeta'(q_*))]^{1/2}=\frac{q-q_*}{\beta(1-q_*)} .
+\]
+So on the central slice the upper bound is attained in the limit:
+\begin{equation}\label{eq:central0}
+ \lim_{N\to\infty}\frac1N\,\E\max_uX(u)=e^{\mathrm{tr}}(q,\mathrm{id}),
+\end{equation}
+where \(u\) runs over the central slice and \(X\) is the Gaussian field on it with mean \(Nm^{\mathrm{tr}}(q,\mathrm{id})\) and covariance \eqref{eq:slicecov}.
+Moreover
+\begin{equation}\label{eq:assoc}
+ e^{\mathrm{tr}}(q,\mathrm{id})=E-\beta\chi,\qquad \chi=\int_0^{q_*}x\zeta'-\sum_{j=1}^km_j\int_{q_{j-1}}^{q_j}\zeta'\in[0,C\ell^2].
+\end{equation}
+Indeed, at \(h=\mathrm{id}\) the sum in \(m^{\mathrm{tr}}\) is \(\sum_j[\beta m_jm_j^0+\beta\Pi_j\Delta_j]=\mathsf e(q_*)-\beta\chi\), by \eqref{eq:einc}. Hence for all \(a\)
+\begin{equation}\label{eq:mid}
+ m^{\mathrm{tr}}(a,\mathrm{id})=\beta[\zeta(a)-\zeta(q_*)-(a-q_*)\zeta'(q_*)]+\mathsf e(q_*)-\beta\chi .
+\end{equation}
+By \eqref{eq:ESparent} and \eqref{eq:er}, \(E=\mathsf e(q_*)-\beta(1-q_*)\zeta'(q_*)+\beta(1-q)\zeta'(q)+\beta(\zeta(q)-\zeta(q_*))\). So \(E-\beta\chi-m^{\mathrm{tr}}(q,\mathrm{id})=\beta(1-q)(\zeta'(q)-\zeta'(q_*))=\frac{q-q_*}{\beta(1-q_*)}\) by \eqref{eq:H2top}. Finally \(\chi\) is a sum over cells of terms \(\int(x-m_j)\zeta'\), where \(x\) and \(\zeta'\) are nondecreasing. Each term is nonnegative, vanishes on gaps, and is at most \(Cd_j^2\,\mathrm{osc}_j\), where \(\mathrm{osc}_j\) is the oscillation of \(x\) inside the cell, and \(\sum_j\mathrm{osc}_j\le1\).
+
+\emph{The window inequality.} For \(a<1\) define
+\begin{align*}
+ \beta\hat E(a)={}&\beta\mathsf e(q_*)+\beta^2[\zeta(a)-\zeta(q_*)-(a-q_*)\zeta'(q_*)]+\tfrac12\beta^2(1-a)(\zeta'(q)-\zeta'(q_*))\\
+ &+\frac1{2(1-a)}\Bigl[q-q_*-\frac{(a-q_*)^2}{1-q_*}\Bigr].
+\end{align*}
+At \(a=q\) the last two terms are both \(\frac{q-q_*}{2(1-q_*)}\) by \eqref{eq:H2top}, so \(\hat E(q)=E\). Write \(\mathcal Y=\beta^2(\zeta'(q)-\zeta'(q_*))\). The derivative of the last term at \(q\) is \(-\mathcal Y+\frac12\mathcal Y\), so \(\beta\hat E'(q)=\mathcal Y-\frac12\mathcal Y-\frac12\mathcal Y=0\). Its second derivative at \(q\) is \(-\frac{(1-q)+(q-q_*)}{(1-q_*)(1-q)^2}=-\frac1{(1-q)^2}\), so, with \(L^2B=\beta^2(1-q)^2\zeta''(q)\),
+\begin{equation}\label{eq:Ehat}
+ \hat E(q)=E,\qquad \hat E'(q)=0,\qquad \beta\hat E''(q)=-\frac{1-L^2B}{(1-q)^2}<0 .
+\end{equation}
+
+\begin{lemma}\label{lem:window}
+Let \(0<2\delta_w<(1-q)\min\{\frac12,(L^2B)^{-1/2}-1\}\). For all \((a,h)\) with \(|a-q|\le2\delta_w\) and \(\tau(a,h)\le q\), \(e^{\mathrm{tr}}(a,h)\le\hat E(a)+C\ell\), where \(C\) does not depend on \(k\) or on the grid.
+\end{lemma}
+\begin{proof}
+Put \(\kappa_a=\beta^2(1-a)\).
+
+\emph{(a) A quadratic majorant.} By the inequality of the means,
+\[
+ \beta[(q-\tau)(\zeta'(q)-g)]^{1/2}\le\frac12\Bigl[\frac{q-\tau}{1-a}+\kappa_a(\zeta'(q)-g)\Bigr].
+\]
+As \(\Pi\) is concave it lies above its chords, and \(\Delta_j=\beta^{-2}\int_{q_{j-1}}^{q_j}\Pi^{-2}\le d_j/(\beta^2\Pi_{j-1}\Pi_j)\). So \(g\ge\beta^2\sum_j\Pi_{j-1}\Pi_j(\zeta_j^\Delta)^2/d_j\). Hence \(\beta e^{\mathrm{tr}}\le J\) with
+\[
+ J(a,h)=\beta m^{\mathrm{tr}}(a,h)+\frac{q-\tau(a,h)}{2(1-a)}+\frac{\kappa_a}2\Bigl(\zeta'(q)-\beta^2\sum_{j=1}^k\frac{\Pi_{j-1}\Pi_j(\zeta_j^\Delta)^2}{d_j}\Bigr).
+\]
+
+\emph{(b) New coordinates.} For \(1\le j\le k\) let \(T_j(h)=h-\kappa_a\Pi_j\zeta'(h)\) and \(U_j(h)=\zeta(h)-\frac12\kappa_a\Pi_j\zeta'(h)^2\). Write \(T_j\) for \(T_j(h_j)\), and \(T_0=0\), \(T_{k+1}=a\). Let \(m_{k+1}=1\) and \(n_j=m_{j+1}-m_j\ge0\). Then
+\begin{equation}\label{eq:Tid}
+ (1-a)J(a,h)=C(a)-\frac12\sum_{j=1}^{k+1}\frac{(T_j-T_{j-1})^2}{d_j}-\kappa_a\sum_{j=1}^kn_jU_j(h_j),
+\end{equation}
+with \(C(a)=\kappa_a\zeta(a)+\frac q2+\frac{\kappa_a}2(1-a)\zeta'(q)\). To check this, write \(\zeta'_j=\zeta'(h_j)\) and expand the squares.
+
+The terms without \(\zeta'\) give \(-\tau/2\). For \(j\le k\), \(\Pi_j\zeta'_j-\Pi_{j-1}\zeta'_{j-1}=\Pi_j\zeta_j^\Delta-m_jd_j\zeta'_{j-1}\), so the terms linear in \(\zeta'\) are \(\kappa_ah_j^\Delta(\Pi_j\zeta_j^\Delta/d_j-m_j\zeta'_{j-1})\). For \(j=k+1\), where \(\Pi_k=d_{k+1}\), the linear term is \(-\kappa_a(a-h_k)\zeta'_k\). These are the corresponding terms of \((1-a)\beta m^{\mathrm{tr}}\).
+
+The terms in \(\zeta\) agree by Abel summation, because \(\sum_{j\le k}m_j(\zeta(h_j)-\zeta(h_{j-1}))-\zeta(h_k)=-\sum_{j\le k}n_j\zeta(h_j)\).
+
+The terms quadratic in \(\zeta'\) agree if
+\[
+ \sum_{j\le k}\frac{(\Pi_j\zeta'_j-\Pi_{j-1}\zeta'_{j-1})^2-\Pi_{j-1}\Pi_j(\zeta'_j-\zeta'_{j-1})^2}{d_j}=\sum_{j\le k}n_j\Pi_j(\zeta'_j)^2-\Pi_k(\zeta'_k)^2 .
+\]
+The numerator on the left is
+\[
+ (\Pi_j-\Pi_{j-1})\bigl(\Pi_j(\zeta'_j)^2-\Pi_{j-1}(\zeta'_{j-1})^2\bigr)=-m_jd_j\bigl(\Pi_j(\zeta'_j)^2-\Pi_{j-1}(\zeta'_{j-1})^2\bigr),
+\]
+and Abel summation with \(\zeta'_0=0\) gives the right side.
+
+\emph{(c) Difference to the center.} Let \(D_j=T_j(h_j)-T_j(q_j)\), \(D_0=D_{k+1}=0\), \(\theta_j=T_j'=1-\kappa_a\Pi_j\zeta''\) and \(I_j(h)=\int_{q_j}^h(\zeta'(t)-\zeta'(q_j))\theta_j(t)\,dt\). Then
+\begin{equation}\label{eq:Jdiff}
+ (1-a)[J(a,\mathrm{id})-J(a,h)]=\frac12\sum_{j=1}^{k+1}\frac{(D_j-D_{j-1})^2}{d_j}+\kappa_a\sum_{j=1}^kn_jI_j(h_j)-\kappa_a\sum_{j=1}^kD_j(e_j^--e_j^+),
+\end{equation}
+\[
+ e_j^-=\frac{\Pi_{j-1}\Delta_j}{d_j}-\frac1{\beta^2\Pi_j},\qquad e_j^+=\frac{\Pi_{j+1}\Delta_{j+1}}{d_{j+1}}-\frac1{\beta^2\Pi_j}\ (j<k),\qquad e_k^+=0 .
+\]
+Since \(U_j'=\zeta'\theta_j\), we have \(U_j(h)-U_j(q_j)=I_j(h)+\zeta'(q_j)D_j\). Let \(g_j=(T_j(q_j)-T_{j-1}(q_{j-1}))/d_j\) for \(j\le k\) and \(g_{k+1}=(a-T_k(q_k))/d_{k+1}\). Expanding the squares, the terms linear in \(D\) are \(\sum_jD_j[\kappa_an_j\zeta'(q_j)-(g_{j+1}-g_j)]\). For \(j\le k\)
+\[
+ g_j=1-\kappa_a\Bigl[\frac{\Pi_{j-1}\Delta_j}{d_j}-m_j\zeta'(q_j)\Bigr]=1-\kappa_a\Bigl[\frac{\Pi_j\Delta_j}{d_j}-m_j\zeta'(q_{j-1})\Bigr],
+\]
+and \(g_{k+1}=\frac{a-q_*}{1-q_*}+\kappa_a\zeta'(q_*)=1-\frac{\kappa_a}{\beta^2\Pi_k}+\kappa_a\zeta'(q_*)\). So the bracket is \(-\kappa_a(e_j^--e_j^+)\).
+
+On a gap \(\beta^2\Delta_j=d_j/(\Pi_{j-1}\Pi_j)\), and the corresponding \(e_j^-\) and \(e_{j-1}^+\) vanish. On a short cell \(\Pi\) differs from its chord by at most \(d_j\,\mathrm{osc}_j\), so \(|\beta^2\Delta_j/d_j-1/(\Pi_{j-1}\Pi_j)|\le Cd_j\,\mathrm{osc}_j\). Since \(\sum_j\mathrm{osc}_j\le1\),
+\begin{equation}\label{eq:esum}
+ \sum_{j=1}^k(|e_j^-|+|e_j^+|)\le C\ell .
+\end{equation}
+
+\emph{(d) Monotonicity.} Recall \(|h_j|\le\sqrt{qq_j}\), which follows from \(\tau\le q\). For \(|t|\le\sqrt{qq_j}\), \(|\zeta''(t)|\le\zeta''(\sqrt{qq_j})\le[\zeta''(q)\zeta''(q_j)]^{1/2}\) by the Cauchy--Schwarz inequality for power series with nonnegative coefficients. By Lemma~\ref{lem:parent}(i), \(\beta\Pi_j\zeta''(q_j)^{1/2}\le1\), so
+\begin{equation}\label{eq:thetapos}
+ \kappa_a\Pi_j|\zeta''(t)|\le\frac{1-a}{1-q}\,\bigl[\beta(1-q)\zeta''(q)^{1/2}\bigr]\bigl[\beta\Pi_j\zeta''(q_j)^{1/2}\bigr]\le\frac{1-q+2\delta_w}{1-q}(L^2B)^{1/2}<1 .
+\end{equation}
+Hence \(\theta_j>0\) and \(T_j\) is increasing on \(|t|\le\sqrt{qq_j}\). If \(h\ge-q_j\), then \(\zeta'(t)-\zeta'(q_j)\) has the sign of \(t-q_j\) (or vanishes) between \(h\) and \(q_j\), and \(I_j(h)\ge0\).
+
+\emph{(e) Negative overlaps.} Let \(h=-y\) with \(q_j<y\le\sqrt{qq_j}\). We claim
+\begin{equation}\label{eq:Ineg}
+ \kappa_aI_j(h)\ge-\frac7{24}\frac{D_j^2}{\Pi_j} .
+\end{equation}
+Here \(I_j(h)=\int_{-y}^{q_j}(\zeta'(q_j)-\zeta'(t))\theta_j(t)\,dt\), and the integrand is nonnegative on \([-q_j,q_j]\). Let \(y_0\) be the supremum of the \(s\in(q_j,y]\) with \(\zeta'(-s)>\zeta'(q_j)\). If there is none, \(I_j(h)\ge0\). Let \(\zeta'_{\mathrm o}(s)\) be the part of \(\zeta'(s)\) that comes from odd \(p\), which has degrees \(p-1\ge2\). For \(s>q_j\), \(\zeta'(-s)-\zeta'(q_j)\le\zeta'_{\mathrm o}(s)-\zeta'_{\mathrm o}(q_j)\) and \(0<\theta_j(-s)\le1+\kappa_a\Pi_j\zeta''_{\mathrm o}(s)\), where \(\zeta_{\mathrm o}''=(\zeta'_{\mathrm o})'\). With \(V(s)=\kappa_a\Pi_j(\zeta'_{\mathrm o}(s)-\zeta'_{\mathrm o}(q_j))\),
+\[
+ \kappa_a\Pi_jI_j(h)\ge-\int_{q_j}^{y_0}V(1+V')\,ds\ge-\Bigl[\int_0^{y_0}\kappa_a\Pi_j\zeta'_{\mathrm o}\,ds+\tfrac12V(y_0)^2\Bigr].
+\]
+Since the degrees are at least \(2\), \(\kappa_a\Pi_j\zeta'_{\mathrm o}(s)\le\frac s2\kappa_a\Pi_j\zeta''_{\mathrm o}(s)\le\frac s2\) by \eqref{eq:thetapos}, and \(\int_0^{y_0}\zeta'_{\mathrm o}\le\frac{y_0}3\zeta'_{\mathrm o}(y_0)\). So the bracket is at most \(\frac{y_0^2}6+\frac{y_0^2}8=\frac7{24}y_0^2\). Finally \(T_j\) is increasing and \(\zeta'(-y_0)\ge\zeta'(q_j)\), so \(|D_j|\ge T_j(q_j)-T_j(-y_0)\ge q_j+y_0\ge y_0\).
+
+\emph{(f) A Hardy type inequality.} Let \(D\) be the piecewise linear function on \([0,1]\) with values \(D_j\) at \(q_j\) and zero at \(0\) and \(1\). Let \(\hat x\) be the step function equal to \(m_j\) on the \(j\)-th cell and to \(1\) on \([q_*,1]\), and \(\hat\Pi(s)=\int_s^1\hat x\), so \(\hat\Pi(q_j)=\Pi_j\). Expanding and integrating \((D^2)'\hat x/\hat\Pi\) by parts, with \((1/\hat\Pi)'=\hat x/\hat\Pi^2\) and \(D^2/\hat\Pi\to0\) at \(1\),
+\begin{equation}\label{eq:Hardy}
+ 0\le\int_0^1\Bigl(D'+\frac{\hat xD}{\hat\Pi}\Bigr)^2ds=\int_0^1D'^2-\int\frac{D^2}{\hat\Pi}\,d\hat x=\sum_{j=1}^{k+1}\frac{(D_j-D_{j-1})^2}{d_j}-\sum_{j=1}^kn_j\frac{D_j^2}{\Pi_j}.
+\end{equation}
+
+\emph{(g) Conclusion.} Let \(\mathsf Y^2=\sum_j(D_j-D_{j-1})^2/d_j=\int_0^1D'^2\). Then \(|D_j|\le\mathsf Y/2\), because \(|D(s)|^2\le s(1-s)\mathsf Y^2\). By (d), (e), \eqref{eq:Hardy} and \eqref{eq:esum} the right side of \eqref{eq:Jdiff} is at least \((\frac12-\frac7{24})\mathsf Y^2-C\ell\,\mathsf Y\ge-C\ell^2\). Hence \(J(a,h)\le J(a,\mathrm{id})+C\ell^2\). Also \(\tau(a,\mathrm{id})=q_*+(a-q_*)^2/(1-q_*)\), so by \eqref{eq:mid}
+\begin{align*}
+ J(a,\mathrm{id})-\beta\hat E(a)&=-\beta^2\chi+\frac{\kappa_a}2\sum_{j=1}^k\Delta_j\Bigl(1-\frac{\beta^2\Pi_{j-1}\Pi_j\Delta_j}{d_j}\Bigr)\\
+ &=-\beta^2\chi-\frac{\kappa_a}2\sum_{j=1}^k\Delta_j\beta^2\Pi_je_j^-\le C\ell . \qedhere
+\end{align*}
+\end{proof}
+
+For \(k=0\) the lemma holds with \(0\) in place of \(C\ell\): it is step (a) alone.
+
+\begin{lemma}\label{lem:A1}
+Let \(\gamma=c_0\delta_w^2\) with \(c_0=(1-L^2B)/(4\beta(1-q)^2)\). There are \(\bar\delta_w>0\) and \(c>0\), depending on \((\xi,\beta,\nu,q)\) only, such that the following holds for \(\delta_w\le\bar\delta_w\). If \(C\ell\le\gamma/32\) in Lemma~\textup{\ref{lem:window}} and in \eqref{eq:assoc}, and \(\mathrm{err}\le c\gamma\) in \eqref{eq:sliceerr}, and if \(\varepsilon\), \(\mathrm{tol}\) are small enough (depending on \(k\), \(\gamma\), and for \(\mathrm{tol}\) on \(\varepsilon\)), then for \((\sigma,v)\) with overlaps within \(\mathrm{tol}\), admissible \(y\) and \(N\) large, the conditional probability given \(Y=y\) under \(\P^\sigma\) that one of the events
+\begin{gather*}
+ \max\{H_\varepsilon(u):u\in\mathbb S_q,\,|R(u,\sigma)-q|=\delta_w\}>N(E-\tfrac34\gamma),\\
+ \max_{\mathcal W(\sigma)}H_\varepsilon>N(E+\gamma),\qquad
+ \max\{H_\varepsilon(u):u\in\mathbb S_q,\,R(u,\sigma)=q\}<N(E-\tfrac14\gamma)
+\end{gather*}
+occurs is at most \(e^{-c\gamma^2N}\).
+\end{lemma}
+\begin{proof}
+By \eqref{eq:Ehat}, for small \(\delta_w\), \(\hat E(a)\le E-\gamma\) if \(|a-q|=\delta_w\), and \(\hat E(a)\le E\) if \(|a-q|\le2\delta_w\). By \eqref{eq:sliceerr} and Lemma~\ref{lem:window} the normalized expected maximum over a slice is at most \(E-\gamma+\gamma/16\) on the edge of the window and at most \(E+\gamma/16\) in the window. (A shift of \(a\) by \(\mathrm{err}\) costs \(C\,\mathrm{err}\) in \(\hat E(a)\).)
+
+For the third event we use the slice \(R(u,\sigma)=q\), \(R(u,v_j)=s_j\). Expected maxima of spherical models are continuous in the mixture, uniformly in \(N\): coupling the \(p\)-spin parts, two mixtures \(\sum\gamma_p^2t^p\) and \(\sum\bar\gamma_p^2t^p\) have normalized expected maxima that differ by at most \(\sum_p\sqrt p\,|\gamma_p-\bar\gamma_p|\), by the upper bound in Lemma~\ref{lem:RS0}. The mixtures of the slices that occur are expansions of \(\zeta_\varepsilon\) around \(\tau'\) with linear coefficient \((q-\tau')(\zeta_\varepsilon'(\tau')-g')\ge0\), and they are close to the one in \eqref{eq:central0}. By \eqref{eq:meanerr}, \eqref{eq:central0} and \eqref{eq:assoc} the normalized expected maximum over this slice is at least \(E-\gamma/8\), uniformly in \((\sigma,v,y)\), for \(N\) large.
+
+Conditioning does not increase variances, so the variance of \(H_\varepsilon(u)\), \(u\in\mathbb S_q\), is at most \(N\zeta_1(q)\). By the Borell--TIS inequality the maximum over one slice deviates from its mean by \(\gamma N/16\) with probability at most \(2e^{-2c\gamma^2N}\). It remains to pass from a finite net of slices to all slices. Let \(u\) be in the window, or on its edge. Moving its \(\mathcal L\)-part to a point of a finite net of mesh \(\epsilon\sqrt N\) in the ball of radius \(\sqrt{qN}\) in \(\mathcal L\) (with \(R(u,\sigma)\) kept fixed on the edge) and rescaling its orthogonal part, we reach a slice of the net after a displacement of at most \(C\sqrt\epsilon\sqrt N\). The gradient of the conditional field is at most \(C(k,\varepsilon)\sqrt N\) outside probability \(e^{-N}\): for the conditional mean this is clear from the formula, and for the centered part it is the remark after \eqref{eq:reg}. The net has a number of points that does not depend on \(N\), and \(\epsilon\) depends on \(k,\varepsilon,\gamma\).
+\end{proof}
+
+The rate \(c\gamma^2\) does not depend on \(k\). This allows us to choose the grid after \(\gamma\).
+
+\subsection{The mass of a band}\label{sub:mass}
+Let \(0<\eta<q-q_*\) and \(\delta_1>0\). For \(\sigma\in\mathbb S_1\) and \(v\in(\R^N)^k\) put
+\[
+ \mathrm{Mass}(\sigma,v)=\int1\{R(\sigma',\sigma)\ge q-\eta,\ |R(\sigma',v_j)-s_j|\le\delta_1\ (1\le j\le k)\}\,e^{\beta H_\varepsilon(\sigma')}d\sigma' .
+\]
+
+\begin{lemma}\label{lem:A2}
+There is \(c>0\), depending on \((\xi,\beta,\nu,q)\) only, such that for \(\kappa_5\in(0,1)\), if \((C\mathcal D)^{1/2}\le c\kappa_5\) and if \(\varepsilon\), then \(\delta_1\), then \(\mathrm{tol}\) are small enough (depending on \(k\), \(\eta\), \(\kappa_5\) and the previous choices),
+\[
+ \P^\sigma\Bigl(\frac1N\log\mathrm{Mass}(\sigma,v)>\mathcal F+\frac12\sup_{q-\eta\le r<1}\psi(r)+\kappa_5\Bigm|Y=y\Bigr)\le e^{-c\kappa_5^2N}
+\]
+for \((\sigma,v)\) with overlaps within \(\mathrm{tol}\), admissible \(y\) and \(N\) large. Here \(\mathcal F\) and \(\psi\) are those of \(\varepsilon=0\).
+\end{lemma}
+\begin{proof}
+\emph{A slice.} Let \(q-\eta\le r<1\), and consider \(R(\sigma',\sigma)=r\), \(R(\sigma',v_j)=q_j\), first with \(\varepsilon=0\), exact overlaps and the trial mean. The \(\mathcal L\)-part of \(\sigma'\) has squared norm \(N\tau_r\) with \(\tau_r=q_*+(r-q_*)^2/(1-q_*)\), and the slice has volume \(e^{N(\frac12\log(1-\tau_r)+o(1))}\). By \eqref{eq:mid} the mean of \(\beta H/N\) is \(\beta^2[\zeta(r)-\zeta(q_*)-(r-q_*)\zeta'(q_*)]+\beta\mathsf e(q_*)-\beta^2\chi\). As for the central slice, the centered field is, up to an independent common variable of size \(O(\sqrt N)\), the spherical model on the slice with covariance \(N[\zeta(\tau_r+s)-\zeta(\tau_r)-\zeta'(q_*)s]\), \(|s|\le1-\tau_r\), with nonnegative linear coefficient. Bound its free energy by \eqref{eq:Pformula} with the distribution function \(1\{t\ge t_r\}\), where \((1-\tau_r)t_r=r-\tau_r=\frac{(r-q_*)(1-r)}{1-q_*}\). As \(1-t_r=\frac{1-r}{1-\tau_r}\) and \(\frac{t_r}{1-t_r}=\frac{r-\tau_r}{1-r}=\frac{r-q_*}{1-q_*}\), the bound is
+\[
+ \frac12\Bigl\{\beta^2[\zeta(1)-\zeta(r)-(1-r)\zeta'(q_*)]+\frac{r-q_*}{1-q_*}+\log\frac{1-r}{1-\tau_r}\Bigr\}.
+\]
+Add the volume and the mean and subtract \(\mathcal F\) in the form \eqref{eq:TAP}. By \eqref{eq:psitop} the result is exactly \(\frac12\psi(r)-\beta^2\chi\le\frac12\psi(r)\).
+
+\emph{Uniformity.} The free energy per site of a spherical model is a continuous function of the coefficients of the mixture, uniformly in \(N\), by the coupling in the proof of Lemma~\ref{lem:A1}. So the limit in the Parisi formula is uniform on compact sets of mixtures. For fixed \(\omega>0\), the mixtures that occur for \(r\in[q-\eta,1-\omega]\), overlaps within \(\mathrm{tol}\), admissible \(y\) and small \(\varepsilon\) form a relatively compact set. The slices are spheres of dimension \(N-k-2\) instead of \(N-1\), which changes the mixtures by factors \(1+O(1/N)\) only. The slice bound therefore holds with an error \(o(1)\) uniform in all these parameters, plus \((C\mathcal D)^{1/2}+\omega_k(\varepsilon)+C(k,\varepsilon)\mathrm{tol}^{1/2}\) from \eqref{eq:meanerr} and from the change of \(\tau_r\) and \(g\). Here \(1-\tau_r\ge\omega\), so the width \(\delta_1\) of the constraints on \(R(\sigma',v_j)\), and a fine finite net in \(r\), are handled as in Lemma~\ref{lem:A1} by rescaling the orthogonal part, at a cost \(C(k,\varepsilon)\delta_1^{1/2}\).
+
+\emph{The end \(r\to1\).} The part with \(R(\sigma',\sigma)\ge1-\omega\) has volume at most \(e^{N(\frac12\log(2\omega)+o(1))}\). On the domain of integration the conditional mean of \(H_\varepsilon\) is at most \(CN\) by \eqref{eq:mid} and \eqref{eq:meanerr}, and the maximum of the centered part is at most \(CN\) outside probability \(e^{-N}\), by the remark after \eqref{eq:reg}, with \(C\) independent of \(k\). Choose \(\omega\), depending on \(C\) and the values of \(\mathcal F\) and \(\psi(q)\) only, so small that this part is negligible.
+
+\emph{Concentration.} For each piece, the logarithm of the integral is a function of the Gaussian data with Lipschitz constant at most \(\beta(\zeta_1(1)N)^{1/2}\), whatever \(k\) is. So it deviates from its mean by \(\kappa_5N/4\) with probability at most \(2e^{-2c\kappa_5^2N}\). The number of pieces does not depend on \(N\).
+\end{proof}
+
+By (H4), \(\sup_{q\le r<1}\psi(r)=\psi(q)\), and by (H2) \(\psi(r)\le\psi(q)+C\eta^2\) for \(q-\eta\le r\le q\). Hence
+\begin{equation}\label{eq:psisup}
+ \tfrac12\sup_{q-\eta\le r<1}\psi(r)\le-S+C\eta^2 .
+\end{equation}
+
+\subsection{Order of the constants and end of the proof}\label{sub:count}
+Let \(0<\kappa<\min(S/4,1)\). Let \(c_1\) be the smallest of the constants \(c\) in Lemmas~\ref{lem:A1} and \ref{lem:A2}. We choose, in this order:
+\begin{enumerate}
+\item \(\eta<q-q_*\) with \(C\eta^2\le\kappa/4\) in \eqref{eq:psisup};
+\item \(\delta_w\le\eta/4\) as in Lemmas~\ref{lem:window} and \ref{lem:A1}, and with \(\gamma=c_0\delta_w^2\le8\kappa/9\);
+\item \(\kappa_5=\kappa/4\), then \(\varrho=c_1\min(\gamma^2,\kappa_5^2)\), and \(\kappa_4=\min(\kappa/8,\varrho/8)\);
+\item \(\ell\), hence the grid and \(k\), such that \(C\ell\le\varrho/8\) in Lemma~\ref{lem:transfer}, \(C\ell\le\gamma/32\) as required in Lemma~\ref{lem:A1}, and the contribution of \(C\ell\) to \((C\mathcal D)^{1/2}\) through \(\frac12\mathcal D\le C\ell+\omega_k(\varepsilon)\) is at most a third of what Lemmas~\ref{lem:A1} and \ref{lem:A2} allow;
+\item \(\varepsilon\) such that the terms \(\omega_k(\varepsilon)\) obey the same bounds, \(|\mathcal F_\varepsilon-\mathcal F|\le\kappa/8\), and with probability tending to one \(|\sqrt\varepsilon H'(x)|\le\gamma N/8\) for all \(|x|^2\le N\);
+\item \(\delta_1\) as in Lemma~\ref{lem:A2};
+\item \(\kappa_1\) with \(-k\log(1-2\kappa_1)\le\varrho/8\);
+\item \(\delta\), so small relative to \(\kappa_1\) that \(\kappa_3\le\varrho/8\), that \(r_0<\delta_1/2\), and that \(\mathrm{tol}\) is as small as Lemmas~\ref{lem:A1} and \ref{lem:A2} require and \(C(k,\varepsilon)\,\mathrm{tol}\le\varrho/8\);
+\item \(N\) large.
+\end{enumerate}
+Each constant depends only on those before it. The choice of \(\ell\) after \(\varrho\) is possible because the constants \(C\), \(c\) and \(c_1\) do not depend on \(k\). The bound on \(\kappa_4\) by \(\varrho\) is needed because \(e^{N\kappa_4}\) enters Lemma~\ref{lem:transfer}. If \(\nu=\delta_0\), items (4) to (8) are void, \(\varepsilon=0\), and there is one set \(B_1=\mathbb S_1\) with \(c_N=1\).
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:lower}}]
+Here \(H\) is the original field, and \(H_\varepsilon\), \(G_\varepsilon\), \(Z_\varepsilon\), \(\mathcal F_\varepsilon\) belong to the perturbed one. Let \(y(\sigma)\) be a point of \(\mathcal W(\sigma)\) where \(H\) is maximal, chosen measurably. We call \(\sigma\in B_i\) \emph{good} if
+\begin{itemize}
+\item[(g1)] \(|R(y(\sigma),\sigma)-q|<\delta_w\) and \(|N^{-1}H(y(\sigma))-E|\le\kappa\);
+\item[(g2)] \(G_\varepsilon(\{\sigma'\in B_i:R(\sigma',\sigma)\ge q-\eta\})\le e^{-N(S-\kappa)}\).
+\end{itemize}
+
+\emph{Most \(\sigma\) are good.} We work on the event that \(|H-H_\varepsilon|\le\gamma N/8\) on the ball and \(Z_\varepsilon\ge e^{N(\mathcal F_\varepsilon-\kappa_4)}\), whose probability tends to one. If none of the three events of Lemma~\ref{lem:A1} occurs, then \(H\le N(E-\frac58\gamma)\) on the edge of the window, \(\max H\ge N(E-\frac38\gamma)\) over \(\{u\in\mathbb S_q:R(u,\sigma)=q\}\), and \(H\le N(E+\frac98\gamma)\) in the window. So \(y(\sigma)\) is not on the edge and \(|N^{-1}H(y(\sigma))-E|\le\frac98\gamma\le\kappa\). That is, failure of (g1) implies the union \(\mathrm{Bad}_1\) of the three events, which does not involve \(v\).
+
+Suppose that (g2) fails, and let \(v\in\mathrm{Nb}(z^i)\). Every \(\sigma'\in B_i\) satisfies \(|R(\sigma',v_j)-s_j|\le\delta_N+r_0\le\delta_1\). So
+\[
+ \mathrm{Mass}(\sigma,v)\ge Z_\varepsilon e^{-N(S-\kappa)}\ge e^{N(\mathcal F_\varepsilon-\kappa_4-S+\kappa)} .
+\]
+Let \(\mathrm{Bad}_2\) be the event that \(\mathrm{Mass}(\sigma,v)\ge e^{N(\mathcal F_\varepsilon-\kappa_4-S+\kappa)}\), which does not involve \(Z_\varepsilon\). By \eqref{eq:psisup}, the upper level in Lemma~\ref{lem:A2} is at most \(\mathcal F-S+\frac\kappa4+\kappa_5=\mathcal F-S+\frac\kappa2\), which is smaller than \(\mathcal F_\varepsilon-\kappa_4-S+\kappa\ge\mathcal F-S+\frac34\kappa\).
+
+So a point \(\sigma\in B_i\) that is not good is bad in the sense of Section~\ref{sub:transfer} for \(\mathrm{Bad}=\mathrm{Bad}_1\cup\mathrm{Bad}_2\). By Lemmas~\ref{lem:A1} and \ref{lem:A2} the hypothesis of Lemma~\ref{lem:transfer} holds with \(p=2e^{-\varrho N}\), and the other factor there is at most \(e^{\frac34\varrho N+o(N)}\) by the choice of the constants. Hence the expected \(G_\varepsilon\)-mass of the points of \(\bigcup_iB_i\) that are not good tends to \(0\). With (1) of Lemma~\ref{lem:chain}, with probability tending to one there is an \(i\) such that the good points of \(B_i\) have \(G_\varepsilon\)-mass at least \(\frac12G_\varepsilon(B_i)\ge\frac12c_N\).
+
+\emph{Points that share a maximum.} Fix this \(i\). For \(y\in\mathbb S_q\) let \(C_y\) be the set of good \(\sigma\in B_i\) with \(y(\sigma)=y\). For \(\sigma,\sigma'\in C_y\) let \(\sigma_\perp,\sigma'_\perp\) be the parts orthogonal to \(y\). Then
+\[
+ R(\sigma,\sigma')=\frac{R(\sigma,y)R(\sigma',y)}q+R(\sigma_\perp,\sigma'_\perp).
+\]
+Suppose \(G_\varepsilon(C_y)>0\) and average over two independent points of the normalized restriction of \(G_\varepsilon\) to \(C_y\). The second term has mean at least \(0\), and the first is at least \((q-\delta_w)^2/q\ge q-2\delta_w\). As \(R\le1\), the probability \(p\) that \(R(\sigma,\sigma')\ge q-\eta\) satisfies \(q-2\delta_w\le p+(1-p)(q-\eta)\), so
+\[
+ p\ge p_\eta:=\frac{\eta-2\delta_w}{1-q+\eta}>0 .
+\]
+By (g2),
+\[
+ p_\eta G_\varepsilon(C_y)^2\le\int_{C_y}G_\varepsilon(d\sigma)\,G_\varepsilon(\{\sigma'\in B_i:R(\sigma',\sigma)\ge q-\eta\})\le G_\varepsilon(C_y)e^{-N(S-\kappa)} ,
+\]
+and \(G_\varepsilon(C_y)\le p_\eta^{-1}e^{-N(S-\kappa)}\).
+
+\emph{Counting.} The sets \(C_y\) cover the good points of \(B_i\), so the number of points \(y=y(\sigma)\), \(\sigma\in B_i\) good, is at least \(\frac12p_\eta c_Ne^{N(S-\kappa)}\) (or infinite). By (g1) each such \(y\) maximizes \(H\) over \(\mathcal W(\sigma)\) and lies in the relative interior of this set in \(\mathbb S_q\). So it is a local maximum of \(H|_{\mathbb S_q}\), and its energy is within \(\kappa N\) of \(EN\). Hence \(\P(\mathcal N^{\max}_{2\kappa}(E)\ge e^{N(S-2\kappa)})\to1\) for every small \(\kappa>0\). As \(\mathcal N^{\max}_\delta\) is nondecreasing in \(\delta\), this gives \(\Ssmall(E)\ge S\).
+\end{proof}

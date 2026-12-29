@@ -1,0 +1,48 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,url,booktabs}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\GOE}{GOE}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Eth}{E_{\mathrm{th}}}
+\newcommand{\Eb}{E_{\mathrm b}}
+\newcommand{\Ssmall}{S_-}
+\newcommand{\Sbig}{S_+}
+\title[Typical critical points near the ground state]{The typical number of critical points near the ground state of spherical spin glasses with one inflection}
+\author{Byungkun Jang}
+\date{December 29, 2026. Research draft, version 0.1, not peer reviewed.}
+\subjclass[2020]{Primary 82B44; Secondary 60G60, 60B20}
+\keywords{spherical spin glass, quenched complexity, critical points, Kac--Rice formula, full replica symmetry breaking}
+\allowdisplaybreaks[2]
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{abstract}
+We study the number of critical points of a spherical mixed \(p\)-spin Hamiltonian at a fixed energy density \(E\) close to the ground state. Let \(\xi\) be a finite mixture for which \((\xi'')^{-1/2}\) is first concave and then convex on \([0,1]\). We exhibit a threshold \(\Eth\) below the ground state energy \(E_0\) and an explicit function \(S\), positive and strictly decreasing on \((\Eth,E_0)\), such that with probability tending to one the number of critical points near energy \(E\) is at most \(e^{N(S(E)+o(1))}\). Under a further condition on the continuation of \(\xi\) beyond \([0,1]\), the number of local maxima is at least \(e^{N(S(E)-o(1))}\), so \(S(E)\) is the exact typical exponent. Both conditions hold for \(2+p\) mixtures when the weight of the quadratic part lies below an explicit value. For some mixtures the associated overlap structure has a continuous part on part or all of the range, and there, under the same further condition, \(S(E)\) is strictly smaller than the annealed exponent. The value agrees with a replica formula of Kent-Dobias and Kurchan. The upper bound is a first moment computation for chains of constrained maximizers. The lower bound finds the critical points in the Gibbs measure of the same Hamiltonian on a larger sphere. This is an unrefereed draft, and its proofs have been checked only with AI assistance.
+\end{abstract}
+\maketitle
+\input{sections/intro}
+\input{sections/branch}
+\input{sections/upper}
+\input{sections/lower}
+\input{sections/comparison}
+\input{sections/examples}
+\input{references}
+\end{document}

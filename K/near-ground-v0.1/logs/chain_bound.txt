@@ -1,0 +1,4 @@
+covariance errors 1.4e-14 1.8e-14 4.9e-16, smallest eigenvalue 3.4e-05
+chain bound minus S {2: 0.35, 5: 0.1, 9: 0.55} ['2.53e-03', '5.36e-05', '8.66e-07', '1.36e-08']
+chain bound minus S {2: 0.4, 5: 0.6} ['7.02e-05', '1.34e-06', '2.22e-08', '3.52e-10']
+OK

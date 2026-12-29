@@ -1,0 +1,89 @@
+\section{The \texorpdfstring{\(2+p\)}{2+p} case, numerical values and limitations}\label{sec:examples}
+
+\subsection{Proof of Corollary~\ref{cor:2p}}
+Let \(p\ge3\), \(0\le\lambda<\lambda_*(p)\) and \(\xi'(t)=\lambda t+(1-\lambda)t^{p-1}\). Then \(\lambda<1\) and
+\[
+ X=\frac\lambda2+\frac{1-\lambda}p,\qquad \xi''(0)=\lambda,\qquad B=1+(1-\lambda)(p-2)>1 .
+\]
+
+\begin{proof}[Proof of Corollary~\textup{\ref{cor:2p}}]
+For \(t>0\), \(\phi''=\frac14(\xi'')^{-5/2}\bigl(3(\xi''')^2-2\xi''\xi''''\bigr)\). Put \(y=(1-\lambda)(p-1)t^{p-2}\). Then \(\xi''=\lambda+y\), \(t\,\xi'''=(p-2)y\) and \(t^2\xi''''=(p-2)(p-3)y\), so
+\[
+ t^2\bigl(3(\xi''')^2-2\xi''\xi''''\bigr)=(p-2)y\bigl[3(p-2)y-2(p-3)(\lambda+y)\bigr]=(p-2)y\bigl[py-2(p-3)\lambda\bigr].
+\]
+Since \(y\) increases with \(t\), \(\phi\) is concave on \((0,t_b]\) and convex on \([t_b,\infty)\), where
+\[
+ t_b^{\,p-2}=\frac{2(p-3)\lambda}{p(p-1)(1-\lambda)} .
+\]
+We have \(t_b<1\) if and only if \(\lambda<\lambda_*(p)\), and \(t_b=0\) if \(p=3\) or \(\lambda=0\). This is (I). As \(\phi\) is convex on \([t_b,\infty)\), Proposition~\ref{prop:branch}(v) gives (I\(^+\)) at every point, and Theorem~\ref{thm:main}(b) applies for all \(E\in(\Eth,E_0)\).
+
+For \(p=3\) there are no FRSB data because \(t_b=0\). For \(p\ge4\),
+\[
+ \xi''(0)B\ge1\iff\lambda(1-\lambda)(p-2)\ge1-\lambda\iff\lambda\ge\frac1{p-2},
+\]
+and Proposition~\ref{prop:branch}(b) gives the last claim. The interval \([1/(p-2),\lambda_*(p))\) is not empty: \(p(p-1)(p-2)>p(p-1)+2(p-3)\) for \(p\ge4\).
+\end{proof}
+
+\subsection{The three regimes of Auffinger and Zhou}
+Let \(p\ge4\) and \(0<\lambda<1/(p-2)\). By Proposition~\ref{prop:branch}(a) the FRSB branch occurs if and only if \(S>0\) at the junction \(L=\sqrt\lambda\). There \(\beta^2X=\frac{(1-\lambda)^2}2+\frac{(1-\lambda)^3}{p\lambda}\), and with \(\omega=1-\lambda\) and \(-\log(1-\omega)=\sum_{k\ge1}\omega^k/k\) we get
+\begin{equation}\label{eq:lambda1}
+ S>0\iff(1-\omega)\sum_{k\ge3}\frac{\omega^{k-3}}k>\frac1p\iff\frac13-\sum_{k\ge4}\frac{\omega^{k-3}}{k(k-1)}>\frac1p .
+\end{equation}
+The last left side decreases strictly from \(1/3\) at \(\omega=0\) to \(0\) at \(\omega=1\). So there is a unique \(\lambda_1(p)\in(0,1)\) such that \(S>0\) at the junction exactly for \(\lambda>\lambda_1(p)\). At \(\lambda=1/(p-2)\) the junction has \(L^2B=1\) and \(S>0\) by Lemma~\ref{lem:signs}, hence \(\lambda_1(p)<1/(p-2)\). There are therefore three regimes: only the RS branch for \(\lambda\le\lambda_1(p)\), the RS branch followed by the FRSB branch for \(\lambda_1(p)<\lambda<1/(p-2)\), and only the FRSB branch for \(1/(p-2)\le\lambda<\lambda_*(p)\).
+
+Auffinger and Zhou \cite[Theorem~1]{AZ} classify the zero temperature Parisi measure of \(\mu t^2+(1-\mu)t^p\) as 1-RSB, 1-FRSB or FRSB, with two transition values of \(\mu\). Our weight is \(\lambda=2\mu/(2\mu+p(1-\mu))\). Their second transition \(\mu=\frac{p^2(p-1)}{(p-2)(p^2+p+6)}\) satisfies \(\frac{\mu}{1-\mu}=\frac{p^2(p-1)}{4(p-3)}\), so \(\frac\lambda{1-\lambda}=\frac{p(p-1)}{2(p-3)}\), and this is \(\lambda=\lambda_*(p)\). Their first transition is defined through the root \(z\) of \(X=\frac{1+z}{z^2}\log(1+z)-\frac1z\) and the condition \(z\ge(1-\lambda)/\lambda\). By \eqref{eq:RS} the equation says that \(S=0\) at the RS datum with \(L^{-2}=1+z\), and the condition says \(L\le\sqrt\lambda\). So this transition is \(\lambda=\lambda_1(p)\). In the 1-RSB regime our branch is RS up to \(E_0\). The 1-FRSB regime \(\lambda_1(p)<\lambda<\lambda_*(p)\) contains the other two regimes above, and in it the branch ends at a datum with \(t_c>0\). The value \(1/(p-2)\) is not a transition of the ground state. It separates the mixtures for which the counts just above \(\Eth\) are given by the RS branch from those for which they are given by the FRSB branch. For \(\lambda\ge\lambda_*(p)\), the FRSB regime, assumption (I) fails and Theorem~\ref{thm:main} says nothing.
+
+\subsection{The annealed exponent}
+For comparison we record \(\Sigma(E)\) in closed form. Let \(\xi\) not be pure. By Lemma~\ref{lem:Sigma}(iii) and its proof, for \(0\le E<\Eb\) the maximum of \(\Sigma(E,\cdot)\) in \eqref{eq:SigmaEy} is attained at \(y=2BE/(1+X(B-1))\), inside the bulk, where \(\Theta_B(y)=\frac12\log B-\frac12+\frac{y^2}{4B}\). For \(E\ge\Eb\) we use Lemma~\ref{lem:Sigma}(i),(ii). Hence
+\begin{equation}\label{eq:Sigma}
+ \Sigma(E)=
+ \begin{cases}
+ \dfrac12\log B-\dfrac{(B-1)E^2}{2(1+X(B-1))},&0\le E\le\Eb,\\[2ex]
+ \dfrac12\bigl[-2\log L-1+L^2-(1/L-L)^2X\bigr],&E\ge\Eb,
+ \end{cases}
+\end{equation}
+where in the second line \(L\in(0,B^{-1/2}]\) is the unique solution of \(E=L+(1/L-L)X\). On the RS branch the second line is \(S(E)\). At an energy \(E\ge\Eb\) of the FRSB branch it is evaluated at an \(L\) below \(\sqrt{\xi''(0)}\), where the RS formula no longer gives \(S\).
+
+\subsection{Numerical values}
+Table~\ref{tab:values} gives four \(2+p\) mixtures, with \(\lambda\) in the normalization of Corollary~\ref{cor:2p}. They cover the three regimes, the last one twice. The energy \(E\) is the midpoint of \((\Eth,E_0)\), except for \(2+4\) with \(\lambda=9/20\), where it is the midpoint of the FRSB part \((E_{\mathrm t},E_0)\), with \(E_{\mathrm t}\) the energy of the junction. For comparison, \(\lambda_1(4)\approx0.38957\) and \(\lambda_1(6)\approx0.14839\).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+mixture & \(2+6\) & \(2+4\) & \(2+4\) & \(2+6\)\\
+\(\lambda\) & \(1/10\) & \(9/20\) & \(7/10\) & \(7/16\)\\
+branches & RS & RS, FRSB & FRSB & FRSB\\
+\midrule
+\(\Eth\) & 0.80195414 & 0.96522920 & 0.99121773 & 0.93764429\\
+\(\Eb\) & 0.80195414 & 0.96522920 & 0.99216462 & 0.94472377\\
+\(E_{\mathrm t}\) & -- & 0.96803110 & -- & --\\
+\(E_0\) & 0.84433427 & 0.97088254 & 0.99141111 & 0.94314616\\
+\midrule
+\(E\) & 0.82314420 & 0.96945682 & 0.99131442 & 0.94039522\\
+\(t_c\) & 0.00000000 & 0.02372295 & 0.34425465 & 0.32534756\\
+\(\beta\) & 2.14908439 & 0.84659923 & 0.49524557 & 1.36393388\\
+\(L\) & 0.39332733 & 0.66266090 & 0.78865395 & 0.54000338\\
+\(S(E)\) & 0.0486099461 & 0.0012254549 & 0.0000482516 & 0.0038570698\\
+\(\Sigma(E)\) & 0.0486099461 & 0.0012257716 & 0.0000924250 & 0.0051742071\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Values for \(2+p\) mixtures from \eqref{eq:RS}, \eqref{eq:FRSB} and \eqref{eq:Sigma}: non-certified high-precision evaluation. The computation was done with 45 and with 60 digits, the two runs agree to 30 decimal places, and the values are rounded. The scripts are in the repository that contains this draft \cite{Jang}, from version 1.9 on.}
+\label{tab:values}
+\end{table}
+
+In the last two columns \(E_0<\Eb\). There the whole interval \((\Eth,E_0)\) lies below the energy at which the maximizer \(y\) in the annealed formula reaches the edge \(2\sqrt B\).
+
+\subsection{Limitations}
+\emph{Condition \textup{(I\(^+\))}.} This condition can fail for mixtures that satisfy (I). The following is a numerical observation, not a proved statement. Take
+\[
+ \xi'(t)=0.3\,t+(0.7-10^{-7})\,t^5+10^{-7}\,t^{199}.
+\]
+On a grid of mesh \(1/2000\) in \((0,1]\), \(\phi''\) changes sign once, near \(t_b=0.541\), so (I) appears to hold. On \([0,1]\) the mixture is very close to the \(2+6\) mixture with \(\lambda=0.3\), and the computed values of \(E_0\) differ by less than \(2\cdot10^{-8}\). But beyond radius one the term of degree \(200\) grows fast and \(\phi\) collapses: at each of \(41\) sampled points of the branch, \(\Gamma\ge\phi\) already at a radius between \(1.05\) and \(1.07\), while \(\Gamma>0\) up to \(1+L/\beta\). For such a mixture we have the upper bound \(\Sbig\le S\) of Theorem~\ref{thm:main}(a), which uses \(\xi\) on \([0,1]\) only, but not the lower bound. We expect the failure to be one of the method, which realizes \(S_N\) as an interior sphere of a larger one, and not of the formula.
+
+\emph{Energies below \(\Eth\).} At \(\Eth\) the upper edge of the bulk of the Hessian reaches zero at the critical points that carry the first moment in the upper bound. The lower bound finds critical points near samples of a Gibbs measure, and these are local maxima. The upper bound needs data with \(L^2B\le1\), and the branch leaves this set at \(\Eth\). Neither argument reaches energies where typical critical points are expected to be saddles.
+
+\emph{Several inflections.} The proof of Lemma~\ref{lem:signs} uses that \(\phi\) has a single change from concave to convex. If \(\phi\) is concave on all of \([0,1]\), the ground state energy is \(\int_0^1\sqrt{\xi''}\) \cite{CS} and our construction gives no interval of energies below it. If \(\phi\) has more inflections, several gaps can occur in the support of the overlap distribution, and the one-parameter curve of Proposition~\ref{prop:branch} has to be replaced by one that follows all of them. We do not treat this case.
+
+\emph{Infinite mixtures.} We assume that \(\xi\) is a polynomial. The lower bound uses \(\xi\) beyond radius one, on \([0,1+L/\beta]\), so an extension to power series would require at least a radius of convergence larger than one, and uniform estimates that we have not carried out.

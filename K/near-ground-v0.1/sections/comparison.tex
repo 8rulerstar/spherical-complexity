@@ -1,0 +1,136 @@
+\section{Comparison with the annealed exponent}\label{sec:comparison}
+
+This section proves Theorem~\ref{thm:annealed}. We keep the notation \(h=H/N\), \(\Theta_b\), \(\GOE_n\) and \(Q(\Gamma)\) of Section~\ref{sec:upper}.
+
+\subsection{The annealed exponent}
+Fix \(u\in S_N\), let \(y=u\cdot\nabla H(u)/N\), and let \(M=P\nabla^2H(u)P\) on \(u^\perp\), where \(P\) is the projection onto \(u^\perp\). By \eqref{eq:cov} the vector \((h(u),y)\) is centered Gaussian with covariance \(C/N\), where
+\[
+ C=\begin{pmatrix}X&1\\1&1+B\end{pmatrix},\qquad \Delta:=\det C=X(1+B)-1 .
+\]
+Since \(X=\sum c_p\), \(1=\sum pc_p\) and \(1+B=\sum p^2c_p\), the Cauchy--Schwarz inequality gives \(\Delta\ge0\), with equality only for pure models. If the model is not pure, put
+\begin{equation}\label{eq:SigmaEy}
+ \Sigma(E,y)=\frac12+\Theta_B(y)-\frac12(E,y)\,C^{-1}(E,y)^{\mathsf T}.
+\end{equation}
+For a pure \(p\)-spin model \(X=1/p\) and \(y=ph(u)\). Then we put \(\Sigma(E,y)=\frac12+\Theta_B(y)-E^2/(2X)\) if \(y=E/X\), and \(\Sigma(E,y)=-\infty\) otherwise.
+
+The gradient of \(H|_{S_N}\) at \(u\) is a standard Gaussian vector in \(u^\perp\). It is independent of \((h(u),y,M)\), the matrix \(M\sim\GOE_{N-1}(B/N)\) is independent of \((h(u),y)\), and the Hessian of \(H|_{S_N}\) at a critical point is \(M-y\). The Kac--Rice formula \cite{ABA,ABAC,AT} therefore reads
+\begin{equation}\label{eq:KRexact}
+\begin{gathered}
+ \E\#\{u:\nabla_{S_N}H(u)=0,\ (h(u),y,M)\in\mathcal A\}=v_N\,\E\bigl[|\det(M-y)|\,\mathbf 1_{\mathcal A}(h(u),y,M)\bigr],\\
+ v_N=\operatorname{vol}(S_N)(2\pi)^{-(N-1)/2}=e^{N/2+o(N)} .
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:annealed}
+Let \(E\in\R\).
+\begin{enumerate}
+\item[(i)] The upper and the lower limit of \(\frac1N\log\E\mathcal N_\delta(E)\) as \(N\to\infty\) both tend to \(\Sigma(E)\) as \(\delta\downarrow0\), with \(\Sigma(E)=\sup_y\Sigma(E,y)\).
+\item[(ii)] If the model is not pure, then
+\(\displaystyle\lim_{\delta\downarrow0}\limsup_{N\to\infty}\frac1N\log\E\mathcal N^{\max}_\delta(E)\le\sup_{y\ge2\sqrt B}\Sigma(E,y)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let \(D_N(y)=\E|\det(M-y)|\), with \(y\) a fixed number. We need two estimates.
+
+\emph{Upper estimate.} Lemma~\ref{lem:det}(i) with \(r=1\) and \(\kappa\to0\) gives \(D_N(y)\le e^{N(\Theta_B(y)+o(1))}\) uniformly for \(|y|\) bounded. Also \(D_N(y)\le\E(\|M\|+|y|)^{N-1}\le(K_0(1+|y|))^N\) for all \(y\), with a constant \(K_0\).
+
+\emph{Lower estimate.} Let \(I\) be a bounded interval of positive length and \(\ell_I(\lambda)=|I|^{-1}\int_I\log|\lambda-y|\,dy\). This function is continuous and grows logarithmically. By Jensen's inequality and Wigner's theorem
+\[
+ \frac1N\log\Bigl(\frac1{|I|}\int_ID_N(y)\,dy\Bigr)\ge\frac1N\E\sum_i\ell_I(\lambda_i(M))\longrightarrow\int\ell_I\,d\mathrm{sc}_B=\frac1{|I|}\int_I\Theta_B(y)\,dy .
+\]
+
+(i) Suppose that the model is not pure. By \eqref{eq:KRexact}, \(\E\mathcal N_\delta(E)\) is \(v_N\) times the integral of \(D_N(y)\) against the density \(N(2\pi)^{-1}\Delta^{-1/2}\exp(-\frac N2(E',y)C^{-1}(E',y)^{\mathsf T})\) over \(|E'-E|<\delta\), \(y\in\R\). By the bound for all \(y\), the part \(|y|>K\) is negligible for large \(K\). On \(|y|\le K\) the upper estimate gives the upper limit \(\sup\{\Sigma(E',y):|E'-E|\le\delta\}\). For the lower limit restrict \((E',y)\) to a small neighborhood of \((E,y_0)\), with \(y_0\) a maximizer of \(\Sigma(E,\cdot)\). Since \(\Sigma\) is continuous and tends to \(-\infty\) as \(|y|\to\infty\), the upper and the lower limit tend to \(\Sigma(E)\) as \(\delta\to0\). For a pure model the same argument applies with the one-dimensional density of \(h(u)\) and \(y=ph(u)\).
+
+(ii) At a local maximum \(\lambda_{\max}(M)\le y\). Let \(\eta>0\). As in the proof of Lemma~\ref{lem:detcond}, \(\P(\lambda_{\max}(M)\le2\sqrt B-\eta)\le2e^{-cN^2}\). By the Cauchy--Schwarz inequality the part \(y\le2\sqrt B-\eta\) contributes, after increasing \(K_0\), at most \(e^{K_0N-cN^2/2}\) to \eqref{eq:KRexact}. The rest is bounded as in (i) by the supremum of \(\Sigma(E',y)\) over \(|E'-E|\le\delta\), \(y\ge2\sqrt B-\eta\). Let \(\eta\to0\) and \(\delta\to0\).
+\end{proof}
+
+For \(L\in(0,B^{-1/2}]\) put
+\begin{equation}\label{eq:RSline}
+ \beta(L)=\frac1L-L,\qquad E(L)=L+\beta(L)X,\qquad S^{\mathrm{RS}}(L)=\tfrac12\bigl[-2\log L-1+L^2-\beta(L)^2X\bigr].
+\end{equation}
+These are the formulas \eqref{eq:RS}, without the restriction \(L\ge\sqrt{\xi''(0)}\).
+
+\begin{lemma}\label{lem:Sigma}
+\begin{enumerate}
+\item[(i)] For \(L\in(0,B^{-1/2}]\), \(\Sigma(E(L))=S^{\mathrm{RS}}(L)\).
+\item[(ii)] If the model is not pure, \(L\mapsto E(L)\) is a strictly decreasing bijection from \((0,B^{-1/2}]\) onto \([\Eb,\infty)\).
+\item[(iii)] If the model is not pure and \(0<E<\Eb\), then \(\sup_{y\ge2\sqrt B}\Sigma(E,y)<\Sigma(E)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Write \(\beta=\beta(L)\), \(E=E(L)\) and \(y_*=1/L+BL\). Then \(C(\beta,L)^{\mathsf T}=(E,y_*)^{\mathsf T}\). Since \(L^2B\le1\), Lemma~\ref{lem:dual} with \(b=B\), \(\mu=y_*\ge2\sqrt B\) and \(G=L\) holds with equality, that is, \(\Theta_B(y_*)=y_*L-1-\log L-BL^2/2\), and \(\Theta_B'(y_*)=L\).
+
+If the model is not pure, \(\partial_y\Sigma(E,y_*)=\Theta_B'(y_*)-L=0\). The function \(\Sigma(E,\cdot)\) is strictly concave: \(\Theta_B\) is continuously differentiable, \(\Theta_B''<0\) for \(|y|>2\sqrt B\), \(\Theta_B''=1/(2B)\) for \(|y|<2\sqrt B\), and \((C^{-1})_{yy}=X/\Delta>1/(2B)\) because \(2BX-\Delta=1+X(B-1)>0\). So \(\Sigma(E)=\Sigma(E,y_*)\). If the model is pure, then \((E,y_*)\) is in the range of \(C\), so \(y_*=E/X\) and again \(\Sigma(E)=\Sigma(E,y_*)\). In both cases the quadratic term is \(\frac12(\beta E+Ly_*)\), and
+\[
+ \Sigma(E)=-\frac12-\log L+\frac{Ly_*-BL^2}2-\frac{\beta E}2=-\log L-\frac{\beta L+\beta^2X}2=S^{\mathrm{RS}}(L),
+\]
+since \(Ly_*=1+BL^2\) and \(\beta L=1-L^2\).
+
+(ii) \(E'(L)=1-X-X/L^2\le1-X-XB=-\Delta<0\), \(E(B^{-1/2})=(1+X(B-1))/\sqrt B=\Eb\), and \(E(L)\to\infty\) as \(L\to0\).
+
+(iii) For \(|y|<2\sqrt B\) we have \(\partial_y\Sigma(E,y)=y/(2B)-(Xy-E)/\Delta\). It vanishes at \(y_0=2BE/(1+X(B-1))\), and \(0<y_0<2\sqrt B\) is equivalent to \(0<E<\Eb\). By strict concavity \(y_0\) is the only maximizer of \(\Sigma(E,\cdot)\), and the supremum over \(y\ge2\sqrt B\) is \(\Sigma(E,2\sqrt B)<\Sigma(E,y_0)\).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:annealed}}
+On the RS branch \(E=E(L)\) with \(L\le B^{-1/2}\), and \(S(E)=S^{\mathrm{RS}}(L)=\Sigma(E)\) by Lemma~\ref{lem:Sigma}(i).
+
+Now let \(E\in(\Eth,E_0)\) belong to the FRSB branch, at a parameter \(0<t_c<t_b\), and let (I\(^+\)) hold at \(E\). Then \(S(E)>0\), and \(\Ssmall(E)=\Sbig(E)=S(E)\) by Theorem~\ref{thm:main}, whose proof does not use the present section. Since \(t_b>0\), the model is not pure: for a pure model \(p\ge3\), as \(B>1\), and \(\phi\) is a multiple of \(t^{-(p-2)/2}\), which is not concave on any interval. All terms of \(E\) in \eqref{eq:FRSB} are nonnegative and \(Lg>0\), so \(E>0\). By Markov's inequality and Lemma~\ref{lem:annealed},
+\begin{equation}\label{eq:markov}
+ 0<S(E)=\Ssmall(E)\le\min\Bigl\{\Sigma(E),\ \sup_{y\ge2\sqrt B}\Sigma(E,y)\Bigr\}.
+\end{equation}
+
+\emph{Case 1: \(E<\Eb\).} By \eqref{eq:markov} and Lemma~\ref{lem:Sigma}(iii), \(S(E)\le\sup_{y\ge2\sqrt B}\Sigma(E,y)<\Sigma(E)\).
+
+\emph{Case 2: \(E\ge\Eb\).} By Lemma~\ref{lem:Sigma}(ii) there is a unique \(L_1\in(0,B^{-1/2}]\) with \(E(L_1)=E\). Put \(\beta_1=\beta(L_1)>0\) and
+\[
+ \Gamma_1(t)=L_1+\beta_1(1-t),\qquad f_1(t)=\xi'(t)-\int_0^t\Gamma_1^{-2}ds,\qquad \mathsf F_1(t)=\int_0^tf_1ds\qquad(0\le t\le1).
+\]
+
+\emph{Step 1: \(L_1<\sqrt{\xi''(0)}\).} If \(\xi''(0)B>1\), this follows from \(L_1\le B^{-1/2}\). If \(\xi''(0)B=1\), the FRSB branch starts at \(t_c=0\) with \(L=1/\phi(0)=\sqrt{\xi''(0)}=B^{-1/2}\), where the formulas \eqref{eq:FRSB} reduce to \eqref{eq:RSline}. So \(\Eth=E(B^{-1/2})=\Eb\). As \(E>\Eth\), we get \(L_1<B^{-1/2}\) from Lemma~\ref{lem:Sigma}(ii). If \(\xi''(0)B<1\), then by Proposition~\ref{prop:branch} the energy increases strictly along the FRSB branch from its value at the junction \(t_c=0\), which is \(E(\sqrt{\xi''(0)})\). Hence \(E(L_1)=E>E(\sqrt{\xi''(0)})\), and \(L_1<\sqrt{\xi''(0)}\) by monotonicity.
+
+\emph{Step 2: a zero of \(f_1\).} We have \(\Gamma_1(0)=1/L_1\), hence \(\int_0^t\Gamma_1^{-2}=tL_1/\Gamma_1(t)\), and so \(f_1(0)=f_1(1)=0\). By Step 1, \(f_1'(0)=\xi''(0)-L_1^2>0\), so \(f_1>0\) on some interval \((0,t_0)\). Moreover, writing \(1-t=(\Gamma_1-L_1)/\beta_1\),
+\[
+ \mathsf F_1(1)=X-\int_0^1\frac{1-t}{\Gamma_1^2}dt=X-\frac1{\beta_1}\Bigl(\frac{-2\log L_1}{\beta_1}-L_1\Bigr)=-\frac2{\beta_1^2}S^{\mathrm{RS}}(L_1)=-\frac2{\beta_1^2}\Sigma(E)<0
+\]
+by Lemma~\ref{lem:Sigma}(i) and \eqref{eq:markov}. Therefore \(f_1\) takes negative values in \((0,1)\). Let
+\[
+ z=\inf\{t\in(0,1):f_1(t)<0\}.
+\]
+Then \(0<z<1\), \(f_1\ge0\) on \([0,z]\), \(f_1(z)=0\) and \(f_1'(z)\le0\). In particular
+\begin{equation}\label{eq:zprop}
+ \mathsf F_1(z)>0,\qquad \Gamma_1(z)^2\,\xi''(z)\le1 .
+\end{equation}
+
+\emph{Step 3: a chain with one ancestor.} For small \(\epsilon>0\) consider the step data with \(n=2\),
+\[
+ t_1=z,\quad t_2=1,\quad \beta=\beta_1,\quad m_1=1-\epsilon,\quad m_2=1,\quad G_2=L_1,\quad G_1=\Gamma_1(z),
+\]
+so that \(G_0=\Gamma_1(0)-\epsilon\beta_1z\). Let \(\Gamma_\epsilon\) be the corresponding function; it equals \(\Gamma_1(t)-\epsilon\beta_1(z-t)_+\). By \eqref{eq:zprop} and \(L_1^2B\le1\), Corollary~\ref{cor:kstep} applies with \(k=1\) and gives
+\begin{equation}\label{eq:trial}
+ \Sbig(E)\le\beta_1\bigl(Q(\Gamma_\epsilon)-E\bigr)+\frac{r_1}{2(1-\epsilon)}+\frac{r_2}2+\frac{(2\sqrt B-\hat y)_+^2}{2(B-1)} .
+\end{equation}
+We expand the right side in \(\epsilon\).
+
+Since \(f_1(z)=0\), \(\xi'(z)=\int_0^z\Gamma_1^{-2}=zL_1/\Gamma_1(z)\), so
+\[
+ w_1=\frac{\xi'(z)G_0G_1}z=L_1G_0=1-\epsilon\beta_1zL_1,\qquad r_1=O(\epsilon^2).
+\]
+Since \(f_1(1)=f_1(z)=0\), \(1-\xi'(z)=\int_z^1\Gamma_1^{-2}=(1-z)/(G_1L_1)\), so \(w_2=1\) and \(r_2=0\). Next,
+\[
+ \hat y=\beta_1+L_1(1+B)-\epsilon\beta_1z\xi'(z)=\frac1{L_1}+BL_1-\epsilon\beta_1z\xi'(z)\ge2\sqrt B-\epsilon\beta_1z\xi'(z),
+\]
+and the last term of \eqref{eq:trial} is \(O(\epsilon^2)\), also when \(L_1^2B=1\).
+
+For the main term, integration by parts gives \(\int_0^1\xi''\Gamma_1=L_1+\beta_1X\), and \(\int_0^1\Gamma_1^{-1}=-2\log L_1/\beta_1\). Hence \(\beta_1(Q(\Gamma_1)-E)=S^{\mathrm{RS}}(L_1)=\Sigma(E)\). Furthermore
+\[
+ Q(\Gamma_\epsilon)-Q(\Gamma_1)=-\frac{\epsilon\beta_1}2\int_0^z\bigl(\xi''-\Gamma_1^{-2}\bigr)(z-t)\,dt+O(\epsilon^2)=-\frac{\epsilon\beta_1}2\,\mathsf F_1(z)+O(\epsilon^2),
+\]
+because \(\xi''-\Gamma_1^{-2}=f_1'\) and \(f_1(0)=0\). Altogether
+\[
+ S(E)=\Sbig(E)\le\Sigma(E)-\frac{\epsilon\beta_1^2}2\,\mathsf F_1(z)+O(\epsilon^2),
+\]
+which is less than \(\Sigma(E)\) for small \(\epsilon\), by \eqref{eq:zprop}. \qed
+
+\begin{remark}
+In Case 2 the condition (I\(^+\)) enters only through \(\Sigma(E)>0\) and the identity \(S(E)=\Sbig(E)\). If \(\Sigma(E)\ge0\), the argument shows \(\Sbig(E)<\Sigma(E)\) without (I\(^+\)): when \(\mathsf F_1(1)=0\), the function \(f_1\) still takes negative values.
+\end{remark}
