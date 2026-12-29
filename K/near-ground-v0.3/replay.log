@@ -1,0 +1,6 @@
+figures.py           0.4s PASS
+branch_values.py     7.4s PASS
+chain_bound.py       9.5s PASS
+window.py           34.5s PASS
+branch_scan.py      42.5s PASS
+5 of 5 checks passed

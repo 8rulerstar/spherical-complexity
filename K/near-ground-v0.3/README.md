@@ -1,10 +1,10 @@
 # The typical number of critical points near the ground state of spherical spin glasses with one inflection
 
-Byungkun Jang · Working draft, version 0.2 · 29 December 2026
+Byungkun Jang · Working draft, version 0.3 · 29 December 2026
 
-[Manuscript](near-ground.pdf) (45 pages) · [TeX](near-ground.tex) · [Programs](check/) · [Reference output](logs/)
+[Manuscript](near-ground.pdf) (46 pages) · [TeX](near-ground.tex) · [Programs](check/) · [Reference output](logs/)
 
-This is an unrefereed draft. Version 0.2 changes explanations only: it names conventions, says more on one uniformity step in Section 4 and states how short the energy interval can be. The theorems are those of version 0.1, which is in [release v1.9](https://github.com/8rulerstar/spherical-complexity/tree/v1.9/K/near-ground-v0.1).
+This is an unrefereed draft. Version 0.3 adds three figures, among them a map of the proofs. Version 0.2 ([release v1.10](https://github.com/8rulerstar/spherical-complexity/tree/v1.10/K/near-ground-v0.2)) changed explanations only. The theorems are those of version 0.1 ([release v1.9](https://github.com/8rulerstar/spherical-complexity/tree/v1.9/K/near-ground-v0.1)).
 
 The results were derived and written with substantial AI assistance (Anthropic Claude). The proofs have been checked only by AI reviewers and by numerical computation. No human expert has reviewed them, and nothing is formally verified. The search for earlier results is not complete, and no claim of priority is made.
 
@@ -41,6 +41,7 @@ All programs use floating point or uncertified high precision. None of the proof
 |---|---|
 | `branch_values.py` | Table 1 and the example in Section 6.5 |
 | `branch_scan.py` | A second implementation of Table 1, the interval lengths and the comparison with ∫√ξ'' quoted in the text, and the inequalities of Theorems 1.2 and 1.4 at sampled points of random three-term mixtures (`--full` for more) |
+| `figures.py` | Recomputes the data of Figures 1 and 2 and compares them with `figures/` |
 | `chain_bound.py` | Covariance formulas of Section 3 on finite vectors, and convergence of the chain bound to S |
 | `window.py` | The identities and the window inequality of Section 4 for eleven sample parents. The inequality is sampled, which is not a proof |
 

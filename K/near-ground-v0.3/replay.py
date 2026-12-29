@@ -6,7 +6,7 @@ import os, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 if not __debug__: sys.exit('Run without -O, the checks are assertions.')
 here = os.path.dirname(os.path.abspath(__file__))
-jobs = [['branch_values.py'], ['branch_scan.py'] + (['--full'] if '--full' in sys.argv else []), ['chain_bound.py'], ['window.py']]
+jobs = [['branch_values.py'], ['branch_scan.py'] + (['--full'] if '--full' in sys.argv else []), ['chain_bound.py'], ['figures.py'], ['window.py']]
 env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1', OMP_NUM_THREADS='1')
 env.pop('PYTHONOPTIMIZE', None)
 def one(j):

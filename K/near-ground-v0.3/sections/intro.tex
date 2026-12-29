@@ -47,7 +47,7 @@ To a point of either branch we attach the function \(\Gamma\) that equals \(\phi
 \begin{itemize}
 \item[\textbf{(I\(^+\))}] At the given point of the branch, \(\Gamma(t)<\phi(t)\) for \(1<t<1+L/\beta\).
 \end{itemize}
-It holds at every point if \(\phi\) is convex on \([t_b,\infty)\). The part of the FRSB branch that is used is an interval of values \(t_c\), determined in Proposition~\ref{prop:branch}.
+It holds at every point if \(\phi\) is convex on \([t_b,\infty)\). The part of the FRSB branch that is used is an interval of values \(t_c\), determined in Proposition~\ref{prop:branch}. Figure~\ref{fig:gamma} shows both cases.
 
 \begin{theorem}\label{thm:main}
 Assume \textup{(I)}. There are \(\Eth<E_0\) and a continuous function \(S\colon(\Eth,E_0)\to(0,\infty)\), given parametrically by \eqref{eq:RS} and \eqref{eq:FRSB}, with \(S'(E)=-\beta<0\) and \(S(E)\to0\) as \(E\uparrow E_0\), such that the following hold for every \(E\in(\Eth,E_0)\).
@@ -58,7 +58,29 @@ Assume \textup{(I)}. There are \(\Eth<E_0\) and a continuous function \(S\colon(
 If \(\xi''(0)B<1\), then \(\Eth=\Eb:=(1+X(B-1))/\sqrt B\), and as \(E\) increases from \(\Eth\) the point runs through the RS branch and then, unless \(S\) vanishes first, passes to the FRSB branch at \(L=\sqrt{\xi''(0)}\), \(t_c=0\). If \(\xi''(0)B\ge1\), the whole interval belongs to the FRSB branch and \(\Eth\) is the energy at which \(L^2B=1\) (the limit \(t_c\downarrow0\) of the branch if \(\xi''(0)B=1\)).
 \end{theorem}
 
-The threshold has a spectral meaning. The first moment in our upper bound is carried by critical points with radial derivative \(1/L+BL\), which suggests that this is the typical value (we do not prove it). The upper edge of the spectrum of the Hessian before the radial shift is \(2\sqrt B\), and the two meet exactly when \(L^2B=1\). We make no claim about \(E<\Eth\), where typical critical points are expected to be saddles. The threshold \(\Eth\) should not be confused with \(\int_0^1\sqrt{\xi''}\), the energy reached by known optimization algorithms. For the four mixtures of Table~\ref{tab:values} the latter lies strictly between \(\Eth\) and \(E_0\) numerically. The parameter \(\beta=-S'(E)\) is not a physical inverse temperature. It is the effective one that selects the energy \(E\).
+The threshold has a spectral meaning. The first moment in our upper bound is carried by critical points with radial derivative \(1/L+BL\), which suggests that this is the typical value (we do not prove it). The upper edge of the spectrum of the Hessian before the radial shift is \(2\sqrt B\), and the two meet exactly when \(L^2B=1\). We make no claim about \(E<\Eth\), where typical critical points are expected to be saddles. The threshold \(\Eth\) should not be confused with \(\int_0^1\sqrt{\xi''}\), the energy reached by the optimization algorithm of \cite{SubagGS}. For the four mixtures of Table~\ref{tab:values} the latter lies strictly between \(\Eth\) and \(E_0\) numerically. The parameter \(\beta=-S'(E)\) is not a physical inverse temperature. It is the effective one that selects the energy \(E\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[title={RS branch, \(\lambda=1/10\)},xlabel={\(t\)},xmin=0,xmax=1.19,ymin=0,ymax=3.4,legend pos=north east]
+\addplot[thick] table[x=t,y=phi]{figures/gamma-rs.dat};\addlegendentry{\(\phi\)}
+\addplot[thick,dashed] table[x=t,y=Gamma]{figures/gamma-rs.dat};\addlegendentry{\(\Gamma\)}
+\draw[gray,thin] (axis cs:1,0)--(axis cs:1,3.4);
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[title={FRSB branch, \(\lambda=7/16\)},xlabel={\(t\)},xmin=0,xmax=1.4,ymin=0,ymax=1.7,legend pos=north east]
+\addplot[thick] table[x=t,y=phi]{figures/gamma-frsb.dat};\addlegendentry{\(\phi\)}
+\addplot[thick,dashed] table[x=t,y=Gamma]{figures/gamma-frsb.dat};\addlegendentry{\(\Gamma\)}
+\draw[gray,thin] (axis cs:1,0)--(axis cs:1,1.7);
+\draw[gray,thin,dotted] (axis cs:0.32535,0)--(axis cs:0.32535,1.7);
+\node[font=\scriptsize,anchor=south west] at (axis cs:0.32535,0) {\(t_c\)};
+\end{axis}
+\end{tikzpicture}
+\caption{The functions \(\phi\) and \(\Gamma\) for two \(2+6\) mixtures \(\xi'(t)=\lambda t+(1-\lambda)t^5\), at the midpoint of \((\Eth,E_0)\). On the RS branch \(\Gamma\) is affine. On the FRSB branch it follows \(\phi\) up to \(t_c\) and is affine afterwards. Condition (I\(^+\)) says that \(\Gamma\) stays below \(\phi\) to the right of the vertical line \(t=1\), until it reaches zero.}
+\label{fig:gamma}
+\end{figure}
 
 \begin{corollary}[\(2+p\) mixtures]\label{cor:2p}
 Let \(p\ge3\) and \(\xi'(t)=\lambda t+(1-\lambda)t^{p-1}\) with
@@ -73,6 +95,24 @@ Let \(\Sigma(E)\) be the annealed exponent, the exponential rate of \(\E\mathcal
 \begin{theorem}\label{thm:annealed}
 Assume \textup{(I)} and let \(E\in(\Eth,E_0)\). On the RS branch \(S(E)=\Sigma(E)\). On the FRSB branch, if \textup{(I\(^+\))} holds at \(E\), then \(0<S(E)<\Sigma(E)\): typical samples have exponentially many critical points near energy \(E\), and the expected number is larger by an exponential factor.
 \end{theorem}
+Figure~\ref{fig:exponents} shows the two exponents for two mixtures.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[title={RS branch, \(\lambda=1/10\)},xlabel={\(E\)},ylabel={\(10^3\times\) exponent},xmin=0.8,xmax=0.846,ymin=0,legend pos=north east,xtick={0.80,0.82,0.84},x tick label style={/pgf/number format/.cd,fixed,fixed zerofill,precision=2}]
+\addplot[thick] table[x=E,y=S]{figures/S-rs.dat};\addlegendentry{\(S=\Sigma\)}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[title={FRSB branch, \(\lambda=7/16\)},xlabel={\(E\)},xmin=0.9372,ymin=0,legend pos=north east,xtick={0.938,0.941,0.944},x tick label style={/pgf/number format/.cd,fixed,fixed zerofill,precision=3}]
+\addplot[thick] table[x=E,y=S]{figures/S-frsb.dat};\addlegendentry{\(S\)}
+\addplot[thick,dashed] table[x=E,y=S]{figures/Sigma-frsb.dat};\addlegendentry{\(\Sigma\)}
+\end{axis}
+\end{tikzpicture}
+\caption{The typical exponent \(S\) and the annealed exponent \(\Sigma\) for the mixtures of Figure~\ref{fig:gamma}, for \(E\) from \(\Eth\) on. On the left they agree. On the right \(S\) vanishes at the ground state energy \(E_0\), while \(\Sigma\) is still positive there and vanishes only at a larger energy. Numerical evaluation, not certified.}
+\label{fig:exponents}
+\end{figure}
 
 \subsection{Relation to earlier work}
 \emph{Physics.} The formula for \(S\) is not new. Kent-Dobias and Kurchan \cite[Section~7]{KDK} derived by the replica method a variational expression for the typical complexity of a general spherical mixture within a hierarchical ansatz, and \(S\) is the stationary value of their formula (58), the supersymmetric solution, for an ansatz with a continuous part followed by a gap. They do not evaluate it for a mixture of this kind, and for models with a full RSB ground state they describe the minima that it counts away from the ground state as a class of non-dominant ones. Kent-Dobias \cite[Appendix~B]{KDsusy} rederives their variational expression without neglecting the correlation between gradient and Hessian. Kent-Dobias \cite{KD} considers such one-step full structures likely in much of the parameter space of mixtures with two terms and leaves their conditions open. Crisanti and Leuzzi \cite[Section~III]{CL} obtained the corresponding expression for \(2+p\) models at positive temperature, as a Legendre transform of the replica free energy. The zero-temperature Parisi measures of \(2+p\) mixtures were classified by Auffinger and Zhou \cite[Theorem~1]{AZ}, in agreement with predictions of Crisanti and Leuzzi, and \(\lambda_*(p)\) is, in our normalization, the boundary of their FRSB phase. What we add is a proof that the predicted value is the exponent of the count.
@@ -82,6 +122,44 @@ Assume \textup{(I)} and let \(E\in(\Eth,E_0)\). On the RS branch \(S(E)=\Sigma(E
 \emph{Earlier drafts by the author.} The unrefereed drafts collected in \cite{Jang} already contain strict inequalities between typical and annealed exponents. For \(2+p\) mixtures beyond the one-step phase they show that the typical exponent is below \(\Sigma\) from an onset energy up to the ground state. For the mixture in the last column of Table~\ref{tab:values} they give the asymptotics at the onset and exponentially many local maxima on a lower interval of energies. Other drafts there treat the onset for some mixtures of degrees \(2,3,k\) and propose, under conditions checked only in floating point, that the typical exponent equals a one-step replica value on some interval above it. The part of Theorem~\ref{thm:annealed} that says \(S<\Sigma\) therefore overlaps with them for \(2+p\) mixtures. They do not determine the exponent up to the ground state.
 
 \subsection{Ideas of the proofs}
+Figure~\ref{fig:map} shows how the main steps depend on each other.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth,every node/.style={font=\scriptsize},bx/.style={draw,rounded corners=1.5pt,align=center,text width=3.1cm,minimum height=1.05cm,inner sep=2pt},th/.style={bx,very thick}]
+\node[bx] (ch) at (0,0) {Prop.~\ref{prop:chain}\\first moment of chains};
+\node[bx] (mb) at (0,-1.7) {Prop.~\ref{prop:maxbound}\\levels, by induction};
+\node[bx] (ks) at (0,-3.4) {Cor.~\ref{cor:kstep}\\bound with \(k\) steps};
+\node[th] (up) at (0,-5.1) {Thm.~\ref{thm:upper}\\\(\Sbig\le S\)};
+\node[bx] (br) at (4,0) {Prop.~\ref{prop:branch}\\the curve and its signs};
+\node[bx] (gr) at (4,-1.7) {Prop.~\ref{prop:ground}\\the curve ends at \(E_0\)};
+\node[bx] (ve) at (4,-3.4) {Prop.~\ref{prop:verify}\\(I\(^+\)) gives (H1)--(H4)};
+\node[bx] (tr) at (7.95,0) {Lem.~\ref{lem:chain}\\chains below a Gibbs sample (from \cite{SubagFE})};
+\node[bx] (tf) at (7.95,-1.7) {Lem.~\ref{lem:transfer}\\transfer to a conditional law};
+\node[bx] (wi) at (11.9,0) {Lem.~\ref{lem:window}\\the window inequality};
+\node[bx] (a1) at (11.9,-1.7) {Lem.~\ref{lem:A1}\\a maximum near the sample};
+\node[bx] (a2) at (11.9,-3.4) {Lem.~\ref{lem:A2}\\small mass of a band};
+\node[th] (lo) at (7.95,-5.1) {Thm.~\ref{thm:lower}\\\(\Ssmall\ge S\)};
+\node[th] (ma) at (4,-6.8) {Thm.~\ref{thm:main}};
+\node[th] (an) at (0,-6.8) {Thm.~\ref{thm:annealed}\\\(S\) against \(\Sigma\)};
+\draw[->] (ch)--(mb);\draw[->] (mb)--(ks);\draw[->] (ks)--(up);
+\draw[->] (ch.west)--++(-.25,0)|-([yshift=6pt]ks.west);
+\draw[->] (br)--(gr);
+\draw[->] (br.east)--++(.2,0)|-(ve.east);
+\draw[->] (gr.west)--++(-.2,0)|-([yshift=6pt]ma.west);
+\draw[->] (ve)--(ma);
+\draw[->] (up.south east)--(ma.north west);
+\draw[->] (lo.south west)--(ma.north east);
+\draw[->] (tr)--(tf);\draw[->] (tf)--(lo);\draw[->] (wi)--(a1);
+\draw[->] (a1.west)--++(-.3,0)|-([yshift=6pt]lo.east);
+\draw[->] (a2.south)|-([yshift=-6pt]lo.east);
+\draw[->] (ma)--(an);
+\draw[->] ([yshift=-6pt]ks.west)--++(-.25,0)|-(an.west);
+\end{tikzpicture}
+\caption{Main steps of the proofs. Proposition~\ref{prop:branch} is also used in Theorem~\ref{thm:upper}, and Lemma~\ref{lem:A2} uses arguments from the proof of Lemma~\ref{lem:A1}. Smaller lemmas are not shown.}
+\label{fig:map}
+\end{figure}
+
 \emph{Upper bound.} Given a critical point \(u\), let \(z_k,\dots,z_1\) be successive constrained maximizers of \(H\) on spheres of radii \(\sqrt{t_jN}\), each \(z_j\) having inner product \(t_jN\) with all later points. Such a chain exists for every \(u\), and the energies of its members are at most the maximal energies on their spheres. The first moment of the number of chains, with these energies constrained, bounds the typical number of critical points. The Gaussian computation closes because one linear functional of the data produces the dual variables. Along the FRSB branch we let the number of steps tend to infinity.
 
 \emph{Lower bound.} We regard \(S_N\) as an interior sphere of a larger one and take the Gibbs measure of \(H\) on the larger sphere at a suitable temperature. We show that near a Gibbs sample there is a local maximum of \(H|_{S_N}\) of energy close to \(E\), and that the samples sharing one maximum have Gibbs mass at most \(e^{-N(S-o(1))}\). There must then be at least \(e^{N(S-o(1))}\) maxima. The conditional law of the field around a sample is reached through the tree of Subag \cite{SubagFE}, applied to a small generic perturbation of \(H\), and a comparison of volumes. This works for a continuous overlap distribution.

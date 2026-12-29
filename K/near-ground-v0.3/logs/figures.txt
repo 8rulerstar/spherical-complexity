@@ -1,0 +1,3 @@
+frsb E_th 0.937644291 E_0 0.943146156 t_c 0.325348 end radius 1.39592 zero of Sigma 0.944550873
+rs E_th 0.801954135 E_0 0.844334271 t_c 0.0 end radius 1.18302 zero of Sigma E_0
+OK
