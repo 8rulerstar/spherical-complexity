@@ -64,7 +64,7 @@ By (iii), \(F=0\) on \([0,t_c]\) and \(F<0\) on \((t_c,1)\), and \(F(1)=-2S(E)/\
 Condition (H1) at the overlaps \(s\in(q,1)\) and the first half of (H4) involve \(\xi\) on \((1,1/q)\), that is, outside the unit ball. They are conditions of the method. If only the first half of (H4) fails and \(M=\sup_{[q,1)}\psi<0\), the proof below gives \(\Ssmall(E)\ge-M/2\).
 \end{remark}
 
-\emph{Plan of the proof.} We attach to a Gibbs sample \(\sigma\) the maximum \(y(\sigma)\) of \(H\) over a thin window \(\{u\in\mathbb S_q:|R(u,\sigma)-q|\le\delta_w\}\). We show that \(y(\sigma)\) is typically an interior maximum of energy close to \(NE\), and that the Gibbs mass near \(\sigma\) at overlap at least \(q-\eta\) is at most \(e^{-N(S-o(1))}\). Samples sharing the same \(y\) have large mutual overlap, so few of them, in Gibbs mass, share one \(y\). To compute the law of \(H\) around \(\sigma\) we condition on a chain of near-maximal points below \(\sigma\), supplied by the tree of \cite{SubagFE}.
+\emph{Plan of the proof.} We attach to a Gibbs sample \(\sigma\) the maximum \(y(\sigma)\) of \(H\) over a thin window \(\{u\in\mathbb S_q:|R(u,\sigma)-q|\le\delta_w\}\). We show that \(y(\sigma)\) is typically an interior maximum of energy close to \(NE\), and that, within the set of a suitable partial covering that contains \(\sigma\), the Gibbs mass at overlap at least \(q-\eta\) with \(\sigma\) is at most \(e^{-N(S-o(1))}\). Samples of one such set sharing the same \(y\) have large mutual overlap, so few of them, in Gibbs mass, share one \(y\). To compute the law of \(H\) around \(\sigma\) we condition on a chain of near-maximal points below \(\sigma\), supplied by the tree of \cite{SubagFE}.
 
 \subsection{Facts that we use}\label{sub:facts}
 Here \(\zeta(s)=\sum_{p\ge1}\gamma_p^2s^p\) is any mixture with \(\sum_p2^p\gamma_p^2<\infty\). A term with \(p=1\), that is, a Gaussian linear field, is allowed where stated.
@@ -630,7 +630,7 @@ Let \(0<\kappa<\min(S/4,1)\). Let \(c_1\) be the smallest of the constants \(c\)
 \item \(\delta_w\le\eta/4\) as in Lemmas~\ref{lem:window} and \ref{lem:A1}, and with \(\gamma=c_0\delta_w^2\le8\kappa/9\);
 \item \(\kappa_5=\kappa/4\), then \(\varrho=c_1\min(\gamma^2,\kappa_5^2)\), and \(\kappa_4=\min(\kappa/8,\varrho/8)\);
 \item \(\ell\), hence the grid and \(k\), such that \(C\ell\le\varrho/8\) in Lemma~\ref{lem:transfer}, \(C\ell\le\gamma/32\) as required in Lemma~\ref{lem:A1}, and the contribution of \(C\ell\) to \((C\mathcal D)^{1/2}\) through \(\frac12\mathcal D\le C\ell+\omega_k(\varepsilon)\) is at most a third of what Lemmas~\ref{lem:A1} and \ref{lem:A2} allow;
-\item \(\varepsilon\) such that the terms \(\omega_k(\varepsilon)\) obey the same bounds, \(|\mathcal F_\varepsilon-\mathcal F|\le\kappa/8\), and with probability tending to one \(|\sqrt\varepsilon H'(x)|\le\gamma N/8\) for all \(|x|^2\le N\);
+\item \(\varepsilon\), as small as Lemmas~\ref{lem:A1} and \ref{lem:A2} require, such that the terms \(\omega_k(\varepsilon)\) obey the same bounds, \(|\mathcal F_\varepsilon-\mathcal F|\le\kappa/8\), and with probability tending to one \(|\sqrt\varepsilon H'(x)|\le\gamma N/8\) for all \(|x|^2\le N\);
 \item \(\delta_1\) as in Lemma~\ref{lem:A2};
 \item \(\kappa_1\) with \(-k\log(1-2\kappa_1)\le\varrho/8\);
 \item \(\delta\), so small relative to \(\kappa_1\) that \(\kappa_3\le\varrho/8\), that \(r_0<\delta_1/2\), and that \(\mathrm{tol}\) is as small as Lemmas~\ref{lem:A1} and \ref{lem:A2} require and \(C(k,\varepsilon)\,\mathrm{tol}\le\varrho/8\);

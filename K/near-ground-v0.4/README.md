@@ -1,10 +1,10 @@
 # The typical number of critical points near the ground state of spherical spin glasses with one inflection
 
-Byungkun Jang · Working draft, version 0.3 · 29 December 2026
+Byungkun Jang · Working draft, version 0.4 · 30 December 2026
 
 [Manuscript](near-ground.pdf) (46 pages) · [TeX](near-ground.tex) · [Programs](check/) · [Reference output](logs/)
 
-This is an unrefereed draft. Version 0.3 adds three figures, among them a map of the proofs. Version 0.2 ([release v1.10](https://github.com/8rulerstar/spherical-complexity/tree/v1.10/K/near-ground-v0.2)) changed explanations only. The theorems are those of version 0.1 ([release v1.9](https://github.com/8rulerstar/spherical-complexity/tree/v1.9/K/near-ground-v0.1)).
+This is an unrefereed draft. Version 0.4 adds one reference and clarifies some explanations. Version 0.3 ([release v1.11](https://github.com/8rulerstar/spherical-complexity/tree/v1.11/K/near-ground-v0.3)) added three figures, among them a map of the proofs. Version 0.2 ([release v1.10](https://github.com/8rulerstar/spherical-complexity/tree/v1.10/K/near-ground-v0.2)) changed explanations only. The theorems are those of version 0.1 ([release v1.9](https://github.com/8rulerstar/spherical-complexity/tree/v1.9/K/near-ground-v0.1)).
 
 The results were derived and written with substantial AI assistance (Anthropic Claude). The proofs have been checked only by AI reviewers and by numerical computation. No human expert has reviewed them, and nothing is formally verified. The search for earlier results is not complete, and no claim of priority is made.
 

@@ -17,7 +17,7 @@ Byungkun Jang (장병근)
 | Version 0.1 of the Ising 2+p manuscript, superseded by version 0.2 and kept for reference (23 pages) | [PDF](K/ising-2p-v0.1/ising-2p.pdf) | [folder](K/ising-2p-v0.1/) |
 | Draft results on the exact transition energy for the typical number of critical points in some mixed spherical spin glasses, version 0.1 (7 pages; proofs in Korean notes) | [PDF](K/exact-transition-v0.1/exact.pdf) | [folder](K/exact-transition-v0.1/) |
 | Bracketing the energy at which the typical number of critical points falls below its mean in mixed spherical spin glasses, version 0.1 (13 pages) | [PDF](K/bracket-v0.1/paper/bracket.pdf) | [folder](K/bracket-v0.1/) |
-| The typical number of critical points near the ground state of spherical spin glasses with one inflection, version 0.3 (46 pages) | [PDF](K/near-ground-v0.3/near-ground.pdf) | [folder](K/near-ground-v0.3/) |
+| The typical number of critical points near the ground state of spherical spin glasses with one inflection, version 0.4 (46 pages) | [PDF](K/near-ground-v0.4/near-ground.pdf) | [folder](K/near-ground-v0.4/) |
 | Replay with separate implementations, and extensions | [report (Korean)](L/REPORT.md) | [folder](L/) |
 
 ## Main results
@@ -46,7 +46,7 @@ Extensions beyond the results stated above are in preparation and are not part o
 
 ## Reproduce
 
-The [draft on energies near the ground state](K/near-ground-v0.3/) uses `python3 -B replay.py` (5 numerical checks, not used in the proofs).
+The [draft on energies near the ground state](K/near-ground-v0.4/) uses `python3 -B replay.py` (5 numerical checks, not used in the proofs).
 
 The [spiked spherical draft](K/spiked-spherical-v0.1/) uses `python3 -B replay.py` (20 checks, mostly of numbers quoted in the text; the proofs, derived with AI assistance, do not use them).
 
