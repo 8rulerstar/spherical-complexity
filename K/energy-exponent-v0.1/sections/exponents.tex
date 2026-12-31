@@ -1,0 +1,43 @@
+\section{Exponents of configurations}\label{sec:exp}
+\subsection{The exponent of a configuration}
+A \emph{configuration} consists of points \(x_1,\dots,x_n\in\R^N\), \(n\le3\), with a prescribed Gram matrix \(G=(x_i\cdot x_j)\). We always assume that the points are linearly independent. For each point we prescribe a value \(h_i\) of \(f\) and the components of \(\nabla f(x_i)\) in the span of the points. We collect these numbers in a vector \(d\), and let \(\frac1NS\) be the covariance matrix of the corresponding Gaussian vector. We also prescribe that \(\nabla f(x_i)\) vanishes in the directions orthogonal to the span. In all cases below, \(x_i\) is then a critical point of the restriction of \(f\) to a sphere through \(x_i\), and we denote by \(\mu_i\) the Lagrange multiplier, so that the Hessian of the restriction, in the directions orthogonal to the span, is \(\nabla^2f(x_i)-\mu_i\). Put \(V_i=\xi''(|x_i|^2)\) and
+\begin{equation}\label{eq:K}
+ K=\frac n2+\sum_{i=1}^n\Theta_{V_i}(\mu_i)+\frac12\log\det(x_i\cdot x_j)-\frac12\log\det\bigl(\xi'(x_i\cdot x_j)\bigr)-\frac12d^{\mathsf T}S^{-1}d .
+\end{equation}
+
+\begin{lemma}\label{lem:nondeg}
+Let \(\xi(q)=c_aq^a+c_bq^b\) with \(3\le a<b\) and \(c_a,c_b>0\), and let the \(n\le3\) points be linearly independent. Then \(S\) and \((\xi'(x_i\cdot x_j))\) are positive definite.
+\end{lemma}
+\begin{proof}
+Write \(f=f_a+f_b\) with independent homogeneous parts. The value and the radial derivative of \(f\) at \(x_i\) are \(f_a+f_b\) and a multiple of \(af_a+bf_b\) at \(x_i\), so they are equivalent to the pair \((f_a(x_i),f_b(x_i))\). It suffices that, for \(k\in\{a,b\}\), the values and tangential derivatives of \(f_k\) at the \(n\) points are linearly independent functionals on the forms of degree \(k\) in the \(n\) variables of the span. After a linear change of variables the points are multiples of the coordinate vectors. The coefficients of \(X_i^k\) and \(X_i^{k-1}X_j\), \(j\ne i\), are independent for \(k\ge3\), and they determine the functionals at \(x_i\) and are determined by them. For the second matrix, the points \(x_i^{\otimes k}\), \(k\ge2\), are linearly independent if the \(x_i\) are, and the matrix with entries \((x_i\cdot x_j)^k\) is their Gram matrix.
+\end{proof}
+
+\begin{lemma}\label{lem:KR}
+Consider a compact set of configurations and data on which the points stay linearly independent.
+\begin{enumerate}
+\item[(a)] For every \(R\) and \(\varepsilon>0\), the expected number of \(n\)-tuples of critical points with configuration and data in this set for which the operator norms of the Hessians \(\nabla^2f(x_i)\) are at most \(R\) is at most \(e^{N(\sup K+\varepsilon)}\) for large \(N\).
+\item[(b)] Let the set be the closure of a neighbourhood of one configuration with data \(d\) for which \(|\mu_i|>2\sqrt{V_i}\) for all \(i\). Let \(\mathcal G\) be an event on the tuple and the field whose conditional probability, given that the points are critical with the prescribed data, is at least \(1-e^{-cN}\), uniformly. Then the expected number of tuples for which \(\mathcal G\) holds is at least \(e^{N(K-\varepsilon)}\) for large \(N\), if the neighbourhood is small enough.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The Kac--Rice formula expresses the expected number as an integral, over configurations and data, of the volume factor, the Gaussian density of the gradients and of the data, and the conditional expectation of \(\prod_i|\det_i|\), where \(\det_i\) is the determinant of the Hessian of the restriction at \(x_i\). By Stirling's formula the volume factor, the density of the \(N-O(1)\) gradient components orthogonal to the span, and the density of \(d\) give the terms of \eqref{eq:K} other than \(\sum\Theta_{V_i}\), up to factors \(e^{o(N)}\) that are uniform on the compact set, by Lemma~\ref{lem:nondeg}.
+
+Let \(U\) be the orthogonal complement of the span. For \(u,u'\in U\) the variable \(\partial_u\partial_{u'}f(x_i)\) is uncorrelated with all values and all first derivatives of \(f\) at the points \(x_j\), because every term of the covariance contains a factor \(u\cdot x_j=0\) or \(u'\cdot x_j=0\). So under the conditioning the compression of \(\nabla^2f(x_i)\) to \(U\) is a \(\GOE\) matrix, whose spectral distribution converges to the semicircle law of variance \(V_i\).
+
+(a) For \(0<\kappa<1\le R'\) put \(g_\kappa(s)=\log\max(|s|,\kappa)\). A symmetric matrix \(A\) with \(\|A\|\le R'\) and a compression \(A_U\) of codimension \(r\) satisfy, by interlacing, \(\log|\det A|\le\sum_jg_\kappa(\lambda_j(A_U))+4r\log(R'/\kappa)\). The function \(g_\kappa\) is Lipschitz, so its linear statistics concentrate with probability \(1-e^{-cN^2s^2}\) at scale \(Ns\). By H\"older's inequality the expectation of the product over \(i\) is at most \(\exp N(\sum_i\int g_\kappa(s-\mu_i)\,d\mathrm{sc}_{V_i}(s)+o(1))\), whatever the correlations between the points. Let \(\kappa\to0\).
+
+(b) With conditional probability at least \(1-e^{-cN}\) the eigenvalues of the compressions minus \(\mu_i\) are bounded away from \(0\), and on this event \(\frac1N\log|\det_i|\) is within \(\varepsilon\) of \(\Theta_{V_i}(\mu_i)\) up to the contribution of a bounded number of directions. The conditional second moment of \(\prod_i|\det_i|\) is at most \(\exp N(2\sum\Theta_{V_i}(\mu_i)+o(1))\) by the argument of (a), with the Gaussian tail of the norms of the Hessians. The contribution of the bounded number of directions has a conditional probability of being smaller than \(e^{-\varepsilon N}\) that is exponentially small, since conditionally on the compression it is a Gaussian quadratic expression with a nondegenerate linear part: the second derivatives of \(f\) at \(x_i\) in directions of the span are not determined by the data, because the coefficients of \(X_i^{b-2}X_jX_k\) with \(j,k\ne i\) of \(f_b\), \(b\ge4\), are independent of those in Lemma~\ref{lem:nondeg}. Cauchy--Schwarz shows that removing the complement of \(\mathcal G\) does not change the exponent, if \(\varepsilon\) is small compared with \(c\).
+\end{proof}
+
+\subsection{The configurations used}
+\emph{One point.} For \(z\in\S_p\) critical for \(f|_{\S_p}\), with value \(h\) and multiplier \(\lambda\) (so \(\nabla f(z)=\lambda z\)), we write \(c(h,\lambda)\) for the exponent. With \(v=\xi''(p)\), \(a=\xi'(p)\) it equals
+\[
+ c(h,\lambda)=\frac12+\Theta_v(\lambda)+\frac12\log\frac pa-\frac12(h,p\lambda)\begin{pmatrix}\xi(p)&pa\\pa&pa+p^2v\end{pmatrix}^{-1}\binom h{p\lambda}.
+\]
+\emph{Two points.} Let \(|\tau|=1\), \(|z|^2=p\), \(\tau\cdot z=k\). Let \(\tau\) be critical for \(f|_{\S_1}\) with value \(E\) and \(\nabla f(\tau)=y\tau\). Let \(z\) be critical for the restriction of \(f\) to \(\{z'\in\S_p:z'\cdot\tau=k\}\), let \(h=f(z)\), and let \(l\) and \(\rho\) be the derivatives of \(f\) at \(z\) in the unit directions \(z/\sqrt p\) and \(\hat x=(r/\sqrt p)\tau-(k/\sqrt p)e\), where \(r=\sqrt{p-k^2}\) and \(e\) is the unit vector orthogonal to \(\tau\) with \(z=k\tau+re\). The direction \(\hat x\) is tangent to \(\S_p\) and increases \(z\cdot\tau\). We write \(T(E,y,k,h,l,\rho)\) for the exponent. (With one or no argument, \(T(p)\) or \(T\) is the number in \eqref{eq:data}. The two are related by \eqref{eq:TT}.) The multiplier of \(z\) is
+\begin{equation}\label{eq:mu}
+ \mu=\frac1r\Bigl(\frac{r\,l}{\sqrt p}-\frac{k\rho}{\sqrt p}\Bigr).
+\end{equation}
+If \(\rho=0\), then \(z\) is critical for \(f|_{\S_p}\) and \(\mu=\lambda=l/\sqrt p\).
+
+\emph{Pairs that test the second moments.} For fixed data \((h,\lambda)\) and \((E,y)\), let \(\Lone(q)\) be the exponent of pairs \(z,z'\in\S_p\) of critical points of \(f|_{\S_p}\), both with data \((h,\lambda)\) and with \(z\cdot z'=q\), minus \(2c(h,\lambda)\). Let \(\Ltwo(q)\) be the exponent of triples \(z,\tau,\tau'\) with \(z\cdot\tau=z\cdot\tau'=p\), \(\tau\cdot\tau'=q\), with data \((h,\lambda)\), \((E,y)\), \((E,y)\), minus \(2T(E,y,p,h,l,0)-c(h,\lambda)\).

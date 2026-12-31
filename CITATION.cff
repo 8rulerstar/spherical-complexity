@@ -78,3 +78,10 @@ references:
         given-names: Byungkun
     year: 2026
     notes: "Version 0.4, research draft, not peer reviewed."
+  - type: unpublished
+    title: "The typical number of critical points near the ground state of some mixed spherical spin glasses: a computer-assisted proof of a replica formula"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2026
+    notes: "Version 0.1, computer-assisted research draft, not peer reviewed."

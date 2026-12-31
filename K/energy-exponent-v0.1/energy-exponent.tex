@@ -1,0 +1,41 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,url}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\GOE}{GOE}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\renewcommand{\S}{\mathbb S}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Lone}{\mathsf L_1}
+\newcommand{\Ltwo}{\mathsf L_2}
+\title[Typical number of critical points near the ground state]{The typical number of critical points near the ground state of some mixed spherical spin glasses: a computer-assisted proof of a replica formula}
+\author{Byungkun Jang}
+\date{December 31, 2026. Version 0.1. Research draft, not peer reviewed.}
+\subjclass[2020]{Primary 82B44; Secondary 60G60, 65G40}
+\keywords{spherical spin glass, critical points, quenched complexity, replica symmetry breaking, Kac--Rice formula, second moment method, interval arithmetic}
+\allowdisplaybreaks[2]
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{abstract}
+We consider the critical points of the Hamiltonian of a mixed spherical spin glass at energies near the ground state. For eleven mixtures of two monomials, such as \(\xi(t)\propto t^4+0.15\,t^{40}\), and for all energies in an explicit interval that ends at the ground state energy, we propose a proof that the number of critical points at energy near \(E\) is \(e^{N(T(E)+o(1))}\) with high probability. The function \(T\) is explicit, positive, and strictly smaller than the exponential growth rate of the mean number. It agrees with the prediction of Kent-Dobias and Kurchan, obtained by the replica method with one step of replica symmetry breaking. The proof consists of a criterion, proved by first and second moment computations conditioned on a point of a smaller sphere near the ground state of that sphere, and a verification of its conditions by interval arithmetic. This is an unrefereed draft. Its proofs and programs have been checked only with AI assistance and numerical tests.
+\end{abstract}
+\maketitle
+\input{sections/intro}
+\input{sections/exponents}
+\input{sections/formula}
+\input{sections/criterion}
+\input{sections/verification}
+\input{references}
+\end{document}

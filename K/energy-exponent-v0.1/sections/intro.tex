@@ -1,0 +1,76 @@
+\section{Introduction}
+\subsection{Setting}
+Let \(f\) be the centered Gaussian field on \(\R^N\) with
+\[
+ \E f(x)f(x')=\frac1N\xi(x\cdot x'),\qquad \xi(q)=\sum_{k\ge2}c_kq^k,\quad c_k\ge0,
+\]
+where only finitely many \(c_k\) are nonzero. In the usual notation \(f(x)=H(\sqrt Nx)/N\) for the spherical mixed \(p\)-spin Hamiltonian \(H\). We write \(\S_p=\{x\in\R^N:|x|^2=p\}\) and study the critical points of \(f|_{\S_1}\) near the maximum. We normalize \(\xi'(1)=1\) and put \(B=\xi''(1)\). For \(E\in\R\) and \(\eta>0\) let
+\[
+ \N_\eta(E)=\#\{\tau\in\S_1:\tau\text{ is a critical point of }f|_{\S_1},\ |f(\tau)-E|<\eta\}.
+\]
+The exponential growth rate \(\Sigma(E)\) of \(\E\N_\eta(E)\), as \(N\to\infty\) and then \(\eta\to0\), is known explicitly \cite{ABAC,ABA}: with \(\Theta_B\) as in the conventions below,
+\begin{equation}\label{eq:Sigma}
+ \Sigma(E)=\sup_{y\in\R}\Sigma(E,y),\qquad\Sigma(E,y)=\frac12+\Theta_B(y)-\frac12(E,y)\begin{pmatrix}\xi(1)&1\\1&1+B\end{pmatrix}^{-1}\binom Ey .
+\end{equation} It need not describe the number for a typical realization, because the mean may be dominated by rare events. The physics literature calls the typical growth rate the quenched complexity, and has formulas for it, obtained with the replica method. In this draft we propose a computer-assisted proof of such a formula, in which the typical growth rate is strictly smaller than \(\Sigma(E)\), for eleven mixtures and energies in an interval that ends at the ground state energy \(\lim\max f\).
+
+\subsection{Result}
+Let \(\xi(q)=c_aq^a+c_bq^b\) with \(3\le a<b\). For \(p\in(0,1)\) let \(u=u(p)\) be the solution in \((0,1)\) of
+\begin{equation}\label{eq:u}
+ \log\frac1u=(1-u)+\frac{\xi(p)}{p\,\xi'(p)}\,\frac{(1-u)^2}u ,
+\end{equation}
+which exists and is unique (Lemma~\ref{lem:u}), and put
+\begin{equation}\label{eq:data}
+\begin{gathered}
+ t=\sqrt{\frac{pu}{\xi'(p)}},\qquad m=\frac{1-p}{(1-\xi'(p))\,t},\qquad\beta=\frac{t-m}{1-p},\qquad b_0=\frac{1-u}{\xi'(p)\,t},\\
+ E(p)=b_0\,\xi(p)+\beta\,(\xi(1)-\xi(p))+m,\\
+ T(p)=\frac12\log\frac tm-\frac\beta2\bigl(\beta(\xi(1)-\xi(p))+m-\xi'(p)\,t\bigr).
+\end{gathered}
+\end{equation}
+
+\begin{theorem}[computer-assisted]\label{thm:main}
+Let \(\xi\) be proportional to one of the polynomials in Table~\ref{tab:main}, with \(\xi'(1)=1\), and let \(p_1\) be the number in the table.
+\begin{enumerate}
+\item[(a)] There is \(p_*\in(p_1,1)\) such that on \([p_1,p_*]\) the function \(E\) is strictly increasing, \(T\) is strictly decreasing, and \(T(p_*)=0\).
+\item[(b)] For every \(p\in[p_1,p_*)\) and \(\delta>0\) there is \(\eta_0>0\) such that for \(0<\eta<\eta_0\)
+\[
+ \P\Bigl(\Bigl|\frac1N\log\N_\eta(E(p))-T(p)\Bigr|\le\delta\Bigr)\to1\qquad(N\to\infty).
+\]
+The same holds if only local maxima are counted. Moreover \(0<T(p)<\Sigma(E(p))\).
+\item[(c)] \(\max_{\S_1}f\to E(p_*)\) in probability.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccccc}
+\hline
+mixture & \(p_1\) & \(E(p_1)\le\) & \(T(p_1)\approx\) & \(\Sigma(E(p_1))\approx\) & \(E(p_*)\in\)\\\hline
+\input{sections/table}
+\end{tabular}
+\caption{The mixtures of Theorem~\ref{thm:main}. Each is divided by its derivative at \(1\). The bounds for \(E(p_1)\) and \(E(p_*)\) are rigorous. The columns with \(\approx\) are rounded values for illustration.}\label{tab:main}
+\end{table}
+
+So for every energy \(E\in[E(p_1),E(p_*))\) the typical number of critical points is \(e^{N(T+o(1))}\) with \(T=T(p)\), \(E(p)=E\). The number \(p\) has a geometric meaning. In the proof, the typical critical points with energy near \(E(p)\) are found around points \(z\) of the smaller sphere \(\S_p\) at which \(f|_{\S_p}\) nearly attains its maximum, at overlap \(z\cdot\tau=p\). As \(E\) increases to the ground state energy, \(p\) increases to \(p_*\).
+
+The theorem has two parts of different nature. Proposition~\ref{prop:crit} is a criterion: if finitely many explicit inequalities for functions of at most a few real variables hold for some \(p\), then the exponent is \(T(p)\). Its proof does not use a computer. The inequalities are then verified by interval arithmetic for all \(p\) in the intervals of the theorem (Section~\ref{sec:verify}). All verified inequalities are strict except at points of equality that are forced by identities. We therefore expect the statement for an open set of coefficient ratios around each entry of the table, but we do not quantify this.
+
+\subsection{What is not new}
+\emph{The formula.} The function \(T\) is a replica prediction. For models with two steps of replica symmetry breaking in equilibrium, Kent-Dobias and Kurchan \cite{KDK} give the typical exponent by their formulas (40) and (50), with one step of replica symmetry breaking. We evaluated their formulas at twelve points for five of the eleven mixtures and found agreement with \eqref{eq:data} up to \(10^{-19}\) (program \texttt{check/replica.py}). They also describe the relation to the equilibrium Parisi order parameter. The same action is derived again in \cite[Appendix~B]{PhysB}. A relation between the typical number of TAP states and a Legendre transform of the Parisi functional is conjectured for Ising models in \cite{ConjIsing}; the interpretation is corrected in \cite{RevIsing}, which proves a related statement in a different range. What we propose here is a proof for the mixtures of the table, not a new formula. Proposition~\ref{prop:CS} gives the corresponding identity for the zero-temperature Crisanti--Sommers functional.
+
+\emph{Strict inequality.} That the mean can exceed the typical number near the ground state is known in several forms. Above the ground state energy the mean number of local maxima can be exponentially large while there are none \cite{ABA}. Earlier drafts by the author \cite{Jang} contain strict inequalities for other mixtures, and a proposed exponent up to the ground state for mixtures for which \((\xi'')^{-1/2}\) is first concave and then convex on \([0,1]\), where the order parameter in the relevant range is continuous. The mixtures of the present draft do not satisfy that condition: numerically, \((\xi'')^{-1/2}\) is convex, then concave, then convex on \((0,1]\) for each of them. Another draft in \cite{Jang} claims, for six mixtures with a quadratic term and under conditions checked partly in floating point only, equality of the typical exponent with the one-step replica value on an interval of unknown length above the energy where the two exponents separate. None of the mixtures of the present draft occurs there. For a different model, the number of Nash equilibria of a Gaussian bimatrix game, a computer-assisted proof that the typical exponent exists and is strictly smaller than that of the mean has been proposed in \cite{Atashbar}.
+
+\emph{Method.} The second moment method with a truncation adapted to the ultrametric structure was used by Huang and Sellke \cite{HScon} near the ground state, where they obtain exponentially many points of nearly maximal energy in a hierarchical arrangement, without identifying an exponent. The upgrade from subexponentially small probability to probability near one by Gaussian concentration is a standard device; see \cite{HScon} for its use for spherical spin glasses.
+
+\subsection{Related rigorous results}
+For pure models Subag \cite{Subag17} proved that the number of critical points near the ground state concentrates around its mean, and Ben Arous, Subag and Zeitouni \cite{BSZ} extended this to mixtures close to pure ones. In these results the mean and typical exponents agree. Belius and Schmidt \cite{BS} matched the first two moments on the exponential scale for local maxima with given radial derivative, for all mixtures, and conjectured that the typical exponent equals that of the mean in that case. McKenna and Wu \cite{McKW} write, in November 2026, that they are not aware of a rigorous computation of the quenched complexity of a spherical spin glass in a case where it differs from the annealed one. Pei \cite{Pei} studies the Hessian near the ground state for mixtures that include an interval of mixtures of degrees \(3\) and \(20\); that work concerns the edge of the spectrum and not the number of critical points.
+
+Our search for earlier results is not complete. It covered arXiv, OpenAlex, Zenodo and GitHub in part, and did not cover MathSciNet and Google Scholar. We make no claim of priority.
+
+\subsection{Limitations}
+The theorem covers eleven mixtures and is not a general theorem. The energy intervals are short: \(E(p_*)-E(p_1)\) is between \(0.002\) and \(0.014\). It says nothing about energies below \(E(p_1)\). The value \(p_1\) lies slightly to the right of the point where \(m\sqrt B=1\), which corresponds to the threshold energy of \cite{KDK}. Below it saddles are predicted to dominate, and they are not stable under perturbations in the way the proof requires. The convergence is for fixed \(E\), and we do not claim uniformity. For the frequently used example \(\xi\propto t^3+\frac1{16}t^{16}\) of \cite{KDK} we could not verify the conditions of the criterion for the data \eqref{eq:data}. Mixtures with two odd degrees are excluded, because the program does not treat the singularity of (C1) at \(q=-p\).
+
+\subsection*{Use of AI}
+The author used an AI assistant (Anthropic Claude) in developing this work. Under the author's direction it derived and examined the proofs, wrote and ran the programs, compared the references and drafted the text. The proofs and the programs have been checked only with AI assistance and by numerical tests. No independent human expert has reviewed them.
+
+\subsection*{Conventions}
+\(\mathrm{sc}_V\) is the semicircle law of variance \(V\) and \(\Theta_V(x)=\int\log|x-s|\,d\mathrm{sc}_V(s)\). For \(|x|\le2\sqrt V\) we have \(\Theta_V(x)=\frac{x^2}{4V}-\frac12+\frac12\log V\), and for \(x=\frac1\zeta+V\zeta\) with \(0<\zeta\le1/\sqrt V\) we have \(\Theta_V(x)=\frac{V\zeta^2}2-\log\zeta\) and \(\Theta_V'(x)=\zeta\). \(\GOE\) matrices are normalized so that their spectrum converges to a semicircle law. Constants \(c,C>0\) may change from line to line and do not depend on \(N\).

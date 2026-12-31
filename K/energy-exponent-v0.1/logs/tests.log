@@ -1,0 +1,18 @@
+random test, seed 0 : 0 mismatches
+random test, seed 1 : 0 mismatches
+random test, seed 2 : 0 mismatches
+random test, seed 3 : 0 mismatches
+random test, seed 8 : 0 mismatches
+random test, seed 9 : 0 mismatches
+one interval, unchanged : accepted
+one interval, T shifted by -0.0001 : rejected
+one interval, T shifted by -0.00001 : rejected
+one interval, T shifted by -0.0000001 : rejected
+altered code, multiplier of mu, sign : detected [1, 1]
+altered code, multiplier of rho, sign : detected [3, 3]
+altered code, bound h, 1% too small : detected [4, 3]
+altered code, variance in Sigma : detected [1, 1]
+altered code, range of q cut : detected [2, 2]
+altered code, mixed second derivative dropped : detected [2, 3]
+altered code, sigma_tau : detected [1, 1]
+AS EXPECTED

@@ -1,0 +1,33 @@
+\section{Computer-assisted verification}\label{sec:verify}
+For each mixture in Table~\ref{tab:main} the interval from \(p_1\) to a point beyond \(p_*\) is covered by finitely many closed intervals \(P\) of half-width at most \(4\cdot10^{-5}\). For each \(P\) a program proves the following for \emph{all} \(p\in P\), using ball arithmetic with 220 bits (Arb \cite{Arb} through \texttt{python-flint}).
+\begin{enumerate}
+\item[(V1)] \(t<1/\sqrt v\), \(m<1/\sqrt B\), \(0<b_0<\beta\), \(\sigma_\tau<0\), \(E'(p)>0\), \(T'(p)<0\), and \(T(p)<\Sigma(E(p),y(p))\), with \(\Sigma(E,y)\) as in \eqref{eq:Sigma} and \(y(p)=\frac1m+Bm\).
+\item[(V2)] (C1) and (C2).
+\item[(V3)] (C3) with \(k_i=p+\kappa_i\), where the numbers \(\kappa_1<0<\kappa_2\) are chosen by the program for each \(P\) and recorded.
+\end{enumerate}
+The sign of \(T\) at the ends of the interval for \(p_*\) is also proved. Since \(\Sigma(E,y)\le\Sigma(E)\), (V1) contains the strict inequality in Theorem~\ref{thm:main}.
+
+\subsection{Upper bounds by duality}
+All suprema are bounded from above without inverting covariance matrices of varying configurations. For every vector \(\nu\),
+\begin{equation}\label{eq:dual}
+ -\frac12d^{\mathsf T}S^{-1}d\le-\nu\cdot d+\frac12\nu^{\mathsf T}S\nu .
+\end{equation}
+For \(\mu\ge2\sqrt V\) and \(0<\zeta\le1/\sqrt V\), concavity gives the tangent bound \(\Theta_V(\mu)\le\zeta\mu-1-\log\zeta-\frac{V\zeta^2}2\). For \(y\) without restriction we write \(\Theta_B(y)=\frac{y^2}{4B}+(\Theta_B(y)-\frac{y^2}{4B})\), where the second summand is concave, use a tangent line for it, and bound the remaining quadratic function of \(y\) together with \(-\frac12d^{\mathsf T}S^{-1}d\). This is possible since \(\Var(\sqrt N\,\tau\cdot\nabla f(\tau))=1+B<2B\). The constraints \(c\ge0\), \(h'\le h\), \(\mu\ge2\sqrt v\) and the sign of \(\rho\) enter with multipliers of the correct sign. For \(c\ge0\) this uses \(c(h',\lambda')\) with the bound \eqref{eq:dual}. After the multipliers are chosen so that the terms linear in the free data cancel, the result is an explicit function of the overlap alone. \emph{Every admissible choice of multipliers gives a valid bound.} The program finds them by floating point optimization, which therefore does not affect correctness.
+
+\subsection{Near the points of equality}
+The functions \(\Lone\) at \(q=0\), \(\Ltwo\) at \(q=p\), and the supremum in \(U_0\) at \(k=p\) attain the values \(0\), \(0\) and \(T\). There the bounds must be sharp. We take multipliers of the form \(\nu(p)+\nu_1(q-q_0)\), where \(\nu(p)\) is the exact optimal multiplier at the point of equality \(q_0\) (for \(U_0\), \(k\) in place of \(q\)). By Propositions~\ref{prop:source} and~\ref{prop:touch}, the value and the first derivative of the resulting bound at \(q_0\) are the required ones for every \(p\) and every \(\nu_1\): the bound is stationary in the multipliers at the optimum, so moving them linearly does not change the first derivative. The program then proves that the second derivative of the bound in \(q\) is negative on a neighbourhood of \(q_0\) for all \(p\in P\). Outside this neighbourhood it proves strict inequalities on a subdivision, with Taylor expansions in \((p,q)\) whose remainders are bounded by ball arithmetic. The degenerate ends \(q\to\pm p\) in (C1) and \(q\to1\), \(q\to2p-1\) in (C2) are treated by factoring out the vanishing volume factor. If both degrees are even, \(\Lone\) is even and (C1) is verified for \(q\ge0\).
+
+\subsection{Results and checks}
+Table~\ref{tab:cert} lists the number of intervals. All of them were verified. The left end \(p_1\) is the first point from which an uninterrupted chain of verified intervals reaches beyond \(p_*\). The full computation took about 17 minutes on 8 cores of a desktop computer.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lcc@{\qquad}lcc}
+\hline
+mixture & initial half-width & intervals & mixture & initial half-width & intervals\\\hline
+\input{sections/cert-table}
+\end{tabular}
+\caption{Size of the verification. Intervals on which the proof failed were bisected.}\label{tab:cert}
+\end{table}
+
+The following checks are not part of the proof. A separate program evaluates the identities of Section~\ref{sec:formula} from definition \eqref{eq:K} with explicit points and high precision. Random tests compare the bounds of the certificate with a direct evaluation of the exponents. When \(T\) is replaced by \(T-10^{-4}\), \(T-10^{-5}\) or \(T-10^{-7}\), the program rejects the claim, as it should. When single terms or constraints in the code were changed on purpose, the tests detected each change. The programs, the record of every interval, and the scripts and output of these tests accompany this draft.

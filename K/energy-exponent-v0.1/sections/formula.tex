@@ -1,0 +1,103 @@
+\section{The explicit data}\label{sec:formula}
+In this section \(p\in(0,1)\) is fixed and \(a=\xi'(p)\), \(v=\xi''(p)\), \(X=\xi(p)\), \(X_1=\xi(1)\), \(B=\xi''(1)\). The degrees of \(\xi\) do not appear in this section, so there is no conflict with \(a\). The numbers \(u,t,m,\beta,b_0,E,T\) are those of \eqref{eq:u} and \eqref{eq:data}. Put also
+\begin{equation}\label{eq:more}
+ h=b_0X+at,\qquad\lambda=\frac1t+vt,\qquad y=\frac1m+Bm,\qquad w=\frac m{1-p},\qquad s=\beta+w .
+\end{equation}
+
+\begin{lemma}\label{lem:u}
+Equation \eqref{eq:u} has exactly one solution in \((0,1)\).
+\end{lemma}
+\begin{proof}
+Let \(\theta=\xi(p)/(p\xi'(p))\). Since all degrees are at least \(3\), \(0<\theta\le1/3\). Let \(F(u)=-\log u-(1-u)-\theta(1-u)^2/u\). Then \(F'(u)=\frac{1-u}{u^2}\bigl(\theta(1+u)-u\bigr)\), so \(F\) increases on \((0,\theta/(1-\theta))\) and decreases on \((\theta/(1-\theta),1)\). Since \(F(u)\to-\infty\) as \(u\to0\) and \(F(1)=0\), there is exactly one zero.
+\end{proof}
+From the definitions we get the relations
+\begin{equation}\label{eq:rel}
+ b_0a+\frac{at}p=\frac1t,\qquad mt=\frac{1-p}{1-a},\qquad s(1-p)=t,\qquad s(1-a)=\frac1m,\qquad w(1-a)=\frac1t .
+\end{equation}
+
+\begin{proposition}\label{prop:source}
+Assume \(m<1/\sqrt B\) and \(t<1/\sqrt v\). Let \(|\tau|=1\), \(|z|^2=p\), \(z\cdot\tau=p\), \(x=\tau-z\), and
+\[
+ \ell=\beta f(\tau)+w\,x\cdot\nabla f(\tau)+(b_0-\beta)f(z)+\Bigl(\frac tpz-sx\Bigr)\cdot\nabla f(z).
+\]
+Then the function \(g(\cdot)=N\,\E[f(\cdot)\ell]\) satisfies \(g(\tau)=E\), \(\nabla g(\tau)=y\tau\), \(g(z)=h\), \(\nabla g(z)=\lambda z\). Consequently
+\begin{equation}\label{eq:TT}
+ c(h,\lambda)=0,\qquad T(E,y,p,h,\sqrt p\lambda,0)=T .
+\end{equation}
+Moreover \(\partial_\lambda c=0\) at \((h,\lambda)\), \(\partial_hc=-b_0\), \(\partial_yT(E,y,p,h,\sqrt p\lambda,0)=0\) and \(\partial_kT(E,y,k,h,\sqrt p\lambda,0)=0\) at \(k=p\).
+\end{proposition}
+\begin{proof}
+For a source \(cf(x_0)+\omega\cdot\nabla f(x_0)\) we have
+\begin{equation}\label{eq:cov}
+\begin{aligned}
+ N\,\E[f(\cdot)(cf(x_0)+\omega\cdot\nabla f(x_0))](x)&=c\,\xi(x\cdot x_0)+\xi'(x\cdot x_0)\,\omega\cdot x,\\
+ \nabla(\cdot)(x)&=c\,\xi'x_0+\xi'\omega+\xi''(\omega\cdot x)x_0 .
+\end{aligned}
+\end{equation}
+We have \(x\cdot z=0\), \(x\cdot\tau=1-p\). Put \(\omega_z=\frac tpz-sx\). Then \(\omega_z\cdot z=t\) and, by \eqref{eq:rel}, \(\omega_z\cdot\tau=t-s(1-p)=0\). Hence
+\begin{align*}
+ g(z)&=\beta X+(b_0-\beta)X+at=h,\\
+ \nabla g(z)&=a\beta x+awx-asx+\Bigl(b_0a+\frac{at}p+vt\Bigr)z=\lambda z,\\
+ g(\tau)&=\beta X_1+w(1-p)+(b_0-\beta)X=b_0X+\beta(X_1-X)+m=E,\\
+ \nabla g(\tau)&=\bigl(s(1-a)+Bm\bigr)\tau+\Bigl(-w(1-a)+b_0a+\frac{at}p\Bigr)z=y\tau .
+\end{align*}
+So \(g\) is the conditional mean of \(f\) given the data, the gradients orthogonal to the span being zero, and \(d^{\mathsf T}S^{-1}d=N\Var\ell\) equals the pairing of the source with the data,
+\[
+ d^{\mathsf T}S^{-1}d=\beta E+my+(b_0-\beta)h+t\lambda=\beta(E-h)+b_0h+2+Bm^2+vt^2 .
+\]
+In the same way \(b_0f(z)+\frac tpz\cdot\nabla f(z)\) is the source for the data of \(z\) alone, and the quadratic form in \(c(h,\lambda)\) is \(b_0h+1+vt^2\). Since \(t<1/\sqrt v\) and \(m<1/\sqrt B\), \(\Theta_v(\lambda)=\frac{vt^2}2-\log t\), \(\Theta_v'(\lambda)=t\), and the same holds for \(\Theta_B(y)\) and \(m\). Therefore
+\[
+ c(h,\lambda)=\frac12\log\frac p{at^2}-\frac12b_0h .
+\]
+Here \(p/(at^2)=1/u\), and \(b_0h=b_0^2X+b_0at=\frac{(1-u)^2}u\frac X{pa}+(1-u)\), so \(c(h,\lambda)=0\) is \eqref{eq:u}. Next, using \(mt=(1-p)/(1-a)\),
+\[
+ T(E,y,p,h,\sqrt p\lambda,0)=-\frac12\log(mt)+\frac12\log\frac pa-\frac12\beta(E-h)-\frac12b_0h,
+\]
+and subtracting \(c(h,\lambda)=0\) gives \(\frac12\log\frac tm-\frac12\beta(E-h)=T\), because \(E-h=\beta(X_1-X)+m-at\).
+
+The partial derivative of \(-\frac12d^{\mathsf T}S^{-1}d\) in a component of the data is minus the corresponding coefficient of the source. The coefficients of \(z\cdot\nabla f(z)\) (for \(z\) alone), of \(f(z)\) (for \(z\) alone) and of \(\tau\cdot\nabla f(\tau)\) are \(t/p\), \(b_0\) and \(\omega_\tau\cdot\tau=m\) with \(\omega_\tau=wx\). Since \(z\cdot\nabla f(z)=p\lambda\), this gives \(\partial_\lambda c=\Theta_v'(\lambda)-t=0\), \(\partial_hc=-b_0\) and \(\partial_yT=\Theta_B'(y)-m=0\).
+
+For the derivative in \(k\), use \(d^{\mathsf T}S^{-1}d=\max(2\langle\ell,d\rangle-N\Var\ell)\) over sources \(\ell\), where \(\langle\ell,d\rangle\) is the pairing with the data. At the maximum we may keep the coefficients of \(\ell\) with respect to \(\tau\) and \(z\) fixed while \(k=z\cdot\tau\) varies. The gradients \(\nabla f(\tau)=y\tau\) and \(\nabla f(z)=\lambda z\) are kept. Then
+\[
+ \langle\ell,d\rangle=\beta E+w(1-k)y+(b_0-\beta)h+\lambda\bigl(t-s(k-p)\bigr),
+\]
+with derivative \(-wy-s\lambda\). With \(|x|^2=1-2k+p\), \(\omega_z\cdot z=t-s(k-p)\), \(\omega_z\cdot\tau=\frac tpk-s(1-k)\), \(x\cdot z=k-p\), formula \eqref{eq:cov} gives the derivatives at \(k=p\)
+\begin{align*}
+ \partial_kN\Var(\ell_\tau)&=-2\beta w-2w^2-2w^2B(1-p),\\
+ \partial_kN\Var(\ell_z)&=-2(b_0-\beta)as-2as\tfrac tp-2as^2-2vst,\\
+ \partial_kN\Cov(\ell_\tau,\ell_z)&=as\bigl(b_0+\tfrac tp+2w\bigr)-wvt,
+\end{align*}
+where \(\ell_\tau\) and \(\ell_z\) are the parts of \(\ell\) at \(\tau\) and at \(z\). Hence \(\partial_kN\Var\ell=-2ws(1-a)-2wBm-2vt(s+w)\) and, by \eqref{eq:rel},
+\[
+ -\frac12\partial_k\bigl(d^{\mathsf T}S^{-1}d\bigr)=\frac wm+\frac st-ws(1-a)-wvt=\frac1{1-p}-\frac v{1-a} .
+\]
+The derivative of \(\frac12\log(p-k^2)-\frac12\log(a-\xi'(k)^2)\) at \(k=p\) is \(-\frac1{1-p}+\frac v{1-a}\). The sum is \(0\).
+\end{proof}
+
+\begin{proposition}\label{prop:touch}
+With the data of Proposition~\ref{prop:source}, \(\Lone(0)=\Lone'(0)=0\) and \(\Ltwo(p)=\Ltwo'(p)=0\).
+\end{proposition}
+\begin{proof}
+Since all degrees are at least \(3\), \(\xi(q)=O(q^3)\), \(\xi'(q)=O(q^2)\) and \(\xi''(q)=O(q)\). At \(q=0\) the two points are independent and \(\Lone(0)=0\). To first order in \(q\) only the covariances \(\xi''(q)(\omega\cdot z')(\omega'\cdot z)\) of derivatives change, and at \(q=0\) they involve the component of \(\nabla f(z)\) along \(z'\) and that of \(\nabla f(z')\) along \(z\). Both the prescribed values of these components and the corresponding coefficients of the source vanish at \(q=0\). So \(\Lone'(0)=0\).
+
+For \(\Ltwo\) let \(x=\tau-z\), \(x'=\tau'-z\), so \(x\cdot z=x'\cdot z=0\) and \(x\cdot x'=x\cdot\tau'=x'\cdot\tau=q-p\). Consider
+\[
+ \ell_3=\beta f(\tau)+wx\cdot\nabla f(\tau)+\beta f(\tau')+wx'\cdot\nabla f(\tau')+(b_0-2\beta)f(z)+\Bigl(\frac tpz-s(x+x')\Bigr)\cdot\nabla f(z).
+\]
+This is the sum of the source of \(z\) alone and of the two increments \(\delta_\tau=\beta(f(\tau)-f(z))+wx\cdot\nabla f(\tau)-sx\cdot\nabla f(z)\) and \(\delta_{\tau'}\). At \(q=p\), \eqref{eq:cov} gives for the function \(N\,\E[f(\cdot)\delta_\tau]\) at the point \(\tau'\) the value \(\beta(X-X)=0\) and the gradient \(a(\beta+w-s)x=0\), because \(\tau\cdot\tau'=z\cdot\tau'=p\) and \(x\cdot\tau'=0\). So \(\ell_3\) is the source for the data of the triple at \(q=p\), and the quadratic form is twice that of the pair minus that of \(z\). In the two determinants of \eqref{eq:K} we take the Schur complement with respect to \(z\) and get
+\[
+ \det G=p\bigl((1-p)^2-(q-p)^2\bigr),\qquad\det\xi'(G)=a\bigl((1-a)^2-(\xi'(q)-a)^2\bigr).
+\]
+So \(\Ltwo(p)=0\), and the derivatives of both logarithms vanish at \(q=p\). For the derivative of the quadratic form we keep the coefficients of \(\ell_3\) fixed. The pairing with the data does not depend on \(q\). In \(N\Var\ell_3\) the covariance of the parts at \(\tau\) and \(\tau'\) has derivative \(a(\beta^2+2\beta w+w^2)=as^2\) at \(q=p\), the variance of the part at \(z\) has derivative \(2as^2\), and the covariance of the part at \(\tau\) (or \(\tau'\)) with the part at \(z\) has derivative \(-as(\beta+w)=-as^2\). Together \(2as^2+2as^2-4as^2=0\).
+\end{proof}
+
+\begin{proposition}\label{prop:CS}
+For \(b_0,\beta,m>0\) put \(D_0=m+\beta(1-p)+b_0p\) and
+\[
+ \mathcal P=\frac12\Bigl[m+b_0X+\beta(X_1-X)+\frac1{b_0}\log\frac{D_0}{m+\beta(1-p)}+\frac1\beta\log\frac{m+\beta(1-p)}m\Bigr].
+\]
+At the data \eqref{eq:data} we have \(\mathcal P=E+T/\beta\).
+\end{proposition}
+\begin{proof}
+By \eqref{eq:data}, \(m+\beta(1-p)=t\), and by \eqref{eq:rel}, \(D_0=t+b_0p=p/(at)\), so \(D_0/t=1/u\). By \eqref{eq:u}, \(-\log u=(1-u)+b_0^2X=b_0at+b_0^2X\). Hence \(2\mathcal P=m+2b_0X+\beta(X_1-X)+at+\frac1\beta\log\frac tm\), and by the definitions of \(E\) and \(T\) this is \(2E+2T/\beta\).
+\end{proof}

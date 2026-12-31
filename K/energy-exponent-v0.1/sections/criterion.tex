@@ -1,0 +1,81 @@
+\section{A criterion}\label{sec:criterion}
+Fix \(p\in(0,1)\) and the data of Section~\ref{sec:formula}, with \(m<1/\sqrt B\), \(t<1/\sqrt v\), \(b_0>0\), and put \(l=\sqrt p\lambda\). Then \(y>2\sqrt B\) and \(\lambda>2\sqrt v\). Let
+\begin{equation}\label{eq:stau}
+ \sigma_\tau=N\,\E[\partial_e^2f(\tau)\,\ell]-y+m\Bigl(B-\frac{v^2(p-p^2)}{a-a^2}\Bigr),
+\end{equation}
+where \(e\) is the unit vector in the span of \(\tau,z\) orthogonal to \(\tau\). This is the typical value of the Schur complement, in the direction \(e\), of the Hessian of \(f|_{\S_1}\) at \(\tau\), given the data. We use the following conditions.
+\begin{enumerate}
+\item[(C0)] \(T>0\), \(b_0>0\) and \(\sigma_\tau<0\).
+\item[(C1)] \(\Lone(q)\le0\) for \(|q|<p\).
+\item[(C2)] \(\Ltwo(q)\le0\) for \(2p-1<q<1\).
+\item[(C3)] There are \(-\sqrt p<k_1<p<k_2<\sqrt p\) such that \(U_0,U_1,U_2\le T\), where
+ \begin{itemize}
+ \item \(U_0\) is the supremum of \(T(E,y',k,h',l',0)\) over \(k\in[k_1,k_2]\), \(y'\in\R\), \(h'\in\R\), \(l'\ge2\sqrt{pv}\) with \(c(h',l'/\sqrt p)\ge0\);
+ \item \(U_1\) is the supremum of \(T(E,y',k_1,h',l',\rho)\) over \(y'\in\R\), \(h'\le h\), \(\rho\le0\) and \(l'\) with \(\mu\ge2\sqrt v\);
+ \item \(U_2\) is the same with \(k_2\) in place of \(k_1\) and \(\rho\ge0\).
+ \end{itemize}
+\end{enumerate}
+
+\begin{proposition}\label{prop:crit}
+Let \(\xi(q)=c_aq^a+c_bq^b\) with \(3\le a<b\), not both odd. If \textup{(C0)--(C3)} hold for some \(p\), then for every \(\delta>0\) there is \(\eta_0>0\) such that for \(0<\eta<\eta_0\)
+\[
+ \P\Bigl(\Bigl|\frac1N\log\N_\eta(E)-T\Bigr|\le\delta\Bigr)\to1,
+\]
+and the same holds for the number of local maxima.
+\end{proposition}
+
+Throughout, \(\|f\|_{C^3}\) is the supremum over the unit ball of the operator norms of \(f\) and its first three derivatives. For \(R\) large, \(\P(\|f\|_{C^3}>R)\le e^{-c_RN}\) with \(c_R\to\infty\) as \(R\to\infty\).
+
+\subsection{Upper bound}
+We first describe the ground state of \(f\) on \(\S_p\).
+\begin{lemma}\label{lem:hstar}
+The function \(c\) is strictly concave on \(\R\times[2\sqrt v,\infty)\), \(\sup_{\lambda'\ge2\sqrt v}c(h',\lambda')\ge0\) implies \(h'\le h\), and for every \(\varepsilon>0\) we have \(\max_{\S_p}f\le h+\varepsilon\) with probability \(1-e^{-c_\varepsilon N}\).
+\end{lemma}
+\begin{proof}
+For \(\lambda'\ge2\sqrt v\) the function \(\Theta_v\) is concave, so \(c\) is strictly concave there. By Proposition~\ref{prop:source}, \(c(h,\lambda)=0\), \(\partial_\lambda c=0\) and \(\partial_hc=-b_0<0\), hence \(c(h',\lambda')\le-b_0(h'-h)\) for all \(h'\) and \(\lambda'\ge2\sqrt v\). A maximum point \(z\) of \(f\) on \(\S_p\) is critical for \(f|_{\S_p}\), and the Hessian of \(f|_{\S_p}\) there is nonpositive. The expected number of critical points for which the Hessian is nonpositive and the multiplier is below \(2\sqrt v-\varepsilon'\) is at most \(e^{-c N^2}\), by large deviations of the \(\GOE\) spectrum. On the event \(\|f\|_{C^3}\le R\), whose complement is exponentially unlikely, the data are bounded and Lemma~\ref{lem:KR}(a) applies: the expected number of those with \(h'\ge h+\varepsilon\) and \(\lambda'\ge2\sqrt v-\varepsilon'\) is at most \(e^{-Nb_0\varepsilon/2}\) if \(\varepsilon'\) is small.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound]
+To a critical point \(\tau\) of \(f|_{\S_1}\) with \(|f(\tau)-E|<\eta\) we associate a maximum point \(z\) of \(f\) on the compact set \(\{z\in\S_p:k_1\le z\cdot\tau\le k_2\}\).
+
+If \(k_1<z\cdot\tau<k_2\), then \(z\) is a local maximum of \(f|_{\S_p}\). Except on an event of exponentially small probability that does not involve \(\tau\), all local maxima of \(f|_{\S_p}\) have \(\lambda'\ge2\sqrt v-\varepsilon\) and \(c(h',\lambda')\ge-\varepsilon\), since the expected number of the others is exponentially small. So the number of such \(\tau\) is at most the number of pairs \((\tau,z)\) with \(z\) critical for \(f|_{\S_p}\), \(k\in[k_1,k_2]\) and these restrictions. By Lemma~\ref{lem:KR}(a) its expectation is at most \(e^{N(U_0+o_{\varepsilon,\eta}(1))}\).
+
+If \(z\cdot\tau=k_1\), then \(z\) is a maximum point of \(f\) on \(\{z\in\S_p:z\cdot\tau=k_1\}\), so \(\mu\ge2\sqrt v-\varepsilon\) up to an event of probability \(e^{-cN^2}\), and the derivative of \(f\) at \(z\) in the direction \(\hat x\) is at most \(0\). By Lemma~\ref{lem:hstar} we may also assume \(f(z)\le h+\varepsilon\), an event that does not involve \(\tau\). The expected number of such pairs is at most \(e^{N(U_1+o(1))}\). The case \(z\cdot\tau=k_2\) is the same with \(U_2\).
+
+On the event \(\|f\|_{C^3}\le R\) the data are bounded, so all suprema are over compact sets, and the exponents are upper semicontinuous. Hence the suprema with the relaxed constraints converge to \(U_0,U_1,U_2\) as \(\varepsilon,\eta\to0\). Markov's inequality gives \(\N_\eta(E)\le e^{N(T+\delta)}\) with probability tending to \(1\).
+\end{proof}
+
+\subsection{Lower bound with subexponentially small probability}\label{ssec:lower}
+We fix, in this order, a large \(R\), a small \(\kappa>0\), then \(\varepsilon>0\) and then \(\delta>0\). Let \(A\) be the set of critical points \(z\) of \(f|_{\S_p}\) with value and multiplier within \(\delta\) of \((h,\lambda)\), all of whose Hessian eigenvalues are at most \(-\kappa\). For \(z\in A\) let \(n(z)\) be the number of critical points \(\tau\) of \(f|_{\S_1}\) with \(|z\cdot\tau-p|<\delta\), value and multiplier within \(\delta\) of \((E,y)\), and all Hessian eigenvalues at most \(-\kappa\). Counts are set to \(0\) if \(\|f\|_{C^3}>R\).
+
+\emph{These restrictions do not change the exponents.} By Lemma~\ref{lem:KR}(b) it is enough that they hold with conditional probability \(1-e^{-cN}\) given that \(z\), \(\tau\) are critical with the prescribed data. Conditionally, \(f\) is the sum of a bounded smooth function and a Gaussian field with smaller covariance, so the bound on \(\|f\|_{C^3}\) holds for \(R\) large. The compressions of the Hessians to the orthogonal complement \(U\) of the span have spectra below a negative constant because \(y>2\sqrt B\) and \(\lambda>2\sqrt v\). At \(\tau\) one tangent direction \(e\) remains. The row \((\partial_e\partial_uf(\tau))_{u\in U}\) is, by parity, independent of the compression, and given the data it is centered with independent entries. Its covariance with \((\partial_uf(\tau),\partial_uf(z))\) is \(\frac1N(0,v\,z\cdot e)\), and \((z\cdot e)^2=p-p^2\), so its conditional variance is \(\frac1N\bigl(B-\frac{v^2(p-p^2)}{a-a^2}\bigr)\). The normalized trace of the resolvent \((y-\nabla^2f(\tau))^{-1}\) concentrates at \(\Theta_B'(y)=m\). So the Schur complement in the direction \(e\) concentrates at \(\sigma_\tau<0\), with exponentially small error probability. At \(z\) the remaining direction is \(\hat x=x/|x|\), with \(\hat x\cdot z=0\) and \((\hat x\cdot\tau)^2=|x|^2=1-p\). By \eqref{eq:cov} only the part of \(\ell\) at \(\tau\) contributes to the conditional mean of \(\partial^2_{\hat x}f(z)\), which is
+\[
+ N\,\E[\partial^2_{\hat x}f(z)\,\ell]=v(1-p)(\beta+2w)=v(t+m)=vt+\frac\varrho t,\qquad\varrho=\frac{v(1-p)}{1-a}.
+\]
+Here \(\varrho<1\) by strict convexity of \(\xi'\). The conditional variance of the row at \(z\) is \(\frac vN(1-\varrho)\): its covariance with \(\partial_uf(\tau)\) is \(\frac1Nv\,\hat x\cdot\tau\), its covariance with \(\partial_uf(z)\) is \(0\), and the variance of \(\partial_uf(\tau)\) given \(\partial_uf(z)\) is \(\frac1N(1-a)\). So the Schur complement concentrates at
+\[
+ \sigma_z=vt+\frac\varrho t-\lambda+vt(1-\varrho)=-(1-\varrho)\Bigl(\frac1t-vt\Bigr)<0 .
+\]
+
+Consequently \(\E\#A=e^{N(0\pm\varepsilon)}\), and under the Palm distribution \(\P_z\) of a point \(z\in A\) we have \(\E_zn(z)\ge e^{N(T-\varepsilon)}\).
+
+\emph{Second moment of \(n(z)\).} We claim \(\E_zn(z)^2\le e^{N(2T+3\varepsilon)}\). Two different critical points in the count have distance at least \(c\kappa/R\), because the Hessians are at most \(-\kappa\) and the third derivatives are bounded. So for pairs \(\tau\ne\tau'\) the overlap \(q=\tau\cdot\tau'\) is at most \(1-r_0\) for some \(r_0(\kappa,R)>0\). When \(q\to2p-1\), the three points approach a plane but stay pairwise linearly independent. Then the covariance of the gradients orthogonal to the span stays nondegenerate, since \(x\otimes x\) for pairwise independent vectors \(x\) are linearly independent. The density of the finitely many conditions in the span grows at most like a fixed negative power, independent of \(N\), of the distance to the plane. This is dominated by the volume factor, whose exponent \(\frac12\log((1-p)^2-(q-p)^2)\) tends to \(-\infty\). So the overlaps near \(2p-1\) are negligible. On the remaining compact interval we use Lemma~\ref{lem:KR}(a), a finite cover, and (C2). The diagonal contributes \(\E_zn(z)\le e^{N(T+\varepsilon)}\), and \(T>0\).
+
+By the Paley--Zygmund inequality \(\P_z(n(z)\ge e^{N(T-2\varepsilon)})\ge e^{-6\varepsilon N}\).
+
+\emph{Second moment over \(z\).} Let \(\mathcal X\) be the number of \(z\in A\) with \(n(z)\ge e^{N(T-2\varepsilon)}\). Then \(\E\mathcal X\ge e^{-7\varepsilon N}\). Also \(\E\mathcal X^2\le\E(\#A)^2\le e^{3\varepsilon N}\) by (C1). Here the diagonal contributes \(e^{\varepsilon N}\), and overlaps \(z\cdot z'\) near \(p\) are excluded as before. If both degrees are even, the point \(-z\) has the same data as \(z\) and gives a second diagonal, and overlaps near \(-p\) are excluded in the same way. If the degrees have different parity, the gradient covariance stays nondegenerate as \(z\cdot z'\to-p\), the volume factor tends to \(-\infty\), and these overlaps are negligible. By Cauchy--Schwarz \(\P(\mathcal X\ge1)\ge(\E\mathcal X)^2/\E\mathcal X^2\ge e^{-17\varepsilon N}\).
+
+\subsection{From small probability to probability one}
+Let \(\mathcal A\) be the set of \(f\) with \(\|f\|_{C^3}\le R\) that have at least \(e^{N(T-3\varepsilon)}\) critical points on \(\S_1\) with value within \(\delta\) of \(E\) and all Hessian eigenvalues at most \(-\kappa\). We have shown that \(\P(\mathcal A)\ge e^{-\alpha N}\) with \(\alpha=17\varepsilon\). By the Gaussian isoperimetric inequality, with probability at least \(1-e^{-\alpha N}\) we can write \(f=f_0+\varphi\) with \(f_0\in\mathcal A\) and \(\|\varphi\|_{\mathcal H}\le2\sqrt{2\alpha}\), where \(\mathcal H\) is the reproducing kernel Hilbert space of \(\xi(x\cdot x')\). The reproducing property gives \(\|\varphi\|_{C^3}\le C\sqrt\alpha\). Since \(R\) and \(\kappa\) were fixed before \(\varepsilon\), we may assume that \(C\sqrt\alpha\) is much smaller than \(\kappa^2/R\). By the implicit function theorem each of the critical points of \(f_0\) in the definition of \(\mathcal A\) continues to a critical point of \(f\) at distance at most \(C\sqrt\alpha/\kappa\), and different points continue to different points because their distance is at least \(c\kappa/R\). The new points are local maxima, and their values differ from the old ones by at most \(C'\sqrt\alpha\). Letting \(\varepsilon\to0\), and \(\delta\to0\) with it, we get at least \(e^{N(T-\delta')}\) local maxima with \(|f-E|<\eta\), with probability tending to \(1\), for every \(\delta'>0\) and every \(\eta>0\). This proves Proposition~\ref{prop:crit}. \qed
+
+\subsection{The ground state}
+\begin{proposition}\label{prop:ground}
+Suppose that \textup{(C0)--(C3)} hold for all \(p\in[p_1,p_*)\), that \(E\) is continuous on \([p_1,p_*]\), \(T(p_*)=0\), and \(0<b_0\le\beta\), \(m>0\) at \(p_*\). Then \(\max_{\S_1}f\to E(p_*)\) in probability.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:crit} gives critical points with value near \(E(p)\) for every \(p<p_*\), so \(\max f\ge E(p_*)-o(1)\). For the upper bound we use the theorem of Chen and Sen \cite{CS}: the maximum converges to the minimum, over nondecreasing right-continuous \(\alpha\ge0\) on \([0,1)\) and \(L>\int_0^1\alpha\), of
+\[
+ \frac12\Bigl[\xi'(1)L-\int_0^1\xi''(q)\int_0^q\alpha\,dq+\int_0^1\frac{dq}{L-\int_0^q\alpha}\Bigr].
+\]
+For \(\alpha=b_0\) on \([0,p)\), \(\alpha=\beta\) on \([p,1)\) and \(L=m+\beta(1-p)+b_0p\), integration by parts shows that this is \(\mathcal P\) of Proposition~\ref{prop:CS}. So \(\max f\le E(p_*)+T(p_*)/\beta+o(1)=E(p_*)+o(1)\).
+\end{proof}
