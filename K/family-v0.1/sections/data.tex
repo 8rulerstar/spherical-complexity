@@ -1,0 +1,707 @@
+\section{The data for large \(b\)}\label{sec:data}
+In this section the parities of \(a\) and \(b\) play no role. Throughout, \(a\ge3\) and \(0<\rho<1\) are fixed, \(b>a\), and
+\[
+ c_a=\frac{1-\rho}a,\qquad v_a=(1-\rho)(a-1),\qquad \xi(q)=c_aq^a+\frac\rho bq^b,\qquad B=\xi''(1)=v_a+\rho(b-1).
+\]
+
+\subsection{Notation and the formulas taken from \cite{E}}\label{ssec:A-notation}
+For \(p\in[\frac12,1)\) we write
+\begin{equation}\label{eq:A-basic}
+\begin{gathered}
+ \varepsilon=1-p,\qquad R=b\,\varepsilon,\qquad \pi=p^{b-1},\qquad \Lambda=-\log\pi=(b-1)\log\frac1p,\\
+ A_p=(1-\rho)p^{a-1},\qquad V_a=v_a\,p^{a-2},\\
+ \alpha=\xi'(p)=A_p+\rho\,\pi,\qquad v=\xi''(p)=V_a+\rho(b-1)p^{b-2}.
+\end{gathered}
+\end{equation}
+The draft \cite{E} writes \(a\) for \(\xi'(p)\); we write \(\alpha\), since \(a\) is a degree here. Let
+\[
+ \Phi(u,\theta)=-\log u-(1-u)-\theta\,\frac{(1-u)^2}u,\qquad \theta=\theta(p)=\frac{\xi(p)}{p\,\xi'(p)} ,
+\]
+so that \eqref{eq:u} reads \(\Phi(u,\theta(p))=0\). The data of \cite{E} are \(u,t,m,\beta,b_0,E,T\) of \eqref{eq:u} and \eqref{eq:data}, and (\((3.1)\) of \cite{E})
+\begin{equation}\label{eq:A-data}
+ h=b_0\,\xi(p)+\alpha\,t,\qquad \lambda=\frac1t+v\,t,\qquad y=\frac1m+B\,m .
+\end{equation}
+We also use
+\begin{equation}\label{eq:A-nMW}
+ n=m\sqrt B,\qquad M=\frac m\varepsilon=\frac1{(1-\alpha)\,t},\qquad W=\frac{E-h}\varepsilon,
+\end{equation}
+where \(E-h=\beta(\xi(1)-\xi(p))+m-\alpha t\) by \eqref{eq:data} and \eqref{eq:A-data}, so that \(T=\frac12\log\frac tm-\frac\beta2(E-h)\). (In \cite{E} the number \(M\) is called \(w\) and \(\beta+M\) is called \(s\). Here \(w\) is the constant below.) The relations \((3.2)\) of \cite{E},
+\begin{equation}\label{eq:A-rel}
+ b_0\,\alpha+\frac{\alpha\,t}p=\frac1t,\qquad m\,t=\frac{\varepsilon}{1-\alpha},\qquad(\beta+M)\,\varepsilon=t,\qquad(\beta+M)(1-\alpha)=\frac1m,\qquad M(1-\alpha)=\frac1t,
+\end{equation}
+follow from the definitions: \(b_0\alpha+\alpha t/p=(1-u)/t+u/t\) because \(t^2=pu/\alpha\), and \((\beta+M)\varepsilon=t-m+m\).
+
+The growth rate of the mean number is (\((1.1)\) of \cite{E}, from \cite{ABAC,ABA})
+\begin{equation}\label{eq:A-Sigma}
+ \Sigma(E)=\sup_{y'\in\R}\Sigma(E,y'),\qquad\Sigma(E,y')=\frac12+\Theta_B(y')-\frac12(E,y')\begin{pmatrix}\xi(1)&1\\1&1+B\end{pmatrix}^{-1}\binom E{y'} .
+\end{equation}
+
+\emph{Limit constants.} Let \(u_a\) be the zero of \(\Phi(\cdot,1/a)\) in \((0,1)\) and
+\begin{equation}\label{eq:A-limits}
+\begin{gathered}
+ w=(a-1)u_a,\qquad t_a=\sqrt{\frac{u_a}{1-\rho}},\qquad b_a=\frac{1-u_a}{(1-\rho)\,t_a},\\
+ h_a=\frac{1-u_a}{a\,t_a}+(1-\rho)\,t_a,\qquad\lambda_a=\frac1{t_a}+v_a\,t_a .
+\end{gathered}
+\end{equation}
+Since \(v_at_a^2=w\), we have \(\lambda_a=(1+w)/t_a\). Moreover \(a\,h_a-\lambda_a=-u_a/t_a+(1-\rho)t_a=0\), so \(h_a=(1+w)/(a\,t_a)\). Finally put
+\begin{equation}\label{eq:A-Tinf}
+\begin{gathered}
+ C(n)=-\frac12-\frac1{2n^2}-\log n,\qquad R_0(n)=n^2\exp\Bigl(1+\frac w2+\frac1{n^2}\Bigr),\\
+ T_\infty(n,R)=\frac12\log R+C(n)-\frac w4=\frac12\log\frac R{R_0(n)} .
+\end{gathered}
+\end{equation}
+
+\subsection{Elementary bounds}
+\begin{lemma}\label{lem:A-u}
+\begin{enumerate}
+\item[(a)] \(\partial_u\Phi(u,\theta)=\dfrac{(1-u)\bigl(\theta(1+u)-u\bigr)}{u^2}\) and \(\partial_\theta\Phi(u,\theta)=-\dfrac{(1-u)^2}u\).
+\item[(b)] For \(0<\theta\le\frac13\) the function \(\Phi(\cdot,\theta)\) has exactly one zero \(u^\ast=\mathsf U(\theta)\) in \((0,1)\), and
+\[
+ \Bigl(\frac{e\,\theta}8\Bigr)^2<u^\ast<\frac\theta{1-\theta},\qquad\partial_u\Phi(u^\ast,\theta)>0 .
+\]
+The function \(\mathsf U\) is real analytic on \((0,\frac13]\) (indeed on a neighbourhood of this interval), with \(\mathsf U'(\theta)=\dfrac{u(1-u)}{\theta(1+u)-u}>0\) at \(u=\mathsf U(\theta)\).
+\item[(c)] \(u_a=\mathsf U(1/a)<1/(a-1)\). Hence \(0<w<1\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Differentiating, \(\partial_u\Phi=-\frac1u+1+\theta\bigl[\frac{2(1-u)}u+\frac{(1-u)^2}{u^2}\bigr]=\frac{1-u}{u^2}\bigl[-u+\theta(2u+1-u)\bigr]\).
+
+(b) Put \(u_c=\theta/(1-\theta)\le\frac12\). By (a), \(\Phi(\cdot,\theta)\) is strictly increasing on \((0,u_c]\) and strictly decreasing on \([u_c,1)\). Since \(\Phi(1,\theta)=0\), we get \(\Phi(u_c,\theta)>0\) and no zero in \([u_c,1)\). Since \(\Phi\to-\infty\) as \(u\to0\), there is exactly one zero in \((0,u_c)\). There \(\theta(1+u^\ast)-u^\ast=\theta-(1-\theta)u^\ast>0\), so \(\partial_u\Phi(u^\ast,\theta)>0\). For the lower bound, at the zero \(\theta(1-u)^2/u=\log\frac1u-(1-u)<\log\frac1u\), and \((1-u)^2>\frac14\) because \(u<\frac12\). Hence \(\frac\theta4<u\log\frac1u=\sqrt u\,\bigl[\sqrt u\log\frac1u\bigr]\le\frac2e\sqrt u\), the maximum of \(\sqrt u\log\frac1u\) being attained at \(u=e^{-2}\). Analyticity and the formula for \(\mathsf U'\) follow from the implicit function theorem and (a). The argument works for \(\theta\) in a neighbourhood of \((0,\frac13]\) in \((0,\frac12)\).
+
+(c) For \(\theta=1/a\) we have \(u_c=1/(a-1)\), and (b) gives \(u_a<u_c\).
+\end{proof}
+
+\begin{lemma}\label{lem:A-basic}
+Let \(\frac12\le p<1\).
+\begin{enumerate}
+\item[(a)] \(\varepsilon\le\log\frac1p\le\varepsilon(1+\varepsilon)\). Consequently \((b-1)\varepsilon\le\Lambda\le\frac32R\), \(e^{-(1+\varepsilon)R}\le p^b\le e^{-R}\), \(p^{b-j}\le2^je^{-R}\) for \(j\ge0\), and \(\pi\le\min(2e^{-R},e^{-R+\varepsilon})\).
+\item[(b)] With \(\varphi_2=\frac{\rho}{1-\rho}p^{b-a}\) and \(\varphi_1=\frac ab\varphi_2\) we have \(\theta=\frac1a\,\frac{1+\varphi_1}{1+\varphi_2}\), and
+\[
+ \frac{1-\rho}a\le\theta\le\frac1a,\qquad0\le\frac1a-\theta\le\frac{\varphi_2}a\le Ce^{-R},\qquad\Bigl|\frac{d\theta}{dp}\Bigr|\le\frac{(b-a)\varphi_2}{a\,p}\le C\,b\,e^{-R},
+\]
+\[
+ 0\le\alpha-A_p=\rho\,\pi\le2\rho\,e^{-R},\qquad\frac{d(\alpha-A_p)}{dp}=\rho(b-1)p^{b-2}\le4\rho\,b\,e^{-R} .
+\]
+\item[(c)] \(u_{\min}:=\bigl(\frac{e(1-\rho)}{8a}\bigr)^2<u<\frac\theta{1-\theta}\le\frac1{a-1}\), and
+\[
+ t_{\min}:=\frac{e(1-\rho)}{8\sqrt2\,a}\le t\le t_{\max}:=\sqrt{\frac{2^{a-3}}{1-\rho}},\qquad0<b_0\le\frac{2^{a-1}}{(1-\rho)\,t_{\min}} .
+\]
+\end{enumerate}
+The constants \(C\) in \textup{(b)} depend only on \((a,\rho)\). There is no condition on \(b\) or on \(R\).
+\end{lemma}
+\begin{proof}
+(a) The function \(\varepsilon\mapsto\varepsilon^{-1}\log\frac1{1-\varepsilon}=1+\frac\varepsilon2+\frac{\varepsilon^2}3+\dots\) is convex and increasing, equals \(1\) at \(0\) and \(2\log2<\frac32\) at \(\frac12\), so it lies below \(1+\varepsilon\) on \([0,\frac12]\). Then \(\Lambda\le(b-1)\varepsilon(1+\varepsilon)\le\frac32R\), \(p^b=e^{-b\log(1/p)}\), \(p^{-j}\le2^j\), and \(\pi=e^{-\Lambda}\le e^{-(b-1)\varepsilon}\).
+
+(b) We have \(\xi(p)=c_ap^a(1+\varphi_1)\) and \(p\,\xi'(p)=(1-\rho)p^a(1+\varphi_2)\), which gives the formula for \(\theta\). Since \(0\le\varphi_1\le\varphi_2\le\frac\rho{1-\rho}\), we get \(\theta\le\frac1a\), \(\theta\ge\frac1a\frac1{1+\varphi_2}\ge\frac{1-\rho}a\) and \(\frac1a-\theta=\frac1a\frac{\varphi_2-\varphi_1}{1+\varphi_2}\le\frac{\varphi_2}a\). By (a), \(p^{b-a}\le2^ae^{-R}\). Next \(\frac{d\theta}{d\varphi_2}=\frac1a\,\frac{a/b-1}{(1+\varphi_2)^2}\) has absolute value at most \(\frac1a\), and \(\frac{d\varphi_2}{dp}=(b-a)\varphi_2/p\). The statements on \(\alpha-A_p\) follow from (a).
+
+(c) By (b) and Lemma~\ref{lem:A-u}(b), \(u>(e\theta/8)^2\ge u_{\min}\) and \(u<\theta/(1-\theta)\le\frac1{a-1}\le\frac12\). Since \(\xi'\) is increasing and \(\xi'(1)=1\), \(A_p\le\alpha\le1\). So \(t^2=pu/\alpha\ge u/2\ge u_{\min}/2\), and \(t^2\le pu/A_p=u\,p^{2-a}/(1-\rho)\le2^{a-3}/(1-\rho)\). Finally \(b_0=(1-u)/(\alpha t)\) with \(0<u<1\) and \(\alpha\ge A_p\ge(1-\rho)2^{1-a}\).
+\end{proof}
+
+The next lemma is the device by which all data are compared with those of the pure \(a\)-spin model.
+\begin{lemma}\label{lem:A-P}
+Let \(K_0=[\frac12,1]\times[\frac{1-\rho}a,\frac1a]\times[(1-\rho)2^{1-a},1]\). The quantities \(u=\mathsf U(\theta)\), \(t=\sqrt{pu/\alpha}\), \(b_0=(1-u)/(\alpha t)\) and
+\[
+ h=\frac{(1-u)\,\theta\,p}t+\alpha\,t
+\]
+are real analytic functions \(F(p,\theta,\alpha)\) on a neighbourhood of \(K_0\), and the data of \cite{E} are their values at \((p,\theta(p),\xi'(p))\in K_0\). At the point \((p,\frac1a,A_p)\in K_0\) they take the values
+\begin{equation}\label{eq:A-pure}
+ u=u_a,\qquad t=t_a\,p^{-(a-2)/2},\qquad b_0=b_a\,p^{-a/2},\qquad h=h_a\,p^{a/2} .
+\end{equation}
+For every function \(F\) that is \(C^2\) on a neighbourhood of \(K_0\) there is a constant \(C_F\), depending only on \(F\) and \((a,\rho)\), such that for \(\frac12\le p<1\)
+\begin{equation}\label{eq:A-P}
+ \bigl|F(p,\theta,\alpha)-F(p,\tfrac1a,A_p)\bigr|\le C_F\,e^{-R},\qquad\Bigl|\frac d{d\varepsilon}\bigl[F(p,\theta,\alpha)-F(p,\tfrac1a,A_p)\bigr]\Bigr|\le C_F\,b\,e^{-R},
+\end{equation}
+where \(\theta=\theta(p)\), \(\alpha=\xi'(p)\). In particular \(|u-u_a|\le Ce^{-R}\) with no condition on \(R\).
+\end{lemma}
+\begin{proof}
+Analyticity of \(\mathsf U\) is Lemma~\ref{lem:A-u}(b), and \(pu/\alpha\) is bounded away from \(0\) on \(K_0\). The formula for \(h\) holds because \(b_0\xi(p)=(1-u)\xi(p)/(\alpha t)=(1-u)\theta p/t\). The point \((p,\theta(p),\xi'(p))\) lies in \(K_0\) by Lemma~\ref{lem:A-basic}. At \((p,\frac1a,A_p)\): \(u=\mathsf U(\frac1a)=u_a\), \(t^2=pu_a/((1-\rho)p^{a-1})=t_a^2p^{2-a}\), \(b_0=(1-u_a)/((1-\rho)p^{a-1}t_ap^{-(a-2)/2})=b_ap^{-a/2}\) and \(h=p^{a/2}\bigl[(1-u_a)/(at_a)+(1-\rho)t_a\bigr]\).
+
+The set \(K_0\) is convex in \((\theta,\alpha)\), so the first bound in \eqref{eq:A-P} follows from the mean value theorem and Lemma~\ref{lem:A-basic}(b). For the second, \(\frac d{d\varepsilon}=-\frac d{dp}\) and
+\begin{multline*}
+ \frac d{dp}\bigl[F(p,\theta,\alpha)-F(p,\tfrac1a,A_p)\bigr]=\bigl[\partial_pF(p,\theta,\alpha)-\partial_pF(p,\tfrac1a,A_p)\bigr]+\partial_\theta F(p,\theta,\alpha)\,\frac{d\theta}{dp}\\
+ +\partial_\alpha F(p,\theta,\alpha)\,\frac{d(\alpha-A_p)}{dp}+\bigl[\partial_\alpha F(p,\theta,\alpha)-\partial_\alpha F(p,\tfrac1a,A_p)\bigr]\frac{dA_p}{dp} .
+\end{multline*}
+The two brackets are at most \(C(|\theta-\frac1a|+|\alpha-A_p|)\le Ce^{-R}\), \(dA_p/dp=V_a\) is bounded, and the other two terms are at most \(Cbe^{-R}\) by Lemma~\ref{lem:A-basic}(b). The last statement holds because \(u\) depends on \(\theta\) only.
+\end{proof}
+(Checked numerically: \(|u-u_a|e^R\) lies between \(0.015\) and \(0.79\) at \(90\) points with \(R\) from \(10^{-3}\) to \(30\); script \texttt{fp1/v1\_exact.py}.)
+
+\subsection{Exact formulas}
+For \(j\ge2\) put
+\begin{equation}\label{eq:A-dj}
+ d_j=\frac1{\varepsilon^2}\int_p^1\bigl(q^{j-1}-p^{j-1}\bigr)\,dq=\frac1\varepsilon\Bigl[\frac{1-p^j}{j\,\varepsilon}-p^{j-1}\Bigr],\qquad\frac{(j-1)p^{j-2}}2\le d_j\le\frac{j-1}2 .
+\end{equation}
+The bounds hold because \((j-1)p^{j-2}(q-p)\le q^{j-1}-p^{j-1}\le(j-1)(q-p)\) for \(p\le q\le1\) and \(\int_p^1(q-p)\,dq=\varepsilon^2/2\). Put also
+\[
+ D_1=\frac{\xi(1)-\xi(p)}\varepsilon,\qquad\Delta=\frac{D_1-\alpha}\varepsilon,\qquad\varpi=p^b+R\,p^{b-1},\qquad\Gamma=\rho\,t^2\,d_b\,n^2 .
+\]
+\begin{lemma}\label{lem:A-exact}
+For every \(p\in[\frac12,1)\) the following identities and inequalities hold.
+\begin{align}
+ \Delta&=\frac1{\varepsilon^2}\int_p^1\bigl(\xi'(q)-\xi'(p)\bigr)\,dq=(1-\rho)\,d_a+\rho\,d_b\ \ge0,\label{eq:A-Delta}\\
+ 1-D_1&=\frac1\varepsilon\int_p^1\bigl(1-\xi'(q)\bigr)\,dq,\qquad0\le1-D_1\le1-\alpha,\label{eq:A-D1}\\
+ W&=t\,\Delta+M\,(1-D_1)\ \ge\ t\,\rho\,d_b\ \ge0,\label{eq:A-W}\\
+ d_b&=\frac{b\,(1-\varpi)}{R^2},\qquad\varpi=\pi\,(1+(b-1)\varepsilon),\qquad0\le\varpi\le(1+\Lambda)e^{-\Lambda}\le1,\label{eq:A-db}\\
+ n^2&=\frac{\varepsilon^2B}{(1-\alpha)^2t^2},\qquad\frac tm=\frac{\varepsilon B}{(1-\alpha)\,n^2},\qquad y=\frac{1+n^2}m,\qquad\Gamma=\frac{\rho\,B\,\varepsilon^2d_b}{(1-\alpha)^2},\label{eq:A-n2}
+\end{align}
+and
+\begin{multline}\label{eq:A-Texact}
+ T=\frac12\log R-\log n+\frac12\log\frac B{b\,(1-\alpha)}\\
+ -\frac12t^2(1-\rho)\,d_a-\frac\Gamma{2n^2}-\frac{1-D_1}{2(1-\alpha)}+\frac{\varepsilon\,\Delta}{2(1-\alpha)}+\frac{\varepsilon\,(1-D_1)}{2(1-\alpha)^2t^2} .
+\end{multline}
+\end{lemma}
+\begin{proof}
+\eqref{eq:A-Delta} and \eqref{eq:A-D1} follow from \(\xi(1)-\xi(p)=\int_p^1\xi'\), \(\xi'(q)=(1-\rho)q^{a-1}+\rho q^{b-1}\), and the facts that \(\xi'\) is increasing and \(\xi'(1)=1\). For \eqref{eq:A-W}, by \(\beta\varepsilon=t-m\),
+\[
+ E-h=(t-m)D_1+m-\alpha\,t=t\,(D_1-\alpha)+m\,(1-D_1),
+\]
+and we divide by \(\varepsilon\); the inequality follows from \eqref{eq:A-Delta}, \eqref{eq:A-D1} and \(d_a\ge0\). For \eqref{eq:A-db}, by \eqref{eq:A-dj}, \(d_b=\varepsilon^{-1}R^{-1}\bigl(1-p^b-R\,p^{b-1}\bigr)\), and \(p^b+b\varepsilon p^{b-1}=\pi(p+b\varepsilon)=\pi(1+(b-1)\varepsilon)\). Since \(\pi=e^{-\Lambda}\) and \((b-1)\varepsilon\le\Lambda\) by Lemma~\ref{lem:A-basic}(a), \(\varpi\le(1+\Lambda)e^{-\Lambda}\le1\). The first three identities of \eqref{eq:A-n2} follow from \(m=\varepsilon/((1-\alpha)t)\) and \(n=m\sqrt B\): for the second, \(t/m=(1-\alpha)t^2/\varepsilon\) and \(t^2=\varepsilon^2B/((1-\alpha)^2n^2)\). The fourth is the first inserted in the definition of \(\Gamma\).
+
+For \eqref{eq:A-Texact} we use \(T=\frac12\log\frac tm-\frac12(t-m)W\), which holds because \(\beta(E-h)=(t-m)W\). By \eqref{eq:A-n2}, \(\frac12\log\frac tm=\frac12\log R-\log n+\frac12\log\frac B{b(1-\alpha)}\). By \eqref{eq:A-W},
+\[
+ (t-m)\,W=t^2\Delta+t\,M\,(1-D_1)-m\,t\,\Delta-m\,M\,(1-D_1),
+\]
+and \(tM=\frac1{1-\alpha}\), \(mt=\frac\varepsilon{1-\alpha}\), \(mM=\frac\varepsilon{(1-\alpha)^2t^2}\), \(t^2\Delta=t^2(1-\rho)d_a+\Gamma/n^2\) by \eqref{eq:A-Delta} and the definition of \(\Gamma\).
+\end{proof}
+The formula \eqref{eq:A-Texact} is an identity on all of \(\frac12\le p<1\). (Checked numerically at \(104\) points with \(R\) from \(10^{-3}\) to \(300\), residuals at most \(2.1\cdot10^{-42}\) in \(70\) digit arithmetic; script \texttt{fp1/v1\_exact.py}.)
+
+\subsection{Expansion of the data}
+\begin{lemma}\label{lem:expansion}
+There are \(\varepsilon_1\in(0,\frac12]\), \(b_1\) and \(R_1\ge1\), depending only on \((a,\rho)\), with \(\varepsilon_1\le\rho/(10v_a)\), such that for
+\begin{equation}\label{eq:A-H}
+ \varepsilon\le\varepsilon_1,\qquad b\ge b_1,\qquad R\ge R_1
+\end{equation}
+the following holds, with constants in \(O(\cdot)\) that depend only on \((a,\rho)\). No assumption is made on \(n\). Write \(\mathsf e=\varepsilon+e^{-R}\) and \(\mathsf e_b=\varepsilon+b\,e^{-R}\).
+\begin{align}
+ 1-\alpha&=\rho\,(1+\eta),\qquad\eta=-\pi+\frac{(1-\rho)(1-p^{a-1})}\rho=\frac{v_a}\rho\,\varepsilon+O(\varepsilon^2+e^{-R}),\notag\\
+ 1+\eta&\ge0.39,\label{eq:A-eta}\\
+ u&=u_a+O(e^{-R}),\qquad t=t_a(1+O(\mathsf e)),\qquad b_0=b_a+O(\mathsf e),\notag\\
+ h&=h_a\,p^{a/2}+O(e^{-R}),\qquad\alpha=1-\rho+O(\mathsf e),\label{eq:A-ut}\\
+ v&=v_a+O(\mathsf e_b),\qquad\lambda=\lambda_a+O(\mathsf e_b),\qquad t^2v=w+O(\mathsf e_b),\label{eq:A-v}\\
+ M&=\frac1{\rho\,t_a}\,(1+O(\mathsf e)),\qquad\beta\,\varepsilon=t-m=t_a+O(\mathsf e),\label{eq:A-M}\\
+ n^2&=\frac{R\,\varepsilon}{\rho\,t_a^2}\,\Bigl(1+O\Bigl(\mathsf e+\frac1b\Bigr)\Bigr),\qquad\frac\varepsilon{n^2}=\frac{\rho\,t_a^2}R\Bigl(1+O\Bigl(\mathsf e+\frac1b\Bigr)\Bigr),\qquad\frac1{b\,n^2}=O(R^{-2}),\label{eq:A-n}\\
+ W&=\frac{\rho\,t\,(1-\varpi)}{R\,\varepsilon}+t\,(1-\rho)\,d_a+M\,(1-D_1)\notag\\
+ &=\frac{\rho\,t_a}{R\,\varepsilon}+\frac{v_at_a}2+\frac1{t_a}+O\Bigl(\varepsilon+\frac1R+\frac{b\,e^{-R}}R\Bigr),\label{eq:A-Wexp}\\
+ E&=h_a+\frac{\rho\,t_a}R+\frac\varepsilon{2t_a}+O\Bigl(\varepsilon^2+\frac\varepsilon R+e^{-R}\Bigr),\label{eq:A-E}\\
+ T&=T_\infty(n,R)+\frac{1+w}R+r_T,\qquad|r_T|\le C\Bigl(\varepsilon+R^{-2}+\frac{R\,e^{-R}}{n^2}\Bigr).\label{eq:A-T}
+\end{align}
+Moreover
+\begin{equation}\label{eq:A-Gamma}
+ \Gamma=\frac{(1-\varpi)\bigl(1+\frac{v_a-\rho}{\rho\,b}\bigr)}{(1+\eta)^2}=1-\frac{2v_a}\rho\,\varepsilon+O\Bigl(\varepsilon^2+\frac1b+R\,e^{-R}\Bigr).
+\end{equation}
+In particular, if also \(n\le1\), then \(\varepsilon\le2\rho\,t_a^2\,n^2/R\) and
+\begin{equation}\label{eq:A-Tcor}
+ \bigl|T-T_\infty(n,R)\bigr|\le\frac CR+C\,\frac{R\,e^{-R}}{n^2} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We choose \(\varepsilon_1,b_1,R_1\) such that all factors written \(1+O(\cdot)\) below lie in \([\frac12,2]\).
+
+\eqref{eq:A-eta}: \(1-\alpha=\rho+(1-\rho)(1-p^{a-1})-\rho\pi\), and \((1-\rho)(1-p^{a-1})\) lies between \(v_a\varepsilon-v_a(a-2)\varepsilon^2/2\) and \(v_a\varepsilon\). For \(R\ge1\), \(\pi\le e^{-R+\varepsilon}\le e^{-1/2}<0.61\) by Lemma~\ref{lem:A-basic}(a), and \(\pi\le2e^{-R}\).
+
+\eqref{eq:A-ut}: Lemma~\ref{lem:A-P} with \eqref{eq:A-pure}, and \(p^{-s}=1+O(\varepsilon)\) for fixed \(s\). \eqref{eq:A-v}: \(\rho(b-1)p^{b-2}\le4\rho be^{-R}\), \(\lambda=1/t+vt\), \(v_at_a^2=w\). \eqref{eq:A-M}: \(M=1/((1-\alpha)t)\) with \eqref{eq:A-eta} and \eqref{eq:A-ut}, and \(m=\varepsilon M\). \eqref{eq:A-n}: by \eqref{eq:A-n2} and
+\[
+ \varepsilon^2B=\rho\,R\,\varepsilon\Bigl(1+\frac{v_a-\rho}{\rho\,b}\Bigr) ;
+\]
+then \(1/(bn^2)=(\varepsilon/n^2)/R\).
+
+\eqref{eq:A-Wexp}: the first equality is \eqref{eq:A-W} with \eqref{eq:A-Delta} and \eqref{eq:A-db}, since \(\rho d_b=\rho(1-\varpi)/(R\varepsilon)\). For the second, \(t(1-\rho)d_a=v_at_a/2+O(\mathsf e)\) because \(d_a=\frac{a-1}2+O(\varepsilon)\) by \eqref{eq:A-dj}. Next
+\[
+ 1-D_1=\rho\Bigl(1-\frac{1-p^b}R\Bigr)+(1-\rho)\Bigl(1-\frac{1-p^a}{a\,\varepsilon}\Bigr)=\rho\Bigl(1-\frac1R\Bigr)+O\Bigl(\varepsilon+\frac{e^{-R}}R\Bigr),
+\]
+so \(M(1-D_1)=\frac1{t_a}(1-\frac1R)+O(\mathsf e)\). Finally, since \(\varpi\le(1+2R)e^{-R}\) and \((1+2R)/(R\varepsilon)\le3b/R\),
+\[
+ \frac{\rho\,t\,(1-\varpi)}{R\,\varepsilon}-\frac{\rho\,t_a}{R\,\varepsilon}=\frac\rho{R\,\varepsilon}\bigl[(t-t_a)-t\,\varpi\bigr]=O\Bigl(\frac{\varepsilon+(1+R)e^{-R}}{R\,\varepsilon}\Bigr)=O\Bigl(\frac1R+\frac{b\,e^{-R}}R\Bigr).
+\]
+
+\eqref{eq:A-E}: \(E=h+\varepsilon W\), \(h=h_a-\frac a2h_a\varepsilon+O(\varepsilon^2+e^{-R})\) by \eqref{eq:A-ut}, and by \(ah_a=\lambda_a=(1+w)/t_a\) and \(v_at_a=w/t_a\),
+\[
+ -\frac a2h_a+\frac{v_at_a}2+\frac1{t_a}=\frac1{t_a}\Bigl(-\frac{1+w}2+\frac w2+1\Bigr)=\frac1{2t_a} .
+\]
+The error of \(\varepsilon W\) is \(O(\varepsilon^2+\varepsilon/R+e^{-R})\) because \(\varepsilon b/R=1\).
+
+\eqref{eq:A-Gamma}: by \eqref{eq:A-n2}, \eqref{eq:A-db} and \(\varepsilon^2b/R^2=1/b\), \(\Gamma=\rho B(1-\varpi)/(b\rho^2(1+\eta)^2)\), and \(B/(\rho b)=1+(v_a-\rho)/(\rho b)\). The expansion follows from \eqref{eq:A-eta} and \(\varpi\le(1+2R)e^{-R}\).
+
+\eqref{eq:A-T}: we expand the terms of \eqref{eq:A-Texact}.
+\begin{itemize}
+\item[(i)] \(\frac12\log\frac B{b(1-\alpha)}=\frac12\log\frac{1+(v_a-\rho)/(\rho b)}{1+\eta}=O(\varepsilon+e^{-R}+\frac1b)=O(\varepsilon+e^{-R})\), since \(\frac1b=\frac\varepsilon R\le\varepsilon\).
+\item[(ii)] \(-\frac12t^2(1-\rho)d_a=-\frac w4+O(\mathsf e)\), since \(t_a^2(1-\rho)\frac{a-1}2=\frac w2\).
+\item[(iii)] By \eqref{eq:A-n}, \(\frac{v_a}\rho\frac\varepsilon{n^2}=\frac{v_at_a^2}R+O(\frac{\mathsf e+1/b}R)=\frac wR+O(\frac\varepsilon R+R^{-2})\), \(\frac{\varepsilon^2}{n^2}=O(\frac\varepsilon R)\) and \(\frac1{bn^2}=O(R^{-2})\). With \eqref{eq:A-Gamma},
+\[
+ -\frac\Gamma{2n^2}=-\frac1{2n^2}+\frac wR+O\Bigl(\frac\varepsilon R+R^{-2}+\frac{R\,e^{-R}}{n^2}\Bigr).
+\]
+\item[(iv)] \(-\frac{1-D_1}{2(1-\alpha)}=-\frac{\rho(1-1/R)+O(\varepsilon+e^{-R}/R)}{2\rho(1+\eta)}=-\frac12+\frac1{2R}+O(\mathsf e)\).
+\item[(v)] \(\frac{\varepsilon\Delta}{2(1-\alpha)}=\frac{\varepsilon(1-\rho)d_a+\rho(1-\varpi)/R}{2\rho(1+\eta)}=\frac1{2R}+O(\mathsf e)\).
+\item[(vi)] \(\frac{\varepsilon(1-D_1)}{2(1-\alpha)^2t^2}=O(\varepsilon)\).
+\end{itemize}
+The sum is \(\frac12\log R-\log n-\frac w4-\frac1{2n^2}-\frac12+\frac{1+w}R+O(\varepsilon+R^{-2}+Re^{-R}/n^2)\), where we used \(e^{-R}\le CR^{-2}\).
+
+If \(n\le1\), \eqref{eq:A-n} gives \(\varepsilon\le2\rho t_a^2n^2/R\le C/R\), and \eqref{eq:A-Tcor} follows from \eqref{eq:A-T}.
+\end{proof}
+The quantities \(\varepsilon/n^2\) and \(1/R\) are of the same size by \eqref{eq:A-n}, and \(R\,e^{-R}/n^2=\rho\,t_a^2\,b\,e^{-R}R^{-1}(1+O(\mathsf e+1/b))\). So in the range \(b\,e^{-R}\le1\), that is \(R\ge\log b\), and in particular in the range \(R>3\log b\) of Lemma~\ref{lem:confine}(a), the error in \eqref{eq:A-Tcor} is of size \(1/R\) whatever \(n\le1\) is. Under \eqref{eq:A-H} alone this is not so: the last term of \eqref{eq:A-Tcor} is of order \(b\,e^{-R}/R\), which is much larger than \(1/R\) when \(R\) is well below \(\log b\), and it cannot be dropped (numerically, at \((a,\rho)=(3,0.5)\), \(b=10^{30}\), \(R=20\) one finds \((T-T_\infty)R\approx3.5\cdot10^{20}\)). (Checked numerically at \(117\) points with \(b\) from \(10^4\) to \(10^{30}\) and \(n\) from \(0.17\) to \(1\): the ratios of the errors to the stated bounds stay bounded as \(b\) grows, and at these points \((T-T_\infty)R\) lies between \(1.42\) and \(2.19\); script \texttt{fp1/v2\_expand.py}. At other pairs \((a,\rho)\) an independent recomputation found values between \(0.99\) and \(2.21\).)
+
+\subsection{Confinement}
+\begin{lemma}\label{lem:confine}
+There are \(\varepsilon_2\in(0,\varepsilon_1]\), \(b_2\ge b_1\) and \(c,C>0\), depending only on \((a,\rho)\), such that the following holds whenever
+\[
+ b\ge b_2,\qquad\varepsilon\le\varepsilon_2,\qquad n(p)\le1,\qquad T(p)\ge0 .
+\]
+\begin{enumerate}
+\item[(a)] \(R\ge R_{\mathrm{low}}(b):=\dfrac23\Bigl[\sqrt{\dfrac{c_1\,(b-1)}{\frac53\log(b-1)+4.68}}-1\Bigr]\), where \(c_1=\dfrac{\rho\,t_{\min}^2}{1+v_a/(\rho(b-1))}\). In particular \(R\ge c\sqrt{b/\log b}\), \(R>3\log b\) and \(R\ge R_1\).
+\item[(b)] \(R\le1.15\sqrt\rho\,t_{\max}\sqrt b\). Hence \(c/\sqrt{b\log b}\le\varepsilon\le C/\sqrt b\).
+\item[(c)] \(R\ge R_0(n)\,e^{-C/R}\), and hence \(R\ge R_0(n)-C\).
+\item[(d)] \(1/n^2\le2\log R\le\log b+C\).
+\item[(e)] For every \(j\ge0\), \(b^jp^b\le b^je^{-R}\le b^j\exp(-R_{\mathrm{low}}(b))\), which tends to \(0\) as \(b\to\infty\).
+\end{enumerate}
+Moreover, at a point with \(T(p)=0\) (and the other hypotheses), as \(b\to\infty\),
+\begin{equation}\label{eq:A-end}
+ \frac1{n^2}=\frac12\log b+\frac12\log\log b+\frac12\log\frac{\rho\,t_a^2}2-1-\frac w2+o(1),\qquad R=t_a\sqrt{\frac{2\rho\,b}{\log b}}\,(1+o(1)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(\varsigma=1/n^2\). We choose \(b_2\) and \(\varepsilon_2\) such that
+\[
+ \begin{gathered}
+ \vartheta_b:=\frac1{t_{\min}\sqrt{\rho(b-1)}}\le\frac1{10},\qquad\frac{v_a}{\rho(b-1)}\le\frac1{10},\qquad\frac{b-1}b\ge0.99,\\
+ \nu:=1.6\,\frac{v_a}\rho\max\Bigl(\varepsilon_2,\frac1{b-1}\Bigr)\le\frac1{20} .
+ \end{gathered}
+\]
+
+\emph{Step 1.} Since \(n\le1\) and \(B\ge\rho(b-1)\), \(m=n/\sqrt B\le1/\sqrt{\rho(b-1)}\), so \(\vartheta:=m/t\le\vartheta_b\le\frac1{10}\) by Lemma~\ref{lem:A-basic}(c), and \(t-m=t(1-\vartheta)>0\).
+
+\emph{Step 2.} By \eqref{eq:A-W} and the definition of \(\Gamma\), \((t-m)W\ge t(1-\vartheta)\,t\rho d_b=(1-\vartheta)\Gamma\varsigma\). Hence
+\begin{equation}\label{eq:A-B2}
+ T\le\frac12\log\frac tm-\frac{(1-\vartheta)\,\Gamma\,\varsigma}2 .
+\end{equation}
+
+\emph{Step 3.} Let \(H(x)=(1-e^{-x}-xe^{-x})/(1-e^{-x})^2\) for \(x>0\). Then \(H\ge\frac12\), because \(1-2xe^{-x}-e^{-2x}\ge0\) is \(\sinh x\ge x\). We claim
+\begin{equation}\label{eq:A-B3}
+ \Gamma\ge\frac{b-1}b\,\frac{H(\Lambda)}{(1+\nu)^2} .
+\end{equation}
+Indeed, in \eqref{eq:A-n2} we have \(B\ge\rho(b-1)\) and, by \eqref{eq:A-db}, \(\varepsilon^2d_b=(1-\varpi)/b\ge(1-e^{-\Lambda}-\Lambda e^{-\Lambda})/b\). For the denominator, \(1-\alpha=\rho(1-\pi)+(1-\rho)(1-p^{a-1})\le\rho(1-\pi)+v_a\varepsilon\), and
+\[
+ 1-\pi=1-e^{-\Lambda}\ge1-e^{-(b-1)\varepsilon}\ge\Bigl(1-\frac1e\Bigr)\min\bigl(1,(b-1)\varepsilon\bigr),
+\]
+so \(v_a\varepsilon/(\rho(1-\pi))\le1.6\frac{v_a}\rho\max(\varepsilon,\frac1{b-1})\le\nu\) and \(1-\alpha\le\rho(1-\pi)(1+\nu)\).
+
+\emph{Step 4.} By \eqref{eq:A-n2}, \(1-\alpha\ge\rho(1-\pi)\), \(B=\rho(b-1)(1+\frac{v_a}{\rho(b-1)})\), \((b-1)\varepsilon\le\Lambda\) and \(x/(1-e^{-x})\le1+x\),
+\begin{equation}\label{eq:A-B4}
+ \frac12\log\frac tm=\frac12\log\frac{\varepsilon B}{1-\alpha}+\frac12\log\varsigma\le\frac12\log(1+\Lambda)+\frac12\log\varsigma+\frac{v_a}{2\rho(b-1)} .
+\end{equation}
+
+\emph{Step 5.} By \eqref{eq:A-n2}, \(\varsigma=(1-\alpha)^2t^2/(\varepsilon^2B)\ge\rho^2(1-\pi)^2t_{\min}^2/\bigl(\varepsilon^2\rho(b-1)(1+\frac{v_a}{\rho(b-1)})\bigr)\). With \((b-1)\varepsilon\le\Lambda\) and \((1-e^{-x})/x\ge1/(1+x)\),
+\begin{equation}\label{eq:A-B5}
+ \varsigma\ge\frac{c_1\,(b-1)}{(1+\Lambda)^2} .
+\end{equation}
+
+\emph{Step 6.} We have \((1-\vartheta)\frac{b-1}b(1+\nu)^{-2}\ge0.9\cdot0.99/1.1025>0.8\) and \(H\ge\frac12\), so \eqref{eq:A-B2}, \eqref{eq:A-B3} and \eqref{eq:A-B4} give \(T\le\frac12\log(1+\Lambda)+\frac12\log\varsigma-\frac\varsigma5+0.05\). Using \(\log\varsigma\le\frac\varsigma{10}+\log10-1\), the assumption \(T\ge0\) implies \(0.15\,\varsigma\le\frac12\log(1+\Lambda)+0.7013\), that is
+\begin{equation}\label{eq:A-B6}
+ \varsigma\le\frac{10}3\log(1+\Lambda)+4.68 .
+\end{equation}
+
+\emph{Step 7.} By \eqref{eq:A-B5} and \eqref{eq:A-B6}, \(c_1(b-1)\le(1+\Lambda)^2\bigl[\frac{10}3\log(1+\Lambda)+4.68\bigr]\). If \(1+\Lambda\le\sqrt{b-1}\), then \(\log(1+\Lambda)\le\frac12\log(b-1)\) and \((1+\Lambda)^2\ge c_1(b-1)/(\frac53\log(b-1)+4.68)\). If \(1+\Lambda>\sqrt{b-1}\), the same inequality holds because \(c_1<1<4.68\). Since \(\Lambda\le\frac32R\) by Lemma~\ref{lem:A-basic}(a), this is (a). We increase \(b_2\) so that \(R_{\mathrm{low}}(b)>\max(R_1,3\log b)\) for \(b\ge b_2\).
+
+\emph{Step 8.} Since \(\varepsilon\le\varepsilon_1\le\rho/(10v_a)\), \(1-\alpha\le\rho+v_a\varepsilon\le1.1\rho\). With \(n\le1\), \(t\le t_{\max}\) and \(B\ge\rho(b-1)\), \eqref{eq:A-n2} gives \(1\ge n^2\ge\varepsilon^2\rho(b-1)/(1.21\rho^2t_{\max}^2)\), so \(R^2=b^2\varepsilon^2\le1.21\frac{b^2}{b-1}\rho\,t_{\max}^2\le1.3\,\rho\,t_{\max}^2\,b\). This is (b); the lower bound for \(\varepsilon\) is (a).
+
+\emph{Step 9.} By Step 7 the assumptions \eqref{eq:A-H} hold. By \eqref{eq:A-B6} and \(\Lambda\le\frac32R\), \(Re^{-R}/n^2\le Re^{-R}\bigl(\frac{10}3\log(1+\frac32R)+4.68\bigr)\le CR^{-2}\). So by \eqref{eq:A-T} and \eqref{eq:A-Tcor},
+\[
+ 0\le T=\frac12\log\frac R{R_0(n)}+\frac{1+w}R+r_T,\qquad|r_T|\le\frac{C'}R .
+\]
+Hence \(R\ge R_0(n)e^{-C''/R}\). If \(R<R_0\), then \(R_0/R\le e^{C''}\) because \(R\ge1\), and \(R_0-R\le R_0C''/R\le C''e^{C''}\). This is (c).
+
+(d) The inequality \(T\ge0\) reads \(\varsigma-\log\varsigma\le\log R-1-\frac w2+\frac{2(1+w)}R+2r_T\). Since \(\varsigma-\log\varsigma\ge\frac\varsigma2+1-\log2\) (the minimum of \(\frac\varsigma2-\log\varsigma\) is \(1-\log2\), at \(\varsigma=2\)),
+\[
+ \frac\varsigma2\le\log R-2+\log2-\frac w2+\frac CR\le\log R,
+\]
+after increasing \(b_2\) so that \(C/R\le1.3\). By (b), \(2\log R\le\log b+C\).
+
+(e) follows from Lemma~\ref{lem:A-basic}(a) and (a).
+
+\eqref{eq:A-end}: by \eqref{eq:A-n}, \(R^2=b\,R\,\varepsilon=n^2\rho\,t_a^2\,b\,(1+O(\mathsf e+\frac1b))\), so \(\log R=\frac12\log(\rho t_a^2b)-\frac12\log\varsigma+O(1/R)\), where we used \(\varepsilon\le C/R\). Inserting \(T=0\) in \eqref{eq:A-T},
+\[
+ \varsigma-\log\varsigma=\log R-1-\frac w2+O\Bigl(\frac1R\Bigr),\qquad\text{so}\qquad\varsigma-\frac12\log\varsigma=\frac12\log(\rho\,t_a^2\,b)-1-\frac w2+O\Bigl(\frac1R\Bigr).
+\]
+By (d) and this equation \(\varsigma=\frac12\log b\,(1+o(1))\), so \(\frac12\log\varsigma=\frac12\log\log b-\frac12\log2+o(1)\), which gives the first formula. The second follows from \(R=n\,t_a\sqrt{\rho b}\,(1+o(1))\).
+\end{proof}
+The threshold \(b_2\) of this proof is large: \(\vartheta_b\le\frac1{10}\) requires \(b-1\ge100/(\rho\,t_{\min}^2)\), which is more than \(3\cdot10^5\) for \((a,\rho)=(5,0.2)\). We made no attempt to reduce it. Numerically the displayed inequality \(R\ge R_{\mathrm{low}}(b)\) of (a) and the conclusions (b) to (d) hold from \(b=2560\) for six pairs \((a,\rho)\), while \(b^3p^b\) is not small at \(b=2560\) (script \texttt{fp1/v3\_confine.py}). The consequence \(R>3\log b\) stated in (a) does \emph{not} hold at \(b=2560\): at the point \(T=0\) one finds \(R=18.4\) for \((a,\rho)=(3,0.5)\) and \(R=7.15\) for \((5,0.2)\) (Table~\ref{tab:Z-num}), while \(3\log b=23.5\). In an independent recomputation for the six pairs \((3,0.1)\), \((3,0.5)\), \((3,0.9)\), \((5,0.2)\), \((8,0.5)\), \((20,0.95)\), the inequality \(R>3\log b\) at the point \(T=0\) still fails at \(b=40960\) for \((3,0.1)\), \((5,0.2)\) and \((8,0.5)\), and holds for all six from \(b=655360\). So for such moderate \(b\) the point \(T=0\) does not lie in the set \(\mathcal D_b\) of Lemma~\ref{lem:interval} below, the inclusion \(J_b\subset\mathcal D_b\) of part (a) of that lemma does not hold numerically, and the monotonicity argument of that lemma does not reach these \(b\) as it stands.
+
+\subsection{The interval}
+The subscript \(\varepsilon\) denotes the derivative with respect to \(\varepsilon\) at fixed \(b\), so \(\frac d{d\varepsilon}=-\frac d{dp}\). For \(\varepsilon_3>0\) put
+\[
+ \mathcal D_b=\{\varepsilon:\ 3\log b\le b\,\varepsilon,\ \varepsilon\le\varepsilon_3\}.
+\]
+\begin{lemma}\label{lem:interval}
+There are \(\varepsilon_3\in(0,\varepsilon_2]\) and \(b_3\ge b_2\), depending only on \((a,\rho)\), such that for \(b\ge b_3\) and \(\varepsilon\in\mathcal D_b\)
+\begin{align}
+ \frac{\varepsilon\,n_\varepsilon}n&=1-\frac{\varepsilon\,v}{1-\alpha}-\frac{\varepsilon\,t_\varepsilon}t=1+O\bigl(\varepsilon+R\,e^{-R}\bigr)\ \ge\frac12,\label{eq:A-neps}\\
+ \varepsilon\,T_\varepsilon&=\frac1{n^2}-\frac12+O\Bigl(\Bigl(\varepsilon+\frac1R+b\,e^{-R}\Bigr)\Bigl(1+\frac1{n^2}\Bigr)\Bigr),\label{eq:A-Teps}\\
+ t_a\,E_\varepsilon&=\frac12-\frac1{n^2}+O\Bigl(\Bigl(\varepsilon+\frac1R+b\,e^{-R}\Bigr)\Bigl(1+\frac1{n^2}\Bigr)\Bigr).\label{eq:A-Eeps}
+\end{align}
+Consequently \(n\) is strictly increasing in \(\varepsilon\) on \(\mathcal D_b\), and on \(\mathcal D_b\cap\{n\le1\}\) we have \(\varepsilon\,T_\varepsilon\ge\frac1{4n^2}\) and \(t_a\,E_\varepsilon\le-\frac1{4n^2}\). Moreover there is \(b_4=b_4(a,\rho)\ge b_3\) such that for \(b\ge b_4\):
+\begin{enumerate}
+\item[(a)] the set \(J_b=\{\varepsilon\le\varepsilon_3:\ T\ge0,\ n\le1\}\) is a closed interval \([\varepsilon_T(b),\varepsilon_n(b)]\subset\mathcal D_b\) with \(\varepsilon_T<\varepsilon_n\), \(T(\varepsilon_T)=0\), \(n(\varepsilon_n)=1\) and \(T(\varepsilon_n)>0\) (the subscripts \(T\) and \(n\) are labels of the two ends, not values);
+\item[(b)] on \(J_b\) the function \(T\) is strictly increasing and \(E\) is strictly decreasing in \(\varepsilon\). In terms of \(p\): with \(p_b^-=1-\varepsilon_n\) and \(p_b^+=1-\varepsilon_T\), the set \(\{p:1-p\le\varepsilon_3,\ T(p)>0,\ n(p)<1\}\) is the nonempty open interval \((p_b^-,p_b^+)\), and on \([p_b^-,p_b^+]\) the function \(E\) is strictly increasing and \(T\) is strictly decreasing in \(p\);
+\item[(c)] \(\varepsilon_n(b)\le1.15\sqrt\rho\,t_{\max}/\sqrt b\). Hence for every \(\varepsilon'\in(0,\varepsilon_3]\) and \(b\ge\max\bigl(b_4,(1.15\sqrt\rho\,t_{\max}/\varepsilon')^2\bigr)\), the set \(J_b\) does not change if \(\varepsilon_3\) is replaced by \(\varepsilon'\) in its definition;
+\item[(d)] \(E(\varepsilon_T)-E(\varepsilon_n)=\sqrt{\dfrac{\rho\log b}{2b}}\,\Bigl(1+O\Bigl(\dfrac1{\sqrt{\log b}}\Bigr)\Bigr)\), and \(R_n:=b\,\varepsilon_n=t_a\sqrt{\rho\,b}\,\bigl(1+O(b^{-1/2})\bigr)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On \(\mathcal D_b\) we have \(R\ge3\log b\), so \(e^{-R}\le b^{-3}\), \(be^{-R}\le b^{-2}\) and \(Re^{-R}\le3b^{-3}\log b\). We take \(b_3\) so large that \(3\log b_3\ge R_1\); then \eqref{eq:A-H} holds on \(\mathcal D_b\).
+
+\eqref{eq:A-neps}: by \eqref{eq:A-n2}, \(\log n=\log\varepsilon+\frac12\log B-\log(1-\alpha)-\log t\), and \(\frac d{d\varepsilon}(1-\alpha)=\xi''(p)=v\). By Lemma~\ref{lem:A-P}, \(t=t_ap^{-(a-2)/2}+\) a term whose \(\varepsilon\) derivative is at most \(Cbe^{-R}\), so
+\begin{equation}\label{eq:A-teps}
+ |t_\varepsilon|\le C\,(1+b\,e^{-R}) .
+\end{equation}
+Moreover \(\varepsilon v\le v_a\varepsilon+4\rho Re^{-R}\) by Lemma~\ref{lem:A-basic}(a), and \(1-\alpha\ge0.39\rho\). If \(\varepsilon_3\) is small and \(b_3\) is large, the right side of \eqref{eq:A-neps} is at least \(\frac12\).
+
+\eqref{eq:A-Teps}: by \eqref{eq:A-n2}, \(T=\frac12\log R-\log n+\frac12\log\frac Bb-\frac12\log(1-\alpha)-\frac12(t-m)W\). Differentiating,
+\[
+ \varepsilon\,T_\varepsilon=\frac12-\frac{\varepsilon\,n_\varepsilon}n-\frac{\varepsilon\,v}{2(1-\alpha)}-\frac\varepsilon2(t_\varepsilon-m_\varepsilon)W-\frac\varepsilon2(t-m)W_\varepsilon .
+\]
+The first three terms are \(-\frac12+O(\varepsilon+Re^{-R})\) by \eqref{eq:A-neps}. By \eqref{eq:A-Wexp}, \(\varepsilon W=O(\varepsilon+1/R)\). On \(\mathcal D_b\), \(t_\varepsilon=O(1)\), \(v=O(1)\), \(m_\varepsilon=M+\varepsilon M_\varepsilon\) and \(M_\varepsilon/M=-v/(1-\alpha)-t_\varepsilon/t=O(1)\). So the fourth term is \(O(\varepsilon+1/R)\). For the fifth we differentiate \eqref{eq:A-dj} and \eqref{eq:A-D1}. The integrands vanish at the endpoint \(q=p\), so
+\begin{equation}\label{eq:A-djeps}
+ (d_j)_\varepsilon=-\frac{2d_j}\varepsilon+\frac{(j-1)p^{j-2}}\varepsilon,\qquad|(d_a)_\varepsilon|\le(a-1)(a-2),\qquad(1-D_1)_\varepsilon=\Delta .
+\end{equation}
+(The bound uses \eqref{eq:A-dj}: \((d_j)_\varepsilon\) lies between \(-(j-1)(1-p^{j-2})/\varepsilon\) and \(0\). The last identity is \(-(1-D_1)/\varepsilon+(1-\alpha)/\varepsilon=(D_1-\alpha)/\varepsilon\).) Since \(W=t(1-\rho)d_a+t\rho d_b+M(1-D_1)\),
+\begin{multline*}
+ \varepsilon\,W_\varepsilon=-2t\rho\,d_b+\bigl[t\rho(b-1)p^{b-2}+\varepsilon\,t_\varepsilon\Delta+\varepsilon\,t(1-\rho)(d_a)_\varepsilon+\varepsilon\,M_\varepsilon(1-D_1)+\varepsilon\,M\Delta\bigr]\\
+ =-2t\rho\,d_b+O\Bigl(\varepsilon+\frac1R+b\,e^{-R}\Bigr),
+\end{multline*}
+because \(\rho d_b\le\rho/(R\varepsilon)\) by \eqref{eq:A-db} gives \(\varepsilon\Delta=O(\varepsilon+1/R)\). Hence, with \(\vartheta=m/t=O(\varepsilon)\),
+\[
+ -\frac\varepsilon2(t-m)W_\varepsilon=(1-\vartheta)\,t^2\rho\,d_b+O\Bigl(\varepsilon+\frac1R+b\,e^{-R}\Bigr)=\frac{(1-\vartheta)\,\Gamma}{n^2}+O\Bigl(\varepsilon+\frac1R+b\,e^{-R}\Bigr),
+\]
+and \(\Gamma=1+O(\varepsilon+\frac1b+Re^{-R})\) by \eqref{eq:A-Gamma}. Together this is \eqref{eq:A-Teps}. If \(n\le1\), then \(\frac1{n^2}-\frac12\ge\frac1{2n^2}\) and the error is at most \(2C(\varepsilon_3+\frac1{3\log b_3}+b_3^{-2})\frac1{n^2}\le\frac1{4n^2}\), for \(\varepsilon_3\) small and \(b_3\) large.
+
+\eqref{eq:A-Eeps}: \(E=h+\varepsilon W\), so \(E_\varepsilon=h_\varepsilon+W+\varepsilon W_\varepsilon\). By Lemma~\ref{lem:A-P} and \eqref{eq:A-pure}, \(h_\varepsilon=-\frac a2h_ap^{a/2-1}+O(be^{-R})=-\frac{\lambda_a}2+O(\varepsilon+be^{-R})\). By the proof of \eqref{eq:A-Wexp}, \(W=t\rho d_b+\frac{v_at_a}2+\frac1{t_a}+O(\varepsilon+\frac1R+e^{-R})\). With the formula for \(\varepsilon W_\varepsilon\),
+\[
+ E_\varepsilon=-\frac{1+w}{2t_a}+\frac{v_at_a}2+\frac1{t_a}-t\rho\,d_b+O(\cdot)=\frac1{t_a}\Bigl(\frac12-\frac1{n^2}\Bigr)+O(\cdot),
+\]
+since \(t\rho d_b=\Gamma/(t\,n^2)=\frac1{t_an^2}(1+O(\varepsilon+\frac1b+Re^{-R}))\). For \(n\le1\) the error is absorbed as before.
+
+(a) By Lemma~\ref{lem:confine}(a), the set \(\{\varepsilon\le\varepsilon_3:T\ge0,\ n\le1\}\) is contained in \(\{R\ge R_{\mathrm{low}}(b)\}\subset\mathcal D_b\). So \(J_b\subset\mathcal D_b\cap\{n\le1\}\). The set \(\mathcal D_b\) is an interval on which \(n\) is continuous and strictly increasing. At its left end \(R=3\log b\) and \(n^2\le C(\log b)^2/b<1\) by \eqref{eq:A-n}; at its right end \(n^2\ge c\,\varepsilon_3^2\,b>1\). (Both hold for \(b\) large, depending on \((a,\rho)\).) So there is exactly one point \(\varepsilon_n\in\mathcal D_b\) with \(n(\varepsilon_n)=1\), and \(\mathcal D_b\cap\{n\le1\}=[3\log b/b,\varepsilon_n]\). On this interval \(T\) is strictly increasing. At the left end \(T<0\), by Lemma~\ref{lem:confine}(a) again, since \(n\le1\) and \(R=3\log b<R_{\mathrm{low}}(b)\) there. At the right end we put \(R_n=b\,\varepsilon_n\). By \eqref{eq:A-n} with \(n=1\),
+\[
+ R_n^2=b\,R_n\,\varepsilon_n=\rho\,t_a^2\,b\,\Bigl(1+O\Bigl(\varepsilon_n+e^{-R_n}+\frac1b\Bigr)\Bigr).
+\]
+The factor on the right lies in \([\frac12,2]\) (see the beginning of the proof of Lemma~\ref{lem:expansion}), so \(R_n\le C\sqrt b\) and \(\varepsilon_n=R_n/b\le C/\sqrt b\), and \(e^{-R_n}\le b^{-3}\) on \(\mathcal D_b\). Hence
+\begin{equation}\label{eq:A-Rn}
+ R_n=t_a\sqrt{\rho\,b}\,\bigl(1+O(b^{-1/2})\bigr).
+\end{equation}
+By \eqref{eq:A-Tcor} with \(n=1\), where \(R_0(1)=e^{2+w/2}\) and \(R_ne^{-R_n}\le C/R_n\),
+\[
+ T(\varepsilon_n)=\frac12\log\frac{R_n}{R_0(1)}+O\Bigl(\frac1{R_n}\Bigr)=\frac14\log b+O(1)>0
+\]
+for \(b\ge b_4\), with \(b_4\) depending only on \((a,\rho)\). Hence \(\{T\ge0\}\cap[3\log b/b,\varepsilon_n]=[\varepsilon_T,\varepsilon_n]\) with \(T(\varepsilon_T)=0\) and \(\varepsilon_T<\varepsilon_n\), and this set is \(J_b\).
+
+(b) The monotonicity follows from (a) and the statements before it, since \(J_b\subset\mathcal D_b\cap\{n\le1\}\). The set \(\{\varepsilon\le\varepsilon_3:T>0,\ n<1\}\) is contained in \(J_b=[\varepsilon_T,\varepsilon_n]\). Since \(T\) and \(n\) are strictly increasing on \(J_b\), the condition \(T>0\) removes exactly the point \(\varepsilon_T\) and the condition \(n<1\) removes exactly the point \(\varepsilon_n\). So the set is \((\varepsilon_T,\varepsilon_n)\), which is nonempty by (a).
+
+(c) is Lemma~\ref{lem:confine}(b) at the point \(\varepsilon_n\in J_b\), where \(n=1\) and \(T>0\): all of \(J_b\) lies below \(1.15\sqrt\rho\,t_{\max}/\sqrt b\).
+
+(d) By \eqref{eq:A-E} at the two ends, with \(R_T:=b\varepsilon_T\),
+\[
+ E(\varepsilon_T)-E(\varepsilon_n)=\rho\,t_a\Bigl(\frac1{R_T}-\frac1{R_n}\Bigr)-\frac{\varepsilon_n-\varepsilon_T}{2t_a}+O\Bigl(\frac1b\Bigr),
+\]
+where the error is \(O(\varepsilon^2+\varepsilon/R+e^{-R})=O(1/b)\) by Lemma~\ref{lem:confine}(b). By \eqref{eq:A-end}, \(\rho t_a/R_T=\sqrt{\rho\log b/(2b)}\,(1+o(1))\), with relative error \(O(\log\log b/\log b)\), and \(1/R_n\), \(\varepsilon_n\), \(\varepsilon_T\) are \(O(b^{-1/2})\) by \eqref{eq:A-Rn} and (c). The second statement of (d) is \eqref{eq:A-Rn}.
+\end{proof}
+The point \(\varepsilon_n\), where \(n=1\), belongs to \(J_b\) but not to the set of part (b), which is defined with \(n<1\). The lemma itself has no difficulty at \(n=1\): the expansions of Lemma~\ref{lem:expansion} make no assumption on \(n\), and Lemma~\ref{lem:confine} assumes \(n\le1\). The end is left out because at \(n=1\) the standing assumption \(m<1/\sqrt B\) of \cite[Section~4]{E} is an equality. The threshold \(b_4\) cannot be omitted: numerically, at \((a,\rho,b)=(3,0.05,160)\) there is a point with \(n=1\), at \(R\approx2.2\), where \(T\approx-3.9\cdot10^{-5}\), while at \(b=640\), \(2560\), \(40960\), \(10^6\) and \(10^8\) the corresponding point has \(T>0\) (script \texttt{x3\_delta/d2\_endpoint.py}; this is a grid computation and not part of the proof).
+\begin{remark}\label{rem:A-nmono}
+The restriction to \(\mathcal D_b\) is needed. The function \(n\) is not monotone on all of \(\{1-p\le\varepsilon_3\}\): numerically, for \(8\) of \(12\) parameter sets \(n\) decreases in \(\varepsilon\) where \(R\) is below a value between \(0.3\) and \(4.8\). This happens inside the region \(R<3\log b\), where \(T<0\). Numerically also \(T_\varepsilon=-\beta E_\varepsilon\) holds exactly (relative residual below \(10^{-52}\) at \(48\) points). We have not proved this identity and do not use it. It is consistent with the leading terms of \eqref{eq:A-Teps} and \eqref{eq:A-Eeps}, since \(\beta\varepsilon=t_a+O(\mathsf e)\). (Script \texttt{fp1/v4\_mono.py}.)
+\end{remark}
+
+\subsection{Condition (C0) and the comparison with the mean}
+Section~4 of \cite{E} assumes \(m<1/\sqrt B\), \(t<1/\sqrt v\) and \(b_0>0\), and defines, for \(|\tau|=1\), \(|z|^2=p\), \(z\cdot\tau=p\), \(x=\tau-z\),
+\begin{equation}\label{eq:A-stau}
+ \sigma_\tau=N\,\E[\partial_e^2f(\tau)\,\ell]-y+m\Bigl(B-\frac{v^2(p-p^2)}{\alpha-\alpha^2}\Bigr),\quad\ell=\beta f(\tau)+M\,x\cdot\nabla f(\tau)+(b_0-\beta)f(z)+\omega_z\cdot\nabla f(z),
+\end{equation}
+where \(\omega_z=\frac tpz-(\beta+M)x\) and \(e\) is the unit vector in the span of \(\tau,z\) orthogonal to \(\tau\) (\((4.1)\) and Proposition~3.2 of \cite{E}). Condition (C0) is: \(T>0\), \(b_0>0\) and \(\sigma_\tau<0\).
+
+\begin{proposition}\label{prop:c0}
+There are \(\varepsilon_4\in(0,\varepsilon_3]\), \(R_4\ge R_1\) and \(b_5\ge b_3\), depending only on \((a,\rho)\), such that the following holds.
+\begin{enumerate}
+\item[(a)] For every \(p\in[\frac12,1)\),
+\begin{equation}\label{eq:A-stau2}
+ \sigma_\tau=v\,p\Bigl(t+m+\varepsilon\,b_0+\frac{2t\,\varepsilon}p\Bigr)-\frac1m-\frac{m\,v^2\,p\,\varepsilon}{\alpha\,(1-\alpha)} .
+\end{equation}
+\item[(b)] If \(\varepsilon\le\varepsilon_4\), \(b\ge b_5\) and \(R\ge3\log b\), then \(b_0>0\), \(t^2v=w+O(\varepsilon+b\,e^{-R})<1\), and
+\[
+ \varepsilon\,\sigma_\tau=-\rho\,t_a+O(\varepsilon+R\,e^{-R})<0 .
+\]
+The bound for \(\sigma_\tau\) needs only \eqref{eq:A-H} with \(R\ge R_4\) and \(\varepsilon\le\varepsilon_4\); it is uniform in \(n\).
+\item[(c)] Under \eqref{eq:A-H} and \(n<1\),
+\begin{equation}\label{eq:A-SigT}
+ \Sigma(E,y)-T=\frac12\log\frac1\varepsilon+c_S+O\Bigl(\varepsilon+\frac1R+\frac{R\,e^{-R}}{n^2}\Bigr),\qquad c_S=\frac12\log\rho+\frac w4-\frac{h_a^2}{2c_a} .
+\end{equation}
+\item[(d)] Let \(b\ge\max(b_4,b_5)\). For every \(p\) with \(1-p\in J_b\), \(T(p)>0\) and \(n(p)<1\), the standing assumptions \(m<1/\sqrt B\), \(t<1/\sqrt v\), \(b_0>0\) of \cite[Section~4]{E} and condition \textup{(C0)} hold, and
+\[
+ \Sigma(E(p))-T(p)\ge\frac14\log b-C>0 .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The number \(N\E[\partial_e^2f(\tau)\ell]\) is the second derivative at \(\tau\) in the direction \(e\) of the function \(g(Y)=N\E[f(Y)\ell]\). By \((3.4)\) of \cite{E}, a source \(c\,f(x_0)+\omega\cdot\nabla f(x_0)\) contributes \(c\,\xi(Y\cdot x_0)+\xi'(Y\cdot x_0)(\omega\cdot Y)\) to \(g(Y)\). The Hessian of this contribution in \(Y\) is
+\[
+ c\,\xi''(Y\cdot x_0)\,x_0x_0^{\mathsf T}+\xi'''(Y\cdot x_0)(\omega\cdot Y)\,x_0x_0^{\mathsf T}+\xi''(Y\cdot x_0)\bigl(x_0\omega^{\mathsf T}+\omega x_0^{\mathsf T}\bigr).
+\]
+For \(x_0=\tau\) every term contains a factor \(e\cdot\tau=0\). For \(x_0=z\) and \(Y=\tau\): we may take \(z=p\tau+\sqrt{p\varepsilon}\,e\) (the expression is quadratic in \(e\), so the sign of \(e\) does not matter). Then \(e\cdot z=\sqrt{p\varepsilon}\), \(e\cdot x=-\sqrt{p\varepsilon}\), \(e\cdot\omega_z=(\frac tp+\beta+M)\sqrt{p\varepsilon}\), and \(\omega_z\cdot\tau=t-(\beta+M)\varepsilon=0\) by \eqref{eq:A-rel}. So the value is
+\[
+ (b_0-\beta)\,v\,p\,\varepsilon+0+2v\,p\,\varepsilon\Bigl(\frac tp+\beta+M\Bigr)=v\,p\,\varepsilon\Bigl[b_0+\beta+2M+\frac{2t}p\Bigr]=v\,p\Bigl[\varepsilon\,b_0+(t-m)+2m+\frac{2t\,\varepsilon}p\Bigr],
+\]
+by \(\varepsilon\beta=t-m\) and \(\varepsilon M=m\). Finally \(-y+mB=-1/m\) and \(p-p^2=p\varepsilon\).
+
+(b) \(b_0>0\) always holds, by Lemma~\ref{lem:A-basic}(c). For \(R\ge3\log b\) we have \(be^{-R}\le b^{-2}\), and \eqref{eq:A-H} holds if \(b_5\) is large; then \(t^2v=w+O(\varepsilon+be^{-R})\) by \eqref{eq:A-v}, and \(w<1\) by Lemma~\ref{lem:A-u}(c). In \eqref{eq:A-stau2}, \(\varepsilon/m=(1-\alpha)t=\rho\,t_a(1+O(\mathsf e))\) by \eqref{eq:A-eta} and \eqref{eq:A-ut}; \(\varepsilon v\le v_a\varepsilon+4\rho Re^{-R}\) by Lemma~\ref{lem:A-basic}(a), and the bracket \(t+m+\varepsilon b_0+2t\varepsilon/p\) is bounded by \eqref{eq:A-ut} and \eqref{eq:A-M}; the last term of \eqref{eq:A-stau2}, multiplied by \(\varepsilon\), is \(-\varepsilon M(\varepsilon v)^2p/(\alpha(1-\alpha))\), which is negative and \(O(\varepsilon(\varepsilon v)^2)\).
+
+(c) Since \(n<1\), \(\Theta_B(y)=\frac{n^2}2-\log m\) by the conventions. Let \(Q_2\) be the quadratic form in \eqref{eq:A-Sigma} at \((E,y)\), so \(Q_2=[(1+B)E^2-2Ey+\xi(1)y^2]/D_S\) with \(D_S=\xi(1)(1+B)-1\), and let \(\Xi=\frac12(t-m)W\), so \(T=\frac12\log\frac tm-\Xi\). Then
+\[
+ \Sigma(E,y)-T=\frac12+\frac{n^2}2-\frac12\log(m\,t)-\frac{Q_2}2+\Xi .
+\]
+\begin{itemize}
+\item \(mt=\varepsilon/(1-\alpha)\), so \(-\frac12\log(mt)=\frac12\log\frac1\varepsilon+\frac12\log\rho+O(\mathsf e)\) by \eqref{eq:A-eta}.
+\item Items (ii) to (vi) in the proof of \eqref{eq:A-T} are the terms of \(-\Xi\): \(\Xi=\frac1{2n^2}+\frac w4+\frac12+O(\varepsilon+\frac1R+\frac{Re^{-R}}{n^2})\).
+\item \(\xi(1)=c_a+\frac\rho b\) and \(D_S=c_aB(1+O(\frac1b))\). So \((1+B)E^2/D_S=\frac{E^2}{c_a}(1+O(\frac1b))=\frac{h_a^2}{c_a}+O(\varepsilon+\frac1R)\) by \eqref{eq:A-E}. Next \(2Ey/D_S=O(y/B)=O\bigl((1+n^2)/(n\sqrt B)\bigr)=O(1/R)\), because \(n\sqrt B=\varepsilon B/((1-\alpha)t)\ge cR\). Finally \(y^2/B=(1+n^2)^2/n^2=\frac1{n^2}+2+n^2\), so \(\xi(1)y^2/D_S=\frac1{n^2}+2+n^2+O(R^{-2}+\frac1b)\) by \eqref{eq:A-n}. Together \(\frac{Q_2}2=\frac{h_a^2}{2c_a}+\frac1{2n^2}+1+\frac{n^2}2+O(\varepsilon+\frac1R)\).
+\end{itemize}
+In the sum the terms \(\frac1{2n^2}\) and \(\frac{n^2}2\) cancel exactly, and \(\frac12-1+\frac12=0\).
+
+(d) On \(J_b\) we have \(R\ge R_{\mathrm{low}}(b)>3\log b\) and \(\varepsilon\le C/\sqrt b\le\varepsilon_4\) (Lemma~\ref{lem:confine}, after increasing \(b_5\)), so (b) applies and gives \(t<1/\sqrt v\), \(b_0>0\) and \(\sigma_\tau<0\). The inequality \(m<1/\sqrt B\) is the assumption \(n<1\). With \(T>0\) this is (C0). By \eqref{eq:A-Sigma}, (c), and Lemma~\ref{lem:confine}(b),(d) (which give \(Re^{-R}/n^2\le CR^{-2}\) and \(\log\frac1\varepsilon\ge\frac12\log b-C\)),
+\[
+ \Sigma(E)-T\ge\Sigma(E,y)-T\ge\frac12\log\frac1\varepsilon+c_S-C\ge\frac14\log b-C',
+\]
+which is positive after increasing \(b_5\).
+\end{proof}
+The bound in (d) is uniform towards the end \(T=0\), where \(1/n^2\) is of order \(\log b\); this is due to the exact cancellation in (c). It is also uniform towards the end \(n=1\): the constants in (b) and (c) do not depend on \(n\in(0,1)\). The inequality \(T(p)>0\) cannot be weakened to \(T(p)\ge0\) in (C0): at the end point \(p_b^+\) condition (C0) fails by definition. (Formula \eqref{eq:A-stau2} was compared numerically with the definition \eqref{eq:A-stau}, evaluated from the \(6\times6\) covariance matrix, at \(30\) points; relative difference at most \(5.4\cdot10^{-39}\). Script \texttt{fp1/v5\_c0.py}.)
+
+\subsection{The reduced model}\label{ssec:A-red}
+We write \(f=f_a+g\), where \(f_a\) and \(g\) are independent centered Gaussian fields with
+\[
+ N\,\E f_a(x)f_a(x')=c_a\,(x\cdot x')^a,\qquad N\,\E g(x)g(x')=\frac\rho b\,(x\cdot x')^b .
+\]
+They are homogeneous polynomials of degrees \(a\) and \(b\), so \(x\cdot\nabla f_a=af_a\) and \(x\cdot\nabla g=bg\). We recall from Section~2 of \cite{E} that a configuration consists of \(n_0\le3\) linearly independent points with prescribed Gram matrix \(G\), that the data \(d\) are the values of \(f\) and the components of \(\nabla f\) in the span at the points, with \(N\) times covariance matrix \(S\), and that the exponent is (\((2.1)\) of \cite{E})
+\begin{equation}\label{eq:A-K}
+ K=\frac{n_0}2+\sum_i\Theta_{V_i}(\mu_i)+\frac12\log\det G-\frac12\log\det\xi'(G)-\frac12\,Q,\qquad Q=d^{\mathsf T}S^{-1}d .
+\end{equation}
+We consider three kinds of configurations, with unit points \(\tau_i\) and points \(z_j\in\S_p\): the \emph{pair} \((\tau,z)\) with \(z\cdot\tau=k\); the \emph{triple} \((z,\tau,\tau')\) with \(z\cdot\tau=z\cdot\tau'=p\), \(\tau\cdot\tau'=q\); and the \emph{inner pair} \((z,z')\) with \(z\cdot z'=q\). In this subsection \(\varrho'\) denotes the datum that is called \(\rho\) in \cite{E} (a derivative of \(f\) at \(z\)), since \(\rho\) is a parameter of the model here.
+
+\emph{Euler coordinates.} At each \(z_j\) we replace the radial derivative by
+\begin{equation}\label{eq:A-zeta}
+ \zeta_j=z_j\cdot\nabla f(z_j)-a\,f(z_j)=(b-a)\,g(z_j) .
+\end{equation}
+At the points \(\tau_i\) we keep the value, the radial derivative \(\tau_i\cdot\nabla f(\tau_i)=af_a(\tau_i)+bg(\tau_i)\) and the tangential derivatives. Let \(X\) be the vector of all functionals other than the \(\zeta_j\), and \(Z=(\zeta_j)_j\). For the pair,
+\[
+ X=\bigl(f(\tau),\ \tau\cdot\nabla f(\tau),\ \partial_ef(\tau),\ f(z),\ \partial_{\hat x}f(z)\bigr),
+\]
+where \(z=k\tau+re\), \(r=\sqrt{p-k^2}\), \(e\) is a unit vector orthogonal to \(\tau\), and \(\hat x=(r\tau-ke)/\sqrt p\) is the unit tangent vector of \(\S_p\) at \(z\) in the span. The data in the notation of \cite{E} are \((E,y',h',l',\varrho')\), with \(\partial_ef(\tau)=0\), \(l'\) the derivative at \(z\) in the direction \(z/\sqrt p\) and \(\varrho'\) the derivative in the direction \(\hat x\). In Euler coordinates they are
+\[
+ d=(E,y',0,h',\varrho'),\qquad\zeta=\sqrt p\,l'-a\,h' .
+\]
+For the triple, \(X\) has \(11\) components (value and two tangential derivatives at \(z\); value, radial derivative and two tangential derivatives at each of \(\tau,\tau'\)); for the inner pair it has \(4\). The change of coordinates is linear and invertible, so \(Q\) is unchanged. We call data with all \(\zeta_j=0\) \emph{Euler data}. Put
+\[
+ \begin{gathered}
+ P=N\Cov(X),\qquad\Sigma_Z=N\Cov(Z)=\frac{(b-a)^2\rho}b\bigl((z_j\cdot z_{j'})^b\bigr)_{j,j'},\\
+ \mathsf C=N\Cov(X,Z),\qquad P_{\mathrm{ex}}=P-\mathsf C\,\Sigma_Z^{-1}\mathsf C^{\mathsf T} .
+ \end{gathered}
+\]
+So \(P_{\mathrm{ex}}\) is \(N\) times the conditional covariance of \(X\) given \(Z\). The matrix \(\Sigma_Z\) is positive definite when the points are linearly independent.
+
+\emph{The reduced model.} In the reduced model \(g\) is kept at the unit points only: \(f_{\mathrm{red}}(x)=f_a(x)+g(x)\mathbf 1_{\{|x|=1\}}\). Let \(P_{\mathrm{red}}\) be \(N\) times the covariance matrix of the functionals \(X\) evaluated on \(f_{\mathrm{red}}\). So \(P_{\mathrm{red}}\) is obtained from \(P\) by deleting, from the contribution of \(g\), every entry that involves a point \(z_j\). The \emph{reduced exponent} is
+\begin{equation}\label{eq:A-Kred}
+ K_{\mathrm{red}}=\frac{n_0}2+\sum_i\Theta_B(y_i)+\sum_j\Theta_{V_a}(\mu_j^{\mathrm{red}})+\frac12\log\det G-\frac12\log\det A_{\mathrm{red}}-\frac12\,d^{\mathsf T}P_{\mathrm{red}}^{-1}d,
+\end{equation}
+where \(y_i\) is the radial derivative at \(\tau_i\), \(A_{\mathrm{red}}\) is the matrix \(\xi'(G)\) in which \(\xi'\) is replaced by \(q\mapsto(1-\rho)q^{a-1}\) in every entry that involves a point \(z_j\), and \(\mu_j^{\mathrm{red}}\) is the multiplier computed from the data by the Euler relation: \(ah/p\) for a critical point of \(f|_{\S_p}\) with value \(h\), and
+\begin{equation}\label{eq:A-mured}
+ \mu^{\mathrm{red}}=\frac{a\,h'}p-\frac{k\,\varrho'}{\sqrt p\,\sqrt{p-k^2}}
+\end{equation}
+for the pair. (The exact multiplier of the pair is \(\mu=\frac{l'}{\sqrt p}-\frac{k\varrho'}{\sqrt p\sqrt{p-k^2}}\), by \((2.2)\) of \cite{E}, so \(\mu-\mu^{\mathrm{red}}=\zeta/p\).) We write \(T_{\mathrm{red}}(E,y',k,h',\varrho')\) for the reduced exponent of the pair, \(c_{\mathrm{red}}(h)\) for that of one point \(z\) with value \(h\), and, for the data \((h,\lambda)\), \((E,y)\) of \eqref{eq:data} and \eqref{eq:A-data},
+\[
+ \Ltwo^{\mathrm{red}}(q)=K_{\mathrm{red}}(\text{triple})-2\,T_{\mathrm{red}}(E,y,p,h,0)+c_{\mathrm{red}}(h) .
+\]
+Recall that \(\Ltwo(q)\) is the exact exponent of the triple minus \(2T(E,y,p,h,\sqrt p\lambda,0)-c(h,\lambda)\) (Section~2 of \cite{E}).
+
+\begin{lemma}\label{lem:A-N}
+Let \(x_1,\dots,x_{n_0}\in\R^{n_0}\), \(n_0\le3\), be linearly independent with \(|x_i|\le1\), let \(\mathsf A=[x_1\ \dots\ x_{n_0}]\) and let \(\sigma\) be the smallest singular value of \(\mathsf A\). Let \(a\ge3\).
+\begin{enumerate}
+\item[(i)] The matrix \(N\Cov\) of the functionals \(f_a(x_i)\) and \(x_j\cdot\nabla f_a(x_i)\), \(j\ne i\), has smallest eigenvalue at least \(c_a\,\sigma^{2a}\).
+\item[(ii)] The matrix \(N\Cov\) of the functionals \(f_a(x_i)\) and \(s\cdot\nabla f_a(x_i)\), where for each \(i\) the vectors \(s\) run through an orthonormal basis of the orthogonal complement of \(x_i\), has smallest eigenvalue
+\[
+ \lambda_a\ge\frac{c_a\,\sigma^{2a+2}}{8a^2+4} .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) On the space of forms of degree \(a\) in \(n_0\) variables we use the Bombieri inner product, for which the monomials are orthogonal and \(\|x^\gamma\|^2=\gamma!/a!\). Then \(f_a=\sqrt{c_a}\sum_\gamma\sqrt{a!/\gamma!}\,g_\gamma x^\gamma\) with independent centered Gaussian coefficients \(g_\gamma\), \(N\Var g_\gamma=1\); indeed this gives \(N\E f_a(x)f_a(x')=c_a(x\cdot x')^a\) by the multinomial theorem. Hence for a linear functional \(L\) on forms
+\[
+ N\Var L(f_a)=c_a\sum_\gamma\frac{a!}{\gamma!}L(x^\gamma)^2=c_a\sup_F\frac{L(F)^2}{\|F\|^2} .
+\]
+Moreover \(\|F\circ\mathsf M\|\le\|\mathsf M\|^a\|F\|\) for a linear map \(\mathsf M\), because forms are symmetric tensors and \(F\circ\mathsf M\) is the image of \(F\) under the \(a\)-th tensor power of \(\mathsf M^{\mathsf T}\). Let \(L=\sum_ic_if(x_i)+\sum_{i\ne j}c_{ij}\,x_j\cdot\nabla f(x_i)\) and test with \(F=\tilde F\circ\mathsf A^{-1}\), where
+\[
+ \tilde F(y)=\sum_ic_i\,y_i^a+\sum_{i\ne j}c_{ij}\,y_i^{a-1}y_j .
+\]
+Since \(F(\mathsf Ay)=\tilde F(y)\), the number \(F(x_i)=\tilde F(e_i)\) is the coefficient of \(y_i^a\) in \(\tilde F\), and \(x_j\cdot\nabla F(x_i)=\frac d{ds}\tilde F(e_i+se_j)|_{s=0}\) is the coefficient of \(y_i^{a-1}y_j\); here we use \(a\ge3\), so that these monomials are distinct and the monomials \(y_j^{a-1}y_l\) do not contribute. So \(L(F)=|c|^2\), \(\|\tilde F\|^2=\sum c_i^2+\frac1a\sum c_{ij}^2\le|c|^2\) and \(\|F\|\le\sigma^{-a}|c|\). Therefore \(N\Var L(f_a)\ge c_a\sigma^{2a}|c|^2\).
+
+(ii) Fix \(i\) and write a tangent vector as \(s=\sum_j\beta_jx_j\), \(\beta=\mathsf A^{-1}s\). By Euler's relation,
+\[
+ s\cdot\nabla f_a(x_i)=\sum_{j\ne i}\beta_j\,x_j\cdot\nabla f_a(x_i)+a\,\beta_i\,f_a(x_i).
+\]
+So a combination of the functionals in (ii) with coefficients \(c_i\) (values) and \(c_{ik}\) (tangent vectors \(s^{(k)}\), \(k\le n_0-1\)) is a combination of the functionals in (i) with coefficients \(c'_{ij}=\sum_kc_{ik}\beta^{(k)}_j\) and \(c'_i=c_i+a\sum_kc_{ik}\beta^{(k)}_i\). Let \(\Pi\) be the orthogonal projection onto the complement of \(x_i\). Then \(s^{(k)}=\sum_{j\ne i}\beta^{(k)}_j\Pi x_j\), so the matrix \(\mathsf B=(\beta^{(k)}_j)_{j\ne i,k}\) satisfies \(\mathsf B^{\mathsf T}\mathsf G\mathsf B=I\), where \(\mathsf G\) is the Gram matrix of the \(\Pi x_j\), \(j\ne i\), and \(\|\mathsf G\|\le2\). Hence \(|c'_{i\cdot}|^2\ge\frac12|c_{i\cdot}|^2\). Also \((\sum_k(\beta^{(k)}_i)^2)^{1/2}\le\|\mathsf A^{-1}\|=1/\sigma\), so \(|c_i|\le|c'_i|+\frac a\sigma|c_{i\cdot}|\le|c'_i|+\frac{\sqrt2a}\sigma|c'_{i\cdot}|\). Since \(\sigma\le1\), we get \(|c|^2\le(8a^2+4)\sigma^{-2}|c'|^2\), and (i) gives the claim.
+\end{proof}
+In the cases we need: for the pair, \(\det G=p-k^2\) and the trace of \(G\) is at most \(2\), so \(\sigma^2\ge(p-k^2)/2\); for the inner pair \(\sigma^2=p-|q|\); for the triple \(\det G=p\,\varepsilon^2(1-c^2)\) with \(c=(q-p)/\varepsilon\), and the trace is at most \(3\), so \(\sigma^2\ge p\,\varepsilon^2(1-c^2)/9\).
+
+\begin{lemma}\label{lem:reduction}
+Let \(b\ge2a\) and \(\frac12\le p<1\), and let \(\chi^2=(k^2/p)^b\) for the pair.
+\begin{enumerate}
+\item[(a)] \textup{(Decomposition.)} For every configuration and all data \((d,\zeta)\),
+\begin{equation}\label{eq:A-S}
+ Q(d,\zeta)=\zeta^{\mathsf T}\Sigma_Z^{-1}\zeta+(d-\bar d)^{\mathsf T}P_{\mathrm{ex}}^{-1}(d-\bar d),\qquad\bar d=\mathsf C\,\Sigma_Z^{-1}\zeta=\E[X\,|\,Z=\zeta] .
+\end{equation}
+In particular \(Q=d^{\mathsf T}P_{\mathrm{ex}}^{-1}d\) for Euler data. For the pair
+\begin{equation}\label{eq:A-dbar}
+ \bar d=\frac\zeta{b-a}\Bigl(\Bigl(\frac kp\Bigr)^b,\ b\Bigl(\frac kp\Bigr)^b,\ b\Bigl(\frac kp\Bigr)^b\frac rk,\ 1,\ 0\Bigr),\qquad\zeta^{\mathsf T}\Sigma_Z^{-1}\zeta=\frac{\zeta^2\,b}{(b-a)^2\rho\,p^b} .
+\end{equation}
+For the triple \(\zeta^{\mathsf T}\Sigma_Z^{-1}\zeta\) has the same value and \(|\bar d|\le10\,|\zeta|\).
+\item[(b)] \textup{(Covariances.)} We have \(P_{\mathrm{ex}}-P_{\mathrm{red}}=\mathsf J\,\Delta_g\,\mathsf J^{\mathsf T}\) with a matrix \(\mathsf J\) of norm \(\|\mathsf J\|^2\le1+b^2\), where for the pair, in the order \((g(\tau),\partial_eg(\tau),\partial_{\hat x}g(z))\),
+\begin{equation}\label{eq:A-Delg}
+ \Delta_g=\begin{pmatrix}-\frac\rho b\chi^2&-\rho\,\chi^2\frac rk&\rho\,k^{b-1}\frac r{\sqrt p}\\[2pt]\cdot&-\rho\,b\,\chi^2\frac{r^2}{k^2}&\rho\,k^{b-2}\frac{-k^2+(b-1)r^2}{\sqrt p}\\[2pt]\cdot&\cdot&\rho\,p^{b-1}\end{pmatrix}.
+\end{equation}
+Consequently, for the pair with \(\frac12\le k<\sqrt p\), for the triple with any \(q\), and for the inner pair with any \(|q|<p\), respectively,
+\begin{equation}\label{eq:A-R6}
+ \|P_{\mathrm{ex}}-P_{\mathrm{red}}\|\le25\,\rho\,b^3\,(p^b+\chi^2),\qquad\|P_{\mathrm{ex}}-P_{\mathrm{red}}\|\le32\,\rho\,b^3\,p^b,\qquad0\le P_{\mathrm{ex}}-P_{\mathrm{red}}\le2\rho\,p^{b-1}I .
+\end{equation}
+\item[(c)] \textup{(Nondegeneracy.)} With \(\lambda_a\) from Lemma~\ref{lem:A-N}(ii) for the points of the configuration, and with \(q=\tau\cdot\tau'\) if there are two unit points and \(q^b\) read as \(0\) if there is one,
+\begin{equation}\label{eq:A-R10}
+ \lambda_{\min}(P_{\mathrm{red}})\ge\min(\lambda_a,4\rho)\,\frac{1-|q|^b}{56\,b} .
+\end{equation}
+\item[(d)] \textup{(Pair exponent.)} Fix \(C_0>0\) and \(\gamma\in(0,1)\), and put \(C_1=5+2C_0+2(a+1)\gamma\). There are \(c_0>0\) and \(C\), depending only on \((a,\rho,C_0,\gamma)\), such that the following holds. Let \(\frac12\le k<\sqrt p\) with \(1-k^2/p\ge b^{-\gamma}\), let \(|(E,y',h',\varrho')|\le b^{C_0}\) and \(|\zeta|\le b^{C_0}p^b\), where \(\zeta=\sqrt p\,l'-ah'\), and assume \(b^{C_1}(p^b+\chi^2)\le c_0\). Then
+\begin{equation}\label{eq:A-R13}
+ \bigl|T(E,y',k,h',l',\varrho')-T_{\mathrm{red}}(E,y',k,h',\varrho')\bigr|\le C\,b^{C_1}\,(p^b+\chi^2).
+\end{equation}
+\item[(e)] \textup{(Triple.)} The data \eqref{eq:data}, \eqref{eq:A-data} satisfy
+\begin{equation}\label{eq:A-R16}
+ \zeta=p\,\lambda-a\,h=\rho\,(b-a)\,p^{b-1}\Bigl(t+\frac{p\,b_0}b\Bigr),\qquad0<\zeta\le C\,b\,p^b .
+\end{equation}
+Fix \(C_0>0\). There are \(c_0>0\), \(C\) and \(C_2\), depending only on \((a,\rho,C_0)\), such that if \(R\ge1\), \(\varepsilon\le\rho/(2v_a)\), \(2p-1<q<1\), \(1-c^2\ge b^{-C_0}\) for \(c=(q-p)/\varepsilon\), \(|(E,y,h)|\le b^{C_0}\) and \(b^{C_2}p^b\le c_0\), then
+\begin{equation}\label{eq:A-R14}
+ \bigl|\Ltwo(q)-\Ltwo^{\mathrm{red}}(q)\bigr|\le C\,b^{C_2}\,p^b .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The formula \eqref{eq:A-S} is the factorization of the Gaussian density of \((X,Z)\) into the density of \(Z\) and the conditional density of \(X\) given \(Z\) (the block inverse formula). For the pair, \(Z=\zeta=(b-a)g(z)\) and \(\bar d=\zeta\,\Cov(X,g(z))/((b-a)\Var g(z))\). The covariances of \(g\) are obtained by differentiating \(\frac\rho b(x\cdot y)^b\):
+\begin{equation}\label{eq:A-covg}
+\begin{gathered}
+ N\Var g(z)=\tfrac\rho bp^b,\qquad N\Cov(g(\tau),g(z))=\tfrac\rho bk^b,\\
+ N\Cov(\partial_eg(\tau),g(z))=\rho\,k^{b-1}r,\qquad N\Cov(\partial_{\hat x}g(z),g(z))=0,\\
+ N\Var\partial_{\hat x}g(z)=\rho\,p^{b-1},\qquad N\Cov(\partial_{\hat x}g(z),g(\tau))=\rho\,k^{b-1}\frac r{\sqrt p},\\
+ N\Cov(\partial_{\hat x}g(z),\partial_eg(\tau))=\rho\,k^{b-1}(\hat x\cdot e)+\rho(b-1)k^{b-2}(\hat x\cdot\tau)(e\cdot z)\\
+ =\rho\,k^{b-2}\,\frac{-k^2+(b-1)r^2}{\sqrt p} .
+\end{gathered}
+\end{equation}
+Here we used \(e\cdot z=r\), \(\hat x\cdot z=0\), \(\hat x\cdot\tau=r/\sqrt p\), \(\hat x\cdot e=-k/\sqrt p\). Since \(g(\tau)\) enters \(f(\tau)\) with coefficient \(1\) and \(\tau\cdot\nabla f(\tau)\) with coefficient \(b\), this gives \eqref{eq:A-dbar}. For the triple, \(z\cdot\tau=z\cdot\tau'=p\) and the same computation gives, for the components of \(\bar d\) at \(z\), \(\tau\) (and \(\tau'\)), the values \(\frac\zeta{b-a}\) times \((1,0,0)\) and \((1,b,b\,(s\cdot z)/p)\) for unit tangent vectors \(s\) at \(\tau\); since \(|s\cdot z|\le\sqrt{p\varepsilon}\) and \(b/(b-a)\le2\), \(|\bar d|\le10|\zeta|\).
+
+(b) The variable \(Z\) is a functional of \(g\) alone and is independent of \(f_a\). So conditioning on \(Z\) changes only \(g\): \(P_{\mathrm{ex}}\) is the covariance of \(X\) in the model in which \(g\) is replaced by the Gaussian field \(\tilde g\) obtained by conditioning on \(g(z_j)=0\) for all \(j\). Let \(\gamma_g\) be the vector of the functionals of \(g\) that enter \(X\) (values and tangential derivatives at the \(\tau_i\), tangential derivatives at the \(z_j\); the values at the \(z_j\) vanish for \(\tilde g\)), and \(\mathsf J\) the matrix that maps \(\gamma_g\) to its contribution to \(X\). Then
+\[
+ P_{\mathrm{ex}}=P_a+\mathsf J\,N\Cov(\tilde\gamma_g)\,\mathsf J^{\mathsf T},\qquad P_{\mathrm{red}}=P_a+\mathsf J\,N\Cov_{\mathrm{red}}(\gamma_g)\,\mathsf J^{\mathsf T},
+\]
+where \(P_a\) is the covariance of the \(f_a\) part and \(\Cov_{\mathrm{red}}\) is the unconditional covariance of the block of the \(\tau_i\), and \(0\) elsewhere. The only entries of \(\mathsf J\) other than \(0,1\) are the entries \(b\) (from \(g(\tau_i)\) to the radial derivative), so \(\|\mathsf J\|^2\le1+b^2\).
+
+\emph{Pair.} Here \(N\Cov_{\mathrm{red}}(\gamma_g)=\operatorname{diag}(\frac\rho b,\rho,0)\), because \(N\Var\partial_eg(\tau)=\rho\) and \(N\Cov(g(\tau),\partial_eg(\tau))=0\). The conditional covariance is the unconditional one minus \(\mathsf u\mathsf u^{\mathsf T}/N\Var g(z)\) with \(\mathsf u=N\Cov(\gamma_g,g(z))=(\frac\rho bk^b,\rho k^{b-1}r,0)\). With \eqref{eq:A-covg} and \(k^{2b}/p^b=\chi^2\) this is \eqref{eq:A-Delg}. For \(\frac12\le k<\sqrt p\) and \(p\ge\frac12\) we have \(r\le1\), \(1/k\le2\), \(1/\sqrt p\le\sqrt2\) and \(k^b=\chi\,p^{b/2}\le\frac12(\chi^2+p^b)\), so every entry of \(\Delta_g\) is at most \(6\rho\,b\,(\chi^2+p^b)\) in absolute value. Hence \(\|\Delta_g\|\le18\rho\,b(\chi^2+p^b)\), and the first bound of \eqref{eq:A-R6} follows from \((1+b^2)\le\frac54b^2\).
+
+\emph{Triple.} Now \(\gamma_g\) has \(8\) components (two tangential derivatives \(\partial_sg(z)\); \(g(\tau)\) and two tangential derivatives at \(\tau\); the same at \(\tau'\)). The difference \(N\Cov(\tilde\gamma_g)-N\Cov_{\mathrm{red}}(\gamma_g)\) consists of the block of \(z\), the cross blocks between \(z\) and \(\tau,\tau'\), and \(-\mathsf u\mathsf u^{\mathsf T}/N\Var g(z)\). We have \(N\Cov(\partial_sg(z),\partial_{s'}g(z))=\rho p^{b-1}(s\cdot s')\) for \(s,s'\) orthogonal to \(z\), \(|N\Cov(\partial_sg(z),g(\tau))|\le\rho p^{b-1}\) and \(|N\Cov(\partial_sg(z),\partial_{s'}g(\tau))|\le\rho\,b\,p^{b-2}\). The components of \(\mathsf u\) are \(0\) at \(z\), and \(\frac\rho bp^b\), \(\rho p^{b-1}(s\cdot z)\) at \(\tau\) and \(\tau'\), with \(|s\cdot z|\le\sqrt{p\varepsilon}\); so \(|\mathsf u|^2/N\Var g(z)\le2\frac\rho bp^b+2\rho\,b\,\varepsilon\,p^{b-1}\). Altogether the norm of the difference is at most \(\rho p^{b-1}+\sqrt{12}\,\rho\,b\,p^{b-2}+5\rho\,b\,p^b\le21\rho\,b\,p^b\), and multiplying by \(1+b^2\le\frac54b^2\) gives the second bound, for all \(q\).
+
+\emph{Inner pair.} There are no unit points, \(\mathsf J\) is an isometric embedding, \(P_{\mathrm{red}}=P_a\) and \(P_{\mathrm{ex}}-P_a=\mathsf J\,N\Cov(\tilde\gamma_g)\mathsf J^{\mathsf T}\) with \(\gamma_g=(\partial_sg(z),\partial_{s'}g(z'))\). A conditional covariance is positive semidefinite and at most the unconditional one, whose norm is at most its trace \(2\rho p^{b-1}\).
+
+(c) Let \(\mathsf c\) be the coefficient vector of a linear combination of the components of \(X\). At a unit point \(\tau_i\) let \((\mathsf c_v,\mathsf c_r,\mathsf c_s)\) be the coefficients of the value, the radial and the tangential derivatives. For \(f_a\) the combination has coefficients \(\alpha_i:=\mathsf c_v+a\mathsf c_r\) (value) and \(\mathsf c_s\); for \(g\) it has \(\beta_i:=\mathsf c_v+b\mathsf c_r\) and \(\mathsf c_s\). Let \(\mathsf c_z\) collect the coefficients at the points \(z_j\). By independence and Lemma~\ref{lem:A-N}(ii),
+\[
+ \mathsf c^{\mathsf T}P_{\mathrm{red}}\,\mathsf c=\mathrm{Var}_a+\mathrm{Var}_g\ge\lambda_a\bigl(|\alpha|^2+|\mathsf c_s|^2+|\mathsf c_z|^2\bigr)+\mathrm{Var}_g .
+\]
+By \((x+y)^2\ge\frac12x^2-y^2\),
+\[
+ \mathrm{Var}_g\ge\frac12N\Var\Bigl(\sum_i\beta_ig(\tau_i)\Bigr)-N\Var\Bigl(\sum_i\mathsf c_{s,i}\cdot\nabla g(\tau_i)\Bigr)\ge\frac\rho{2b}(1-|q|^b)|\beta|^2-2\rho\,|\mathsf c_s|^2,
+\]
+because the smallest eigenvalue of \(((\tau_i\cdot\tau_{i'})^b)\) is \(1-|q|^b\), a tangential derivative of \(g\) at a unit point has \(N\Var\) equal to \(\rho\), and there are at most two unit points. Since \(\mathrm{Var}_g\ge0\), we may multiply this bound by \(\vartheta'=\min(1,\lambda_a/(4\rho))\) and add:
+\[
+ \mathsf c^{\mathsf T}P_{\mathrm{red}}\,\mathsf c\ge\frac{\lambda_a}2\bigl(|\alpha|^2+|\mathsf c_s|^2+|\mathsf c_z|^2\bigr)+\vartheta'\frac\rho{2b}(1-|q|^b)|\beta|^2 .
+\]
+Finally \((\mathsf c_v,\mathsf c_r)=\bigl(\frac{b\alpha_i-a\beta_i}{b-a},\frac{\beta_i-\alpha_i}{b-a}\bigr)\), and for \(b\ge2a\) this gives \(\mathsf c_v^2+\mathsf c_r^2\le7(\alpha_i^2+\beta_i^2)\). So \(|\mathsf c|^2\le7(|\alpha|^2+|\beta|^2+|\mathsf c_s|^2+|\mathsf c_z|^2)\), and \eqref{eq:A-R10} follows.
+
+(d) We compare the terms of \eqref{eq:A-K} and \eqref{eq:A-Kred} for the pair. The terms \(\frac{n_0}2\), \(\Theta_B(y')\) and \(\frac12\log\det G\) are the same. Put \(\delta_P=25\rho b^3(p^b+\chi^2)\), \(\varsigma=1-k^2/p\) and \(\lambda_P=\lambda_{\min}(P_{\mathrm{red}})\). By (c), Lemma~\ref{lem:A-N}(ii) and \(\sigma^2\ge p\varsigma/2\ge\varsigma/4\),
+\[
+ \lambda_P\ge\frac{\min(\lambda_a,4\rho)}{56\,b}\ge c\,b^{-1}\varsigma^{a+1}\ge c\,b^{-1-(a+1)\gamma} .
+\]
+If \(c_0\) is small, the assumption gives \(\delta_P\le\lambda_P/2\), so \(\lambda_{\min}(P_{\mathrm{ex}})\ge\lambda_P/2\) by (b).
+
+\emph{Quadratic form.} By \eqref{eq:A-S} and \eqref{eq:A-dbar}, \(Q=\frac{\zeta^2b}{(b-a)^2\rho p^b}+(d-\bar d)^{\mathsf T}P_{\mathrm{ex}}^{-1}(d-\bar d)\). The first term is at most \(Cb^{2C_0-1}p^b\). Since \((k/p)^bp^b=k^b\le\frac12(\chi^2+p^b)\), \eqref{eq:A-dbar} gives \(|\bar d|\le Cb^{C_0}(\chi^2+p^b)\le Cb^{C_0}\). We have \(|d|\le2b^{C_0}\). By the resolvent identity \(P_{\mathrm{ex}}^{-1}-P_{\mathrm{red}}^{-1}=-P_{\mathrm{ex}}^{-1}(P_{\mathrm{ex}}-P_{\mathrm{red}})P_{\mathrm{red}}^{-1}\),
+\[
+ \bigl|d^{\mathsf T}P_{\mathrm{ex}}^{-1}d-d^{\mathsf T}P_{\mathrm{red}}^{-1}d\bigr|\le\frac{2\,\delta_P\,|d|^2}{\lambda_P^2},\qquad\bigl|(d-\bar d)^{\mathsf T}P_{\mathrm{ex}}^{-1}(d-\bar d)-d^{\mathsf T}P_{\mathrm{ex}}^{-1}d\bigr|\le\frac2{\lambda_P}\bigl(2|d||\bar d|+|\bar d|^2\bigr).
+\]
+Both are at most \(Cb^{C_1}(p^b+\chi^2)\).
+
+\emph{Determinant.} For the pair \(\det\xi'(G)=\alpha-\xi'(k)^2\) and \(\det A_{\mathrm{red}}=A_p-A_k^2\), where \(A_k=(1-\rho)k^{a-1}\). Their difference is \(\rho p^{b-1}-2\rho A_kk^{b-1}-\rho^2k^{2b-2}\), which is at most \(C(p^b+\chi^2)\) in absolute value, since \(k^{b-1}\le2k^b\le\chi^2+p^b\) and \(k^{2b-2}\le4\chi^2p^b\). Since \(k^2\le p\), \(A_p-A_k^2\ge(1-\rho)p^{a-1}-(1-\rho)^2p^{a-1}=\rho(1-\rho)p^{a-1}\). So the difference of the terms \(\frac12\log\det\) is at most \(C(p^b+\chi^2)\), if \(c_0\) is small.
+
+\emph{Multiplier.} We have \(\Theta_V(\mu)=\frac12\log V+\Theta_1(\mu/\sqrt V)\) and \(|\Theta_1'|\le1\), so \(|\partial_V\Theta_V(\mu)|\le\frac1{2V}+\frac{|\mu|}{2V^{3/2}}\) and \(|\partial_\mu\Theta_V(\mu)|\le V^{-1/2}\). Since \(0\le v-V_a=\rho(b-1)p^{b-2}\le4\rho\,b\,p^b\), \(V_a\ge v_a2^{2-a}\) and \(\mu-\mu^{\mathrm{red}}=\zeta/p\),
+\begin{equation}\label{eq:A-R12}
+ \bigl|\Theta_v(\mu)-\Theta_{V_a}(\mu^{\mathrm{red}})\bigr|\le C\,(1+|\mu|)\,b\,p^b+C\,|\zeta| .
+\end{equation}
+By \eqref{eq:A-mured} and \(\sqrt{p-k^2}=\sqrt{p\varsigma}\ge cb^{-\gamma/2}\), \(|\mu|\le Cb^{C_0+\gamma/2}\). So \eqref{eq:A-R12} is at most \(Cb^{C_1}p^b\). Adding the three estimates gives \eqref{eq:A-R13}.
+
+(e) Write \(\xi(p)=c_ap^a+\frac\rho bp^b\), \(\alpha=A_p+\rho p^{b-1}\), \(v=V_a+\rho(b-1)p^{b-2}\), and use \(a\,c_ap^a=pA_p\) and \(pV_a=(a-1)A_p\):
+\[
+ p\lambda-ah=\frac pt+p\,v\,t-a\,b_0\,\xi(p)-a\,\alpha\,t=\Bigl[\frac pt-A_pt-b_0\,p\,A_p\Bigr]+\rho(b-1)p^{b-1}t-\frac{a\,b_0\,\rho}b\,p^b-a\,\rho\,p^{b-1}t .
+\]
+By the first relation of \eqref{eq:A-rel}, \(\frac pt=p\,b_0\,\alpha+\alpha\,t\), so the bracket is \(\rho p^{b-1}(p\,b_0+t)\). Hence \(p\lambda-ah=\rho p^{b-1}\bigl[(b-a)t+p\,b_0(b-a)/b\bigr]\), which is \eqref{eq:A-R16}; the bound follows from Lemma~\ref{lem:A-basic}(c).
+
+Now apply (a) to the three exponents in \(\Ltwo\): the triple, the pair with \(k=p\), \(\varrho'=0\), and the single point \(z\). In all three the point \(z\) has the same data \((h,\lambda)\), so \(\zeta\) and \(\zeta^{\mathsf T}\Sigma_Z^{-1}\zeta=\zeta^2b/((b-a)^2\rho p^b)\) are the same, and this term cancels in the combination \(1-2+1\). For the single point \(X=(f(z))\), \(P_{\mathrm{ex}}=P_{\mathrm{red}}=c_ap^a\) and \(\bar d=\zeta/(b-a)\), so the remaining quadratic forms are \((h-\frac\zeta{b-a})^2/(c_ap^a)\) and \(h^2/(c_ap^a)\), which differ by at most \(C|h||\zeta|\). For the triple, by (c), Lemma~\ref{lem:A-N}(ii), \(\sigma^2\ge p\varepsilon^2(1-c^2)/9\), \(\varepsilon\ge1/b\), and \(1-q^b\ge1-e^{-r}\ge\frac12\min(1,r)\) with \(r=(1-c)R\ge\frac12b^{-C_0}\) (note \(q>2p-1\ge0\)),
+\[
+ \lambda_{\min}(P_{\mathrm{red}})\ge c\,b^{-1-C_0-(a+1)(2+C_0)} .
+\]
+For the pair with \(k=p\) we have \(\chi^2=p^b\), \(1-k^2/p=\varepsilon\ge1/b\) and \(\lambda_{\min}(P_{\mathrm{red}})\ge cb^{-a-2}\). By (a) and \eqref{eq:A-R16}, \(|\bar d|\le C|\zeta|\le Cb\,p^b\) in both cases, and by (b) \(\|P_{\mathrm{ex}}-P_{\mathrm{red}}\|\le50\rho\,b^3p^b\). The two resolvent estimates in the proof of (d), with \(|d|\le3b^{C_0}\), bound the differences of the quadratic forms by \(Cb^{C_2}p^b\) for a suitable \(C_2\), provided \(b^{C_2}p^b\le c_0\).
+
+The terms \(\frac{n_0}2\), \(\Theta_B(y)\) and \(\frac12\log\det G\) agree. The terms \(\Theta_v\) cancel in \(\Ltwo\), because the multiplier of \(z\) is \(\lambda\) in all three configurations and the coefficients are \(1-2+1\); in the same way the terms \(\Theta_{V_a}(ah/p)\) cancel in \(\Ltwo^{\mathrm{red}}\). For the determinants, by the Schur complement with respect to \(z\) (see the proof of Proposition~3.3 of \cite{E}), \(\det\xi'(G)=\alpha(1-\xi'(q))(1+\xi'(q)-2\alpha)\) for the triple, \(\alpha(1-\alpha)\) for the pair and \(\alpha\) for the point. So the determinants contribute to \(\Ltwo\)
+\[
+ -\frac12\log\bigl[(1-\xi'(q))(1+\xi'(q)-2\alpha)\bigr]+\log(1-\alpha),
+\]
+and to \(\Ltwo^{\mathrm{red}}\) the same expression with \(A_p\) in place of \(\alpha\) (the entry \(\xi'(q)\) belongs to \(\tau,\tau'\) and is not changed). The factor \(1-\xi'(q)\) cancels in the difference. We have \(1-\alpha\ge0.39\rho\) for \(R\ge1\) as in \eqref{eq:A-eta}, \(1-A_p\ge\rho\), and, since \(p^{a-1}-q^{a-1}\le(a-1)\varepsilon\) for \(q>2p-1\),
+\[
+ 1+\xi'(q)-2A_p\ge1-(1-\rho)p^{a-1}-v_a\varepsilon\ge\rho-v_a\varepsilon\ge\frac\rho2 .
+\]
+As \(\alpha-A_p=\rho p^{b-1}\), the difference of the determinant terms is at most \(Cp^b\).
+\end{proof}
+\begin{remark}[what the lemma does not give]\label{rem:A-redgaps}
+\begin{enumerate}
+\item[(1)] The power of \(b\) in \eqref{eq:A-R13} and \eqref{eq:A-R14} is crude. The bounds \eqref{eq:A-R6} for the matrices have the explicit power \(b^3\); at the two data sets that were tested, \((a,\rho,\varepsilon\sqrt b)=(4,0.6,0.45)\) and \((3,0.3,0.35)\) with \(b\) from \(640\) to \(40960\), the exponents themselves differ, numerically, by about \(0.1\,b\,p^b\) for \(k\le p\), by about \(\chi^2\) for \(k>p\) and by at most \(1.4\sqrt b\,p^b\) for the triple. These constants are not uniform: in an independent recomputation at the point \(T=0\) the ratio \((\Ltwo-\Ltwo^{\mathrm{red}})/(\sqrt b\,p^b)\) at \(c=-0.99\) was \(7.1\) for \((a,\rho,b)=(3,0.9,2560)\), \(8.25\) for \((3,0.9,40960)\) and \(2.41\) for \((3,0.5,40960)\), which is compatible with \eqref{eq:A-R14}. Moreover \(\lambda_{\min}(P_{\mathrm{red}})\) for the pair is numerically between \(0.23\) and \(0.80\) times \(\min(1/b,(1-k^2/p)^2)\) (scripts \texttt{lemAR/r1\_pair.py}, \texttt{lemAR/r2\_triple.py}, \texttt{fp1/v6\_R.py}).
+\item[(2)] The bound \(p^b+\chi^2\) cannot be replaced by a bound in terms of \(p^b\) alone when \(k>p\). For \(k=p+\kappa\varepsilon\) we have \(\chi^2=p^b(1+\kappa\varepsilon/p)^{2b}\le p^be^{2\kappa R/p}\), which is about \(p^{b(1-2\kappa)}\). A bound \(Cb^Cp^{b/2}\) holds only if \(k^2\le p^{3/2}\), that is for \(\kappa\le\frac14-O(\varepsilon)\), and is false numerically at \(\kappa=0.4\). As \(\kappa\to\frac12\), \(\chi^2\to1\) and the reduced model is not an approximation of the exact one.
+\item[(3)] \emph{Derivatives (gap).} For Euler data, the first and second derivatives of the differences in \eqref{eq:A-R13} and \eqref{eq:A-R14} with respect to \((E,y',k,h',\varrho')\), respectively \(q\), satisfy bounds of the same form, by the same resolvent argument applied to the derivatives of \(P_{\mathrm{red}}\) and \(P_{\mathrm{ex}}-P_{\mathrm{red}}\): every derivative in \(k\) costs a factor at most \(Cb/(p-k^2)\), every derivative in \(q\) a factor at most \(Cb/(\varepsilon^2(1-c^2))\). We have only this argument from the form of the entries (polynomials in \(b,k,1/k,r,1/\sqrt p\) times \(\chi^2\), \(k^{b-2}\), \(p^{b-1}\)) and no table of the entries, so we do not state it as part of the lemma. For the pair there is in addition a genuine restriction: the comparison of derivatives fails at the edge \(\mu=2\sqrt{V_a}\), because \(\Theta_1'\) is only H\"older continuous of order \(\frac12\) at \(2\). There the difference of the first derivatives in \(\mu\) is of order \(\sqrt b\,p^{b/2}\) and the difference of the second derivatives is unbounded (numerically, script \texttt{lemAR/r3\_deriv.py}), while \eqref{eq:A-R12} holds at the edge too. The later sections state what they use about derivatives where they need it.
+\item[(4)] The closed formulas for \(T_{\mathrm{red}}\) and \(\Ltwo^{\mathrm{red}}\) that are used in Sections~\ref{sec:c3} and~\ref{sec:c2} are derived there. Numerically they agree with the definition \eqref{eq:A-Kred} to more than \(60\) digits.
+\item[(5)] The ends \(c\to\pm1\) of the triple and \(k\to\pm\sqrt p\) of the pair are outside the assumptions of (d) and (e). The matrix bounds \eqref{eq:A-R6} are uniform up to the ends.
+\end{enumerate}
+\end{remark}
+
+\emph{The range of the theorem.} Let \(p\) be as in Lemma~\ref{lem:confine}, so \(R\ge c\sqrt{b/\log b}\), and let \(k=p+\kappa\varepsilon\) with \(-\frac14\le\kappa\le\frac15\) and \(\varepsilon\le\frac1{10}\). Then
+\begin{equation}\label{eq:A-range}
+\begin{gathered}
+ p^b+\chi^2\le e^{-R}+e^{-R(1-2\kappa/p)}\le2e^{-0.55R}\le2\exp\bigl(-0.55\,c\sqrt{b/\log b}\bigr),\\
+ 1-\frac{k^2}p=\varepsilon\Bigl(1-2\kappa-\frac{\kappa^2\varepsilon}p\Bigr)\ge\frac\varepsilon2\ge\frac c{\sqrt{b\log b}},
+\end{gathered}
+\end{equation}
+so the assumptions of (d) hold with any \(\gamma\in(\frac12,1)\) for large \(b\), and the right sides of \eqref{eq:A-R13}, \eqref{eq:A-R14} are smaller than any power of \(1/b\). The true data satisfy \(|E|,|h|\le C\) and \(y=(1+n^2)\sqrt B/n\le C\sqrt{b\log b}\) by Lemma~\ref{lem:confine}(d), so \(C_0=1\) suffices for them.
+
+\subsection{A one-sided bound for data that violate the Euler relation}
+The suprema \(U_0,U_1,U_2\) of (C3) run over all data, not only over Euler data. Part (a) of Lemma~\ref{lem:reduction} shows that data with \(|\zeta|\) much larger than \(p^{b/2}\) are penalized by the term \(\zeta^{\mathsf T}\Sigma_Z^{-1}\zeta\). The following inequality expresses this without conditioning.
+\begin{lemma}\label{lem:A-lowner}
+Consider the pair and write the covariance of all data (the \(z\) block containing the value, the radial and the tangential derivative) as \(S=S_a+S_g\), where \(S_a\) and \(S_g\) are the contributions of \(f_a\) and \(g\), and \(S_g=\begin{pmatrix}\mathsf A_g&\mathsf C_g\\\mathsf C_g^{\mathsf T}&\mathsf D_g\end{pmatrix}\) in the blocks of \(\tau\) and \(z\). Let \(\vartheta_0=p^{b/2}\) and \(\delta_2=(1+1/\vartheta_0)\|\mathsf D_g\|\). Then
+\begin{equation}\label{eq:A-low1}
+ S\le S':=\bigl[S_a+(1+\vartheta_0)\,\mathsf A_g\oplus0\bigr]+\bigl[0\oplus\delta_2I\bigr],\qquad\delta_2\le4\rho\,b\,p^{b/2-1}\le8\rho\,b\,e^{-R/2},
+\end{equation}
+and for all data \(d\)
+\begin{equation}\label{eq:A-low2}
+ Q(d)=d^{\mathsf T}S^{-1}d\ \ge\ \min_{\varsigma\in\R^3}\Bigl[Q^{(\vartheta_0)}_{\mathrm{red}}(d-0\oplus\varsigma)+\frac{|\varsigma|^2}{\delta_2}\Bigr],
+\end{equation}
+where \(Q^{(\vartheta_0)}_{\mathrm{red}}\) is the quadratic form of the matrix \(S_a+(1+\vartheta_0)\mathsf A_g\oplus0\) (the reduced model with the variance of \(g\) multiplied by \(1+\vartheta_0\)), set to \(+\infty\) outside the range of that matrix, that is for shifted data that violate the Euler relation at \(z\).
+\end{lemma}
+\begin{proof}
+Since \(S_g\) is positive semidefinite, so is
+\[
+ \begin{pmatrix}\vartheta_0\mathsf A_g&-\mathsf C_g\\-\mathsf C_g^{\mathsf T}&\mathsf D_g/\vartheta_0\end{pmatrix}=\begin{pmatrix}\sqrt{\vartheta_0}&0\\0&-1/\sqrt{\vartheta_0}\end{pmatrix}S_g\begin{pmatrix}\sqrt{\vartheta_0}&0\\0&-1/\sqrt{\vartheta_0}\end{pmatrix},
+\]
+and this matrix is \((1+\vartheta_0)\mathsf A_g\oplus(1+1/\vartheta_0)\mathsf D_g-S_g\). This gives the first inequality. In an orthonormal frame at \(z\) the diagonal entries of \(\mathsf D_g\) (value, radial derivative, tangential derivative of \(g\)) are \(\frac\rho bp^b\), \(\rho\,b\,p^{b-1}\) and \(\rho\,p^{b-1}\), so \(\|\mathsf D_g\|\le\operatorname{tr}\mathsf D_g\le2\rho\,b\,p^{b-1}\) and \(\delta_2\le4\rho\,b\,p^{b/2-1}\); the last bound is Lemma~\ref{lem:A-basic}(a). Inversion reverses the L\"owner order, and the inverse quadratic form of a sum of two positive semidefinite matrices is the infimal convolution of the two inverse forms. This gives \eqref{eq:A-low2}.
+\end{proof}
+On the range of Lemma~\ref{lem:confine}, \(\vartheta_0\) and \(\delta_2\) are at most \(8\rho\,b\exp(-\frac c2\sqrt{b/\log b})\), smaller than any power of \(1/b\). (Checked numerically: the matrix in the proof has smallest eigenvalue \(0\) up to rounding, and \(\|\mathsf D_g\|/(b\,p^{b-2})\) is between \(0.2\) and \(0.6\); script \texttt{fp1/v6\_R.py}.)
+\begin{remark}[relaxed constraints; gap]\label{rem:A-relaxed}
+Inequality \eqref{eq:A-low2} suggests the following way to pass from the exact suprema in (C3) to suprema in the reduced model: the shift \(\varsigma\) costs \(|\varsigma|^2/\delta_2\), the other terms of the exponent are Lipschitz in the data with constants that are powers of \(b\) (the data are of size at most \(C\sqrt{b\log b}\)), so the gain from a shift is at most a power of \(b\) times \(\delta_2\), and the constraints of (C3) (\(h'\le h\), the sign of \(\varrho'\), \(\mu\ge2\sqrt v\), \(c(h',\cdot)\ge0\)) are relaxed by at most \(|\varsigma|\). \emph{This step was never written out}: one would have to show that the bounds for the reduced suprema survive the relaxation of the constraints. We therefore do not use Lemma~\ref{lem:A-lowner} in the proof of Theorem~\ref{thm:main}. The proof of (C3) in Section~\ref{sec:c3} treats general data by a multiplicative lower bound for \(Q\) that follows from parts (a), (b), (c) of Lemma~\ref{lem:reduction}; conditions (C1) and (C2) involve the fixed data \eqref{eq:data}, \eqref{eq:A-data} only. We keep the lemma because it is the shortest explanation of why data far from the Euler relation do not matter.
+\end{remark}

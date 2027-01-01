@@ -1,0 +1,38 @@
+== a=20 rho=0.02 b=2560: 0 segment(s) of {T>0,n<1} on eps in [1e-3/b, 0.5]
+== a=20 rho=0.02 b=40960: 1 segment(s) of {T>0,n<1} on eps in [1e-3/b, 0.5]
+   eps 8.0691e-5..9.0275e-5  R 3.3051..3.6977  n 0.9054..0.9927  T 0.00258..0.0298 t2v 0.7507..0.6005
+   T=0 end: eps=7.99657148224e-5 R=3.275396 n=0.898848  R/(t_a sqrt(2 rho b/log b))=2.1227  (1/n^2)/(0.5 log b)=0.23309  R/R0(n)=0.374673
+   n=0.9: eps=8.0092996901e-5 R=3.280609 T=0.00045763 R/(n t_a sqrt(rho b))=1.02514  dE=3.93236e-7 dE/sqrt(rho log b/(2b))=0.00024421  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.95: eps=8.55990301062e-5 R=3.506136 T=0.0179926 R/(n t_a sqrt(rho b))=1.03795  dE=1.61127e-5 dE/sqrt(rho log b/(2b))=0.010006  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.99: eps=8.99831305379e-5 R=3.685709 T=0.0291452 R/(n t_a sqrt(rho b))=1.04702  dE=2.68923e-5 dE/sqrt(rho log b/(2b))=0.016701  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=1: eps=9.10770277793e-5 R=3.730515 T=0.0315882 R/(n t_a sqrt(rho b))=1.04915  dE=2.93527e-5 dE/sqrt(rho log b/(2b))=0.018229  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   on [T=0, n=1]: T increasing in eps: True, E decreasing: True, n increasing: True;  (T-T_inf)*R in [1.608, 1.661];  (E-E_asym)*b in [-10.55, -9.794]
+== a=20 rho=0.02 b=1000000: 1 segment(s) of {T>0,n<1} on eps in [1e-3/b, 0.5]
+   eps 1.1469e-5..1.782e-5  R 11.469..17.82  n 0.6461..0.998  T 0.0147..0.466 t2v 0.2906..0.2874
+   T=0 end: eps=1.13760004326e-5 R=11.376 n=0.640953  R/(t_a sqrt(2 rho b/log b))=1.7018  (1/n^2)/(0.5 log b)=0.35238  R/R0(n)=0.773574
+   n=0.9: eps=1.60432279152e-5 R=16.04323 T=0.407006 R/(n t_a sqrt(rho b))=1.01461  dE=4.51821e-5 dE/sqrt(rho log b/(2b))=0.12156  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.95: eps=1.69487193509e-5 R=16.94872 T=0.440827 R/(n t_a sqrt(rho b))=1.01546  dE=4.9916e-5 dE/sqrt(rho log b/(2b))=0.13429  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.99: eps=1.76742061447e-5 R=17.67421 T=0.462445 R/(n t_a sqrt(rho b))=1.01614  dE=5.31015e-5 dE/sqrt(rho log b/(2b))=0.14286  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=1: eps=1.78557300205e-5 R=17.85573 T=0.467204 R/(n t_a sqrt(rho b))=1.01631  dE=5.38227e-5 dE/sqrt(rho log b/(2b))=0.1448  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   on [T=0, n=1]: T increasing in eps: True, E decreasing: True, n increasing: True;  (T-T_inf)*R in [1.46, 1.748];  (E-E_asym)*b in [-9.086, -8.444]
+== a=20 rho=0.02 b=1000000000000: 1 segment(s) of {T>0,n<1} on eps in [1e-3/b, 0.5]
+   eps 5.6458e-9..1.7446e-8  R 5645.8..17446.0  n 0.3213..0.993  T 0.041..3.81 t2v 0.2874..0.2874
+   T=0 end: eps=5.62079032577e-9 R=5620.79 n=0.319922  R/(t_a sqrt(2 rho b/log b))=1.1891  (1/n^2)/(0.5 log b)=0.7072  R/R0(n)=0.999524
+   n=0.9: eps=1.58124644178e-8 R=15812.46 T=3.75062 R/(n t_a sqrt(rho b))=1.00001  dE=2.43897e-7 dE/sqrt(rho log b/(2b))=0.46399  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.95: eps=1.6690948446e-8 R=16690.95 T=3.78685 R/(n t_a sqrt(rho b))=1.00002  dE=2.48631e-7 dE/sqrt(rho log b/(2b))=0.473  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.99: eps=1.73937367131e-8 R=17393.74 T=3.81009 R/(n t_a sqrt(rho b))=1.00002  dE=2.51818e-7 dE/sqrt(rho log b/(2b))=0.47906  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=1: eps=1.7569433925e-8 R=17569.43 T=3.81522 R/(n t_a sqrt(rho b))=1.00002  dE=2.52539e-7 dE/sqrt(rho log b/(2b))=0.48043  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   on [T=0, n=1]: T increasing in eps: True, E decreasing: True, n increasing: True;  (T-T_inf)*R in [1.339, 1.787];  (E-E_asym)*b in [-9.2, -8.147]
+Traceback (most recent call last):
+  File "m4_num/n2_interval.py", line 15, in <module>
+    eps = mp.exp(lo + (hi-lo)*i/N); d = data(M, 1-eps); rows.append((eps, d))
+                                        ~~~~^^^^^^^^^^
+  File "m4_num/core.py", line 37, in data
+    d.m = (1-p)/((1-d.al)*d.t)
+          ~~~~~^^~~~~~~~~~~~~~
+  File "site-packages/mpmath/ctx_mp_python.py", line 286, in __truediv__
+    val = mpf_div(sval, oval, prec, rounding)
+  File "site-packages/mpmath/libmp/libmpf.py", line 840, in mpf_div
+    if t == fzero: raise ZeroDivisionError
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+ZeroDivisionError

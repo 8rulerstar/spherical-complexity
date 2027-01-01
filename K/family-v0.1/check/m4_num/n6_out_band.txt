@@ -1,0 +1,4 @@
+b=641: n=0.7894 T=0.1649 max L1 over band = -0.0002686 at 1-r = 1.58*p^(b-a); heuristic = -4.242e-6; max*b^2 = -110.4
+b=2561: n=0.8095 T=0.4467 max L1 over band = -0.0002987 at 1-r = 1.58*p^(b-a); heuristic = -2.67e-7; max*b^2 = -1959.0
+b=10241: n=0.8201 T=0.7591 max L1 over band = -0.0003147 at 1-r = 1.58*p^(b-a); heuristic = -1.67e-8; max*b^2 = -3.3e+4
+b=40961: n=0.8255 T=1.088 max L1 over band = -0.0003188 at 1-r = 1.58*p^(b-a); heuristic = -1.044e-9; max*b^2 = -5.348e+5

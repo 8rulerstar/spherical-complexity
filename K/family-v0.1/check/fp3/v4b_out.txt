@@ -1,0 +1,32 @@
+a 3 rho .5 b 40960 n 0.4866 R 58.89 | max|W_red(식) - W_red(행렬)| = 1.6e-115 | 계수 오차 x R (e5, q_eta 는 /eps):
+   kap -.25: K_W-(log nu/2+w/4) 0.164, l_eta+t0 0.165, c_sig-1/t0 -0.244, Delta'-va t0 A 0.0619, e5/eps 0.734, q_eta/eps 1.65, q_sig-1/4 8.5e-5
+   kap -.1: K_W-(log nu/2+w/4) 0.191, l_eta+t0 0.165, c_sig-1/t0 -0.244, Delta'-va t0 A 0.0838, e5/eps 0.286, q_eta/eps 1.65, q_sig-1/4 8.5e-5
+   kap 0: K_W-(log nu/2+w/4) 0.208, l_eta+t0 0.165, c_sig-1/t0 -0.244, Delta'-va t0 A 0.0941, e5/eps -0.0121, q_eta/eps 1.65, q_sig-1/4 8.5e-5
+   kap .1: K_W-(log nu/2+w/4) 0.224, l_eta+t0 0.165, c_sig-1/t0 -0.244, Delta'-va t0 A 0.101, e5/eps -0.31, q_eta/eps 1.65, q_sig-1/4 8.5e-5
+   kap .2: K_W-(log nu/2+w/4) 0.239, l_eta+t0 0.165, c_sig-1/t0 -0.244, Delta'-va t0 A 0.104, e5/eps -0.609, q_eta/eps 1.65, q_sig-1/4 8.5e-5
+   (R.5) kap -.2 : |P_ex - P_red - J Del_g J^T| / |P_ex - P_red| = 5.6e-92
+   (R.5) kap .2 : |P_ex - P_red - J Del_g J^T| / |P_ex - P_red| = 6.3e-100
+a 5 rho .1 b 655360 n 0.4944 R 48.02 | max|W_red(식) - W_red(행렬)| = 1.9e-103 | 계수 오차 x R (e5, q_eta 는 /eps):
+   kap -.25: K_W-(log nu/2+w/4) 0.154, l_eta+t0 0.0908, c_sig-1/t0 -0.34, Delta'-va t0 A 0.159, e5/eps 1.22, q_eta/eps 0.409, q_sig-1/4 3.4e-5
+   kap -.1: K_W-(log nu/2+w/4) 0.173, l_eta+t0 0.0908, c_sig-1/t0 -0.34, Delta'-va t0 A 0.163, e5/eps 0.471, q_eta/eps 0.409, q_sig-1/4 3.4e-5
+   kap 0: K_W-(log nu/2+w/4) 0.186, l_eta+t0 0.0908, c_sig-1/t0 -0.34, Delta'-va t0 A 0.166, e5/eps -0.0255, q_eta/eps 0.409, q_sig-1/4 3.4e-5
+   kap .1: K_W-(log nu/2+w/4) 0.199, l_eta+t0 0.0908, c_sig-1/t0 -0.34, Delta'-va t0 A 0.168, e5/eps -0.522, q_eta/eps 0.409, q_sig-1/4 3.4e-5
+   kap .2: K_W-(log nu/2+w/4) 0.211, l_eta+t0 0.0908, c_sig-1/t0 -0.34, Delta'-va t0 A 0.169, e5/eps -1.02, q_eta/eps 0.409, q_sig-1/4 3.4e-5
+   (R.5) kap -.2 : |P_ex - P_red - J Del_g J^T| / |P_ex - P_red| = 1.8e-85
+   (R.5) kap .2 : |P_ex - P_red - J Del_g J^T| / |P_ex - P_red| = 4.6e-95
+a 8 rho .8 b 40960 n 0.95 R 93.9 | max|W_red(식) - W_red(행렬)| = 6.5e-147 | 계수 오차 x R (e5, q_eta 는 /eps):
+   kap -.25: K_W-(log nu/2+w/4) 0.585, l_eta+t0 0.142, c_sig-1/t0 -1.84, Delta'-va t0 A -0.28, e5/eps 1.91, q_eta/eps 1.25, q_sig-1/4 0.0002
+   kap -.1: K_W-(log nu/2+w/4) 0.644, l_eta+t0 0.142, c_sig-1/t0 -1.84, Delta'-va t0 A 0.0747, e5/eps 0.715, q_eta/eps 1.25, q_sig-1/4 0.0002
+   kap 0: K_W-(log nu/2+w/4) 0.682, l_eta+t0 0.142, c_sig-1/t0 -1.84, Delta'-va t0 A 0.262, e5/eps -0.0769, q_eta/eps 1.25, q_sig-1/4 0.0002
+   kap .1: K_W-(log nu/2+w/4) 0.718, l_eta+t0 0.142, c_sig-1/t0 -1.84, Delta'-va t0 A 0.411, e5/eps -0.867, q_eta/eps 1.25, q_sig-1/4 0.0002
+   kap .2: K_W-(log nu/2+w/4) 0.749, l_eta+t0 0.142, c_sig-1/t0 -1.84, Delta'-va t0 A 0.52, e5/eps -1.66, q_eta/eps 1.25, q_sig-1/4 0.0002
+   (R.5) kap -.2 : |P_ex - P_red - J Del_g J^T| / |P_ex - P_red| = 5.8e-106
+   (R.5) kap .2 : |P_ex - P_red - J Del_g J^T| / |P_ex - P_red| = 1.4e-115
+a 3 rho .5 b 10000000 n 0.3733 R 703.4 | max|W_red(식) - W_red(행렬)| = 2.6e-673 | 계수 오차 x R (e5, q_eta 는 /eps):
+   kap -.25: K_W-(log nu/2+w/4) 0.0963, l_eta+t0 0.0966, c_sig-1/t0 -0.146, Delta'-va t0 A 0.0364, e5/eps 0.749, q_eta/eps 1.65, q_sig-1/4 3.5e-7
+   kap -.1: K_W-(log nu/2+w/4) 0.112, l_eta+t0 0.0966, c_sig-1/t0 -0.146, Delta'-va t0 A 0.0492, e5/eps 0.299, q_eta/eps 1.65, q_sig-1/4 3.5e-7
+   kap 0: K_W-(log nu/2+w/4) 0.122, l_eta+t0 0.0966, c_sig-1/t0 -0.146, Delta'-va t0 A 0.0552, e5/eps -0.000594, q_eta/eps 1.65, q_sig-1/4 3.5e-7
+   kap .1: K_W-(log nu/2+w/4) 0.132, l_eta+t0 0.0966, c_sig-1/t0 -0.146, Delta'-va t0 A 0.0593, e5/eps -0.301, q_eta/eps 1.65, q_sig-1/4 3.5e-7
+   kap .2: K_W-(log nu/2+w/4) 0.14, l_eta+t0 0.0966, c_sig-1/t0 -0.146, Delta'-va t0 A 0.0613, e5/eps -0.6, q_eta/eps 1.65, q_sig-1/4 3.5e-7
+   (R.5) kap -.2 : |P_ex - P_red - J Del_g J^T| / |P_ex - P_red| = 3.9e-369
+   (R.5) kap .2 : |P_ex - P_red - J Del_g J^T| / |P_ex - P_red| = 7.9e-383

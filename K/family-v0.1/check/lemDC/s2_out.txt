@@ -1,0 +1,57 @@
+a 4 rho .6 x .45 w 0.586434 n0 0.831032
+ b 10240 eps 0.004447 (n-n0)/eps -2.455
+   (kap,dY,eta,r)=0,0,0,0                Phi_0 0.0          (Phi_eps-Phi_0)/eps -0.0239   max|d grad|/eps 9.406     max|d Hess|/eps 32.81
+   (kap,dY,eta,r)=-.2,0,0,0              Phi_0 -0.0094214386 (Phi_eps-Phi_0)/eps -0.07907  max|d grad|/eps 7.117     max|d Hess|/eps 19.5
+   (kap,dY,eta,r)=-.2,.05,-.1,-.1        Phi_0 -0.12788312  (Phi_eps-Phi_0)/eps 0.4357    max|d grad|/eps 7.936     max|d Hess|/eps 19.5
+   (kap,dY,eta,r)=.1,-.05,-.2,.05        Phi_0 -0.19634966  (Phi_eps-Phi_0)/eps -0.6533   max|d grad|/eps 18.18     max|d Hess|/eps 173.2
+   (kap,dY,eta,r)=.2,.1,0,.1             Phi_0 -0.55521574  (Phi_eps-Phi_0)/eps 4.735     max|d grad|/eps 48.91     max|d Hess|/eps 617.7
+   (kap,dY,eta,r)=-.3,-.1,-.3,-.3        Phi_0 -0.64595271  (Phi_eps-Phi_0)/eps -1.005    max|d grad|/eps 13.16     max|d Hess|/eps 18.4
+   (kap,dY,eta,r)=.3,1.5,-2,.2           Phi_0 -9.1110857   (Phi_eps-Phi_0)/eps 56.0      max|d grad|/eps 622.5     max|d Hess|/eps 1.031e+4
+   (kap,dY,eta,r)=-.4,-.6,-5,-1.5        Phi_0 -22.018884   (Phi_eps-Phi_0)/eps -75.96    max|d grad|/eps 163.7     max|d Hess|/eps 487.4
+ b 163840 eps 0.001112 (n-n0)/eps -2.483
+   (kap,dY,eta,r)=0,0,0,0                Phi_0 0.0          (Phi_eps-Phi_0)/eps -0.005742 max|d grad|/eps 9.195     max|d Hess|/eps 32.79
+   (kap,dY,eta,r)=-.2,0,0,0              Phi_0 -0.0094214386 (Phi_eps-Phi_0)/eps -0.0625   max|d grad|/eps 6.989     max|d Hess|/eps 19.09
+   (kap,dY,eta,r)=-.2,.05,-.1,-.1        Phi_0 -0.12788312  (Phi_eps-Phi_0)/eps 0.4615    max|d grad|/eps 7.805     max|d Hess|/eps 19.09
+   (kap,dY,eta,r)=.1,-.05,-.2,.05        Phi_0 -0.19634966  (Phi_eps-Phi_0)/eps -0.58     max|d grad|/eps 17.79     max|d Hess|/eps 150.1
+   (kap,dY,eta,r)=.2,.1,0,.1             Phi_0 -0.55521574  (Phi_eps-Phi_0)/eps 4.715     max|d grad|/eps 48.83     max|d Hess|/eps 617.5
+   (kap,dY,eta,r)=-.3,-.1,-.3,-.3        Phi_0 -0.64595271  (Phi_eps-Phi_0)/eps -0.9305   max|d grad|/eps 12.98     max|d Hess|/eps 18.15
+   (kap,dY,eta,r)=.3,1.5,-2,.2           Phi_0 -9.1110857   (Phi_eps-Phi_0)/eps 57.88     max|d grad|/eps 643.2     max|d Hess|/eps 1.064e+4
+   (kap,dY,eta,r)=-.4,-.6,-5,-1.5        Phi_0 -22.018884   (Phi_eps-Phi_0)/eps -74.91    max|d grad|/eps 161.2     max|d Hess|/eps 480.5
+ b 2621440 eps 0.0002779 (n-n0)/eps -2.491
+   (kap,dY,eta,r)=0,0,0,0                Phi_0 0.0          (Phi_eps-Phi_0)/eps -0.001421 max|d grad|/eps 9.143     max|d Hess|/eps 32.78
+   (kap,dY,eta,r)=-.2,0,0,0              Phi_0 -0.0094214386 (Phi_eps-Phi_0)/eps -0.0585   max|d grad|/eps 6.957     max|d Hess|/eps 18.99
+   (kap,dY,eta,r)=-.2,.05,-.1,-.1        Phi_0 -0.12788312  (Phi_eps-Phi_0)/eps 0.4678    max|d grad|/eps 7.773     max|d Hess|/eps 18.99
+   (kap,dY,eta,r)=.1,-.05,-.2,.05        Phi_0 -0.19634966  (Phi_eps-Phi_0)/eps -0.5623   max|d grad|/eps 17.7      max|d Hess|/eps 145.4
+   (kap,dY,eta,r)=.2,.1,0,.1             Phi_0 -0.55521574  (Phi_eps-Phi_0)/eps 4.709     max|d grad|/eps 48.81     max|d Hess|/eps 617.5
+   (kap,dY,eta,r)=-.3,-.1,-.3,-.3        Phi_0 -0.64595271  (Phi_eps-Phi_0)/eps -0.9122   max|d grad|/eps 12.93     max|d Hess|/eps 18.09
+   (kap,dY,eta,r)=.3,1.5,-2,.2           Phi_0 -9.1110857   (Phi_eps-Phi_0)/eps 58.35     max|d grad|/eps 648.4     max|d Hess|/eps 1.072e+4
+   (kap,dY,eta,r)=-.4,-.6,-5,-1.5        Phi_0 -22.018884   (Phi_eps-Phi_0)/eps -74.66    max|d grad|/eps 160.5     max|d Hess|/eps 478.8
+a 3 rho .3 x .35 w 0.709985 n0 0.897319
+ b 10240 eps 0.003459 (n-n0)/eps -4.51
+   (kap,dY,eta,r)=0,0,0,0                Phi_0 0.0          (Phi_eps-Phi_0)/eps -0.02035  max|d grad|/eps 10.01     max|d Hess|/eps 36.06
+   (kap,dY,eta,r)=-.2,0,0,0              Phi_0 -0.0033655198 (Phi_eps-Phi_0)/eps -0.02033  max|d grad|/eps 8.589     max|d Hess|/eps 25.7
+   (kap,dY,eta,r)=-.2,.05,-.1,-.1        Phi_0 -0.12357431  (Phi_eps-Phi_0)/eps 0.7492    max|d grad|/eps 10.01     max|d Hess|/eps 25.7
+   (kap,dY,eta,r)=.1,-.05,-.2,.05        Phi_0 -0.19725522  (Phi_eps-Phi_0)/eps -0.5407   max|d grad|/eps 20.15     max|d Hess|/eps 66.14
+   (kap,dY,eta,r)=.2,.1,0,.1             Phi_0 -0.43359332  (Phi_eps-Phi_0)/eps 4.533     max|d grad|/eps 50.11     max|d Hess|/eps 679.0
+   (kap,dY,eta,r)=-.3,-.1,-.3,-.3        Phi_0 -0.58321287  (Phi_eps-Phi_0)/eps -1.393    max|d grad|/eps 18.0      max|d Hess|/eps 22.51
+   (kap,dY,eta,r)=.3,1.5,-2,.2           Phi_0 -6.3223318   (Phi_eps-Phi_0)/eps 48.03     max|d grad|/eps 446.7     max|d Hess|/eps 7689.0
+   (kap,dY,eta,r)=-.4,-.6,-5,-1.5        Phi_0 -19.53323    (Phi_eps-Phi_0)/eps -158.9    max|d grad|/eps 210.1     max|d Hess|/eps 560.3
+ b 163840 eps 0.0008647 (n-n0)/eps -4.604
+   (kap,dY,eta,r)=0,0,0,0                Phi_0 0.0          (Phi_eps-Phi_0)/eps -0.004794 max|d grad|/eps 9.765     max|d Hess|/eps 35.25
+   (kap,dY,eta,r)=-.2,0,0,0              Phi_0 -0.0033655198 (Phi_eps-Phi_0)/eps -0.006635 max|d grad|/eps 8.468     max|d Hess|/eps 25.24
+   (kap,dY,eta,r)=-.2,.05,-.1,-.1        Phi_0 -0.12357431  (Phi_eps-Phi_0)/eps 0.7865    max|d grad|/eps 9.884     max|d Hess|/eps 25.24
+   (kap,dY,eta,r)=.1,-.05,-.2,.05        Phi_0 -0.19725522  (Phi_eps-Phi_0)/eps -0.4524   max|d grad|/eps 19.68     max|d Hess|/eps 64.28
+   (kap,dY,eta,r)=.2,.1,0,.1             Phi_0 -0.43359332  (Phi_eps-Phi_0)/eps 4.474     max|d grad|/eps 49.8      max|d Hess|/eps 677.4
+   (kap,dY,eta,r)=-.3,-.1,-.3,-.3        Phi_0 -0.58321287  (Phi_eps-Phi_0)/eps -1.287    max|d grad|/eps 17.83     max|d Hess|/eps 22.14
+   (kap,dY,eta,r)=.3,1.5,-2,.2           Phi_0 -6.3223318   (Phi_eps-Phi_0)/eps 49.73     max|d grad|/eps 464.0     max|d Hess|/eps 7974.0
+   (kap,dY,eta,r)=-.4,-.6,-5,-1.5        Phi_0 -19.53323    (Phi_eps-Phi_0)/eps -157.6    max|d grad|/eps 207.0     max|d Hess|/eps 552.9
+ b 2621440 eps 0.0002162 (n-n0)/eps -4.628
+   (kap,dY,eta,r)=0,0,0,0                Phi_0 0.0          (Phi_eps-Phi_0)/eps -0.00118  max|d grad|/eps 9.703     max|d Hess|/eps 35.05
+   (kap,dY,eta,r)=-.2,0,0,0              Phi_0 -0.0033655198 (Phi_eps-Phi_0)/eps -0.003416 max|d grad|/eps 8.438     max|d Hess|/eps 25.13
+   (kap,dY,eta,r)=-.2,.05,-.1,-.1        Phi_0 -0.12357431  (Phi_eps-Phi_0)/eps 0.7957    max|d grad|/eps 9.854     max|d Hess|/eps 25.13
+   (kap,dY,eta,r)=.1,-.05,-.2,.05        Phi_0 -0.19725522  (Phi_eps-Phi_0)/eps -0.4307   max|d grad|/eps 19.56     max|d Hess|/eps 63.81
+   (kap,dY,eta,r)=.2,.1,0,.1             Phi_0 -0.43359332  (Phi_eps-Phi_0)/eps 4.458     max|d grad|/eps 49.72     max|d Hess|/eps 676.8
+   (kap,dY,eta,r)=-.3,-.1,-.3,-.3        Phi_0 -0.58321287  (Phi_eps-Phi_0)/eps -1.261    max|d grad|/eps 17.79     max|d Hess|/eps 22.05
+   (kap,dY,eta,r)=.3,1.5,-2,.2           Phi_0 -6.3223318   (Phi_eps-Phi_0)/eps 50.15     max|d grad|/eps 468.3     max|d Hess|/eps 8045.0
+   (kap,dY,eta,r)=-.4,-.6,-5,-1.5        Phi_0 -19.53323    (Phi_eps-Phi_0)/eps -157.3    max|d grad|/eps 206.2     max|d Hess|/eps 551.1
+~/Projects/mdo/.venv/bin/python -W ignore s2_limit.py  1.04s user 0.01s system 99% cpu 1.052 total

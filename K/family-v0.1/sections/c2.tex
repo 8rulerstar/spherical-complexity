@@ -1,0 +1,805 @@
+\section{The condition (C2)}\label{sec:c2}
+\providecommand{\zT}{^{\mathsf T}}
+\providecommand{\zn}{\hat n}
+\providecommand{\zv}{\mathbf v}
+\providecommand{\zu}{\mathbf u}
+\providecommand{\zK}{\mathcal K}
+\providecommand{\zk}{\varkappa}
+\providecommand{\zdiag}{\operatorname{diag}}
+\providecommand{\zd}{\mathsf d}
+\providecommand{\zex}{\mathrm{ex}}
+\providecommand{\zred}{\mathrm{red}}
+\providecommand{\zt}{\mathrm t}
+\providecommand{\zno}{\mathrm n}
+
+In this section we prove the condition (C2) of Section 4 of \cite{E}: \(\Ltwo(q)\le0\) for \(2p-1<q<1\). The exponent \(\Ltwo\) is defined in Section 2.2 of \cite{E} through the exponent \eqref{eq:c2-K} of the triple \((z,\tau,\tau')\), which involves a \(12\times12\) covariance matrix. The plan is as follows. In Section~\ref{ssec:c2-closed} we use the reflection that exchanges \(\tau\) and \(\tau'\) to write \(\Ltwo\) through one \(4\times4\) matrix and one \(3\times3\) matrix. In Section~\ref{ssec:c2-red} we compute these matrices in closed form for a \emph{reduced} model, in which the part of degree \(b\) is not conditioned at \(z\), and we show that the exact matrices are perturbations of rank at most four with explicit vectors. Sections~\ref{ssec:c2-scale} and \ref{ssec:c2-lim} show that the reduced exponent is within \(C/R\) of the explicit function \(G\), uniformly on the whole interval, and Section~\ref{ssec:c2-exact} bounds the difference of the two models. Section~\ref{ssec:c2-G} shows that \(G\le-\kappa_\ast<0\) away from the point \(q=p\). Near \(q=p\) the bound \(C/R\) is useless, since \(\Ltwo(p)=0\). There we extend all functions to a complex disc and control the second derivative by Cauchy's inequality (Section~\ref{ssec:c2-disc}), and we use that \(\Ltwo\) touches \(0\) at \(q=p\), which is Proposition 3.3 of \cite{E}. The conclusion is Proposition~\ref{prop:c2}.
+
+\subsection{Setting, notation and standing assumptions}\label{ssec:c2-set}
+Throughout \(a\ge3\), \(0<\rho<1\), \(b>a\), \(p\in[\frac12,1)\), \(\varepsilon=1-p\), \(R=b\varepsilon\). The data \(u,t,m,\beta,b_0,h,\lambda,E,y,T\) are those of (1.2), (1.3) and (3.1) of \cite{E} at this \(p\), and \(n=m\sqrt B\). The letter \(a\) always denotes the lower degree, so we do not use the abbreviation \(a=\xi'(p)\) of \cite{E}. We put
+\[
+ \alpha=\frac{1-\rho}a,\qquad A=(1-\rho)p^{a-1},\qquad\eta=\rho p^{b-1},\qquad\xi'(p)=A+\eta,\qquad D_1=1-\xi'(p),
+\]
+\[
+ \zn=n+\frac1n,\qquad F=\frac{bE-y}{b-a},\qquad\gamma=\frac{y-aE}{b-a},\qquad\zeta=p\lambda-ah,\qquad\gamma_0=\frac{\zeta}{b-a}.
+\]
+We recall the relations (see (3.1) and (3.2) of \cite{E})
+\begin{equation}\label{eq:c2-rel}
+\begin{gathered}
+ t^2=\frac{pu}{\xi'(p)},\qquad m=\frac{\varepsilon}{D_1t},\qquad\beta=\frac{t-m}{\varepsilon},\qquad b_0=\frac{1-u}{\xi'(p)t},\\
+ b_0\xi'(p)+\frac{\xi'(p)t}p=\frac1t,\qquad h=b_0\xi(p)+\xi'(p)t,\qquad\lambda=\frac1t+\xi''(p)t,\\
+ y=\frac1m+Bm=\sqrt B\,\zn,\qquad E=b_0\xi(p)+\beta(\xi(1)-\xi(p))+m .
+\end{gathered}
+\end{equation}
+We write \(f=f_a+f_b\), where \(f_a\) and \(f_b\) are independent centered Gaussian homogeneous polynomials of degrees \(a\) and \(b\) with
+\[
+ N\,\E[f_a(x)f_a(y)]=\alpha(x\cdot y)^a,\qquad N\,\E[f_b(x)f_b(y)]=\frac\rho b(x\cdot y)^b .
+\]
+\emph{All covariances and conditional covariances in this section are multiplied by the dimension \(N\)}, and we do not write this factor. For instance \(\Var f_a(z)=\alpha p^a\) if \(|z|^2=p\).
+
+We use the scaled variable \(c\in(-1,1)\) and
+\[
+ q=p+\varepsilon c,\qquad r=(1-c)R=b(1-q),
+\]
+and we write \(\Ltwo(c)\) for \(\Ltwo(p+\varepsilon c)\). The range \(2p-1<q<1\) in (C2) is the range \(-1<c<1\). The limit function is
+\begin{equation}\label{eq:c2-G}
+\begin{gathered}
+ G(c)=G_0(c)+\mu_b\bigl((1-c)R;n\bigr),\qquad G_0(c)=\frac12\log(1-c^2)+\frac w2\,\frac{c^2}{1+c^2},\\
+ \mu_b(r;n)=-\frac12\log(1-e^{-2r})+\zn^2D(r),\qquad D(r)=\frac{e^{-r}(1-e^{-r})}{\Psi(r)},\\
+ \Psi(r)=1-e^{-2r}+2re^{-r},\qquad\Phi(r)=1-e^{-r}+2re^{-r},
+\end{gathered}
+\end{equation}
+where \(w=u_a(a-1)\in(0,1)\) is the limit constant of Section~\ref{sec:data}. We also put
+\[
+ T_{\lim}=\frac12\log R+C(n)-\frac w4=\frac12\log R-\frac12-\frac1{2n^2}-\log n-\frac w4,\qquad\omega(n)=\frac1{4n^2}+\log n-\frac{n^2}4 .
+\]
+
+\emph{Constants.} In this section the letter \(c\) is the variable above, and constants are denoted by \(C\). They depend only on \((a,\rho)\), and may change from line to line. For a nonnegative quantity \(X\), \(O(X)\) denotes a real or complex quantity of absolute value at most \(CX\). All bounds are uniform in \(c\), \(b\) and \(p\) in the stated ranges.
+
+\emph{Standing assumption.} There are constants \(0<t_-<t_+\), a small \(\varepsilon_1>0\) and a large \(R_2\), all depending only on \((a,\rho)\), such that
+\begin{equation}\label{eq:c2-S}\tag{S}
+\begin{gathered}
+ p\ge\tfrac12,\qquad n\le1,\qquad\varepsilon\le\varepsilon_1,\qquad R\ge R_2,\qquad b^3e^{-R/2}\le\frac1R,\\
+ t_-\le t\le t_+,\qquad|t^2v_a-w|\le C(\varepsilon+e^{-R}).
+\end{gathered}
+\end{equation}
+The constants \(\varepsilon_1\) and \(R_2\) are fixed in the course of the section: finitely many times we require that \(\varepsilon_1\) is small enough or \(R_2\) large enough, depending on \((a,\rho)\) only. The first line of \eqref{eq:c2-S} is an assumption on \((b,p)\). The second line is part of Lemma~\ref{lem:expansion} (\(t=t_a(1+O(\varepsilon+e^{-R}))\) and \(t_a^2v_a=u_a(a-1)=w\)). The condition \(T\ge0\) is \emph{not} part of \eqref{eq:c2-S}. It is used only in the proof of Proposition~\ref{prop:c2}. Under \eqref{eq:c2-S},
+\begin{equation}\label{eq:c2-S2}
+ p^b\le e^{-R},\qquad\eta\le2\rho p^b\le2\rho e^{-R},\qquad\frac\rho2\le D_1\le\rho+v_a\varepsilon,\qquad A\ge(1-\rho)2^{1-a},
+\end{equation}
+because \(p^b=(1-\varepsilon)^b\le e^{-b\varepsilon}\) and \(D_1=\rho(1-p^{b-1})+(1-\rho)(1-p^{a-1})\).
+
+\begin{lemma}[Facts on the data]\label{lem:c2data}
+Assume \eqref{eq:c2-S}. Then:
+\begin{enumerate}
+\item[(a)] \(\varepsilon\le C/\sqrt b\), \(\varepsilon R\le C\), \(\varepsilon\le C/R\), \(\varepsilon\zn^2\le C/R\), \(\zn/\sqrt b\le C/R\) and \(\zn^2\le Cb/R^2\).
+\item[(b)] \(0<b_0\le C\), \(|h|+|E|\le C\), and
+\begin{equation}\label{eq:c2-EH}
+ E-h=\frac{tJ}{\varepsilon}+m\Bigl(1-\frac{\xi(1)-\xi(p)}{\varepsilon}\Bigr),\qquad J=\xi(1)-\xi(p)-\xi'(p)\varepsilon .
+\end{equation}
+\item[(c)] \(\zeta=\rho(b-a)p^{b-1}\bigl(t+pb_0/b\bigr)\). Consequently \(\gamma_0=\eta(t+pb_0/b)\), \(0<\gamma_0\le Cp^b\) and \(0<\zeta\le Cbp^b\).
+\item[(d)] \(\displaystyle\frac{F-h}{\varepsilon}=\frac{tv_a}2+O\Bigl(\frac1R\Bigr)\).
+\item[(e)] \(\displaystyle\Bigl|\frac{\gamma^2b}{\rho}-\zn^2\Bigr|\le\frac CR\) and \(|\gamma|\sqrt b\le2\zn\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By \eqref{eq:c2-rel}, \(n=m\sqrt B=\varepsilon\sqrt B/(D_1t)\). Since \(n\le1\), \(D_1\le1\) and \(B=v_a+\rho(b-1)\ge\rho(b-1)\), we get \(\varepsilon=nD_1t/\sqrt B\le t_+/\sqrt{\rho(b-1)}\). Hence \(\varepsilon R=b\varepsilon^2\le2t_+^2/\rho\) and \(\varepsilon=b\varepsilon^2/R\le C/R\). Since \(n\le1\) we have \(\zn\le2/n\), and
+\[
+ \frac{\varepsilon}{n^2}=\frac{D_1^2t^2}{\varepsilon B}\le\frac{t_+^2}{\rho(b-1)\varepsilon}\le\frac{2t_+^2}{\rho R},\qquad\frac1{n\sqrt b}=\frac{D_1t}{\varepsilon\sqrt{Bb}}\le\frac{2t_+}{\sqrt\rho\,R},
+\]
+which gives \(\varepsilon\zn^2\le C/R\), \(\zn/\sqrt b\le C/R\) and, by squaring, \(\zn^2\le Cb/R^2\).
+
+(b) Since \(0<u<1\), \(b_0>0\), and \(b_0\le1/(At_-)\le C\) by \eqref{eq:c2-S2}. So \(|h|\le C\). By \eqref{eq:c2-rel},
+\[
+ E-h=\beta(\xi(1)-\xi(p))+m-\xi'(p)t=\frac t\varepsilon\bigl(\xi(1)-\xi(p)-\xi'(p)\varepsilon\bigr)+m\Bigl(1-\frac{\xi(1)-\xi(p)}\varepsilon\Bigr),
+\]
+which is \eqref{eq:c2-EH}. We have \(J=J_a+J_b\) with
+\begin{equation}\label{eq:c2-J}
+\begin{gathered}
+ J_a=\alpha\bigl(1-p^a-ap^{a-1}\varepsilon\bigr)=v_a\int_p^1s^{a-2}(1-s)\,ds=\frac{v_a}2\varepsilon^2(1+O(\varepsilon)),\\
+ J_b=\frac\rho b\varphi,\qquad\varphi=1-p^{b-1}\bigl(1+(b-1)\varepsilon\bigr),
+\end{gathered}
+\end{equation}
+and \(0\le\varphi\le1\). The number \((\xi(1)-\xi(p))/\varepsilon\) is the mean of \(\xi'\) over \([p,1]\), so it lies in \((0,1)\). Hence \(0\le E-h\le C(\varepsilon+\frac1R)+m\) and \(m=\varepsilon/(D_1t)\le C\varepsilon\). So \(|E|\le C\).
+
+(c) By \eqref{eq:c2-rel}, \(p/t=pb_0\xi'(p)+\xi'(p)t\). Therefore
+\[
+ \zeta=\frac pt+p\,\xi''(p)t-ab_0\xi(p)-a\xi'(p)t=b_0\bigl(p\xi'(p)-a\xi(p)\bigr)+t\bigl(\xi'(p)+p\xi''(p)-a\xi'(p)\bigr).
+\]
+For a monomial \(c_kq^k\) the two brackets are \(c_k(k-a)p^k\) and \(c_kk(k-a)p^{k-1}\). They vanish for \(k=a\), and for \(k=b\), \(c_b=\rho/b\), they are \(\rho(b-a)p^b/b\) and \(\rho(b-a)p^{b-1}\). This is the formula for \(\zeta\). The bounds follow from (b), \eqref{eq:c2-S} and \eqref{eq:c2-S2}.
+
+(d) Since \(F+\gamma=E\) we have \(F-h=(E-h)-\gamma\), and \(\gamma=(1/m+Bm-aE)/(b-a)\) with \(1/m=D_1t/\varepsilon\). With \eqref{eq:c2-EH},
+\[
+ \frac{F-h}\varepsilon=\frac{tJ_a}{\varepsilon^2}+\Bigl[\frac{tJ_b}{\varepsilon^2}-\frac{D_1t}{(b-a)\varepsilon^2}\Bigr]+\frac m\varepsilon\Bigl[\Bigl(1-\frac{\xi(1)-\xi(p)}\varepsilon\Bigr)-\frac B{b-a}\Bigr]+\frac{aE}{(b-a)\varepsilon}.
+\]
+The first term is \(tv_a/2+O(\varepsilon)\) by \eqref{eq:c2-J}. The second term equals \(\frac t{b\varepsilon^2}\bigl[\rho\varphi-\frac b{b-a}D_1\bigr]\), and
+\[
+ \rho\varphi-\frac b{b-a}D_1=-\rho(b-1)\varepsilon p^{b-1}-(1-\rho)(1-p^{a-1})-\frac a{b-a}D_1=O\Bigl(Re^{-R}+\varepsilon+\frac1b\Bigr).
+\]
+Since \(1/(b\varepsilon^2)=b/R^2\), the second term is \(O(be^{-R}/R+1/R+1/R^2)=O(1/R)\). In the third term \(m/\varepsilon=1/(D_1t)\le C\),
+\[
+ \frac{\xi(1)-\xi(p)}\varepsilon=(1-\rho)\frac{1-p^a}{a\varepsilon}+\rho\frac{1-p^b}{R}=1-\rho+O\Bigl(\varepsilon+\frac1R\Bigr),\qquad\frac B{b-a}=\rho+O\Bigl(\frac1b\Bigr),
+\]
+so the third term is \(O(\varepsilon+1/R)\). The fourth term is \(O(1/(b\varepsilon))=O(1/R)\) by (b). Finally \(\varepsilon\le C/R\) by (a).
+
+(e) By \eqref{eq:c2-rel}, \(\gamma\sqrt{b/\rho}=\zn\sqrt{Bb/\rho}/(b-a)-aE\sqrt{b/\rho}/(b-a)=\zn(1+O(1/b))+O(1/\sqrt b)\), because \(Bb/\rho=b^2(1+O(1/b))\). Squaring, the difference \(\gamma^2b/\rho-\zn^2\) is \(O(\zn^2/b+\zn/\sqrt b+1/b)=O(1/R)\) by (a). Since \(\zn\ge2\), also \(|\gamma|\sqrt b\le\sqrt\rho\,\zn(1+O(1/\sqrt b))\le2\zn\) if \(R_2\) is large (recall \(b\ge R\)).
+\end{proof}
+
+\subsection{Symmetric reduction of the triple}\label{ssec:c2-closed}
+We recall the exponent of a configuration, (2.1) of \cite{E}:
+\begin{equation}\label{eq:c2-K}
+ K=\frac k2+\sum_{i=1}^k\Theta_{V_i}(\mu_i)+\frac12\log\det(x_i\cdot x_j)-\frac12\log\det\bigl(\xi'(x_i\cdot x_j)\bigr)-\frac12d\zT S^{-1}d ,
+\end{equation}
+for \(k\le3\) points. By the definitions of Section 2.2 of \cite{E},
+\begin{equation}\label{eq:c2-L2def}
+ \Ltwo=K_3-2K_2+K_1,
+\end{equation}
+where \(K_3\) is the exponent of the triple \((z,\tau,\tau')\) with \(z\cdot\tau=z\cdot\tau'=p\), \(\tau\cdot\tau'=q\) and data \((h,\lambda)\), \((E,y)\), \((E,y)\), \(K_2=T(E,y,p,h,\sqrt p\lambda,0)\) is the exponent of the pair \((z,\tau)\) with \(z\cdot\tau=p\), and \(K_1=c(h,\lambda)\) is the exponent of \(z\) alone.
+
+\emph{Coordinates.} We work in the span \(\R^3\) of the three points, with coordinates \(x=(x_1,x_2,x_3)\), and write \(x_\perp=(x_2,x_3)\). For \(c\in(-1,1)\) let \(c_\pm=\sqrt{(1\pm c)/2}\) and
+\begin{equation}\label{eq:c2-coord}
+ z=(\sqrt p,0,0),\qquad\tau=(\sqrt p,\sqrt\varepsilon\,c_+,\sqrt\varepsilon\,c_-),\qquad\tau'=(\sqrt p,\sqrt\varepsilon\,c_+,-\sqrt\varepsilon\,c_-).
+\end{equation}
+Then \(|z|^2=p\), \(|\tau|=|\tau'|=1\), \(z\cdot\tau=z\cdot\tau'=p\) and \(\tau\cdot\tau'=p+\varepsilon(c_+^2-c_-^2)=q\). Let
+\[
+ s_1=\sqrt{1-q^2},\qquad e_\zt=\frac{\tau'-q\tau}{s_1},\qquad e_\zt'=\frac{\tau-q\tau'}{s_1},\qquad e_\zno=\frac{\tau\times\tau'}{s_1}.
+\]
+These are unit vectors. \(e_\zt\) is tangent to the unit sphere at \(\tau\), \(e_\zt'\) at \(\tau'\), and \(e_\zno\) is orthogonal to \(\tau\), \(\tau'\), \(e_\zt\), \(e_\zt'\). Let \(\iota\) be the reflection \(x_3\mapsto-x_3\). It fixes \(z\) and \(e_\zno\) (the third coordinate of \(\tau\times\tau'\) vanishes), and it exchanges \(\tau\) with \(\tau'\) and \(e_\zt\) with \(e_\zt'\).
+
+\emph{The functionals.} Let
+\begin{equation}\label{eq:c2-X}
+ X(\tau)=\bigl(f_a(\tau),f_b(\tau),\partial_{e_\zt}f(\tau),\partial_{e_\zno}f(\tau)\bigr),\qquad X(\tau')=\bigl(f_a(\tau'),f_b(\tau'),\partial_{e_\zt'}f(\tau'),\partial_{e_\zno}f(\tau')\bigr).
+\end{equation}
+We index the four components by \(0,1,\zt,\zno\). For the point \(z\) let
+\begin{equation}\label{eq:c2-Z}
+ Z=\bigl(f_b(z),f_a(z),\partial_2f(z),\partial_3f(z)\bigr),\qquad Z_\ast=(\gamma_0,h-\gamma_0,0,0).
+\end{equation}
+For the pair we take \(\tau_0=(\sqrt p,\sqrt\varepsilon,0)\), which is \(\tau\) for \(c=1\), the unit vector \(e=(z-p\tau_0)/\sqrt{p-p^2}=(\sqrt\varepsilon,-\sqrt p,0)\), which is orthogonal to \(\tau_0\), and
+\[
+ X_0=\bigl(f_a(\tau_0),f_b(\tau_0),\partial_ef(\tau_0)\bigr),
+\]
+with components indexed by \(0,1,e\). We define
+\begin{equation}\label{eq:c2-exdef}
+\begin{aligned}
+ \Sigma_+^\zex&=\tfrac12\Cov\bigl(X(\tau)+X(\tau')\bigm|Z\bigr),&\zv^\zex&=(F,\gamma,0,0)-\E\bigl[X(\tau)\bigm|Z=Z_\ast\bigr],\\
+ \Sigma_0^\zex&=\Cov\bigl(X_0\bigm|Z\bigr),&\zv_0^\zex&=(F,\gamma,0)-\E\bigl[X_0\bigm|Z=Z_\ast\bigr],
+\end{aligned}
+\qquad\zk_\zex=\frac{\xi'(q)-\xi'(p)}{1-\xi'(p)} .
+\end{equation}
+
+\begin{proposition}[Closed form]\label{prop:c2closed}
+For every \(p\in(0,1)\) and \(c\in(-1,1)\) the matrices \(\Sigma_+^\zex\) and \(\Sigma_0^\zex\) are positive definite and
+\begin{equation}\label{eq:c2-closed}
+ \Ltwo(c)=\frac12\log(1-c^2)-\frac12\log(1-\zk_\zex^2)+(\zv_0^\zex)\zT(\Sigma_0^\zex)^{-1}\zv_0^\zex-(\zv^\zex)\zT(\Sigma_+^\zex)^{-1}\zv^\zex .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the data at a point.} The quadratic form \(d\zT S^{-1}d\) in \eqref{eq:c2-K} does not change under an invertible linear change of the functionals that are prescribed, if the data \(d\) are changed accordingly. By homogeneity \(x\cdot\nabla f(x)=af_a(x)+bf_b(x)\). At \(\tau\) the prescribed functionals are \(f(\tau)\) and the three components of \(\nabla f(\tau)\), with data \((E,y\tau)\). Since \(b\ne a\), they are equivalent to \(X(\tau)\) with data \((F,\gamma,0,0)\): indeed \(F+\gamma=E\) and \(aF+b\gamma=y\). The same holds at \(\tau'\). At \(z\) the functionals \(f(z)\), \(\nabla f(z)\) with data \((h,\lambda z)\) are equivalent to \(Z\) with data \(Z_\ast\), because \(z\cdot\nabla f(z)=p\lambda\) gives \(f_b(z)=(p\lambda-ah)/(b-a)=\gamma_0\).
+
+\emph{Step 2: conditioning on \(Z\).} The four components of \(Z\) are uncorrelated. Indeed \(f_a\) and \(f_b\) are independent, \(\Cov(f_b(z),\partial_jf_b(z))=\rho p^{b-1}z_j=0\) for \(j=2,3\), in the same way \(\Cov(f_a(z),\partial_jf_a(z))=0\), and \(\Cov(\partial_2f(z),\partial_3f(z))=0\). Their variances are \(\frac\rho bp^b\), \(\alpha p^a\), \(\xi'(p)\), \(\xi'(p)\). So, for linear functionals \(X,X'\) of the field,
+\begin{align}
+ \E[X\mid Z=Z_\ast]&=\Cov(X,f_b(z))\frac{b\gamma_0}{\rho p^b}+\Cov(X,f_a(z))\frac{h-\gamma_0}{\alpha p^a},\label{eq:c2-cmean}\\
+ \Cov(X,X'\mid Z)&=\Cov(X,X')-\Cov(X,f_b(z))\Cov(X',f_b(z))\frac b{\rho p^b}-\frac{\Cov(X,f_a(z))\Cov(X',f_a(z))}{\alpha p^a}\notag\\
+ &\qquad-\sum_{j=2,3}\frac{\Cov(X,\partial_jf(z))\Cov(X',\partial_jf(z))}{\xi'(p)} .\label{eq:c2-ccov}
+\end{align}
+The quadratic form of the data of \(z\) alone is \(Q_z=\gamma_0^2b/(\rho p^b)+(h-\gamma_0)^2/(\alpha p^a)\). For Gaussian vectors, the quadratic form of the joint data is the quadratic form of the data of \(Z\) plus the conditional quadratic form of the rest. Hence the quadratic form of the triple is
+\[
+ Q_3=Q_z+(\zv^\zex,\zv')\zT\,\Cov\bigl((X(\tau),X(\tau'))\bigm|Z\bigr)^{-1}(\zv^\zex,\zv'),\qquad\zv'=(F,\gamma,0,0)-\E[X(\tau')\mid Z=Z_\ast].
+\]
+
+\emph{Step 3: symmetry.} The law of the field and the data \(Z=Z_\ast\) are invariant under \(\iota\), and \(\iota\) maps \(X(\tau)\) to \(X(\tau')\) component by component. Therefore \(\zv'=\zv^\zex\), and the conditional covariance of \((X(\tau),X(\tau'))\) has the form
+\[
+ \mathsf C=\begin{pmatrix}S_{11}&S_{12}\\S_{12}&S_{11}\end{pmatrix},\qquad S_{12}=S_{12}\zT ,
+\]
+since \(\Cov(X_i(\tau),X_j(\tau')\mid Z)=\Cov(X_i(\tau'),X_j(\tau)\mid Z)\). By Lemma 2.1 of \cite{E} the covariance matrix \(S\) of the triple is positive definite (the three points are linearly independent for \(|c|<1\), see Step 5), hence so is \(\mathsf C\). We have \(\Sigma_+^\zex=S_{11}+S_{12}\), and \(\mathsf C(\zu,\zu)=(\Sigma_+^\zex\zu,\Sigma_+^\zex\zu)\) for \(\zu\in\R^4\). So \(\zu\zT\Sigma_+^\zex\zu=\frac12(\zu,\zu)\zT\mathsf C(\zu,\zu)>0\) for \(\zu\ne0\), \(\Sigma_+^\zex\) is positive definite, \(\mathsf C^{-1}(\zv,\zv)=\bigl((\Sigma_+^\zex)^{-1}\zv,(\Sigma_+^\zex)^{-1}\zv\bigr)\) for \(\zv\in\R^4\), and
+\begin{equation}\label{eq:c2-Q3}
+ Q_3=Q_z+2(\zv^\zex)\zT(\Sigma_+^\zex)^{-1}\zv^\zex .
+\end{equation}
+
+\emph{Step 4: the pair and the point.} For the pair \((z,\tau_0)\) the span is the plane \(x_3=0\), and the prescribed functionals are equivalent to \(X_0\) with data \((F,\gamma,0)\) and to \((f_b(z),f_a(z),\partial_2f(z))\) with data \((\gamma_0,h-\gamma_0,0)\). The variable \(\partial_3f(z)\) is uncorrelated with these six variables, because every term of the covariances contains the scalar product of the third coordinate vector with one of \(z,\tau_0,e\), or with the second coordinate vector. So we may add \(\partial_3f(z)\) with datum \(0\) to the conditioning without changing anything, and
+\[
+ Q_2=Q_z+(\zv_0^\zex)\zT(\Sigma_0^\zex)^{-1}\zv_0^\zex,\qquad Q_1=Q_z .
+\]
+\(\Sigma_0^\zex\) is positive definite by Lemma 2.1 of \cite{E}.
+
+\emph{Step 5: the sum.} We insert \eqref{eq:c2-K} into \eqref{eq:c2-L2def}. The constants give \(\frac32-2+\frac12=0\). The multipliers are \(\lambda\) at \(z\) and \(y\) at \(\tau,\tau'\) in all three configurations, with \(V=\xi''(p)\) and \(V=B\), so the terms \(\Theta\) give \((\Theta_v(\lambda)+2\Theta_B(y))-2(\Theta_v(\lambda)+\Theta_B(y))+\Theta_v(\lambda)=0\). Taking the Schur complement with respect to \(z\),
+\[
+ \det\begin{pmatrix}p&p&p\\p&1&q\\p&q&1\end{pmatrix}=p\bigl((1-p)^2-(q-p)^2\bigr)=p\varepsilon^2(1-c^2),
+\]
+and the Gram determinants of the pair and of the point are \(p\varepsilon\) and \(p\). So the Gram terms give \(\frac12\log(p\varepsilon^2(1-c^2))-\log(p\varepsilon)+\frac12\log p=\frac12\log(1-c^2)\). In the same way, with \(\xi'(1)=1\), the determinants of \(\xi'\) of the Gram matrices are \(\xi'(p)\bigl((1-\xi'(p))^2-(\xi'(q)-\xi'(p))^2\bigr)\), \(\xi'(p)(1-\xi'(p))\) and \(\xi'(p)\), and these terms give \(-\frac12\log(1-\zk_\zex^2)\). Finally, by \eqref{eq:c2-Q3} and Step 4,
+\[
+ -\tfrac12Q_3+Q_2-\tfrac12Q_1=(\zv_0^\zex)\zT(\Sigma_0^\zex)^{-1}\zv_0^\zex-(\zv^\zex)\zT(\Sigma_+^\zex)^{-1}\zv^\zex .\qedhere
+\]
+\end{proof}
+
+\subsection{The reduced model and the entries}\label{ssec:c2-red}
+In the \emph{reduced model} the point \(z\) carries only the part of degree \(a\): we replace \(Z\) and \(Z_\ast\) by
+\[
+ Z^\zred=\bigl(f_a(z),\partial_2f_a(z),\partial_3f_a(z)\bigr),\qquad Z^\zred_\ast=(h,0,0),
+\]
+whose covariance is \(\zdiag(\alpha p^a,A,A)\), and \(\xi'(p)\) by \(A\) in the volume term. That is, with \(X(\tau)\), \(X(\tau')\), \(X_0\) as before, and, for the quadratic forms \(Q_0\), \(Q_+\) and the function \(\Ltwo^\zred\) in the last line, under the standing assumption \eqref{eq:c2-S},
+\begin{equation}\label{eq:c2-reddef}
+\begin{gathered}
+ \Sigma_+=\tfrac12\Cov\bigl(X(\tau)+X(\tau')\bigm|Z^\zred\bigr),\qquad\zv=(F,\gamma,0,0)-\E\bigl[X(\tau)\bigm|Z^\zred=Z^\zred_\ast\bigr],\\
+ \Sigma_0=\Cov\bigl(X_0\bigm|Z^\zred\bigr),\qquad\zv_0=(F,\gamma,0)-\E\bigl[X_0\bigm|Z^\zred=Z^\zred_\ast\bigr],\qquad\zk=\frac{\xi'(q)-A}{1-A},\\
+ \Ltwo^\zred(c)=\frac12\log(1-c^2)-\frac12\log(1-\zk^2)+Q_0-Q_+,\qquad Q_0=\zv_0\zT\Sigma_0^{-1}\zv_0,\quad Q_+=\zv\zT\Sigma_+^{-1}\zv .
+\end{gathered}
+\end{equation}
+Objects without superscript belong to the reduced model. Under \eqref{eq:c2-S} and for \(c\in(-1,1)\) the matrices \(\Sigma_+\) and \(\Sigma_0\) are positive definite, so that \(Q_+\) and \(Q_0\) are defined: for \(\Sigma_+\) this is Lemma~\ref{lem:c2ref}(a),(b) below (the scaled matrix \(\widetilde\Sigma=\mathsf M+\mathsf H\) is real symmetric, the smallest eigenvalue of \(\mathsf M\) is at least \(\ell_\ast\) and \(\|\mathsf H\|\le\ell_\ast/2\)), and for \(\Sigma_0\) it is the lower bound for the smallest eigenvalue of \(\Xi_0^{-1}\Sigma_0\Xi_0^{-1}\) in the proof of Proposition~\ref{prop:c2exact}, which uses only \eqref{eq:c2-Sig0} and \eqref{eq:c2-Kb}. Neither argument uses \(Q_+\) or \(Q_0\). We define and use \(Q_+\), \(Q_0\) and \(\Ltwo^\zred\) only under \eqref{eq:c2-S}. Outside \eqref{eq:c2-S} we make no claim: \(Z^\zred\) is not a subfamily of \(Z\) (the variables \(\partial_jf_a(z)\) and \(\partial_jf(z)\) are different), so the conditional covariances of the two models are not ordered, and the positivity of the exact matrices in Proposition~\ref{prop:c2closed} does not carry over.
+
+Given \(Z^\zred=Z^\zred_\ast\), the field \(f_b\) is unchanged, and \(f_a\) is a Gaussian field with mean \(hp^{-a/2}x_1^a\) and covariance kernel
+\begin{equation}\label{eq:c2-kern}
+ \zK(P,s),\qquad P=x_1y_1,\quad s=x_\perp\cdot y_\perp,\qquad\zK(P,s)=\alpha\bigl[(P+s)^a-P^a-aP^{a-1}s\bigr].
+\end{equation}
+Indeed \(\Cov(f_a(x),f_a(z))=\alpha p^{a/2}x_1^a\) and \(\Cov(f_a(x),\partial_jf_a(z))=\alpha ap^{(a-1)/2}x_1^{a-1}x_j\), so the conditional mean is \(\alpha p^{a/2}x_1^ah/(\alpha p^a)\) and the conditional covariance is \(\alpha(x\cdot y)^a-\alpha P^a-\alpha^2a^2p^{a-1}P^{a-1}s/A\), and \(A=\alpha ap^{a-1}\).
+
+\begin{lemma}[Geometry]\label{lem:c2geom}
+Let \(\sigma=\sqrt{(1-q)/(1+q)}=s_1/(1+q)\) and \(\nu=\sqrt{\varepsilon(1+c)/(1+q)}\). Then
+\begin{equation}\label{eq:c2-geom}
+\begin{gathered}
+ (e_\zt)_1=(e_\zt')_1=\sqrt p\,\sigma,\qquad\tau_\perp\cdot(e_\zt)_\perp=-p\sigma,\qquad\tau_\perp\cdot(e_\zt')_\perp=\tau'_\perp\cdot(e_\zt)_\perp=(1+\varepsilon c)\sigma,\\
+ |(e_\zt)_\perp|^2=1-p\sigma^2,\qquad(e_\zt)_\perp\cdot(e_\zt')_\perp=-q-p\sigma^2,\\
+ (e_\zno)_1=-\nu,\qquad\tau_\perp\cdot(e_\zno)_\perp=\tau'_\perp\cdot(e_\zno)_\perp=\sqrt p\,\nu,\qquad|(e_\zno)_\perp|^2=1-\nu^2,\\
+ (e_\zt)_\perp\cdot(e_\zno)_\perp=(e_\zt')_\perp\cdot(e_\zno)_\perp=\sqrt p\,\sigma\nu,\\
+ \tau_2=\tau_2'=\sqrt\varepsilon\,c_+,\qquad(e_\zt)_2=(e_\zt')_2=\sigma\sqrt\varepsilon\,c_+,\qquad(e_\zno)_2=\frac{2\sqrt p\sqrt\varepsilon\,c_-}{s_1},\qquad\frac{\sqrt\varepsilon\,c_-}{s_1}=\frac1{\sqrt{2(1+q)}} .
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have \(\tau_\perp\cdot\tau_\perp=\varepsilon\), \(\tau_\perp\cdot\tau'_\perp=\varepsilon c\) and \(1-q=\varepsilon(1-c)\). First, \((e_\zt)_1=\sqrt p(1-q)/s_1=\sqrt p\,\sigma\). Next \(\tau_\perp\cdot(e_\zt)_\perp=\varepsilon(c-q)/s_1\) and \(c-q=c(1-\varepsilon)-p=-p(1-c)\), so this is \(-p(1-q)/s_1=-p\sigma\). Also \(\tau'_\perp\cdot(e_\zt)_\perp=\varepsilon(1-qc)/s_1\) and \(1-qc=1-pc-\varepsilon c^2=(1-c)(1+\varepsilon c)\). The second line follows from \(|e_\zt|=1\) and \(e_\zt\cdot e_\zt'=(q-2q+q^3)/(1-q^2)=-q\). We have \(\tau\times\tau'=(-2\varepsilon c_+c_-,2\sqrt p\sqrt\varepsilon\,c_-,0)\), so \((e_\zno)_1=-\varepsilon\sqrt{1-c^2}/s_1\), and \(\varepsilon^2(1-c^2)/((1-q)(1+q))=\varepsilon(1+c)/(1+q)=\nu^2\). The other identities of the third line follow from \(e_\zno\cdot\tau=e_\zno\cdot\tau'=e_\zno\cdot e_\zt=e_\zno\cdot e_\zt'=0\) and \(|e_\zno|=1\). In the last line, \((e_\zt)_2=(\tau_2'-q\tau_2)/s_1=\sqrt\varepsilon\,c_+(1-q)/s_1\), and \(\varepsilon c_-^2/s_1^2=\varepsilon(1-c)/(2(1-q)(1+q))=1/(2(1+q))\).
+\end{proof}
+
+For the kernel \eqref{eq:c2-kern}, with \(v\) a direction at \(x\) and \(w\) a direction at \(y\),
+\begin{equation}\label{eq:c2-dk}
+\begin{aligned}
+ \partial_w\zK&=w_1x_1\zK_P+(x_\perp\cdot w_\perp)\zK_s,\\
+ \partial_v\partial_w\zK&=v_1w_1(P\zK_{PP}+\zK_P)+\bigl[v_1y_1(x_\perp\cdot w_\perp)+(v_\perp\cdot y_\perp)w_1x_1\bigr]\zK_{Ps}\\
+ &\quad+(v_\perp\cdot y_\perp)(x_\perp\cdot w_\perp)\zK_{ss}+(v_\perp\cdot w_\perp)\zK_s,
+\end{aligned}
+\end{equation}
+by the chain rule, and
+\begin{equation}\label{eq:c2-Kder}
+\begin{gathered}
+ \zK_s=\alpha a\bigl[(P+s)^{a-1}-P^{a-1}\bigr],\qquad\zK_{ss}=v_a(P+s)^{a-2},\\
+ \zK_P=\alpha a\bigl[(P+s)^{a-1}-P^{a-1}-(a-1)P^{a-2}s\bigr],\qquad\zK_{Ps}=v_a\bigl[(P+s)^{a-2}-P^{a-2}\bigr],\\
+ \zK_{PP}=v_a\bigl[(P+s)^{a-2}-P^{a-2}-(a-2)P^{a-3}s\bigr].
+\end{gathered}
+\end{equation}
+We write \(\zK^\circ=\zK(p,\varepsilon)\) and \(\zK^c=\zK(p,\varepsilon c)\), and similarly for the derivatives. These are the values at the pairs \((\tau,\tau)\) and \((\tau,\tau')\).
+
+\begin{lemma}[Entries of the reduced model]\label{lem:c2entries}
+In the order \(0,1,\zt,\zno\),
+\begin{equation}\label{eq:c2-Sig}
+ \Sigma_+=\begin{pmatrix}A_{00}&0&A_{0\zt}&A_{0\zno}\\0&\Gamma_{11}&\Gamma_{1\zt}&0\\A_{0\zt}&\Gamma_{1\zt}&A_{\zt\zt}+\Gamma_{\zt\zt}&A_{\zt\zno}\\A_{0\zno}&0&A_{\zt\zno}&A_{\zno\zno}+\Gamma_{\zno\zno}\end{pmatrix},\qquad\zv=\Bigl(F-h,\ \gamma,\ -ah\sigma,\ \frac{ah\nu}{\sqrt p}\Bigr),
+\end{equation}
+where
+\begin{equation}\label{eq:c2-A}
+\begin{aligned}
+ A_{00}&=\zK^\circ+\zK^c,\\
+ A_{0\zt}&=\sigma\bigl[p\zK_P^\circ-p\zK_s^\circ+p\zK_P^c+(1+\varepsilon c)\zK_s^c\bigr],\\
+ A_{0\zno}&=\sqrt p\,\nu\bigl[\zK_s^\circ+\zK_s^c-\zK_P^\circ-\zK_P^c\bigr],\\
+ A_{\zt\zt}&=\sigma^2p(p\zK_{PP}^\circ+\zK_P^\circ)-2\sigma^2p^2\zK_{Ps}^\circ+p^2\sigma^2\zK_{ss}^\circ+(1-p\sigma^2)\zK_s^\circ\\
+ &\quad+\sigma^2p(p\zK_{PP}^c+\zK_P^c)+2\sigma^2p(1+\varepsilon c)\zK_{Ps}^c+(1+\varepsilon c)^2\sigma^2\zK_{ss}^c-(q+p\sigma^2)\zK_s^c,\\
+ A_{\zno\zno}&=\sum_{\circ,c}\bigl[\nu^2(p\zK_{PP}+\zK_P)-2p\nu^2\zK_{Ps}+p\nu^2\zK_{ss}+(1-\nu^2)\zK_s\bigr],\\
+ A_{\zt\zno}&=\sqrt p\,\sigma\nu\bigl[-(p\zK_{PP}^\circ+\zK_P^\circ)+2p\zK_{Ps}^\circ-p\zK_{ss}^\circ+\zK_s^\circ\\
+ &\qquad\qquad-(p\zK_{PP}^c+\zK_P^c)-\varepsilon(1+c)\zK_{Ps}^c+(1+\varepsilon c)\zK_{ss}^c+\zK_s^c\bigr],
+\end{aligned}
+\end{equation}
+and
+\begin{equation}\label{eq:c2-Gam}
+ \Gamma_{11}=\frac\rho b(1+q^b),\qquad\Gamma_{1\zt}=\rho q^{b-1}s_1,\qquad\Gamma_{\zt\zt}=\rho\bigl[1-q^b+(b-1)q^{b-2}(1-q^2)\bigr],\qquad\Gamma_{\zno\zno}=\rho(1+q^{b-1}).
+\end{equation}
+In the order \(0,1,e\),
+\begin{equation}\label{eq:c2-Sig0}
+ \Sigma_0=\begin{pmatrix}\zK^\circ&0&A_{0e}\\0&\rho/b&0\\A_{0e}&0&A_{ee}+\rho\end{pmatrix},\qquad\zv_0=\Bigl(F-h,\ \gamma,\ -ah\sqrt{\varepsilon/p}\Bigr),
+\end{equation}
+with \(A_{0e}=\sqrt{p\varepsilon}\,(\zK_P^\circ-\zK_s^\circ)\) and \(A_{ee}=\varepsilon(p\zK_{PP}^\circ+\zK_P^\circ)-2p\varepsilon\zK_{Ps}^\circ+p\varepsilon\zK_{ss}^\circ+p\zK_s^\circ\).
+\end{lemma}
+\begin{proof}
+The entry \((i,j)\) of \(\Sigma_+=S_{11}+S_{12}\) is \(\Cov(X_i(\tau),X_j(\tau)\mid Z^\zred)+\Cov(X_i(\tau),X_j(\tau')\mid Z^\zred)\). The parts of degree \(a\) and \(b\) are independent, the first contributes to the indices \(0,\zt,\zno\) through the kernel \(\zK\), the second to \(1,\zt,\zno\) through \(\frac\rho b(x\cdot y)^b\). For both pairs \(P=p\), and \(s=\varepsilon\) for \((\tau,\tau)\), \(s=\varepsilon c\) for \((\tau,\tau')\).
+
+\emph{Degree \(a\).} We use \eqref{eq:c2-dk} and \eqref{eq:c2-geom}. For \(A_{0\zt}\): with \(x=y=\tau\), \(w=e_\zt\) we get \(p\sigma\zK_P^\circ-p\sigma\zK_s^\circ\), and with \(x=\tau\), \(y=\tau'\), \(w=e_\zt'\) we get \(p\sigma\zK_P^c+(1+\varepsilon c)\sigma\zK_s^c\). For \(A_{0\zno}\): \(w=e_\zno\) gives \(-\sqrt p\,\nu\zK_P+\sqrt p\,\nu\zK_s\) in both cases. For \(A_{\zt\zt}\): with \(x=y=\tau\), \(v=w=e_\zt\) the coefficients of \(P\zK_{PP}+\zK_P\), \(\zK_{Ps}\), \(\zK_{ss}\), \(\zK_s\) are \(p\sigma^2\), \(2\sqrt p\sigma\sqrt p(-p\sigma)\), \(p^2\sigma^2\), \(1-p\sigma^2\); with \(y=\tau'\), \(w=e_\zt'\) they are \(p\sigma^2\), \(2p\sigma^2(1+\varepsilon c)\), \((1+\varepsilon c)^2\sigma^2\), \(-(q+p\sigma^2)\). For \(A_{\zno\zno}\): \(v=w=e_\zno\) gives the coefficients \(\nu^2\), \(-2p\nu^2\), \(p\nu^2\), \(1-\nu^2\) in both cases. For \(A_{\zt\zno}\): with \(x=y=\tau\), \(v=e_\zt\), \(w=e_\zno\) the coefficients are \(-\sqrt p\sigma\nu\), \(\sqrt p\sigma\sqrt p\sqrt p\nu+(-p\sigma)(-\nu)\sqrt p=2p\sqrt p\sigma\nu\), \((-p\sigma)\sqrt p\nu\), \(\sqrt p\sigma\nu\); with \(y=\tau'\) they are \(-\sqrt p\sigma\nu\), \(\sqrt p\sigma\sqrt p\sqrt p\nu-(1+\varepsilon c)\sigma\nu\sqrt p=\sqrt p\sigma\nu(p-1-\varepsilon c)\), \((1+\varepsilon c)\sigma\sqrt p\nu\), \(\sqrt p\sigma\nu\), and \(p-1-\varepsilon c=-\varepsilon(1+c)\).
+
+\emph{Degree \(b\).} For the covariance \(\xi_b(x\cdot y)\), \(\xi_b(s)=\frac\rho bs^b\), we have \(\Cov(f_b(x),\partial_wf_b(y))=\xi_b'(x\cdot y)(x\cdot w)\) and \(\Cov(\partial_vf_b(x),\partial_wf_b(y))=\xi_b'(x\cdot y)(v\cdot w)+\xi_b''(x\cdot y)(v\cdot y)(x\cdot w)\). With \(e_\zt\cdot\tau=0\), \(e_\zt'\cdot\tau=e_\zt\cdot\tau'=s_1\), \(e_\zt\cdot e_\zt'=-q\) and the orthogonality of \(e_\zno\) to \(\tau,\tau',e_\zt,e_\zt'\) this gives \eqref{eq:c2-Gam}, and \(\Gamma_{1\zno}=\Gamma_{\zt\zno}=0\).
+
+\emph{The vector.} The conditional mean of \(f_a\) is \(hp^{-a/2}x_1^a\), with value \(h\) at \(\tau\) and derivative \(ahw_1/\sqrt p\) in a direction \(w\) at \(\tau\). With \((e_\zt)_1=\sqrt p\sigma\), \((e_\zno)_1=-\nu\) we get \(\zv\).
+
+\emph{The pair.} For \(\tau_0=(\sqrt p,\sqrt\varepsilon,0)\) and \(e=(\sqrt\varepsilon,-\sqrt p,0)\) we have \(P=p\), \(s=\varepsilon\), \(e_1(\tau_0)_1=\sqrt{p\varepsilon}\), \((\tau_0)_\perp\cdot e_\perp=-\sqrt{p\varepsilon}\), \(|e_\perp|^2=p\). So \eqref{eq:c2-dk} gives \(A_{0e}\) and \(A_{ee}\). For \(f_b\), \(\Var f_b(\tau_0)=\rho/b\), \(\Var\partial_ef_b(\tau_0)=\rho\) and the covariance is \(0\). The mean of \(\partial_ef_a(\tau_0)\) is \(ah\sqrt\varepsilon/\sqrt p\).
+\end{proof}
+
+\begin{lemma}[The exact model as a perturbation]\label{lem:c2pert}
+Let
+\begin{equation}\label{eq:c2-ag}
+\begin{aligned}
+ \mathbf a&=2A\Bigl(\sqrt\varepsilon\,c_+,\ 0,\ a\sigma\sqrt\varepsilon\,c_+,\ -(a-1)\frac{\nu\sqrt\varepsilon\,c_+}{\sqrt p}+\frac{2\sqrt p\sqrt\varepsilon\,c_-}{s_1}\Bigr),\\
+ \mathbf g&=2\eta\Bigl(0,\ \sqrt\varepsilon\,c_+,\ b\sigma\sqrt\varepsilon\,c_+,\ -(b-1)\frac{\nu\sqrt\varepsilon\,c_+}{\sqrt p}+\frac{2\sqrt p\sqrt\varepsilon\,c_-}{s_1}\Bigr),\\
+ \mathbf g_0&=2\sqrt{\rho/b}\;p^{b/2}\Bigl(0,\ 1,\ b\sigma,\ -\frac{b\nu}{\sqrt p}\Bigr).
+\end{aligned}
+\end{equation}
+Then \(\Sigma_+^\zex=\Sigma_++\Delta_+\) and \(\zv^\zex=\zv+\delta\zv\) with
+\begin{equation}\label{eq:c2-Delta}
+ \Delta_+=-\frac12\mathbf g_0\mathbf g_0\zT-\frac1{2\xi'(p)}\bigl(\mathbf a\mathbf g\zT+\mathbf g\mathbf a\zT+\mathbf g\mathbf g\zT\bigr)+\frac{\eta}{2A\xi'(p)}\mathbf a\mathbf a\zT,\qquad\delta\zv=\Bigl(\gamma_0,\ -\gamma_0,\ -\zeta\sigma,\ \frac{\zeta\nu}{\sqrt p}\Bigr).
+\end{equation}
+For the pair, \(\Sigma_0^\zex=\Sigma_0+\Delta_0\) and \(\zv_0^\zex=\zv_0+\delta\zv_0\), where \(\Delta_0\) is given by \eqref{eq:c2-Delta} without the three factors \(\frac12\) and with \(\mathbf a,\mathbf g,\mathbf g_0\) replaced by
+\begin{equation}\label{eq:c2-ag0}
+\begin{gathered}
+ \mathbf a^0=A\Bigl(\sqrt\varepsilon,\ 0,\ \frac{(a-1)\varepsilon}{\sqrt p}-\sqrt p\Bigr),\quad\mathbf g^0=\eta\Bigl(0,\ \sqrt\varepsilon,\ \frac{(b-1)\varepsilon}{\sqrt p}-\sqrt p\Bigr),\\
+ \mathbf g_0^0=\Bigl(0,\ \sqrt{\rho/b}\,p^{b/2},\ \sqrt{\rho b}\,p^{(b-1)/2}\sqrt\varepsilon\Bigr),
+\end{gathered}
+\end{equation}
+and \(\delta\zv_0=\bigl(\gamma_0,-\gamma_0,-\zeta\sqrt{\varepsilon/p}\bigr)\).
+\end{lemma}
+\begin{proof}
+A linear functional \(X\) of \((f_a,f_b)\) is a sum \(X^a+X^b\) of a functional of \(f_a\) and one of \(f_b\). For \(j=2,3\) put
+\[
+ \mathbf a_j(X)=\Cov(X,\partial_jf_a(z))=X^a\bigl[\alpha ap^{(a-1)/2}x_1^{a-1}x_j\bigr],
+\]
+\[
+ \mathbf g_j(X)=\Cov(X,\partial_jf_b(z))=X^b\bigl[\rho p^{(b-1)/2}x_1^{b-1}x_j\bigr],\qquad\mathbf g_0(X)=\frac{\Cov(X,f_b(z))}{\sqrt{\rho p^b/b}}=X^b\bigl[\sqrt{\rho/b}\,x_1^b\bigr],
+\]
+where \(X[\phi]\) is the functional applied to the function \(\phi\). In the reduced model the unconditional covariances of functionals at the unit points are the exact ones. The conditional covariance in the reduced model is \eqref{eq:c2-ccov} without the term of \(f_b(z)\) and with \(\partial_jf_a(z)\), \(A\) in place of \(\partial_jf(z)\), \(\xi'(p)\). Since \(\Cov(X,\partial_jf(z))=\mathbf a_j(X)+\mathbf g_j(X)\) and \(1/\xi'(p)-1/A=-\eta/(A\xi'(p))\), subtraction gives, with primes for the values at \(X'\),
+\begin{equation}\label{eq:c2-gendiff}
+ \Cov(X,X'\mid Z)-\Cov(X,X'\mid Z^\zred)=-\mathbf g_0\mathbf g_0'-\sum_{j=2,3}\Bigl[\frac{\mathbf a_j\mathbf g_j'+\mathbf g_j\mathbf a_j'+\mathbf g_j\mathbf g_j'}{\xi'(p)}-\frac{\eta\,\mathbf a_j\mathbf a_j'}{A\xi'(p)}\Bigr].
+\end{equation}
+By \eqref{eq:c2-cmean} the difference of the conditional means is \(\gamma_0\bigl(X^b[x_1^bp^{-b/2}]-X^a[x_1^ap^{-a/2}]\bigr)\).
+
+We apply this to the components of \(X^+=X(\tau)+X(\tau')\), recalling \(\Sigma_+=\frac12\Cov(X^+\mid\cdot)\). The functions \(x_1^kx_3\) are odd under \(\iota\) and \(X^+\) is invariant, so \(\mathbf a_3=\mathbf g_3=0\) on \(X^+\). For \(j=2\), with \(\phi=\alpha ap^{(a-1)/2}x_1^{a-1}x_2\) we have \(\phi(\tau)=\phi(\tau')=A\sqrt\varepsilon\,c_+\) and \(\partial_w\phi(\tau)=\alpha ap^{(a-1)/2}\bigl[(a-1)p^{(a-2)/2}w_1\tau_2+p^{(a-1)/2}w_2\bigr]\). With \eqref{eq:c2-geom} this is \(Aa\sigma\sqrt\varepsilon\,c_+\) for \(w=e_\zt\) at \(\tau\) and for \(w=e_\zt'\) at \(\tau'\), and \(A[-(a-1)\nu\sqrt\varepsilon\,c_+/\sqrt p+2\sqrt p\sqrt\varepsilon\,c_-/s_1]\) for \(w=e_\zno\). This gives \(\mathbf a\), and the same computation with \(b\) and \(\eta\) gives \(\mathbf g\). For \(\mathbf g_0\), the function \(\sqrt{\rho/b}\,x_1^b\) has value \(\sqrt{\rho/b}\,p^{b/2}\) at \(\tau\) and derivative \(\sqrt{\rho/b}\,bp^{(b-1)/2}w_1\). So \eqref{eq:c2-gendiff} gives \(\Delta_+\). The exact conditional mean of \(X(\tau)\) is \((h-\gamma_0,\gamma_0,\theta(e_\zt)_1/\sqrt p,\theta(e_\zno)_1/\sqrt p)\) with \(\theta=a(h-\gamma_0)+b\gamma_0=ah+\zeta\), which gives \(\delta\zv\).
+
+For the pair, \(\tau_0\) and \(e\) have vanishing third coordinate, so again only \(j=2\) contributes, and the same computation at \(\tau_0=(\sqrt p,\sqrt\varepsilon,0)\) with \(w=e=(\sqrt\varepsilon,-\sqrt p,0)\) gives \eqref{eq:c2-ag0} and \(\delta\zv_0\).
+\end{proof}
+
+\subsection{Sizes, scaling and the reference matrix}\label{ssec:c2-scale}
+From here on we assume \eqref{eq:c2-S}. In this subsection and the next two, \(c\) is real, \(c\in(-1,1)\).
+
+\begin{lemma}[The kernel]\label{lem:c2kern}
+Let \(\mathsf k=\frac{v_a}2p^{a-2}\). For complex \(s\) with \(|s|\le\varepsilon\), at \(P=p\),
+\begin{equation}\label{eq:c2-Kb}
+\begin{gathered}
+ \bigl|\zK(p,s)-\mathsf ks^2\bigr|\le\alpha2^a|s|^3,\qquad|\zK_s|\le v_a|s|,\qquad|\zK_{ss}|\le v_a,\\
+ |\zK_P|\le\tfrac12v_a(a-2)|s|^2,\qquad|\zK_{Ps}|\le v_a(a-2)|s|,\qquad|\zK_{PP}|\le\tfrac12v_a(a-2)(a-3)|s|^2 .
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\(\zK(p,s)=\alpha\sum_{j\ge2}\binom ajp^{a-j}s^j\), \(\alpha\binom a2=v_a/2\) and \(\sum_{j\ge3}\binom aj\le2^a\). The other bounds follow from \eqref{eq:c2-Kder} and Taylor's formula with integral remainder along the segment from \(p\) to \(p+s\), on which the modulus is at most \(p+\varepsilon=1\).
+\end{proof}
+
+\begin{lemma}[Sizes of the entries]\label{lem:c2size}
+For \(c\in(-1,1)\),
+\begin{equation}\label{eq:c2-sizeA}
+\begin{gathered}
+ A_{00}=\mathsf k\varepsilon^2(1+c^2)(1+O(\varepsilon))\ge\frac{v_a}8\varepsilon^2,\qquad|A_{0\zt}|\le C\sigma\varepsilon(1-c+\varepsilon),\qquad|A_{0\zno}|\le C\nu\varepsilon,\\
+ |A_{\zt\zt}|\le C\varepsilon(1-c),\qquad|A_{\zno\zno}|\le C\varepsilon,\qquad|A_{\zt\zno}|\le C\sigma\nu\varepsilon,
+\end{gathered}
+\end{equation}
+and
+\begin{equation}\label{eq:c2-sizeG}
+\begin{gathered}
+ b\Gamma_{11}=\rho(1+e^{-r})+O(\varepsilon re^{-r}),\qquad\sqrt b\,\Gamma_{1\zt}=\rho e^{-r}\sqrt{2r}\,\bigl(1+O(\varepsilon(1+r))\bigr),\\
+ \Gamma_{\zt\zt}=\rho\Phi(r)+O\bigl(\varepsilon r(1+r)e^{-r}\bigr),\qquad\Gamma_{\zno\zno}=\rho(1+e^{-r})+O(\varepsilon).
+\end{gathered}
+\end{equation}
+Moreover \(\nu^2\le2\varepsilon\), \(\sigma^2=r/(b(1+q))\), and for all \(r>0\)
+\begin{equation}\label{eq:c2-elem}
+ \frac r{1+r}\le1-e^{-r}\le\Phi(r)\le\Psi(r),\qquad\Psi-\Phi=e^{-r}(1-e^{-r}),\qquad0\le D(r)\le\min\bigl(\tfrac14,e^{-r}\bigr),
+\end{equation}
+\begin{equation}\label{eq:c2-sd}
+ \frac\sigma{\zd}\le\sqrt{\frac{1+r}{b(1+q)}}\le\sqrt{3\varepsilon},\qquad\zd:=\sqrt{\Phi(r)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{The elementary inequalities.} The first chain in \eqref{eq:c2-elem} follows from \(e^r\ge1+r\), and the identity is direct. Hence \(D=1-\Phi/\Psi\ge0\) and \(D\le e^{-r}(1-e^{-r})/(1-e^{-r})=e^{-r}\). For \(D\le\frac14\) put \(M(r)=\Psi(r)-4e^{-r}(1-e^{-r})=1-4e^{-r}+3e^{-2r}+2re^{-r}\). Then \(M(0)=0\), \(M(\infty)=1\) and \(M'(r)=e^{-r}\bigl(6(1-e^{-r})-2r\bigr)\). The function \(6(1-e^{-r})-2r\) vanishes at \(0\), increases up to \(r=\log3\) and then decreases to \(-\infty\), so \(M'\) changes sign once, from plus to minus, and \(M\ge\min(M(0),M(\infty))=0\). For \eqref{eq:c2-sd}: \(\sigma^2=(1-q)/(1+q)=r/(b(1+q))\), \(\Phi\ge r/(1+r)\), and \((1+r)/b\le(1+2R)/b\le3\varepsilon\) since \(r\le2R\) and \(R\ge1\). Also \(\nu^2=\varepsilon(1+c)/(1+q)\le2\varepsilon\).
+
+\emph{Degree \(a\).} By Lemma~\ref{lem:c2kern}, \(\zK^\circ=\varepsilon^2(\mathsf k+O(\varepsilon))\) and \(\zK^c=\varepsilon^2c^2(\mathsf k+O(\varepsilon))\), so \(A_{00}=\varepsilon^2(\mathsf k(1+c^2)+O(\varepsilon))\). If \(\varepsilon_1\le1/(2(a-2))\), then \(p^{a-2}\ge\frac12\), \(\mathsf k\ge v_a/4\), and the lower bound holds for \(\varepsilon_1\) small. For \(A_{0\zt}\), the terms \(p\zK_P\) are \(O(\varepsilon^2)\), and by \eqref{eq:c2-Kder} with \(p+\varepsilon=1\), \(p+\varepsilon c=q\),
+\[
+ -p\zK_s^\circ+(1+\varepsilon c)\zK_s^c=\alpha a\bigl[-(1-q^{a-1})+\varepsilon(1-p^{a-1})+\varepsilon c(q^{a-1}-p^{a-1})\bigr],
+\]
+and \(0\le1-q^{a-1}\le(a-1)(1-q)=(a-1)\varepsilon(1-c)\), while the other two terms are \(O(\varepsilon^2)\). For \(A_{0\zno}\) the bracket is \(O(\varepsilon)\). For \(A_{\zt\zt}\), all terms with a factor \(\sigma^2=\varepsilon(1-c)/(1+q)\) are \(O(\varepsilon(1-c))\), and the remaining terms are
+\[
+ \zK_s^\circ-q\zK_s^c=\alpha a\bigl[(1-q^a)-p^{a-1}(1-q)\bigr]=O(1-q)=O(\varepsilon(1-c)).
+\]
+For \(A_{\zno\zno}\), \(\nu^2\le2\varepsilon\) and \(\zK_s=O(\varepsilon)\). For \(A_{\zt\zno}\) the bracket in \eqref{eq:c2-A} is \(O(\varepsilon)\): by \eqref{eq:c2-Kder}, \(\zK_{ss}^\circ=v_a\), \(\zK_{ss}^c=v_aq^{a-2}\), so \(-p\zK_{ss}^\circ+(1+\varepsilon c)\zK_{ss}^c=v_a[(q^{a-2}-1)+\varepsilon+\varepsilon cq^{a-2}]=O(\varepsilon)\), and the other terms are \(O(\varepsilon)\) by \eqref{eq:c2-Kb}.
+
+\emph{Degree \(b\).} Let \(\tilde r=-b\log q\), so \(q^b=e^{-\tilde r}\). With \(y=1-q=r/b\le2\varepsilon\le\frac12\) we have \(y\le-\log(1-y)\le y+y^2\), so \(0\le\tilde r-r\le by^2=r\varepsilon(1-c)\le2\varepsilon r\) and
+\begin{equation}\label{eq:c2-qb}
+ 0\le e^{-r}-q^b\le2\varepsilon re^{-r}.
+\end{equation}
+This gives \(b\Gamma_{11}\). The numbers \(1/q\), \(1/q^2\), \((1+q)/2\), \((b-1)/b\) are \(1+O(\varepsilon)\) (recall \(1/b=\varepsilon/R\le\varepsilon\)). Since \(s_1=\sqrt{r/b}\sqrt{1+q}\), we get \(\sqrt b\,\Gamma_{1\zt}=\rho q^{b-1}\sqrt r\sqrt{1+q}=\rho e^{-r}\sqrt{2r}(1+O(\varepsilon(1+r)))\). Next \((b-1)q^{b-2}(1-q^2)=r(1-\frac1b)(1+q)q^{-2}q^b=2re^{-r}+O(\varepsilon r(1+r)e^{-r})\), which gives \(\Gamma_{\zt\zt}\). Finally \(q^{b-1}-e^{-r}=q^b(1/q-1)+(q^b-e^{-r})=O(\varepsilon)\).
+\end{proof}
+
+\emph{Scaling.} Let
+\begin{equation}\label{eq:c2-scal}
+ \Xi=\zdiag\bigl(\varepsilon,b^{-1/2},\zd,1\bigr),\qquad\widetilde\Sigma=\Xi^{-1}\Sigma_+\Xi^{-1},\qquad\tilde\zv=\Xi^{-1}\zv,\qquad Q_+=\tilde\zv\zT\widetilde\Sigma^{-1}\tilde\zv .
+\end{equation}
+Two features are essential. The component \(\zt\) is divided by \(\zd\), which is of order \(\sqrt r\) as \(r\to0\): the tangential derivative of the symmetric combination \(X(\tau)+X(\tau')\) degenerates as \(\tau'\to\tau\), and without this scaling the reference matrix below would degenerate. The component \(1\) is scaled by \(b^{-1/2}\), not by \(\varepsilon\), which makes all bounds below independent of \(n\), except through the single component \(\tilde\zv_1=\gamma\sqrt b\). The reference matrix is the block diagonal matrix
+\begin{equation}\label{eq:c2-M}
+ \mathsf M=\Bigl(\frac{A_{00}}{\varepsilon^2}\Bigr)\oplus\rho\begin{pmatrix}1+e^{-r}&\vartheta_r\\\vartheta_r&1\end{pmatrix}\oplus\rho(1+e^{-r}),\qquad\vartheta_r=\frac{e^{-r}\sqrt{2r}}{\zd},
+\end{equation}
+with blocks for the indices \(\{0\}\), \(\{1,\zt\}\), \(\{\zno\}\), and we put \(\mathsf H=\widetilde\Sigma-\mathsf M\).
+
+\begin{lemma}[Reference matrix and error]\label{lem:c2ref}
+For \(c\in(-1,1)\):
+\begin{enumerate}
+\item[(a)] \(\mathsf M\) is positive definite with smallest eigenvalue at least \(\ell_\ast=\min(v_a/8,\rho/3)\).
+\item[(b)] \(\mathsf H_{00}=\mathsf H_{01}=\mathsf H_{1\zno}=0\), and
+\begin{gather*}
+ |\mathsf H_{0\zt}|\le C\sqrt{\frac{1+r}b}\,(1-c+\varepsilon)\le C\sqrt\varepsilon,\qquad|\mathsf H_{0\zno}|\le C\sqrt\varepsilon,\qquad|\mathsf H_{11}|\le C\varepsilon,\qquad|\mathsf H_{1\zt}|\le C\varepsilon,\\
+ |\mathsf H_{\zt\zt}|\le C\varepsilon,\qquad|\mathsf H_{\zt\zno}|\le C\varepsilon^2,\qquad|\mathsf H_{\zno\zno}|\le C\varepsilon .
+\end{gather*}
+In particular \(\|\mathsf H\|\le C\sqrt\varepsilon\le\ell_\ast/2\), so \(\widetilde\Sigma\) is invertible and \(\|\widetilde\Sigma^{-1}\|\le2/\ell_\ast\).
+\item[(c)] \(\tilde\zv=\bigl((F-h)/\varepsilon,\ \gamma\sqrt b,\ -ah\sigma/\zd,\ ah\nu/\sqrt p\bigr)\) with \(|\tilde\zv_0|\le C\), \(|\tilde\zv_1|\le2\zn\), \(|\tilde\zv_\zt|\le C\sqrt{(1+r)/b}\le C\sqrt\varepsilon\), \(|\tilde\zv_\zno|\le C\sqrt\varepsilon\). In particular \(|\tilde\zv|^2\le C(1+\zn^2)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The determinant of the middle block is \(\rho^2(1+e^{-r}-2re^{-2r}/\Phi)=\rho^2\Psi/\Phi\ge\rho^2\), because \(\Phi(1+e^{-r})-2re^{-2r}=\Psi\), and by \eqref{eq:c2-elem}. Its trace is at most \(3\rho\), so its smallest eigenvalue is at least \(\rho/3\). The other blocks are at least \(v_a/8\) and \(\rho\) by \eqref{eq:c2-sizeA}.
+
+(b) The entries of \(\widetilde\Sigma\) are \(A_{00}/\varepsilon^2\), \(0\), \(A_{0\zt}/(\varepsilon\zd)\), \(A_{0\zno}/\varepsilon\) in the first row, then \(b\Gamma_{11}\), \(\sqrt b\Gamma_{1\zt}/\zd\), \(0\), then \((A_{\zt\zt}+\Gamma_{\zt\zt})/\zd^2\), \(A_{\zt\zno}/\zd\), and \(A_{\zno\zno}+\Gamma_{\zno\zno}\). We use Lemma~\ref{lem:c2size}, \(\sqrt r/\zd\le\sqrt{1+r}\) and \(1-c=r/R\). For \(\mathsf H_{0\zt}\): \(|A_{0\zt}|/(\varepsilon\zd)\le C(\sigma/\zd)(1-c+\varepsilon)\). For \(\mathsf H_{11}=\rho(q^b-e^{-r})\) use \eqref{eq:c2-qb} and \(re^{-r}\le1\). For \(\mathsf H_{1\zt}\): \(\rho e^{-r}\sqrt{2r}\,O(\varepsilon(1+r))/\zd=O(\varepsilon(1+r)^{3/2}e^{-r})\). For \(\mathsf H_{\zt\zt}=(A_{\zt\zt}+\Gamma_{\zt\zt}-\rho\Phi)/\Phi\): \(|A_{\zt\zt}|/\Phi\le C\varepsilon(1-c)(1+r)/r=C\varepsilon(1+r)/R\le C\varepsilon\), and \(O(\varepsilon r(1+r)e^{-r})/\Phi=O(\varepsilon(1+r)^2e^{-r})\). For \(\mathsf H_{\zt\zno}\): \(|A_{\zt\zno}|/\zd\le C(\sigma/\zd)\nu\varepsilon\le C\varepsilon^2\). The norm of \(\mathsf H\) is at most its Hilbert--Schmidt norm. If \(\varepsilon_1\) is small, \(\|\mathsf H\|\le\ell_\ast/2\), and \(\widetilde\Sigma=\mathsf M(I+\mathsf M^{-1}\mathsf H)\) is invertible with \(\|\widetilde\Sigma^{-1}\|\le2/\ell_\ast\).
+
+(c) This is \eqref{eq:c2-Sig}, Lemma~\ref{lem:c2data}(b), (d), (e), \eqref{eq:c2-sd} and \(\nu^2\le2\varepsilon\).
+\end{proof}
+
+\begin{lemma}[Perturbation]\label{lem:c2P}
+Let \(\mathsf M\) and \(\mathsf H\) be complex symmetric matrices (\(\mathsf M\zT=\mathsf M\), without conjugation), \(\mathsf M\) invertible with \(\|\mathsf M^{-1}\|\le1/\ell\) and \(\|\mathsf H\|\le\ell/2\). Then \(\mathsf M+\mathsf H\) is invertible, \(\|(\mathsf M+\mathsf H)^{-1}\|\le2/\ell\), and for every vector \(\zv\), with \(\zu=\mathsf M^{-1}\zv\),
+\[
+ \zv\zT(\mathsf M+\mathsf H)^{-1}\zv=\zv\zT\mathsf M^{-1}\zv-\zu\zT\mathsf H\zu+\mathrm{rem},\qquad|\mathrm{rem}|\le\frac2\ell|\mathsf H\zu|^2 .
+\]
+Here \(\|\cdot\|\) is the operator norm for the Hermitian norm \(|\cdot|\) on \(\mathbb C^k\).
+\end{lemma}
+\begin{proof}
+The Neumann series gives the invertibility and the bound. We have
+\[
+ (\mathsf M+\mathsf H)^{-1}=\mathsf M^{-1}-\mathsf M^{-1}\mathsf H\mathsf M^{-1}+\mathsf M^{-1}\mathsf H(\mathsf M+\mathsf H)^{-1}\mathsf H\mathsf M^{-1},
+\]
+as one checks by multiplying with \(\mathsf M+\mathsf H\). By symmetry \(\zv\zT\mathsf M^{-1}\mathsf H\mathsf M^{-1}\zv=\zu\zT\mathsf H\zu\), and the last term gives \((\mathsf H\zu)\zT(\mathsf M+\mathsf H)^{-1}(\mathsf H\zu)\). For a bilinear form, \(|x\zT\mathsf By|\le|x|\,\|\mathsf B\|\,|y|\).
+\end{proof}
+
+\subsection{The limit of the reduced exponent}\label{ssec:c2-lim}
+\begin{lemma}\label{lem:c2Qp}
+Uniformly in \(c\in(-1,1)\),
+\begin{equation}\label{eq:c2-Qp}
+ Q_+=\frac{(F-h)^2}{A_{00}}+\frac{\gamma^2b}{\rho}\,\frac{\Phi(r)}{\Psi(r)}+O\Bigl(\frac1R\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(\tilde\zv=\tilde\zv'+\delta\) with \(\tilde\zv'=(\tilde\zv_0,\tilde\zv_1,0,0)\) and \(\delta=(0,0,\tilde\zv_\zt,\tilde\zv_\zno)\). The inverse of the middle block of \(\mathsf M\) is \(\frac{\Phi}{\rho\Psi}\bigl(\begin{smallmatrix}1&-\vartheta_r\\-\vartheta_r&1+e^{-r}\end{smallmatrix}\bigr)\), so
+\[
+ \zu_0:=\mathsf M^{-1}\tilde\zv'=\Bigl(\frac{\tilde\zv_0\varepsilon^2}{A_{00}},\ \frac{\tilde\zv_1\Phi}{\rho\Psi},\ -\frac{\tilde\zv_1\vartheta_r\Phi}{\rho\Psi},\ 0\Bigr),\qquad\tilde\zv'^{\mathsf T}\mathsf M^{-1}\tilde\zv'=\frac{(F-h)^2}{A_{00}}+\frac{\gamma^2b}\rho\frac\Phi\Psi .
+\]
+By Lemma~\ref{lem:c2ref}, \eqref{eq:c2-elem} and \(\sqrt r/\zd\le\sqrt{1+r}\),
+\begin{equation}\label{eq:c2-u0}
+ |\zu_{0,0}|\le C,\qquad|\zu_{0,1}|\le\frac{2\zn}\rho,\qquad|\zu_{0,\zt}|\le\frac{2\zn}\rho e^{-r}\sqrt{2(1+r)} .
+\end{equation}
+We apply Lemma~\ref{lem:c2P} with \(\ell=\ell_\ast\) to \(\mathsf M\), \(\mathsf H\), \(\tilde\zv\). With \(\zu=\mathsf M^{-1}\tilde\zv=\zu_0+\mathsf M^{-1}\delta\),
+\[
+ Q_+-\tilde\zv'^{\mathsf T}\mathsf M^{-1}\tilde\zv'=2\delta\zT\zu_0+\delta\zT\mathsf M^{-1}\delta-\zu\zT\mathsf H\zu+\mathrm{rem}.
+\]
+We use \(\zn/\sqrt b\le C/R\), \(\varepsilon\zn^2\le C/R\) and \(\varepsilon\le C/R\) from Lemma~\ref{lem:c2data}(a).
+
+(1) \(2\delta\zT\zu_0=2\tilde\zv_\zt\zu_{0,\zt}\) is at most \(C\sqrt{(1+r)/b}\,\zn e^{-r}\sqrt{1+r}\le C\zn/\sqrt b\le C/R\).
+
+(2) \(\delta\zT\mathsf M^{-1}\delta\le|\delta|^2/\ell_\ast\le C\varepsilon\).
+
+(3) \(\zu_0\zT\mathsf H\zu_0=2\mathsf H_{0\zt}\zu_{0,0}\zu_{0,\zt}+\mathsf H_{11}\zu_{0,1}^2+2\mathsf H_{1\zt}\zu_{0,1}\zu_{0,\zt}+\mathsf H_{\zt\zt}\zu_{0,\zt}^2\). The first term is at most \(C\sqrt{(1+r)/b}\,\zn e^{-r}\sqrt{1+r}\le C/R\), the others are at most \(C\varepsilon\zn^2\le C/R\).
+
+(4) The components of \(\mathsf H\zu_0\) are: \(\mathsf H_{0\zt}\zu_{0,\zt}=O(\zn/\sqrt b)\); \(\mathsf H_{11}\zu_{0,1}+\mathsf H_{1\zt}\zu_{0,\zt}=O(\varepsilon\zn)\); \(\mathsf H_{0\zt}\zu_{0,0}+\mathsf H_{1\zt}\zu_{0,1}+\mathsf H_{\zt\zt}\zu_{0,\zt}=O(\sqrt\varepsilon+\varepsilon\zn)\); \(\mathsf H_{0\zno}\zu_{0,0}+\mathsf H_{\zt\zno}\zu_{0,\zt}=O(\sqrt\varepsilon+\varepsilon^2\zn)\). Since \(\varepsilon\zn=\sqrt\varepsilon\sqrt{\varepsilon\zn^2}\le C\sqrt\varepsilon\), we get \(|\mathsf H\zu_0|\le C(\sqrt\varepsilon+1/R)\). With \(\mathbf w=\mathsf M^{-1}\delta\), \(|\mathbf w|\le C\sqrt\varepsilon\), we have \(\zu\zT\mathsf H\zu-\zu_0\zT\mathsf H\zu_0=2\mathbf w\zT\mathsf H\zu_0+\mathbf w\zT\mathsf H\mathbf w=O(\varepsilon+1/R^2)\), and \(|\mathsf H\zu|\le|\mathsf H\zu_0|+\|\mathsf H\||\mathbf w|\le C(\sqrt\varepsilon+1/R)\), so \(|\mathrm{rem}|\le C(\varepsilon+1/R^2)\).
+
+Altogether the difference is \(O(1/R)\).
+\end{proof}
+
+\begin{lemma}\label{lem:c2Q0vol}
+We have
+\begin{equation}\label{eq:c2-Q0}
+ Q_0=\frac{\gamma^2b}\rho+\frac{(F-h)^2}{\zK^\circ}+O(\varepsilon),
+\end{equation}
+and, uniformly in \(c\in(-1,1)\),
+\begin{equation}\label{eq:c2-vol}
+ -\frac12\log(1-\zk^2)=-\frac12\log(1-e^{-2r})+O(\varepsilon).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:c2-Sig0} and the Schur complement,
+\[
+ Q_0=\frac{\gamma^2b}\rho+\frac{(F-h)^2}{\zK^\circ}+\frac{\bigl(\zv_{0,e}-A_{0e}(F-h)/\zK^\circ\bigr)^2}{A_{ee}+\rho-A_{0e}^2/\zK^\circ}.
+\]
+The matrix \(\bigl(\begin{smallmatrix}\zK^\circ&A_{0e}\\A_{0e}&A_{ee}\end{smallmatrix}\bigr)\) is a conditional covariance, hence positive semidefinite, so the denominator is at least \(\rho\). In the numerator \(\zv_{0,e}=O(\sqrt\varepsilon)\), \(A_{0e}=O(\varepsilon^{3/2})\) by \eqref{eq:c2-Kb}, \(F-h=O(\varepsilon)\) by Lemma~\ref{lem:c2data}(d) and \(\zK^\circ\ge v_a\varepsilon^2/8\). So the last term is \(O(\varepsilon)\).
+
+For \eqref{eq:c2-vol}, \(1-\zk=(1-\xi'(q))/(1-A)\) and \(1-\xi'(q)=\rho(1-q^{b-1})+(1-\rho)(1-q^{a-1})\). Write \(q^{b-1}=e^{-r'}\). Since \(-\log q=y(1+O(y))\) with \(y=r/b\le2\varepsilon\), we have \(r'/r=1+O(\varepsilon)\). The function \(\phi(r)=\log(1-e^{-r})\) satisfies \(0<r\phi'(r)=r/(e^r-1)\le1\), so \(|\phi(r')-\phi(r)|\le|\log(r'/r)|\le C\varepsilon\). Next \((1-\rho)(1-q^{a-1})\le v_ar/b\), and \(r/(1-e^{-r'})\le C(1+r)\), \((1+r)/b\le3\varepsilon\), so \(1-\xi'(q)=\rho(1-e^{-r'})(1+O(\varepsilon))\). Finally \(1-A=\rho+(1-\rho)(1-p^{a-1})=\rho(1+O(\varepsilon))\). Hence \(\log(1-\zk)=\log(1-e^{-r})+O(\varepsilon)\). In particular \(1-\zk=(1-e^{-r})(1+O(\varepsilon))\), so \(|\zk-e^{-r}|\le C\varepsilon\), and \(\log(1+\zk)=\log(1+e^{-r})+O(\varepsilon)\).
+\end{proof}
+
+\begin{proposition}\label{prop:c2lim}
+Assume \eqref{eq:c2-S}. Then for all \(c\in(-1,1)\)
+\begin{equation}\label{eq:c2-lim}
+ \bigl|\Ltwo^\zred(c)-G(c)\bigr|\le\frac{C_2}R .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:c2-reddef}, \eqref{eq:c2-Qp}, \eqref{eq:c2-Q0}, \eqref{eq:c2-vol} and \(\varepsilon\le C/R\),
+\[
+ \Ltwo^\zred=\frac12\log(1-c^2)-\frac12\log(1-e^{-2r})+(F-h)^2\Bigl[\frac1{\zK^\circ}-\frac1{A_{00}}\Bigr]+\frac{\gamma^2b}\rho\Bigl(1-\frac\Phi\Psi\Bigr)+O\Bigl(\frac1R\Bigr).
+\]
+Since \(A_{00}=\zK^\circ+\zK^c\), Lemma~\ref{lem:c2kern} and \eqref{eq:c2-sizeA} give
+\[
+ \frac1{\zK^\circ}-\frac1{A_{00}}=\frac{\zK^c}{\zK^\circ A_{00}}=\frac1{\mathsf k\varepsilon^2}\,\frac{c^2}{1+c^2}\,(1+O(\varepsilon)).
+\]
+By Lemma~\ref{lem:c2data}(d) and \eqref{eq:c2-S},
+\[
+ \frac{(F-h)^2}{\mathsf k\varepsilon^2}=\frac{(tv_a/2)^2}{(v_a/2)p^{a-2}}+O\Bigl(\frac1R\Bigr)=\frac{t^2v_a}2+O\Bigl(\varepsilon+\frac1R\Bigr)=\frac w2+O\Bigl(\frac1R\Bigr).
+\]
+So the third term is \(\frac w2\frac{c^2}{1+c^2}+O(1/R)\). By \eqref{eq:c2-elem}, \(1-\Phi/\Psi=D(r)\in[0,\frac14]\), and by Lemma~\ref{lem:c2data}(e) the fourth term is \(\zn^2D(r)+O(1/R)\). The sum is \(G(c)+O(1/R)\), see \eqref{eq:c2-G}.
+\end{proof}
+
+\subsection{The exact model and the reduced model}\label{ssec:c2-exact}
+\begin{proposition}\label{prop:c2exact}
+Assume \eqref{eq:c2-S}. Then for all \(c\in(-1,1)\)
+\begin{equation}\label{eq:c2-exact}
+ \bigl|\Ltwo(c)-\Ltwo^\zred(c)\bigr|\le C_4\,b\,(1+\zn^2)\,p^b\le C_4\,b\,(1+\zn^2)\,e^{-R}.
+\end{equation}
+\end{proposition}
+There is no assumption on \(1-c^2\): the bound is uniform up to both ends of the interval. Together with \eqref{eq:c2-lim} this gives \(|\Ltwo-G|\le C/R\) on all of \((-1,1)\). Compare Lemma~\ref{lem:reduction}.
+\begin{proof}
+By Proposition~\ref{prop:c2closed} and \eqref{eq:c2-reddef} we have to compare the three terms. We use Lemma~\ref{lem:c2pert} and scale with \(\Xi\): \(\tilde{\mathbf a}=\Xi^{-1}\mathbf a\), and so on.
+
+\emph{Scaled sizes.} We use \eqref{eq:c2-sd}, \(\nu\le\sqrt{2\varepsilon}\), \(0\le c_\pm\le1\), \(\sqrt\varepsilon c_-/s_1\le1\) (Lemma~\ref{lem:c2geom}), \(\sqrt{b\varepsilon}=\sqrt R\) and \(1/\varepsilon=b/R\). From \eqref{eq:c2-ag},
+\begin{gather*}
+ \tilde{\mathbf a}_0=\frac{2Ac_+}{\sqrt\varepsilon},\qquad|\tilde{\mathbf a}_\zt|=2Aa\frac\sigma\zd\sqrt\varepsilon\,c_+\le C\varepsilon,\qquad|\tilde{\mathbf a}_\zno|\le C,\qquad\text{so }|\tilde{\mathbf a}|\le\frac C{\sqrt\varepsilon};\\
+ |\tilde{\mathbf g}_1|=2\eta\sqrt b\sqrt\varepsilon\,c_+\le2\eta\sqrt R,\qquad|\tilde{\mathbf g}_\zt|=2\eta b\frac\sigma\zd\sqrt\varepsilon\,c_+\le C\eta R,\\
+ |\tilde{\mathbf g}_\zno|\le C\eta(R+1),\qquad\text{so }|\tilde{\mathbf g}|\le C\eta R;\\
+ \tilde{\mathbf g}_0=2\sqrt\rho\,p^{b/2}\Bigl(0,\ 1,\ \frac{\sqrt b\,\sigma}\zd,\ -\frac{\sqrt b\,\nu}{\sqrt p}\Bigr),\qquad\frac{\sqrt b\,\sigma}\zd\le\sqrt{3R},\qquad\text{so }|\tilde{\mathbf g}_0|^2\le CRp^b .
+\end{gather*}
+The component \(\zt\) is the point: the tangential derivative of the symmetric combination vanishes proportionally to \(s_1\) as \(c\to1\), so \(\mathbf a_\zt\), \(\mathbf g_\zt\), \(\mathbf g_{0,\zt}\) all contain the factor \(\sigma\), and remain bounded after division by \(\zd\). With \(\xi'(p)\ge A\ge(1-\rho)2^{1-a}\), \(\eta\le2\rho p^b\), \(R/\sqrt\varepsilon=b\sqrt\varepsilon\le b\), \(1/\varepsilon\le b\) and \(\eta R^2\le1\) (for \(R_2\) large),
+\begin{equation}\label{eq:c2-Dt}
+ \|\Xi^{-1}\Delta_+\Xi^{-1}\|\le\frac12|\tilde{\mathbf g}_0|^2+\frac1{\xi'(p)}\Bigl(|\tilde{\mathbf a}||\tilde{\mathbf g}|+\frac12|\tilde{\mathbf g}|^2\Bigr)+\frac{\eta}{2A\xi'(p)}|\tilde{\mathbf a}|^2\le C\Bigl[Rp^b+\frac{\eta R}{\sqrt\varepsilon}+\eta^2R^2+\frac\eta\varepsilon\Bigr]\le Cbp^b .
+\end{equation}
+By Lemma~\ref{lem:c2data}(c),
+\begin{equation}\label{eq:c2-dv}
+ |\Xi^{-1}\delta\zv|\le\frac{\gamma_0}\varepsilon+\gamma_0\sqrt b+\zeta\frac\sigma\zd+\frac{\zeta\nu}{\sqrt p}\le C\bigl(bp^b+\sqrt b\,p^b+bp^b\sqrt\varepsilon\bigr)\le Cbp^b .
+\end{equation}
+
+\emph{The quadratic form \(Q_+\).} Put \(\tilde\Delta=\Xi^{-1}\Delta_+\Xi^{-1}\) and \(\delta\tilde\zv=\Xi^{-1}\delta\zv\). By Lemma~\ref{lem:c2ref}, \(\|\widetilde\Sigma^{-1}\|\le2/\ell_\ast\) and \(|\tilde\zv|^2\le C(1+\zn^2)\). By \eqref{eq:c2-Dt} and \(b^3e^{-R/2}\le1/R\) we have \(\|\tilde\Delta\|\le\ell_\ast/4\) for \(R_2\) large, hence \(\|(\widetilde\Sigma+\tilde\Delta)^{-1}\|\le4/\ell_\ast\). Since \((\widetilde\Sigma+\tilde\Delta)^{-1}-\widetilde\Sigma^{-1}=-(\widetilde\Sigma+\tilde\Delta)^{-1}\tilde\Delta\widetilde\Sigma^{-1}\),
+\begin{equation}\label{eq:c2-qdiff}
+ \bigl|(\tilde\zv+\delta\tilde\zv)\zT(\widetilde\Sigma+\tilde\Delta)^{-1}(\tilde\zv+\delta\tilde\zv)-\tilde\zv\zT\widetilde\Sigma^{-1}\tilde\zv\bigr|\le\frac8{\ell_\ast^2}\|\tilde\Delta\||\tilde\zv|^2+\frac8{\ell_\ast}|\delta\tilde\zv||\tilde\zv|+\frac4{\ell_\ast}|\delta\tilde\zv|^2\le Cb(1+\zn^2)p^b .
+\end{equation}
+The left side is \(|Q_+^\zex-Q_+|\).
+
+\emph{The quadratic form \(Q_0\).} We scale with \(\Xi_0=\zdiag(\varepsilon,b^{-1/2},1)\). By \eqref{eq:c2-Sig0} and \eqref{eq:c2-Kb},
+\[
+ \Xi_0^{-1}\Sigma_0\Xi_0^{-1}=\begin{pmatrix}\zK^\circ/\varepsilon^2&0&A_{0e}/\varepsilon\\0&\rho&0\\A_{0e}/\varepsilon&0&A_{ee}+\rho\end{pmatrix},\qquad\frac{A_{0e}}\varepsilon=O(\sqrt\varepsilon),\quad A_{ee}=O(\varepsilon),
+\]
+so its smallest eigenvalue is at least \(\frac12\min(v_a/8,\rho)\) for \(\varepsilon_1\) small, and \(|\Xi_0^{-1}\zv_0|\le C(1+\zn)\). From \eqref{eq:c2-ag0}, \(|\Xi_0^{-1}\mathbf a^0|\le C/\sqrt\varepsilon\), \(|\Xi_0^{-1}\mathbf g^0|\le C\eta(R+1)\), \(|\Xi_0^{-1}\mathbf g_0^0|^2\le CRp^b\) and \(|\Xi_0^{-1}\delta\zv_0|\le Cbp^b\). The same computation as in \eqref{eq:c2-Dt}, \eqref{eq:c2-qdiff} gives
+\begin{equation}\label{eq:c2-q0diff}
+ |Q_0^\zex-Q_0|\le Cb(1+\zn^2)p^b .
+\end{equation}
+
+\emph{The volume term.} We have \(1-\zk_\zex=(1-\xi'(q))/(1-\xi'(p))\) and \(1+\zk_\zex=(1+\xi'(q)-2\xi'(p))/(1-\xi'(p))\), and the same for \(\zk\) with \(A\) in place of \(\xi'(p)=A+\eta\). So
+\[
+ \log(1-\zk_\zex^2)-\log(1-\zk^2)=\log\frac{1+\xi'(q)-2A-2\eta}{1+\xi'(q)-2A}-2\log\frac{1-A-\eta}{1-A}.
+\]
+Here \(1-A\ge\rho\), and, since \(\xi'(q)\ge(1-\rho)q^{a-1}\) and \(q^{a-1}-p^{a-1}\ge-(a-1)\varepsilon\),
+\[
+ 1+\xi'(q)-2A\ge(1-A)+(1-\rho)(q^{a-1}-p^{a-1})\ge\rho-v_a\varepsilon\ge\frac\rho2 .
+\] Since \(\eta\le2\rho e^{-R}\le\rho/8\), both logarithms on the right are \(O(\eta)=O(p^b)\).
+
+Summing the three differences gives \eqref{eq:c2-exact}.
+\end{proof}
+
+\subsection{The limit inequality}\label{ssec:c2-G}
+The next lemma concerns only the explicit function \(G\) of \eqref{eq:c2-G}, with parameters \(n\), \(R\), \(w\).
+
+\begin{lemma}\label{lem:c2G}
+Let \(0<w<1\), \(C_T\ge0\) and \(\kappa_\ast=(1-w)/64\). There is \(R_1=R_1(w,C_T)\) such that the following holds. If \(0<n\le1\), \(R\ge R_1\) and \(T_{\lim}\ge-C_T/R\), then
+\begin{equation}\label{eq:c2-Gneg}
+ G(c)\le-\kappa_\ast\qquad\text{for }\tfrac14\le|c|<1 .
+\end{equation}
+Moreover, for all \(c\in(-1,1)\) and every \(R>0\), \(G_0''(c)\le-(1-w)\) and \(G_0(c)\le-(1-w)c^2/2\).
+\end{lemma}
+\begin{proof}
+\emph{The bulk term.} We have
+\[
+ G_0''(c)=-\frac{1+c^2}{(1-c^2)^2}+w\,\frac{1-3c^2}{(1+c^2)^3}\le-1+w,
+\]
+and \(G_0(0)=G_0'(0)=0\), so \(G_0(c)\le-(1-w)c^2/2\). In particular \(G_0(c)\le-2\kappa_\ast\) for \(|c|\ge\frac14\).
+
+\emph{Elementary facts.} (i) \(0\le D(r)\le\min(\frac14,e^{-r})\), by \eqref{eq:c2-elem}. (ii) \(2r/(1-e^{-2r})\le1+2r\), which is \((1+2r)e^{-2r}\le1\). (iii) If \(r\ge0.35\), then \(e^{-2r}\le\frac12\), and since \(-\log(1-x)\le2x\log2\) on \([0,\frac12]\) by convexity, \(-\frac12\log(1-e^{-2r})\le0.7\,e^{-2r}\le e^{-r}\); hence \(\mu_b(r;n)\le(1+\zn^2)e^{-r}\). (iv) By direct computation,
+\begin{equation}\label{eq:c2-id}
+ \omega(n)+T_{\lim}=\frac12\log R-\frac w4-\frac{\zn^2}4 .
+\end{equation}
+
+\emph{A bound in the layer.} For all \(c\in(-1,1)\) and \(n\in(0,1]\),
+\begin{equation}\label{eq:c2-layer}
+ G(c)\le-\bigl(\omega(n)+T_{\lim}\bigr)+\frac12\log(1+2r).
+\end{equation}
+Indeed, since \(1-c=r/R\), we have \(\frac12\log(1-c)-\frac12\log(1-e^{-2r})=\frac12\log\frac{2r}{1-e^{-2r}}-\frac12\log(2R)\). With \(\frac12\log(1+c)\le\frac12\log2\) and \(c^2/(1+c^2)\le\frac12\),
+\[
+ G(c)\le-\frac12\log R+\frac w4+\frac12\log\frac{2r}{1-e^{-2r}}+\zn^2D(r).
+\]
+Since \(\zn\ge2\) and \(\frac14-D\ge0\), by (ii) and (i),
+\[
+ \frac12\log\frac{2r}{1-e^{-2r}}+\zn^2D(r)-\frac{\zn^2}4\le\frac12\log(1+2r)-4\Bigl(\frac14-D(r)\Bigr)\le\frac12\log(1+2r).
+\]
+With \eqref{eq:c2-id} this is \eqref{eq:c2-layer}.
+
+\emph{Proof of \eqref{eq:c2-Gneg}.} Let \(r_0(n)=\log((\zn^2+1)/\kappa_\ast)\) and \(s(n)=\frac12\log(1+2r_0(n))\). Note \(r_0(n)\ge\log(5\cdot64)>0.35\). As \(n\to0\), \(\omega(n)\ge\frac1{4n^2}+\log n-\frac14\) grows like \(1/(4n^2)\), while \(s(n)\) grows like \(\frac12\log\log(1/n^2)\). So there is \(n_1=n_1(w)\in(0,1]\) with
+\[
+ \omega(n)\ge s(n)+2\kappa_\ast\qquad\text{for all }0<n\le n_1 .
+\]
+Put \(\zn_1=n_1+1/n_1\) and \(R_1=\max\bigl(C_T/\kappa_\ast,\ \exp(\tfrac12+\tfrac12\zn_1^2+2s(n_1)+2\kappa_\ast)\bigr)\). Let \(\frac14\le|c|<1\).
+
+(A) If \(r\ge r_0(n)\), then by (iii) \(\mu_b(r;n)\le(1+\zn^2)e^{-r_0(n)}=\kappa_\ast\), and \(G\le-2\kappa_\ast+\kappa_\ast\).
+
+(B) If \(r<r_0(n)\), then by \eqref{eq:c2-layer}, \(G\le-(\omega(n)+T_{\lim})+s(n)\). If \(n\le n_1\), we use \(\omega(n)\ge s(n)+2\kappa_\ast\) and \(T_{\lim}\ge-C_T/R\ge-\kappa_\ast\), and get \(G\le-\kappa_\ast\). If \(n_1<n\le1\), then \(\zn\le\zn_1\) because \(n+1/n\) decreases on \((0,1]\), hence \(s(n)\le s(n_1)\), and by \eqref{eq:c2-id}
+\[
+ \omega(n)+T_{\lim}\ge\frac12\log R-\frac14-\frac{\zn_1^2}4\ge s(n_1)+\kappa_\ast
+\]
+for \(R\ge R_1\). Again \(G\le-\kappa_\ast\). In this last case the assumption on \(T_{\lim}\) is not used.
+\end{proof}
+
+\begin{remark}\label{rem:c2R1}
+The threshold \(R_1\) cannot be dropped: the condition \(T_{\lim}\ge-C_T/R\) alone allows values of \(R\) of order \(10\) when \(n\) is close to \(1\), and numerically \(\sup_{c\ge1/4}G>0\) occurs there for \(C_T=3\) (script \texttt{fp2/v3\_e2.py}). In the proof of Proposition~\ref{prop:c2}, \(R\to\infty\) comes from Lemma~\ref{lem:confine}, not from \(T\ge0\) at fixed \(n\). Lemma~\ref{lem:c2G} holds up to \(n=1\), uniformly, so this section needs no lower bound for \(1-n\); the condition \(n<1\) in the definition of \(I_b\) is used only as \(n\le1\) and, in the proof of Proposition~\ref{prop:c2}, as the standing assumption of \cite{E}.
+\end{remark}
+
+\subsection{The complex disc and the second derivative near \texorpdfstring{\(c=0\)}{c=0}}\label{ssec:c2-disc}
+At \(c=0\) we have \(\Ltwo=0\), so the bound \(C/R\) for \(\Ltwo-G\) does not give the sign of \(\Ltwo\) near \(c=0\). We need a bound for the second derivative, and we get it from Cauchy's inequality on a complex disc. In this subsection \(c\) is complex, \(|c|\le\frac12\), and \(q=p+\varepsilon c\), \(r=(1-c)R\) as before. All square roots and logarithms are principal branches.
+
+\begin{lemma}[Complex disc]\label{lem:c2disc}
+Assume \eqref{eq:c2-S}. The right sides of \eqref{eq:c2-closed} and of the last line of \eqref{eq:c2-reddef}, with the entries given by \eqref{eq:c2-Sig}, \eqref{eq:c2-A}, \eqref{eq:c2-Gam}, \eqref{eq:c2-ag}, \eqref{eq:c2-Delta} and the \(c\)-independent numbers \(Q_0\), \(Q_0^\zex\), define functions \(\Lambda(c)\) and \(\Lambda^\zred(c)\) that are holomorphic in a neighbourhood of the closed disc \(|c|\le\frac12\) and agree with \(\Ltwo(c)\) and \(\Ltwo^\zred(c)\) for real \(c\). On this disc
+\begin{equation}\label{eq:c2-disc}
+ \bigl|\Lambda^\zred(c)-G_0(c)\bigr|\le\frac{C_5}R,\qquad\bigl|\Lambda(c)-\Lambda^\zred(c)\bigr|\le C_4'\,b\,(1+\zn^2)\,p^b .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Step 1: geometry and branches.} We have \(|1\pm c|\in[\frac12,\frac32]\), \(|1-q|=\varepsilon|1-c|\le\frac32\varepsilon\), \(\operatorname{Re}(1+q)\ge2-\frac32\varepsilon\ge\frac54\), \(|1+q|\le2\) and \(|q|\le1\). The arguments of \(1\pm c\) are at most \(\pi/6\) in absolute value and that of \(1+q\) is at most \(\varepsilon\). So \((1\pm c)/2\), \((1-q)/(1+q)\), \(\varepsilon(1+c)/(1+q)\) and \(1+q\) lie in the open right half plane, and
+\[
+ c_\pm=\sqrt{(1\pm c)/2},\qquad\sigma=\sqrt{\frac{1-q}{1+q}},\qquad\nu=\sqrt{\frac{\varepsilon(1+c)}{1+q}},\qquad s_1=(1+q)\sigma,
+\]
+and \(\sqrt\varepsilon\,c_-/s_1:=1/\sqrt{2(1+q)}\)
+are holomorphic near the disc and agree with the quantities of Lemma~\ref{lem:c2geom} for real \(c\). Moreover
+\begin{equation}\label{eq:c2-D1}
+ |\sigma|^2\le\tfrac32\varepsilon,\qquad|\nu|^2\le\tfrac32\varepsilon,\qquad|\sqrt\varepsilon\,c_+|^2\le\tfrac34\varepsilon,\qquad\Bigl|\frac{\sqrt\varepsilon\,c_-}{s_1}\Bigr|^2\le\frac12,\qquad|s_1|^2\le3\varepsilon,\qquad|1-q^2|\le3\varepsilon .
+\end{equation}
+Next \(|q|^2=p^2+2p\varepsilon\operatorname{Re}c+\varepsilon^2|c|^2\le(1-\varepsilon)^2+(1-\varepsilon)\varepsilon+\varepsilon^2/4=1-\varepsilon+\varepsilon^2/4\), so by Lemma~\ref{lem:c2data}(a)
+\begin{equation}\label{eq:c2-D2}
+ |q^b|\le\exp\Bigl(\frac b2\Bigl(-\varepsilon+\frac{\varepsilon^2}4\Bigr)\Bigr)=e^{-R/2+R\varepsilon/8}\le Ce^{-R/2},\qquad|e^{-r}|=e^{-R\operatorname{Re}(1-c)}\le e^{-R/2},
+\end{equation}
+and, since \(|q|\ge p-\varepsilon/2\ge\frac14\), also \(|q|^{b-j}\le Ce^{-R/2}\) for \(j\le2\). Since \(|r|\le\frac32R\),
+\begin{equation}\label{eq:c2-D3}
+ |\Phi(r)-1|\le(1+3R)e^{-R/2}\le\frac14
+\end{equation}
+for \(R_2\) large. So \(\zd=\sqrt{\Phi(r)}\) is holomorphic, and \(|\zd|^2\in[\frac34,\frac54]\).
+
+\emph{Step 2: the entries.} All entries in \eqref{eq:c2-A}, \eqref{eq:c2-Gam}, \eqref{eq:c2-Sig} are polynomials in \(c\), \(q^b\) and the holomorphic functions of Step 1, hence holomorphic. Lemma~\ref{lem:c2kern} applies with \(s=\varepsilon\) and \(s=\varepsilon c\). First, \(|A_{00}-\mathsf k\varepsilon^2(1+c^2)|\le2\alpha2^a\varepsilon^3\) and \(|1+c^2|\ge\frac34\), \(\mathsf k\ge v_a/4\), so
+\begin{equation}\label{eq:c2-D6}
+ \frac{|A_{00}|}{\varepsilon^2}\ge\frac{3v_a}{16}-C\varepsilon\ge\frac{v_a}8 .
+\end{equation}
+By \eqref{eq:c2-D1} and \eqref{eq:c2-Kb}, term by term in \eqref{eq:c2-A},
+\begin{equation}\label{eq:c2-D7}
+ |A_{0\zt}|+|A_{0\zno}|\le C\varepsilon^{3/2},\qquad|A_{\zt\zt}|+|A_{\zno\zno}|\le C\varepsilon,\qquad|A_{\zt\zno}|\le C\varepsilon^2 .
+\end{equation}
+(In \(A_{\zt\zno}\) we use, as in the real case, \(-p\zK_{ss}^\circ+(1+\varepsilon c)\zK_{ss}^c=v_a[(q^{a-2}-1)+\varepsilon+\varepsilon cq^{a-2}]\) and \(|q^{a-2}-1|\le(a-2)|q-1|\).) By \eqref{eq:c2-D1} and \eqref{eq:c2-D2},
+\begin{equation}\label{eq:c2-D8}
+ |b\Gamma_{11}-\rho|\le Ce^{-R/2},\quad\sqrt b\,|\Gamma_{1\zt}|\le C\sqrt Re^{-R/2},\quad|\Gamma_{\zt\zt}-\rho|\le C(1+R)e^{-R/2},\quad|\Gamma_{\zno\zno}-\rho|\le Ce^{-R/2}.
+\end{equation}
+
+\emph{Step 3: scaling and invertibility.} Define \(\Xi\), \(\widetilde\Sigma\), \(\tilde\zv\) by \eqref{eq:c2-scal}. \(\Xi\) is an invertible complex diagonal matrix. In the disc we use the simpler reference matrix
+\[
+ \mathsf M'=\zdiag\Bigl(\frac{A_{00}}{\varepsilon^2},\rho,\rho,\rho\Bigr),\qquad\|\mathsf M'^{-1}\|\le\frac1{\ell'},\quad\ell'=\min\Bigl(\frac{v_a}8,\rho\Bigr),\qquad\mathsf H'=\widetilde\Sigma-\mathsf M' .
+\]
+By \eqref{eq:c2-D3}, \eqref{eq:c2-D7}, \eqref{eq:c2-D8}: \(\mathsf H'_{00}=\mathsf H'_{01}=\mathsf H'_{1\zno}=0\),
+\begin{equation}\label{eq:c2-D9}
+\begin{gathered}
+ |\mathsf H'_{0\zt}|+|\mathsf H'_{0\zno}|\le C\sqrt\varepsilon,\qquad|\mathsf H'_{11}|\le Ce^{-R/2},\qquad|\mathsf H'_{1\zt}|\le C\sqrt Re^{-R/2},\\
+ |\mathsf H'_{\zt\zt}|=\Bigl|\frac{A_{\zt\zt}+(\Gamma_{\zt\zt}-\rho)+\rho(1-\zd^2)}{\zd^2}\Bigr|\le C(\varepsilon+Re^{-R/2}),\\
+ |\mathsf H'_{\zt\zno}|\le C\varepsilon^2,\qquad|\mathsf H'_{\zno\zno}|\le C(\varepsilon+e^{-R/2}).
+\end{gathered}
+\end{equation}
+Hence \(\|\mathsf H'\|\le C(\sqrt\varepsilon+Re^{-R/2})\le\ell'/2\) for \(\varepsilon_1\) small and \(R_2\) large. By Lemma~\ref{lem:c2P}, \(\widetilde\Sigma\) is invertible with \(\|\widetilde\Sigma^{-1}\|\le2/\ell'\). So \(\Sigma_+(c)\) is invertible for all \(c\) in the disc, and \(Q_+(c)=\zv\zT\Sigma_+^{-1}\zv=\tilde\zv\zT\widetilde\Sigma^{-1}\tilde\zv\) (transposes, no conjugation) is holomorphic. The components \(\tilde\zv_0=(F-h)/\varepsilon\) and \(\tilde\zv_1=\gamma\sqrt b\) are real and do not depend on \(c\), and by \eqref{eq:c2-D1}, \eqref{eq:c2-D3},
+\begin{equation}\label{eq:c2-D11}
+ |\tilde\zv_0|\le C,\qquad|\tilde\zv_1|\le2\zn,\qquad|\tilde\zv_\zt|+|\tilde\zv_\zno|\le C\sqrt\varepsilon .
+\end{equation}
+
+\emph{Step 4: \(Q_+\) in the disc.} We claim
+\begin{equation}\label{eq:c2-D13}
+ Q_+=\frac{(F-h)^2}{A_{00}}+\frac{\gamma^2b}\rho+O\bigl(\varepsilon+\zn^2Re^{-R/2}\bigr).
+\end{equation}
+Apply Lemma~\ref{lem:c2P} to \(\mathsf M'\), \(\mathsf H'\), \(\tilde\zv\). Here \(\zu=\mathsf M'^{-1}\tilde\zv=(\tilde\zv_0\varepsilon^2/A_{00},\tilde\zv_1/\rho,\tilde\zv_\zt/\rho,\tilde\zv_\zno/\rho)\), with \(|\zu_0|\le C\), \(|\zu_1|\le2\zn/\rho\), \(|\zu_\zt|+|\zu_\zno|\le C\sqrt\varepsilon\). The main term is \(\tilde\zv\zT\mathsf M'^{-1}\tilde\zv=(F-h)^2/A_{00}+\gamma^2b/\rho+(\tilde\zv_\zt^2+\tilde\zv_\zno^2)/\rho\), and the last part is \(O(\varepsilon)\). Next
+\[
+ \zu\zT\mathsf H'\zu=2\mathsf H'_{0\zt}\zu_0\zu_\zt+2\mathsf H'_{0\zno}\zu_0\zu_\zno+\mathsf H'_{11}\zu_1^2+2\mathsf H'_{1\zt}\zu_1\zu_\zt+\mathsf H'_{\zt\zt}\zu_\zt^2+2\mathsf H'_{\zt\zno}\zu_\zt\zu_\zno+\mathsf H'_{\zno\zno}\zu_\zno^2,
+\]
+and by \eqref{eq:c2-D9} the seven terms are, in this order, \(O(\varepsilon)\), \(O(\varepsilon)\), \(O(\zn^2e^{-R/2})\), \(O(\zn\sqrt{R\varepsilon}e^{-R/2})\), \(O(\varepsilon)\), \(O(\varepsilon^3)\), \(O(\varepsilon)\). The fourth is at most \(C(\varepsilon+\zn^2Re^{-R})\). The components of \(\mathsf H'\zu\) are \(O(\varepsilon)\), \(O(\zn e^{-R/2}+\sqrt{R\varepsilon}e^{-R/2})\), \(O(\sqrt\varepsilon+\zn\sqrt Re^{-R/2})\) and \(O(\sqrt\varepsilon)\), so \(|\mathrm{rem}|\le C|\mathsf H'\zu|^2\le C(\varepsilon+\zn^2Re^{-R})\). This proves \eqref{eq:c2-D13}.
+
+\emph{Step 5: the volume term.} The point \(1-c^2\) lies in the disc \(|\cdot-1|\le\frac14\), so \(\frac12\log(1-c^2)\) is holomorphic. By \eqref{eq:c2-D2} and \(|q^{a-1}-p^{a-1}|\le(a-1)|q-p|\le(a-1)\varepsilon/2\),
+\begin{equation}\label{eq:c2-D14}
+ |\zk|=\frac{\bigl|(1-\rho)(q^{a-1}-p^{a-1})+\rho q^{b-1}\bigr|}{1-A}\le C(\varepsilon+e^{-R/2})\le\frac12,\qquad\bigl|\log(1-\zk^2)\bigr|\le2|\zk|^2\le C(\varepsilon^2+e^{-R}),
+\end{equation}
+because \(|\log(1-x)|\le|x|/(1-|x|)\). So \(\log(1-\zk^2)\) is holomorphic.
+
+\emph{Step 6: the bulk term.} We claim
+\begin{equation}\label{eq:c2-D15}
+ (F-h)^2\Bigl[\frac1{\zK^\circ}-\frac1{A_{00}}\Bigr]=\frac w2\,\frac{c^2}{1+c^2}+O\Bigl(\frac1R\Bigr).
+\end{equation}
+Indeed \(\frac1{\zK^\circ}-\frac1{A_{00}}=\frac{\zK^c}{\zK^\circ A_{00}}\), and by Lemma~\ref{lem:c2kern}, \(\zK^\circ=\mathsf k\varepsilon^2(1+O(\varepsilon))\), \(\zK^c=\varepsilon^2c^2(\mathsf k+O(\varepsilon))\), \(A_{00}=\mathsf k\varepsilon^2(1+c^2)(1+O(\varepsilon))\), where we used \(|1+c^2|\ge\frac34\). Hence the left side of \eqref{eq:c2-D15} is \(\frac{(F-h)^2}{\mathsf k\varepsilon^2}\frac{c^2}{1+c^2}(1+O(\varepsilon))\), \(|c^2/(1+c^2)|\le\frac13\), and \((F-h)^2/(\mathsf k\varepsilon^2)=w/2+O(1/R)\) as in the proof of Proposition~\ref{prop:c2lim}.
+
+\emph{Step 7: the first inequality.} By the definition of \(\Lambda^\zred\),
+\begin{align*}
+ \Lambda^\zred-G_0&=-\frac12\log(1-\zk^2)+\Bigl[Q_0-\frac{\gamma^2b}\rho-\frac{(F-h)^2}{\zK^\circ}\Bigr]+\Bigl[(F-h)^2\Bigl(\frac1{\zK^\circ}-\frac1{A_{00}}\Bigr)-\frac w2\frac{c^2}{1+c^2}\Bigr]\\
+ &\quad-\Bigl[Q_+-\frac{(F-h)^2}{A_{00}}-\frac{\gamma^2b}\rho\Bigr].
+\end{align*}
+By \eqref{eq:c2-D14}, \eqref{eq:c2-Q0}, \eqref{eq:c2-D15}, \eqref{eq:c2-D13} the four terms are \(O(\varepsilon^2+e^{-R})\), \(O(\varepsilon)\), \(O(1/R)\), \(O(\varepsilon+\zn^2Re^{-R/2})\). By Lemma~\ref{lem:c2data}(a), \(\varepsilon\le C/R\) and \(\zn^2Re^{-R/2}\le Cbe^{-R/2}/R\le C/R\). This is the first inequality of \eqref{eq:c2-disc}. Note that \(G_0\) is holomorphic near the disc, since \(1\pm c\ne0\) and \(1+c^2\ne0\) there.
+
+\emph{Step 8: the exact model.} In the disc we \emph{define} \(\Sigma_+^\zex=\Sigma_++\Delta_+\), \(\zv^\zex=\zv+\delta\zv\) by \eqref{eq:c2-ag}, \eqref{eq:c2-Delta}, and \(\zk_\zex=(\xi'(q)-\xi'(p))/(1-\xi'(p))\). By Lemma~\ref{lem:c2pert} these agree with \eqref{eq:c2-exdef} for real \(c\), and they are holomorphic by Step 1. The numbers \(\eta\), \(p^{b/2}\), \(\gamma_0\), \(\zeta\) are real and do not depend on \(c\) (they come from \(z\cdot\tau=p\)), so they are of size \(p^b\le e^{-R}\) and not merely \(e^{-R/2}\). The estimates of the proof of Proposition~\ref{prop:c2exact} used only bounds for \(|c_\pm|\), \(|\sigma/\zd|\), \(|\nu|\), \(|\sqrt\varepsilon c_-/s_1|\), which hold in the disc by \eqref{eq:c2-D1}, \eqref{eq:c2-D3} (with other constants). So \eqref{eq:c2-Dt} and \eqref{eq:c2-dv} hold:
+\[
+ \|\Xi^{-1}\Delta_+\Xi^{-1}\|\le Cbp^b\le\frac{\ell'}4,\qquad|\Xi^{-1}\delta\zv|\le Cbp^b .
+\]
+With Step 3, \(\widetilde\Sigma+\tilde\Delta\) is invertible with inverse of norm at most \(4/\ell'\). So \(\Sigma_+^\zex(c)\) is invertible in the disc, \(Q_+^\zex\) is holomorphic, and the algebra of \eqref{eq:c2-qdiff} (which uses only transposes) with \(|\tilde\zv|^2\le C(1+\zn^2)\) from \eqref{eq:c2-D11} gives \(|Q_+^\zex-Q_+|\le Cb(1+\zn^2)p^b\). The difference \(Q_0^\zex-Q_0\) does not depend on \(c\) and is bounded by \eqref{eq:c2-q0diff}. Finally
+\[
+ \zk_\zex-\zk=-\frac{\eta\,(1-\xi'(q))}{(1-\xi'(p))(1-A)},\qquad|1-\xi'(q)|\le2,\qquad1-\xi'(p)=D_1\ge\frac\rho2,
+\]
+so \(|\zk_\zex-\zk|\le C\eta\), \(|\zk_\zex|\le\frac12\) for \(R_2\) large, \(\log(1-\zk_\zex^2)\) is holomorphic, and \(|\log(1-\zk_\zex^2)-\log(1-\zk^2)|\le\frac43|\zk_\zex^2-\zk^2|\le C\eta\le Cp^b\). This gives the second inequality of \eqref{eq:c2-disc}.
+
+For real \(c\) the functions \(\Lambda\), \(\Lambda^\zred\) are the right sides of \eqref{eq:c2-closed} and \eqref{eq:c2-reddef}, by Lemmas~\ref{lem:c2entries} and \ref{lem:c2pert}.
+\end{proof}
+
+\begin{lemma}[Second derivative]\label{lem:c2second}
+Assume \eqref{eq:c2-S}. For real \(c\) with \(|c|\le\frac14\),
+\begin{equation}\label{eq:c2-second}
+ \Ltwo''(c)\le-(1-w)+\frac{C_6}R,
+\end{equation}
+where the derivative is with respect to \(c\).
+\end{lemma}
+\begin{proof}
+The function \(g=\Lambda-G_0\) is holomorphic near \(|c|\le\frac12\), and by \eqref{eq:c2-disc}, Lemma~\ref{lem:c2data}(a) and \(b^3e^{-R/2}\le1/R\),
+\[
+ |g|\le\frac{C_5}R+C_4'b(1+\zn^2)p^b\le\frac{C_5}R+Cb^2e^{-R}\le\frac CR .
+\]
+For real \(c_0\) with \(|c_0|\le\frac14\) the circle \(|c-c_0|=\frac14\) lies in the disc, and Cauchy's inequality gives \(|g''(c_0)|\le2\sup|g|/(\frac14)^2\le C/R\). On the real interval \(\Lambda=\Ltwo\), and the real derivative of a real analytic function is the complex derivative of its extension, so \(\Ltwo''(c_0)=G_0''(c_0)+g''(c_0)\). By Lemma~\ref{lem:c2G}, \(G_0''\le-(1-w)\).
+\end{proof}
+
+\subsection{Conclusion}\label{ssec:c2-concl}
+\begin{proposition}\label{prop:c2}
+Let \(a\ge3\) and \(0<\rho<1\), and let \(\varepsilon_2=\varepsilon_2(a,\rho)\le\frac12\) be the constant of Lemma~\ref{lem:confine}. There are \(\bar b=\bar b(a,\rho)\) and \(\kappa_\ast=(1-w)/64>0\) such that for \(b\ge\bar b\) and every \(p\) with
+\[
+ 1-p\le\varepsilon_2,\qquad T(p)\ge0,\qquad n(p)<1
+\]
+we have, with \(\varepsilon=1-p\),
+\begin{equation}\label{eq:c2-final}
+ \Ltwo(q)\le-\frac{\kappa_\ast}2\quad\text{if }\frac\varepsilon4\le|q-p|<\varepsilon,\qquad\Ltwo(q)\le-\frac{1-w}4\,\frac{(q-p)^2}{\varepsilon^2}\quad\text{if }|q-p|\le\frac\varepsilon4 .
+\end{equation}
+In particular \(\Ltwo(q)\le0\) for \(2p-1<q<1\), with equality only at \(q=p\). Hence \textup{(C2)} holds at every \(p\in I_b\) if \(b\ge\bar b\) (recall that \(\varepsilon_\ast\le\varepsilon_2\) in Theorem~\ref{thm:main}, see Section~\ref{sec:assembly}).
+\end{proposition}
+\begin{proof}
+Since \(\varepsilon_2\le\frac12\), we have \(p\ge\frac12\). We take \(\bar b\ge b_2\), so that Lemma~\ref{lem:confine} applies; its part (a) gives \(R\ge R_1\), and since \(\varepsilon_2\le\varepsilon_1\) and \(b_2\ge b_1\) (the constants of Section~\ref{sec:data}), the hypothesis \eqref{eq:A-H} of Lemma~\ref{lem:expansion} holds.
+
+\emph{Step 1: the standing assumption.} By Lemma~\ref{lem:expansion} the second line of \eqref{eq:c2-S} holds. As in the proof of Lemma~\ref{lem:c2data}(a), \(n\le1\) gives \(\varepsilon\le t_+/\sqrt{\rho(b-1)}\), so \(\varepsilon\le\varepsilon_1\) for \(b\) large. By Lemma~\ref{lem:confine}, \(T\ge0\) and \(n\le1\) give \(R\ge C^{-1}\sqrt{b/\log b}\), so \(R\ge R_2\) and \(b^3e^{-R/2}\le1/R\) for \(b\) large. Hence \eqref{eq:c2-S} holds if \(\bar b\) is large. Moreover \(n<1\), and \(t^2\xi''(p)=t^2v_ap^{a-2}+t^2\rho(b-1)p^{b-2}=w+O(\varepsilon+be^{-R})<1\) for \(b\) large, so \(m<1/\sqrt B\) and \(t<1/\sqrt{\xi''(p)}\), which are the hypotheses of Propositions 3.2 and 3.3 of \cite{E}.
+
+\emph{Step 2: \(G\) away from \(c=0\).} By Lemma~\ref{lem:expansion}, \(|T-T_{\lim}|\le C_T/R\), so \(T_{\lim}\ge-C_T/R\). By Lemma~\ref{lem:c2G}, if \(R\ge R_1(w,C_T)\), then \(G(c)\le-\kappa_\ast\) for \(\frac14\le|c|<1\).
+
+\emph{Step 3: \(\Ltwo\) away from \(c=0\).} By Propositions~\ref{prop:c2lim} and \ref{prop:c2exact} and Lemma~\ref{lem:c2data}(a), for all \(c\in(-1,1)\),
+\[
+ |\Ltwo(c)-G(c)|\le\frac{C_2}R+C_4b(1+\zn^2)e^{-R}\le\frac{C_2}R+Cb^2e^{-R}\le\frac{C_2+1}R
+\]
+for \(b\) large. Hence \(\Ltwo(c)\le-\kappa_\ast+(C_2+1)/R\le-\kappa_\ast/2\) for \(\frac14\le|c|<1\), if \(R\ge2(C_2+1)/\kappa_\ast\).
+
+\emph{Step 4: \(\Ltwo\) near \(c=0\).} By Proposition 3.3 of \cite{E}, \(\Ltwo(p)=0\) and \(\frac d{dq}\Ltwo(p)=0\), that is \(\Ltwo(0)=\Ltwo'(0)=0\) in the variable \(c\). By Lemma~\ref{lem:c2second} and Taylor's formula, for \(|c|\le\frac14\),
+\[
+ \Ltwo(c)=\int_0^c(c-s)\Ltwo''(s)\,ds\le-\Bigl(1-w-\frac{C_6}R\Bigr)\frac{c^2}2\le-\frac{1-w}4c^2
+\]
+if \(R\ge2C_6/(1-w)\).
+
+\emph{Step 5.} All conditions ``\(R\) large'' hold for \(b\ge\bar b\) by Lemma~\ref{lem:confine}. With \(c=(q-p)/\varepsilon\), Steps 3 and 4 give \eqref{eq:c2-final}. The set \(I_b\) is contained in the set of \(p\) considered here.
+\end{proof}
+
+\begin{remark}[The range of \(q\) and the two ends]\label{rem:c2ends}
+The condition (C2) concerns the open interval \(2p-1<q<1\), that is \(c\in(-1,1)\), and the bounds \eqref{eq:c2-final} are uniform on it. As \(c\to1\) the function \(G\) tends to the finite value \(-\omega(n)-T_{\lim}\) (by \eqref{eq:c2-id}, since \(\mu_b(r;n)+\frac12\log(1-c)\to\frac14\zn^2-\frac12\log(2R)\) as \(r\to0\)), and as \(c\to-1\) it tends to \(-\infty\). One can show that for the exact model
+\[
+ \lim_{q\to1}\Ltwo(q)=-\omega(n)-T(p),
+\]
+without error term: the limit \(\tau'\to\tau\) adds the single condition that the Hessian at \(\tau\) degenerates in one direction orthogonal to the span, and the corresponding variable is independent of the other data. We do not use this and do not include the proof. It was checked numerically (script \texttt{gapM/m3b\_exact.py}), and it shows that most of the two-sided error in \eqref{eq:c2-lim} near \(c=1\) is the difference \(T-T_{\lim}\).
+\end{remark}
+
+\begin{remark}[Numerical checks and what is not explicit]\label{rem:c2num}
+The proofs of this section do not rely on numerics, but all identities and bounds were also checked numerically in high precision. The closed form \eqref{eq:c2-closed} and the entries of Lemmas~\ref{lem:c2entries} and \ref{lem:c2pert} agree with a direct evaluation of \eqref{eq:c2-K} from the \(12\times12\) covariance matrix (scripts \texttt{e1check/red3.py}, \texttt{fp2/v1\_reduction.py}, \texttt{gapM/m1\_disk.py}). The following statements are numerical observations only, and are not used:
+\begin{enumerate}
+\item[(i)] The constants \(C_2,C_4,C_5,C_6,C_T,R_1,\bar b\) are not computed. On the points tested (four pairs \((a,\rho)\), \(b\) from \(2560\) to \(10^7\)) one finds \(R\,\sup_c|\Ltwo^\zred-G|\) between \(1.4\) and \(2.2\), while the one-sided quantity \(R\,\sup_c(\Ltwo-G)\) is at most \(0.4\) (scripts \texttt{fp2/v2\_e1.py}, \texttt{gapM/m3\_end.py}).
+\item[(ii)] On the same points, on a grid of about \(470\) values of \(c\), the exact \(\Ltwo\) is negative for \(c\ne0\) already for \(b=2560\) (script \texttt{fp2/v6\_c2.py}), and also at the tested points with \(n=0.99\) (script \texttt{gapM/m3\_end.py}). These points may lie below the threshold \(\bar b\) of the proof.
+\item[(iii)] \(\Ltwo''(0)\) is slightly larger than \(-(1-w)\), by an amount of order \(\varepsilon\). So the correction \(C_6/R\) in \eqref{eq:c2-second} cannot be dropped, and its true size appears to be \(C\varepsilon\).
+\end{enumerate}
+The proof of Proposition~\ref{prop:c2} uses Proposition 3.3 of \cite{E} (the touching at \(q=p\)), Lemma 2.1 of \cite{E}, and Lemmas~\ref{lem:expansion} and \ref{lem:confine}, in the range \(1-p\le\varepsilon_2\), \(T\ge0\), \(n\le1\).
+\end{remark}

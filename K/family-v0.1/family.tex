@@ -1,0 +1,41 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,url}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\renewcommand{\S}{\mathbb S}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Lone}{\mathsf L_1}
+\newcommand{\Ltwo}{\mathsf L_2}
+\title[Critical points of two-monomial spherical spin glasses of high degree]{The typical number of critical points of spherical spin glasses \(q^a+c\,q^b\) for large \(b\)}
+\author{Byungkun Jang}
+\date{January 1, 2027. Version 0.1. Research draft written with AI assistance, not peer reviewed.}
+\subjclass[2020]{Primary 82B44; Secondary 60G60}
+\keywords{spherical spin glass, critical points, quenched complexity, Kac--Rice formula, second moment method}
+\allowdisplaybreaks[2]
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\input{sections/abstract}
+\maketitle
+\input{sections/intro}
+\input{sections/data}
+\input{sections/c2}
+\input{sections/c3}
+\input{sections/c1}
+\input{sections/parity}
+\input{sections/assembly}
+\input{sections/references}
+\end{document}

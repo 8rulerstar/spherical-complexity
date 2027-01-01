@@ -1,0 +1,13 @@
+b 640 p^(b/2) 0.0032
+  kappa -.25 del = b (k^2/p)^(b/2) = 0.112  max |Q_정확 - Q_red - hg^2|/(1+Q_red) = 0.000329
+  kappa 0 del = b (k^2/p)^(b/2) = 2.05  max |Q_정확 - Q_red - hg^2|/(1+Q_red) = 0.00251
+  kappa .25 del = b (k^2/p)^(b/2) = 36.9  max |Q_정확 - Q_red - hg^2|/(1+Q_red) = 0.0449
+b 2560 p^(b/2) 1.08e-5
+  kappa -.25 del = b (k^2/p)^(b/2) = 8.81e-5  max |Q_정확 - Q_red - hg^2|/(1+Q_red) = 3.37e-8
+  kappa 0 del = b (k^2/p)^(b/2) = 0.0277  max |Q_정확 - Q_red - hg^2|/(1+Q_red) = 8.58e-6
+  kappa .25 del = b (k^2/p)^(b/2) = 8.58  max |Q_정확 - Q_red - hg^2|/(1+Q_red) = 0.00193
+b 10240 p^(b/2) 1.23e-10
+  kappa -.25 del = b (k^2/p)^(b/2) = 1.35e-11  max |Q_정확 - Q_red - hg^2|/(1+Q_red) = 1.23e-15
+  kappa 0 del = b (k^2/p)^(b/2) = 1.26e-6  max |Q_정확 - Q_red - hg^2|/(1+Q_red) = 8.66e-11
+  kappa .25 del = b (k^2/p)^(b/2) = 0.116  max |Q_정확 - Q_red - hg^2|/(1+Q_red) = 6.51e-6
+~/Projects/mdo/.venv/bin/python -W ignore s7_euler.py  0.11s user 0.01s system 98% cpu 0.120 total

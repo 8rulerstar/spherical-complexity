@@ -1,0 +1,54 @@
+a=3 rho=0.05 b=640: {T>0,n<1} NONEMPTY for R<3log b: R in [3.785,4.105], n in [0.936,0.9936], max T=0.016, t2v in [0.9055,0.9791]
+a=3 rho=0.05 b=2560: {T>0,n<1} NONEMPTY for R<3log b: R in [6.165,7.576], n in [0.8233,0.991], max T=0.11, t2v in [0.7344,0.8102]
+a=3 rho=0.05 b=40960: {T>0,n<1} NONEMPTY for R<3log b: R in [17.27,28.37], n in [0.6146,0.9992], max T=0.572, t2v in [0.71,0.71]
+a=3 rho=0.05 b=1000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -3.034 at R=41.45 n=0.3027
+a=3 rho=0.05 b=1000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -2411.0 at R=62.17 n=0.01438
+a=3 rho=0.05 b=1000000000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -8.701e+8 at R=103.6 n=2.397e-5
+a=20 rho=0.05 b=640: empty for R in [1e-4, 3 log b]; max T on {n<1} there = None at R=None n=None
+a=20 rho=0.05 b=2560: {T>0,n<1} NONEMPTY for R<3log b: R in [1.026,1.036], n in [0.9953,0.9987], max T=0.000185, t2v in [0.9719,0.9788]
+a=20 rho=0.05 b=40960: {T>0,n<1} NONEMPTY for R<3log b: R in [4.863,5.944], n in [0.826,0.9949], max T=0.104, t2v in [0.3729,0.5392]
+a=20 rho=0.05 b=1000000: {T>0,n<1} NONEMPTY for R<3log b: R in [16.76,28.42], n in [0.5905,0.997], max T=0.664, t2v in [0.2874,0.2874]
+a=20 rho=0.05 b=1000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -98.81 at R=62.17 n=0.06968
+a=20 rho=0.05 b=1000000000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -3.707e+7 at R=103.6 n=0.0001161
+a=8 rho=0.8 b=640: {T>0,n<1} NONEMPTY for R<3log b: R in [9.057,13.45], n in [0.6945,0.9989], max T=0.332, t2v in [0.4086,0.4261]
+a=8 rho=0.8 b=2560: {T>0,n<1} NONEMPTY for R<3log b: R in [15.27,23.54], n in [0.6075,0.9226], max T=0.546, t2v in [0.4084,0.4086]
+a=8 rho=0.8 b=40960: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -2.444 at R=31.86 n=0.3247
+a=8 rho=0.8 b=1000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -64.21 at R=41.45 n=0.08578
+a=8 rho=0.8 b=1000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -3.018e+4 at R=62.17 n=0.00407
+a=8 rho=0.8 b=1000000000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -1.087e+10 at R=103.6 n=6.783e-6
+a=3 rho=0.5 b=640: {T>0,n<1} NONEMPTY for R<3log b: R in [10.76,15.99], n in [0.6857,0.9988], max T=0.342, t2v in [0.71,0.7146]
+a=3 rho=0.5 b=2560: {T>0,n<1} NONEMPTY for R<3log b: R in [18.57,23.54], n in [0.6053,0.7635], max T=0.398, t2v in [0.71,0.71]
+a=3 rho=0.5 b=40960: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -4.749 at R=31.86 n=0.2637
+a=3 rho=0.5 b=1000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -99.46 at R=41.45 n=0.06956
+a=3 rho=0.5 b=1000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -4.592e+4 at R=62.17 n=0.0033
+a=3 rho=0.5 b=1000000000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -1.653e+10 at R=103.6 n=5.499e-6
+a=5 rho=0.2 b=640: {T>0,n<1} NONEMPTY for R<3log b: R in [4.319,5.028], n in [0.875,0.9928], max T=0.0512, t2v in [0.6499,0.7874]
+a=5 rho=0.2 b=2560: {T>0,n<1} NONEMPTY for R<3log b: R in [7.196,9.603], n in [0.7582,0.9953], max T=0.202, t2v in [0.521,0.5772]
+a=5 rho=0.2 b=40960: {T>0,n<1} NONEMPTY for R<3log b: R in [21.11,31.86], n in [0.576,0.8655], max T=0.637, t2v in [0.5154,0.5154]
+a=5 rho=0.2 b=1000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -6.653 at R=41.45 n=0.2308
+a=5 rho=0.2 b=1000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -4161.0 at R=62.17 n=0.01095
+a=5 rho=0.2 b=1000000000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -1.5e+9 at R=103.6 n=1.826e-5
+a=50 rho=0.5 b=640: empty for R in [1e-4, 3 log b]; max T on {n<1} there = None at R=None n=None
+a=50 rho=0.5 b=2560: {T>0,n<1} NONEMPTY for R<3log b: R in [2.965,3.426], n in [0.9075,0.9948], max T=0.0274, t2v in [0.5737,0.7521]
+a=50 rho=0.5 b=40960: {T>0,n<1} NONEMPTY for R<3log b: R in [9.262,13.83], n in [0.672,0.9956], max T=0.379, t2v in [0.2205,0.2379]
+a=50 rho=0.5 b=1000000: {T>0,n<1} NONEMPTY for R<3log b: R in [34.51,41.45], n in [0.5134,0.6163], max T=0.509, t2v in [0.2203,0.2203]
+a=50 rho=0.5 b=1000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -576.5 at R=62.17 n=0.02932
+a=50 rho=0.5 b=1000000000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -2.093e+8 at R=103.6 n=4.887e-5
+a=100 rho=0.9 b=640: empty for R in [1e-4, 3 log b]; max T on {n<1} there = None at R=None n=None
+a=100 rho=0.9 b=2560: {T>0,n<1} NONEMPTY for R<3log b: R in [1.327,7.814], n in [0.7808,0.9991], max T=0.186, t2v in [0.2084,0.909]
+a=100 rho=0.9 b=40960: {T>0,n<1} NONEMPTY for R<3log b: R in [15.87,27.19], n in [0.5877,0.9906], max T=0.665, t2v in [0.187,0.1871]
+a=100 rho=0.9 b=1000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -2.48 at R=41.45 n=0.3171
+a=100 rho=0.9 b=1000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -2194.0 at R=62.17 n=0.01508
+a=100 rho=0.9 b=1000000000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -7.918e+8 at R=103.6 n=2.513e-5
+a=3 rho=0.98 b=640: {T>0,n<1} NONEMPTY for R<3log b: R in [0.0785,0.0785], n in [0.9999,0.9999], max T=1.16e-8, t2v in [0.9997,0.9997]
+a=3 rho=0.98 b=2560: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -0.1281 at R=0.0001 n=0.5684
+a=3 rho=0.98 b=40960: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -9.702 at R=0.0001 n=0.1466
+a=3 rho=0.98 b=1000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -279.2 at R=0.0001 n=0.02974
+a=3 rho=0.98 b=1000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -2.826e+5 at R=0.0001 n=0.0009405
+a=3 rho=0.98 b=1000000000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -2.827e+11 at R=0.0001 n=9.405e-7
+a=20 rho=0.95 b=640: {T>0,n<1} NONEMPTY for R<3log b: R in [1.252,17.87], n in [0.6607,0.9995], max T=0.457, t2v in [0.2874,0.9206]
+a=20 rho=0.95 b=2560: {T>0,n<1} NONEMPTY for R<3log b: R in [17.1,23.54], n in [0.59,0.792], max T=0.508, t2v in [0.2874,0.2874]
+a=20 rho=0.95 b=40960: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -2.203 at R=0.0001 n=0.2655
+a=20 rho=0.95 b=1000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -79.83 at R=41.45 n=0.07728
+a=20 rho=0.95 b=1000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -3.717e+4 at R=62.17 n=0.003667
+a=20 rho=0.95 b=1000000000000000: empty for R in [1e-4, 3 log b]; max T on {n<1} there = -1.338e+10 at R=103.6 n=6.112e-6

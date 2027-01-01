@@ -1,0 +1,38 @@
+점 660 | (1.2) 항등식 상대 잔차 최대 1.22e-27 | d/min(R,1/R) 최소 0.2642 (>= 1/7 = .1429) | 부등식 위반 0 | max (T - 상계(1.4)) -0.19 (<= 0 이어야)
+R <= 1 에서 n <= 1 인 점의 max T:
+  a 3 rho .5 b 40 max T = -0.040269
+  a 3 rho .5 b 160 max T = -0.88767
+  a 3 rho .5 b 640 max T = -5.8517
+  a 3 rho .5 b 2560 max T = -27.647
+  a 3 rho .5 b 40960 max T = -475.84
+  a 5 rho .1 b 40 max T = -1.0e+9
+  a 5 rho .1 b 160 max T = -0.0059494
+  a 5 rho .1 b 640 max T = -0.36037
+  a 5 rho .1 b 2560 max T = -2.9904
+  a 5 rho .1 b 40960 max T = -66.592
+  a 20 rho .95 b 40 max T = -1.0e+9
+  a 20 rho .95 b 160 max T = -1.0e+9
+  a 20 rho .95 b 640 max T = -1.0e+9
+  a 20 rho .95 b 2560 max T = -2.3922e-6
+  a 20 rho .95 b 40960 max T = -2.2022
+  a 3 rho .05 b 40 max T = -7.604e-5
+  a 3 rho .05 b 160 max T = -0.037265
+  a 3 rho .05 b 640 max T = -0.6666
+  a 3 rho .05 b 2560 max T = -4.4957
+  a 3 rho .05 b 40960 max T = -92.259
+T = 0 점 (가까운 가지): R, R/sqrt(b/log b), S = 1/n^2, 2 log R, 18 log(3R) + 35
+  a 3 rho .5 b 2560 R 18.393 R/sqrt(b/log b) 1.018 n 0.5995 S 2.783 2logR 5.824 18log3R+35 107.2
+  a 3 rho .5 b 40960 R 58.889 R/sqrt(b/log b) 0.9483 n 0.4866 S 4.223 2logR 8.151 18log3R+35 128.1
+  a 3 rho .5 b 655360 R 201.94 R/sqrt(b/log b) 0.9129 n 0.4184 S 5.714 2logR 10.62 18log3R+35 150.3
+  a 3 rho .5 b 10000000 R 703.43 R/sqrt(b/log b) 0.893 n 0.3733 S 7.177 2logR 13.11 18log3R+35 172.8
+  a 3 rho .5 b 1000000000 R 6074.3 R/sqrt(b/log b) 0.8744 n 0.3224 S 9.621 2logR 17.42 18log3R+35 211.6
+  a 5 rho .1 b 2560 R 5.3166 R/sqrt(b/log b) 0.2944 n 0.8247 S 1.47 2logR 3.342 18log3R+35 84.85
+  a 5 rho .1 b 40960 R 15.069 R/sqrt(b/log b) 0.2426 n 0.6141 S 2.652 2logR 5.425 18log3R+35 103.6
+  a 5 rho .1 b 655360 R 48.024 R/sqrt(b/log b) 0.2171 n 0.4944 S 4.09 2logR 7.743 18log3R+35 124.5
+  a 5 rho .1 b 10000000 R 160.62 R/sqrt(b/log b) 0.2039 n 0.4242 S 5.556 2logR 10.16 18log3R+35 146.2
+  a 5 rho .1 b 1000000000 R 1335.8 R/sqrt(b/log b) 0.1923 n 0.353 S 8.024 2logR 14.39 18log3R+35 184.3
+  a 8 rho .8 b 2560 R 15.223 R/sqrt(b/log b) 0.8429 n 0.6057 S 2.726 2logR 5.446 18log3R+35 103.8
+  a 8 rho .8 b 40960 R 48.207 R/sqrt(b/log b) 0.7763 n 0.4903 S 4.159 2logR 7.751 18log3R+35 124.5
+  a 8 rho .8 b 655360 R 164.73 R/sqrt(b/log b) 0.7447 n 0.4207 S 5.65 2logR 10.21 18log3R+35 146.7
+  a 8 rho .8 b 10000000 R 572.93 R/sqrt(b/log b) 0.7274 n 0.3749 S 7.114 2logR 12.7 18log3R+35 169.1
+  a 8 rho .8 b 1000000000 R 4941.2 R/sqrt(b/log b) 0.7113 n 0.3234 S 9.559 2logR 17.01 18log3R+35 207.9

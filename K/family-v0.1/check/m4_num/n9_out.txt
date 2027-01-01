@@ -1,0 +1,16 @@
+a=3 rho=0.5 b=1e6: [T=0] n=0.4103 (1/n^2)/(0.5 log b)=0.86007 R/(t_a sqrt(2 rho b/log b))=1.0789 | [n=0.9] R/(0.9 t_a sqrt(rho b))=1.001342 | dE/sqrt(rho log b/(2b))=0.41149, (ratio-1)*sqrt(log b)=-2.187
+a=3 rho=0.5 b=1e12: [T=0] n=0.2749 (1/n^2)/(0.5 log b)=0.95792 R/(t_a sqrt(2 rho b/log b))=1.0217 | [n=0.9] R/(0.9 t_a sqrt(rho b))=1.000001 | dE/sqrt(rho log b/(2b))=0.59571, (ratio-1)*sqrt(log b)=-2.125
+a=3 rho=0.5 b=1e30: [T=0] n=0.1704 (1/n^2)/(0.5 log b)=0.99701 R/(t_a sqrt(2 rho b/log b))=1.0015 | [n=0.9] R/(0.9 t_a sqrt(rho b))=1.0 | dE/sqrt(rho log b/(2b))=0.74737, (ratio-1)*sqrt(log b)=-2.1
+Traceback (most recent call last):
+  File "m4_num/n9_asym.py", line 9, in <module>
+    while data(M, 1-e).T > 0: e *= mpf('0.9')
+          ~~~~^^^^^^^^
+  File "m4_num/core.py", line 37, in data
+    d.m = (1-p)/((1-d.al)*d.t)
+          ~~~~~^^~~~~~~~~~~~~~
+  File "site-packages/mpmath/ctx_mp_python.py", line 286, in __truediv__
+    val = mpf_div(sval, oval, prec, rounding)
+  File "site-packages/mpmath/libmp/libmpf.py", line 840, in mpf_div
+    if t == fzero: raise ZeroDivisionError
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+ZeroDivisionError

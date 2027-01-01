@@ -1,0 +1,700 @@
+\section{Condition (C3)}\label{sec:c3}
+In this section \(a\ge3\) and \(0<\rho<1\) are fixed, \(p\in I_b\), \(\varepsilon=1-p\), \(R=b\varepsilon\), and the data \(u,t,m,\beta,b_0,E,T,h,\lambda,y,v\) are those of \cite{E}. We prove that condition (C3) of Section~4 of \cite{E} holds with
+\begin{equation}\label{eq:c3-k}
+ k_1=p-\kappa_a\varepsilon,\qquad k_2=p+\frac\varepsilon5,\qquad\kappa_a=\min\Bigl(\frac14,\frac{1-w}{2w}\Bigr).
+\end{equation}
+The statement is Proposition~\ref{prop:c3} at the end of the section. The parity of \(a\) and \(b\) plays no role here.
+
+\subsection{Setting and notation}\label{ssec:c3-setting}
+\emph{The model.} We write \(f=f_a+g\) with independent centred Gaussian fields \(f_a\), \(g\), homogeneous of degrees \(a\) and \(b\), with
+\[
+ N\,\E f_a(x)f_a(x')=\alpha\,(x\cdot x')^a,\qquad N\,\E g(x)g(x')=\frac\rho b(x\cdot x')^b,\qquad\alpha=\frac{1-\rho}a .
+\]
+Put \(A_q=(1-\rho)q^{a-1}\) and \(V_a=v_ap^{a-2}\), so that \(\xi'(q)=A_q+\rho q^{b-1}\) and \(v=V_a+\rho(b-1)p^{b-2}\). For functionals \(cf(x)+\omega\cdot\nabla f(x)\) and \(c'f(x')+\omega'\cdot\nabla f(x')\), with \(q=x\cdot x'\),
+\begin{equation}\label{eq:c3-cov}
+ N\Cov=cc'\xi(q)+c\,\xi'(q)\,\omega'\cdot x+c'\xi'(q)\,\omega\cdot x'+\xi'(q)\,\omega\cdot\omega'+\xi''(q)(\omega\cdot x')(\omega'\cdot x),
+\end{equation}
+and the same holds for \(f_a\) and \(g\) with \(\alpha q^a\) and \(\frac\rho bq^b\) in place of \(\xi\).
+
+\emph{The pair exponent.} As in Section~2 of \cite{E}, \(|\tau|=1\), \(|z|^2=p\), \(\tau\cdot z=k\) with \(k^2<p\), \(r_k=\sqrt{p-k^2}\), \(e\) is the unit vector orthogonal to \(\tau\) with \(z=k\tau+r_ke\), and \(\hat x=(r_k\tau-ke)/\sqrt p\). The data are \(E=f(\tau)\), \(y'=\tau\cdot\nabla f(\tau)\), \(\partial_ef(\tau)=0\), \(h'=f(z)\), \(l'=(z/\sqrt p)\cdot\nabla f(z)\) and \(\rho'=\partial_{\hat x}f(z)\). The sixth argument is called \(\rho\) in \cite{E}. Here \(\rho\) is the coefficient of the model, so we write \(\rho'\). By (2.1) and (2.2) of \cite{E},
+\begin{equation}\label{eq:c3-Tex}
+\begin{gathered}
+ T(E,y',k,h',l',\rho')=1+\Theta_B(y')+\Theta_v(\mu)+\frac12\log\frac{p-k^2}{\xi'(p)-\xi'(k)^2}-\frac12Q,\\
+ \mu=\frac{l'}{\sqrt p}-c_\mu\rho',\qquad c_\mu=\frac k{\sqrt p\,r_k},
+\end{gathered}
+\end{equation}
+where \(Q=Q(E,y',k,h',l',\rho')\) is the quadratic form of the data with respect to \(N\) times the covariance of the six functionals. We write \(\mathrm{vol}_{\mathrm{ex}}(k)\) for the logarithmic term. The letter \(T\) without arguments is the number \(T(p)\).
+
+\emph{Conventions on \(\Theta\).} We use \(\Theta_V(x)=\Theta_1(x/\sqrt V)+\frac12\log V\). The function \(\Theta_1\) is \(C^1\) on \(\R\) with \(|\Theta_1'|\le1\), it equals \(\frac{x^2}4-\frac12\) on \([-2,2]\), it is concave on \([2,\infty)\) and smooth on \((2,\infty)\), and for \(x=\zeta+1/\zeta\) with \(0<\zeta\le1\) we have \(\Theta_1(x)=\frac{\zeta^2}2-\log\zeta\), \(\Theta_1'(x)=\zeta\).
+
+\emph{Scales.} Put \(x^2=\varepsilon R=b\varepsilon^2\), \(Y_n=n+1/n=y/\sqrt B\),
+\[
+ \varepsilon_B=\frac{v_a-\rho}{\rho b}\quad(\text{so }B=\rho b(1+\varepsilon_B)),\qquad D=\frac{1-\xi'(p)}\rho,\qquad\varsigma=\sqrt{\frac{\rho p^b}b},
+\]
+and let \(b_a=(1-u_a)/((1-\rho)t_a)\), \(h_a=(1+w)/(at_a)\), \(L_a=\sqrt w+1/\sqrt w\). Recall \(v_at_a^2=w<1\). We say that a quantity is \emph{exponentially small} if its absolute value is at most \(CR^Ce^{-R/5}\). As everywhere, \(C\) and \(c\) depend only on \((a,\rho)\). All statements below hold for \(b\ge b_*\) and \(p\in I_b\), if \(\varepsilon_*\) is small enough and \(b_*\) is large enough. We shall decrease \(\varepsilon_*\) and increase \(b_*\) finitely many times.
+
+\begin{lemma}\label{lem:c3-data}
+For \(b\ge b_*\) and \(p\in I_b\) the following hold.
+\begin{enumerate}
+\item[(a)] \(R\ge R_0\), where \(R_0\to\infty\) as \(b_*\to\infty\). Moreover \(b\le R^3\), \(\varepsilon\le C/R\), \(x\le C\), \(n^{-2}\le C\log R\), and \(b^jp^{b-j'}\le e^{-R/2}\) for \(0\le j\le10\), \(0\le j'\le2a+10\).
+\item[(b)] \(u-u_a\), \(\xi'(p)-A_p\) and \(v-V_a\) are exponentially small, and
+\[
+\begin{gathered}
+ t=t_a+O(\varepsilon),\qquad b_0=b_a+O(\varepsilon),\qquad h=h_a+O(\varepsilon),\qquad\lambda=ah_a+O(\varepsilon),\\
+ t^2v=w+O(\varepsilon),\qquad D=1+O(\varepsilon),\qquad|E|\le C .
+\end{gathered}
+\]
+In particular \(t\sqrt v<1\) and \(b_0>0\).
+\item[(c)] \(n^2=x^2(1+\varepsilon_B)/(\rho D^2t^2)\) exactly, and \(\varepsilon n^{-2}\le C/R\).
+\item[(d)] \(\mathsf e:=(E-h)/\varepsilon=(n^{-2}+1)/t_a+v_at_a/2+O(1/R)\).
+\item[(e)] \(\beta\varepsilon=t_a+O(\varepsilon)\), and \(\vartheta:=(\beta-b_0)/b_0\) satisfies \(\varepsilon\vartheta=t_a/b_a+O(\varepsilon)\). In particular \(\vartheta>0\) and \(\vartheta\le C/\varepsilon\).
+\item[(f)] With \(G_0=(y-aE)/(b-a)\) and \(\varepsilon_E=aE/\sqrt B\),
+\[
+ c_\sigma:=\frac{n\sqrt B}{\varepsilon(b-a)}=\frac1{t_a}+O(\varepsilon),\qquad\gamma_B:=\frac{bB}{\rho(b-a)^2}=1+O(1/b),\qquad n\varepsilon_E=O(\varepsilon).
+\]
+\item[(g)] \(\Delta_0:=\mathsf e-G_0/\varepsilon=v_at_a/2+O(1/R)\).
+\item[(h)] \(\gamma_0:=G_0b/\rho-(b-a)m\) satisfies \(\varepsilon\gamma_0=t_a+O(\varepsilon)\).
+\item[(i)] Put \(H_g^\circ=(p\lambda-ah)/(b-a)\), \(H_a^\circ=h-H_g^\circ\), \(\hat g^\circ=H_g^\circ/\varsigma\). Then \(H_g^\circ=\rho p^b(b_0/b+t/p)\), so \(0<H_g^\circ\le Cp^b\), \((\hat g^\circ)^2\le Cbp^b\), and \(\lambda=(aH_a^\circ+b\varsigma\hat g^\circ)/p\).
+\item[(j)] \(1+w-(1+w)^2/(au_a)=\log u_a\), \(\ ah_a=(1+w)/t_a=\sqrt{v_a}\,L_a\), \(\ \Theta_1(L_a)=\frac w2-\frac12\log w\), and \(ah_a^2/(1-\rho)=(1+w)^2/(au_a)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{lem:confine}, \(c\sqrt{b/\log b}\le R\le C\sqrt b\) and \(n^{-2}\le C\log R\). Hence \(R\ge R_0\) with \(R_0\to\infty\), \(\varepsilon=R/b\le C/\sqrt b\le C/R\), \(x^2=R^2/b\le C\), and \(b\le CR^2\log b\le R^3\) for \(b_*\) large. Since \(\log p\le-\varepsilon\), \(p^b\le e^{-R}\) and \(b^jp^{b-j'}\le R^{30}e^{-R}p^{-2a-10}\le e^{-R/2}\) for \(R_0\) large, because \(p\ge\frac{99}{100}\).
+
+(b) By Lemma~\ref{lem:expansion}, \(|u-u_a|\le Cp^{b-a}\). (The reason is that \(\xi(p)/(p\xi'(p))=\frac1a(1+\frac ab\phi)/(1+\phi)\) with \(\phi=\rho p^{b-a}/(1-\rho)\), and that the root of (1.2) of \cite{E} is a simple root, hence an analytic function of this ratio near \(1/a\).) By (a) this is exponentially small, and so are \(\xi'(p)-A_p=\rho p^{b-1}\) and \(v-V_a=\rho(b-1)p^{b-2}\). Now \(t^2=pu/\xi'(p)=\frac{u}{1-\rho}p^{2-a}(1+\phi)^{-1}\) gives \(t=t_a+O(\varepsilon)\), and \(b_0=(1-u)/(\xi'(p)t)=b_a+O(\varepsilon)\). Next \(h=b_0\xi(p)+\xi'(p)t=b_a\alpha+(1-\rho)t_a+O(\varepsilon)\), and since \((1-\rho)t_a^2=u_a\),
+\[
+ b_a\alpha+(1-\rho)t_a=\frac{(1-u_a)+au_a}{at_a}=\frac{1+w}{at_a}=h_a .
+\]
+In the same way \(\lambda=1/t+vt=1/t_a+v_at_a+O(\varepsilon)=(1+w)/t_a+O(\varepsilon)\) and \(t^2v=w+O(\varepsilon)\). Also \(1-\xi'(p)=\rho(1-p^{b-1})+(1-\rho)(1-p^{a-1})=\rho+O(\varepsilon)\). The bound on \(E\) follows from (d) and (c), because \(E=h+\varepsilon\mathsf e\).
+
+(c) By (1.3) of \cite{E}, \(m=\varepsilon/(\rho Dt)\), so \(n^2=m^2B=\varepsilon^2\rho b(1+\varepsilon_B)/(\rho^2D^2t^2)\). Then \(\varepsilon n^{-2}=\rho D^2t^2/(R(1+\varepsilon_B))\).
+
+(d) Put \(D_1=(\xi(1)-\xi(p))/\varepsilon\). Since \(\beta=(t-m)/\varepsilon\) and \(E-h=\beta(\xi(1)-\xi(p))+m-\xi'(p)t\),
+\[
+ \mathsf e=\frac{t\,(D_1-\xi'(p))}\varepsilon+\frac m\varepsilon(1-D_1).
+\]
+We have \(D_1=\alpha(1-p^a)/\varepsilon+\rho(1-p^b)/R=(1-\rho)-\frac{v_a}2\varepsilon+\frac\rho R+O(\varepsilon^2)+O(p^b)\) and \(\xi'(p)=(1-\rho)-v_a\varepsilon+O(\varepsilon^2)+\rho p^{b-1}\). Hence
+\[
+ \frac{t\,(D_1-\xi'(p))}\varepsilon=\frac{v_at}2+\frac{\rho t}{x^2}+O(\varepsilon)+O(bp^{b-1}),\qquad\frac{\rho t}{x^2}=\frac{n^{-2}(1+\varepsilon_B)}{D^2t}=\frac{n^{-2}}{t_a}+O(\varepsilon n^{-2}),
+\]
+by (c). Also \(m/\varepsilon=1/(\rho Dt)\) and \(1-D_1=\rho+O(1/R)\), so the second term is \(1/t_a+O(1/R)\).
+
+(e) \(\beta\varepsilon=t-m=t-\varepsilon/(\rho Dt)\), and \(\varepsilon\vartheta=(\beta\varepsilon-\varepsilon b_0)/b_0\).
+
+(f) Since \(n/(\varepsilon\sqrt B)=m/\varepsilon=1/(\rho Dt)\), we get \(c_\sigma=B/(\rho Dt(b-a))=(1+\varepsilon_B)/(tD(1-a/b))\), and \(1/b\le\varepsilon\) because \(R\ge1\). Next \(\gamma_B=(1+\varepsilon_B)/(1-a/b)^2\) and \(n\varepsilon_E=aEm=aE\varepsilon/(\rho Dt)\).
+
+(g) \(G_0/\varepsilon=\frac{\sqrt B}{\varepsilon(b-a)}(Y_n-\varepsilon_E)=\frac{c_\sigma}n(Y_n-\varepsilon_E)=c_\sigma(n^{-2}+1)-c_\sigma(n\varepsilon_E)n^{-2}=(n^{-2}+1)/t_a+O(\varepsilon(n^{-2}+1))\). Subtract this from (d) and use (c).
+
+(h) We have \(\varepsilon\sqrt B=x\sqrt{\rho(1+\varepsilon_B)}\) and \(\varepsilon(b-a)m=(1-a/b)x^2n/(\varepsilon\sqrt B)\). Hence
+\[
+ \varepsilon\gamma_0=\frac b{b-a}\,\frac{\varepsilon(\sqrt BY_n-aE)}\rho-\varepsilon(b-a)m=\frac x{\sqrt\rho}(Y_n-n)+O\Bigl(\frac{x(Y_n+n)}b\Bigr)+O(\varepsilon)=\frac x{n\sqrt\rho}+O(\varepsilon),
+\]
+because \(x/n\le C\) by (c) and \(x\le C\). By (c), \(x/(n\sqrt\rho)=Dt/\sqrt{1+\varepsilon_B}=t_a+O(\varepsilon)\).
+
+(i) By the proof of Proposition~3.2 of \cite{E}, \(\ell_z=b_0f(z)+\frac tpz\cdot\nabla f(z)\) is the source of the data of \(z\) alone: \(N\,\E[f(z)\ell_z]=h\) and \(N\,\E[z\cdot\nabla f(z)\,\ell_z]=p\lambda\). (Indeed, by \eqref{eq:c3-cov} these are \(b_0\xi(p)+\xi'(p)t\) and \(p(b_0\xi'(p)+\xi'(p)t/p+vt)=p(1/t+vt)\), by (3.2) of \cite{E}.) Since \(z\cdot\nabla f(z)-af(z)=(b-a)g(z)\), we get \(H_g^\circ=N\,\E[g(z)\ell_z]=b_0\frac\rho bp^b+\frac tp\rho p^b\). The last identity is \(p\lambda=ah+(b-a)H_g^\circ=aH_a^\circ+bH_g^\circ\).
+
+(j) Write \(u=u_a\). Since \(1+w=(1-u)+au\), we have \((1+w)^2/(au)=(1-u)^2/(au)+2(1-u)+au\), so the left side of the first identity is \(-(1-u)-(1-u)^2/(au)\), which is \(\log u\) by the equation that defines \(u_a\) (equation (1.2) of \cite{E} with \(\xi(p)/(p\xi'(p))\) replaced by \(1/a\)). The second follows from \(v_at_a^2=w\), the third from the conventions with \(\zeta=\sqrt w\), and the last from \((1-\rho)t_a^2=u_a\).
+\end{proof}
+
+\subsection{The reduced pair exponent in closed form}\label{ssec:c3-closed}
+The \emph{reduced model} keeps \(g\) at the point \(\tau\) and drops it at \(z\). For a pair it has the five functionals
+\[
+ X=\bigl(f(\tau),\ \tau\cdot\nabla f(\tau),\ \partial_ef(\tau),\ f_a(z),\ \partial_{\hat x}f_a(z)\bigr),
+\]
+where the parts of \(g\) at \(\tau\) are taken independent of everything at \(z\). Let \(P_{\mathrm{red}}=P_a+P_g\) be \(N\) times its covariance matrix, \(P_a\) for \(f_a\) and \(P_g\) for \(g\). By \eqref{eq:c3-cov} the nonzero entries above the diagonal are
+\begin{equation}\label{eq:c3-Pa}
+\begin{gathered}
+ (P_a)_{11}=\alpha,\quad(P_a)_{12}=\alpha a,\quad(P_a)_{22}=\alpha a^2,\quad(P_a)_{33}=\alpha a,\quad(P_a)_{44}=\alpha p^a,\quad(P_a)_{55}=\alpha ap^{a-1},\\
+ (P_a)_{14}=\alpha k^a,\quad(P_a)_{24}=\alpha ak^a,\quad(P_a)_{34}=\alpha ak^{a-1}r_k,\quad(P_a)_{15}=\frac{\alpha ak^{a-1}r_k}{\sqrt p},\\
+ (P_a)_{25}=\frac{\alpha a^2k^{a-1}r_k}{\sqrt p},\qquad(P_a)_{35}=\frac{\alpha ak^{a-2}\bigl((a-1)r_k^2-k^2\bigr)}{\sqrt p},\\(P_g)_{11}=\frac\rho b,\quad(P_g)_{12}=\rho,\quad(P_g)_{22}=\rho b,\quad(P_g)_{33}=\rho .
+\end{gathered}
+\end{equation}
+(We used \(e\cdot z=r_k\), \(\hat x\cdot\tau=r_k/\sqrt p\), \(\hat x\cdot z=0\), \(e\cdot\hat x=-k/\sqrt p\).) For data \(d=(E,y',0,H_a,\rho')\) put \(Q_{\mathrm{red}}(E,y',H_a,\rho')=d^{\mathsf T}P_{\mathrm{red}}^{-1}d\). The reduced pair exponent is
+\begin{equation}\label{eq:c3-Tred}
+\begin{gathered}
+ T_{\mathrm{red}}(E,y',k,h',\rho')=1+\Theta_B(y')+\Theta_{V_a}(\mu)+\frac12\log\frac{p-k^2}{A_p-A_k^2}-\frac12Q_{\mathrm{red}}(E,y',h',\rho'),\\
+ \mu=\frac{ah'}p-c_\mu\rho' .
+\end{gathered}
+\end{equation}
+We write \(\mathrm{vol}_{\mathrm{red}}(k)\) for the logarithmic term. Let
+\[
+ s=\frac{p-k^2}p,\qquad c_k=\frac k{\sqrt p},\qquad c_h=\Bigl(\frac kp\Bigr)^a,\qquad c_r=\Bigl(\frac kp\Bigr)^{a-1}\sqrt s,
+\]
+so that \(c_k^2=1-s\) and \(\sqrt s=r_k/\sqrt p\), and define the polynomials
+\begin{equation}\label{eq:c3-sig}
+\begin{aligned}
+ \sigma_{11}(s)&=\alpha\sum_{j=2}^a\binom ajs^{j-2}(1-s)^{a-j},\qquad\sigma_{12}(s)=v_a(1-s)^{a-3/2},\\
+ \sigma_{22}(s)&=\frac{\alpha a}s\Bigl[1-as(1-s)^{a-1}-(1-s)^{a-2}(1-as)^2\Bigr],
+\end{aligned}
+\end{equation}
+with \(\sigma_{11}(0)=v_a/2\), \(\sigma_{12}(0)=v_a\), \(\sigma_{22}(0)=2v_a\). (The bracket vanishes at \(s=0\) and its linear coefficient is \(-a+(a-2)+2a=2a-2\). The functions \(\sigma_{11}\), \(\sigma_{22}\) and \(s\sigma_{12}^2\) are polynomials, and \(\sigma_{12}(s)=v_ac_k^{2a-3}\) for \(k>0\).)
+
+\begin{lemma}\label{lem:c3-closed}
+Let \(k>0\), \(k^2<p\), \(G=(y'-aE)/(b-a)\) and \(F=E-G\). Then
+\begin{equation}\label{eq:c3-Qred}
+ Q_{\mathrm{red}}(E,y',H_a,\rho')=\frac{G^2b}\rho+\frac{H_a^2}{\alpha p^a}+\frac{\rho'^2}{\alpha ap^{a-1}}+q_4,\qquad q_4=\frac{(\rho+s\sigma_{22})a_1^2-2s\sigma_{12}a_1a_2+s\sigma_{11}a_2^2}{D_M(s)},
+\end{equation}
+where \(D_M(s)=\sigma_{11}(\rho+s\sigma_{22})-s\sigma_{12}^2\), \(D_M(0)=\rho v_a/2\), and
+\begin{equation}\label{eq:c3-a12}
+ a_1=\frac{F-c_hH_a-c_r\rho'}s,\qquad a_2=ac_k^{a-1}p^{-a/2}H_a+c_k^{a-2}(as-1)\,p^{-(a-1)/2}\frac{\rho'}{\sqrt s}.
+\end{equation}
+Moreover, with \(\Sigma_{11}=s^2\sigma_{11}(s)\),
+\begin{equation}\label{eq:c3-schur}
+ q_4\ge\frac{(F-c_hH_a-c_r\rho')^2}{\Sigma_{11}},
+\end{equation}
+and
+\begin{equation}\label{eq:c3-det}
+ \det P_{\mathrm{red}}=(b-a)^2\,\frac\rho b\,\alpha p^a\cdot\alpha ap^{a-1}\cdot s^2D_M(s).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the reduced model, \(f(\tau)=f_a(\tau)+g(\tau)\) and \(\tau\cdot\nabla f(\tau)=af_a(\tau)+bg(\tau)\). So the data \((E,y')\) are equivalent to the data \(F\) of \(f_a(\tau)\) and \(G\) of \(g(\tau)\), by a linear map of determinant \(b-a\). The variable \(g(\tau)\) has \(N\) times variance \(\rho/b\), and it is independent of \(\partial_eg(\tau)\) and of \(f_a\). This gives the first term and the factor \((b-a)^2\rho/b\). The variables \((f_a(z),\partial_{\hat x}f_a(z))\) are independent with \(N\) times variances \(\alpha p^a\) and \(\alpha ap^{a-1}\). This gives the next two terms and factors. It remains to compute the conditional law of \((f_a(\tau),\partial_ef(\tau))\) given \((f_a(z),\partial_{\hat x}f_a(z))=(H_a,\rho')\). By \eqref{eq:c3-Pa} the conditional mean is \((m_1,m_2)\) with
+\begin{align*}
+ m_1&=\frac{\alpha k^a}{\alpha p^a}H_a+\frac{\alpha ak^{a-1}r_k/\sqrt p}{\alpha ap^{a-1}}\rho'=c_hH_a+c_r\rho',\\
+ m_2&=\frac{ak^{a-1}r_k}{p^a}H_a+\frac{k^{a-2}((a-1)r_k^2-k^2)}{p^{a-1/2}}\rho'=\sqrt s\,a_2,
+\end{align*}
+where we used \(k=c_k\sqrt p\), \(r_k=\sqrt{sp}\) and \((a-1)s-c_k^2=as-1\). The conditional covariance is \(M=\Sigma+\mathrm{diag}(0,\rho)\), the term \(\rho\) being the variance of \(\partial_eg(\tau)\), with
+\begin{align*}
+ \Sigma_{11}&=\alpha-\alpha c_k^{2a}-\alpha ac_k^{2a-2}s=\alpha\bigl[1-(1-s)^a-as(1-s)^{a-1}\bigr]=s^2\sigma_{11}(s),\\
+ \Sigma_{12}&=-\alpha ac_k^{2a-1}\sqrt s-\alpha ac_k^{2a-3}\sqrt s\,(as-1)=-\alpha a(a-1)c_k^{2a-3}s^{3/2}=-s^{3/2}\sigma_{12}(s),\\
+ \Sigma_{22}&=\alpha a-\alpha a^2c_k^{2a-2}s-\alpha ac_k^{2a-4}(as-1)^2=s\,\sigma_{22}(s).
+\end{align*}
+The data of \((f_a(\tau),\partial_ef(\tau))\) are \((F,0)\), so the remaining term is \(q_4=\mathsf v^{\mathsf T}M^{-1}\mathsf v\) with \(\mathsf v=(F-m_1,-m_2)=(sa_1,-\sqrt s\,a_2)\). Inverting the \(2\times2\) matrix,
+\[
+ q_4=\frac{(\rho+s\sigma_{22})s^2a_1^2-2s^{3/2}\sigma_{12}\cdot sa_1\cdot\sqrt s\,a_2+s^2\sigma_{11}\cdot sa_2^2}{s^2\sigma_{11}(\rho+s\sigma_{22})-s^3\sigma_{12}^2},
+\]
+which is \eqref{eq:c3-Qred}, and \(\det M=s^2D_M(s)\) gives \eqref{eq:c3-det}. For a positive definite \(M\) we have \(\mathsf v^{\mathsf T}M^{-1}\mathsf v\ge\mathsf v_1^2/M_{11}\), which is \eqref{eq:c3-schur}.
+\end{proof}
+
+\subsection{Scaling and the limit function}\label{ssec:c3-scaling}
+We use the scaled variables \((\kappa,\sigma,\eta,\varrho)\) defined by
+\begin{equation}\label{eq:c3-scal}
+ k=p+\kappa\varepsilon,\qquad y'=\sqrt B\,(Y_n+n\sigma),\qquad h'=h+\varepsilon\eta,\qquad\rho'=\sqrt{\varepsilon v_a}\,\varrho,
+\end{equation}
+and put \(\nu=1-2\kappa\), \(\nu_\varepsilon=\nu-\varepsilon(1-\kappa)^2\). Since \(p=1-\varepsilon\) and \(\nu+\kappa^2=(1-\kappa)^2\),
+\begin{equation}\label{eq:c3-nu}
+ p-k^2=\varepsilon\nu_\varepsilon,\qquad s=\frac{\varepsilon\nu_\varepsilon}p,\qquad p\nu-\nu_\varepsilon=\varepsilon\kappa^2 .
+\end{equation}
+The scale \(n\sigma\) for \(y'/\sqrt B\) is essential when \(n\) is small. With a displacement of order one in \(y'/\sqrt B\) the second derivative of the limit function in that direction is of order \(n^{-2}\), and the estimates are not uniform. Let
+\begin{equation}\label{eq:c3-Phi0}
+\begin{aligned}
+ \Phi_0^{(n)}(\kappa,\sigma,\eta,\varrho)={}&\frac12\log\nu+j(Y_n+n\sigma)-j(Y_n)+\Theta_1\Bigl(L_a-\frac\varrho{\sqrt\nu}\Bigr)-\Theta_1(L_a)+\frac w4\\
+ &-\frac w{\nu^2}\Bigl[\frac12-\frac\sigma w-\frac{(1+w)\kappa}w-\varrho\sqrt{\frac\nu w}-\frac\eta{v_at_a}\Bigr]^2,\qquad j(Y)=\Theta_1(Y)-\frac{Y^2}2 .
+\end{aligned}
+\end{equation}
+Since \(j(Y_n+n\sigma)-j(Y_n)=\Theta_1(Y_n+n\sigma)-\Theta_1(Y_n)-(1+n^2)\sigma-\frac{n^2\sigma^2}2\) and \(|\Theta_1'|\le1\), this function is bounded for bounded arguments, uniformly in \(n\in(0,1]\).
+
+\begin{lemma}\label{lem:c3-limit}
+For every \(c_0>0\) there is \(C\) such that, if \(\varepsilon_*\) is small and \(b_*\) is large, then for \(|\kappa|\le\frac12-c_0\) and \(|\sigma|,|\eta|,|\varrho|\le1/c_0\) the function \(\Phi_\varepsilon=T_{\mathrm{red}}(E,y',k,h',\rho')-T\) of the variables \eqref{eq:c3-scal} satisfies
+\[
+ \bigl|\Phi_\varepsilon-\Phi_0^{(n)}\bigr|\le\frac CR .
+\]
+Where in addition \(L_a-\varrho/\sqrt\nu\ge2+c_0\), the first and second partial derivatives of \(\Phi_\varepsilon-\Phi_0^{(n)}\) in \((\kappa,\sigma,\eta,\varrho)\) are bounded by \(C/R\) as well.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: exact formulas.} Since \(\nu\ge2c_0\), for \(\varepsilon_*\le c_0/3\) we have \(\nu_\varepsilon\ge c_0\) and \(s\le2\varepsilon\). Put \(\kappa_p=k/p=1+\kappa\varepsilon/p\). Then \((\kappa_p^a-1)/\varepsilon=\frac\kappa p\sum_{j\ge1}\binom aj(\kappa\varepsilon/p)^{j-1}\) is a polynomial in \(\kappa\), \(\varepsilon\), \(1/p\).
+
+For the terms with \(y'\) we have \(\Theta_B(y')=\Theta_1(Y_n+n\sigma)+\frac12\log B\), and \(G^2b/\rho=\gamma_B(Y_n+n\sigma-\varepsilon_E)^2\). Since \((Y_n-\varepsilon_E)n=1+n^2-n\varepsilon_E\),
+\begin{equation}\label{eq:c3-ypart}
+ -\frac{G^2b}{2\rho}=-\frac{\gamma_B}2(Y_n-\varepsilon_E)^2-\gamma_B\Bigl[(1+n^2-n\varepsilon_E)\sigma+\frac{n^2\sigma^2}2\Bigr].
+\end{equation}
+For \(a_1\) we use \(G=G_0+\varepsilon c_\sigma\sigma\) and \(c_r\rho'=\varepsilon\kappa_p^{a-1}\sqrt{\nu_\varepsilon v_a/p}\,\varrho\). With \(H_a=h'\) in \eqref{eq:c3-a12},
+\begin{equation}\label{eq:c3-v1}
+ \frac{sa_1}\varepsilon=\Delta_0-c_\sigma\sigma-h\,\frac{\kappa_p^a-1}\varepsilon-\kappa_p^a\eta-\kappa_p^{a-1}\sqrt{\frac{\nu_\varepsilon v_a}p}\,\varrho,\qquad a_1=\frac{sa_1}\varepsilon\cdot\frac p{\nu_\varepsilon},
+\end{equation}
+and, since \(\rho'/\sqrt s=\sqrt{v_ap/\nu_\varepsilon}\,\varrho\),
+\[
+ a_2=ac_k^{a-1}p^{-a/2}(h+\varepsilon\eta)+c_k^{a-2}(as-1)\,p^{-(a-1)/2}\sqrt{\frac{v_ap}{\nu_\varepsilon}}\,\varrho .
+\]
+The terms at \(z\) are \(h'^2/(\alpha p^a)=(h+\varepsilon\eta)^2/(\alpha p^a)\) and \(\rho'^2/(\alpha ap^{a-1})=\varepsilon(a-1)\varrho^2p^{1-a}\). The multiplier satisfies
+\[
+ \Theta_{V_a}(\mu)=\Theta_1(\Lambda)+\frac12\log v_a+\frac{a-2}2\log p,\qquad\Lambda=\frac\mu{\sqrt{V_a}}=\frac{a(h+\varepsilon\eta)/p-c_k\sqrt{v_a/\nu_\varepsilon}\,\varrho}{\sqrt{v_ap^{a-2}}}.
+\]
+Finally \(\mathrm{vol}_{\mathrm{red}}=\frac12\log\varepsilon+\frac12\log\nu_\varepsilon-\frac12\log(A_p-A_k^2)\), and \(A_p-A_k^2\ge(1-\rho)\rho p^{a-1}\) because \(k^2\le p\). Collecting the terms that do not depend on \((\kappa,\sigma,\eta,\varrho)\) in
+\[
+ C_T=1+\Theta_1(Y_n)+\frac12\log B-\frac{\gamma_B}2(Y_n-\varepsilon_E)^2+\frac12\log\varepsilon-T+\frac12\log\frac{v_a}{(1-\rho)\rho},
+\]
+we get the exact identity
+\begin{equation}\label{eq:c3-PhiF}
+\begin{aligned}
+ \Phi_\varepsilon={}&\bigl[\Theta_1(Y_n+n\sigma)-\Theta_1(Y_n)\bigr]+\Theta_1(\Lambda)+\mathcal F,\\
+ \mathcal F={}&C_T-\gamma_B\Bigl[(1+n^2-n\varepsilon_E)\sigma+\frac{n^2\sigma^2}2\Bigr]+\frac12\log\nu_\varepsilon+\frac{a-2}2\log p-\frac12\log\frac{A_p-A_k^2}{(1-\rho)\rho}\\
+ &-\frac{(h+\varepsilon\eta)^2}{2\alpha p^a}-\frac{\varepsilon(a-1)\varrho^2}{2p^{a-1}}-\frac{q_4}2 .
+\end{aligned}
+\end{equation}
+
+\emph{Step 2: the coefficient vector.} The functions \(\mathcal F\) and \(\Lambda\) depend only on \(\mathsf x=(\kappa,\sigma,\eta,\varrho)\) and on
+\[
+ \mathbf c=(\varepsilon,\ n^2,\ \gamma_B,\ n\varepsilon_E,\ c_\sigma,\ \Delta_0,\ h,\ C_T),
+\]
+because \(b\), \(B\), \(E\), \(y\) enter the formulas of Step~1 only through these eight numbers, and \(p,k,\nu_\varepsilon,s,\kappa_p,c_k,A_p,A_k\) are functions of \((\varepsilon,\kappa)\). Let \(\mathcal X\) be the set of \(\mathsf x\) in the statement and let \(\mathcal C\) be the compact convex set of \(\mathbf c\) with \(0\le\varepsilon\le\varepsilon_*\), \(0\le n^2\le1\), and the other six components within \(1\) of \(1,0,1/t_a,v_at_a/2,h_a,C_{T,0}\), where \(C_{T,0}=\frac12+\frac w4+\frac12\log(a-1)\). On a neighbourhood of \(\mathcal X\times\mathcal C\) the functions \(\mathcal F\) and \(\Lambda\) are real analytic: the denominators \(\nu_\varepsilon\ge c_0\), \(D_M(s)\ge\rho v_a/4\), \(A_p-A_k^2\ge(1-\rho)\rho/2\), \(p\ge\frac{99}{100}\) are bounded away from zero for \(\varepsilon_*\) small, the roots \(\sqrt{\nu_\varepsilon}\), \(\sqrt p\) and \((1-s)^{a-3/2}\) are analytic there, no root of \(s\) or of \(\varepsilon\) occurs, and \(1/\varepsilon\) appears only in the polynomial \((\kappa_p^a-1)/\varepsilon\). Hence, with \(\mathbf c_0=(0,n^2,1,0,1/t_a,v_at_a/2,h_a,C_{T,0})\), for all derivatives \(\partial^\gamma\) in \(\mathsf x\) of order at most two,
+\begin{equation}\label{eq:c3-lip}
+ |\partial^\gamma\mathcal F(\mathsf x;\mathbf c)-\partial^\gamma\mathcal F(\mathsf x;\mathbf c_0)|+|\partial^\gamma\Lambda(\mathsf x;\mathbf c)-\partial^\gamma\Lambda(\mathsf x;\mathbf c_0)|\le C|\mathbf c-\mathbf c_0|\qquad(\mathbf c\in\mathcal C).
+\end{equation}
+
+\emph{Step 3: \(|\mathbf c-\mathbf c_0|\le C/R\).} For the components other than \(C_T\) this is Lemma~\ref{lem:c3-data}(a), (b), (f), (g). For \(C_T\) we use \(\Theta_1(Y_n)=\frac{n^2}2-\log n\) (as \(n\le1\)) and \(Y_n^2=n^{-2}+2+n^2\), so \(\Theta_1(Y_n)-\frac12Y_n^2=-\log n-\frac12n^{-2}-1\). Next \(\frac12\log B+\frac12\log\varepsilon=\frac12\log R+\frac12\log\rho+O(1/b)\), and
+\begin{align*}
+ \frac{\gamma_B}2(Y_n-\varepsilon_E)^2-\frac{Y_n^2}2&=\frac{\gamma_B-1}2Y_n^2-\gamma_B(n\varepsilon_E)(n^{-2}+1)+\frac{\gamma_B}2(n\varepsilon_E)^2n^{-2}\\
+ &=O\Bigl(\frac{n^{-2}+1}b\Bigr)+O(\varepsilon(n^{-2}+1))=O\Bigl(\frac1R\Bigr).
+\end{align*}
+By Lemma~\ref{lem:expansion}, \(T=\frac12\log R-\log n-\frac12n^{-2}-\frac12-\frac w4+O(1/R)\). The terms \(\frac12\log R\), \(\log n\) and \(\frac12n^{-2}\), which are unbounded, cancel exactly, and
+\[
+ C_T=\frac12+\frac w4+\frac12\log\rho+\frac12\log\frac{v_a}{(1-\rho)\rho}+O\Bigl(\frac1R\Bigr)=C_{T,0}+O\Bigl(\frac1R\Bigr).
+\]
+
+\emph{Step 4: the limit.} At \(\mathbf c=\mathbf c_0\) we have \(\varepsilon=0\), \(p=k=1\), \(\nu_\varepsilon=\nu\), \(s=0\), \(\kappa_p=1\), \((\kappa_p^a-1)/\varepsilon=a\kappa\). By \eqref{eq:c3-v1} and \(ah_a=(1+w)/t_a\), \(v_at_a^2=w\),
+\[
+ \frac{sa_1}\varepsilon=\frac{v_at_a}2-\frac\sigma{t_a}-ah_a\kappa-\eta-\sqrt{v_a\nu}\,\varrho=v_at_a\,[\,\cdot\,],
+\]
+where \([\,\cdot\,]\) is the bracket of \eqref{eq:c3-Phi0}. Since \(s=0\), \(\frac12q_4=a_1^2/(2\sigma_{11}(0))=(v_at_a)^2[\,\cdot\,]^2/(v_a\nu^2)=\frac w{\nu^2}[\,\cdot\,]^2\), and \(\Lambda=ah_a/\sqrt{v_a}-\varrho/\sqrt\nu=L_a-\varrho/\sqrt\nu\). So
+\[
+ \mathcal F(\mathsf x;\mathbf c_0)=C_{T,0}-(1+n^2)\sigma-\frac{n^2\sigma^2}2+\frac12\log\nu-\frac{h_a^2}{2\alpha}-\frac w{\nu^2}[\,\cdot\,]^2 .
+\]
+By Lemma~\ref{lem:c3-data}(j), \(h_a^2/\alpha=1+w-\log u_a\) and therefore \(C_{T,0}-h_a^2/(2\alpha)=\frac w4-\frac w2+\frac12\log w=\frac w4-\Theta_1(L_a)\). Hence
+\begin{equation}\label{eq:c3-Phi0id}
+ \bigl[\Theta_1(Y_n+n\sigma)-\Theta_1(Y_n)\bigr]+\Theta_1\bigl(\Lambda(\mathsf x;\mathbf c_0)\bigr)+\mathcal F(\mathsf x;\mathbf c_0)=\Phi_0^{(n)}(\mathsf x).
+\end{equation}
+
+\emph{Step 5: conclusion.} Subtracting \eqref{eq:c3-Phi0id} from \eqref{eq:c3-PhiF}, the difference \(\Theta_1(Y_n+n\sigma)-\Theta_1(Y_n)\) drops out and
+\[
+ \Phi_\varepsilon-\Phi_0^{(n)}=\bigl[\Theta_1(\Lambda(\mathsf x;\mathbf c))-\Theta_1(\Lambda(\mathsf x;\mathbf c_0))\bigr]+\bigl[\mathcal F(\mathsf x;\mathbf c)-\mathcal F(\mathsf x;\mathbf c_0)\bigr].
+\]
+Since \(|\Theta_1'|\le1\), the bound for the values follows from \eqref{eq:c3-lip} and Step~3. If \(\Lambda(\mathsf x;\mathbf c_0)\ge2+c_0\) and \(C/R\le c_0/2\), both values of \(\Lambda\) lie in a compact subinterval of \((2,\infty)\), where \(\Theta_1\) is smooth, and the bound for the derivatives follows from the chain rule and \eqref{eq:c3-lip}. The number \(n\) enters \(\mathcal F\) only through \(n^2\in[0,1]\), so \(C\) does not depend on \(n\).
+\end{proof}
+
+\subsection{The limiting inequality}\label{ssec:c3-psi}
+Recall \(\psi(\kappa)=\frac12\log(1-2\kappa)+\kappa+w\kappa^2\) for \(\kappa<\frac12\).
+\begin{lemma}\label{lem:c3-psi}
+Let \(0<w<1\) and \(\kappa^*=(1-w)/(2w)\).
+\begin{enumerate}
+\item[(a)] \(\psi(0)=0\) and \(\displaystyle\psi'(\kappa)=\frac{2\kappa\,(w-1-2w\kappa)}{1-2\kappa}\).
+\item[(b)] \(\psi\) is strictly decreasing on \([0,\frac12)\) and strictly increasing on \([-\kappa^*,0]\). In particular \(\psi<0\) on \([-\kappa^*,0)\cup(0,\frac12)\), and with \(\kappa_a=\min(\frac14,\kappa^*)\),
+\[
+ \psi(-\kappa_a)<0,\qquad\psi(\tfrac15)<0 .
+\]
+\item[(c)] Let \(\kappa_0=\frac12\bigl(\sqrt{2/(1+w)}-1\bigr)\). Then \(0<\kappa_0<\frac14\) and \(\psi''(\kappa)\le-(1-w)\) for \(-\kappa_0\le\kappa<\frac12\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) \(\psi'=-\frac1{1-2\kappa}+1+2w\kappa\), and \((1-2\kappa)(1+2w\kappa)-1=2\kappa(w-1-2w\kappa)\). (b) For \(0<\kappa<\frac12\) the factor \(w-1-2w\kappa\) is negative, so \(\psi'<0\). For \(\kappa=-c\) with \(0<c<\kappa^*\) we get \(\psi'=2c(1-w-2wc)/(1+2c)>0\). (c) \(\psi''=-2/(1-2\kappa)^2+2w\). For \(\kappa\ge-\kappa_0\) we have \((1-2\kappa)^2\le(1+2\kappa_0)^2=2/(1+w)\), so \(\psi''\le-(1+w)+2w\). Finally \(\sqrt{2/(1+w)}<\sqrt2<\frac32\).
+\end{proof}
+
+\begin{remark}\label{rem:c3-table}
+The proof needs only Lemma~\ref{lem:c3-psi}. For orientation, numerical values for some \(a\) are
+\begin{center}
+\begin{tabular}{rllllll}
+\(a\)&\(w\)&\(\kappa^*\)&\(\kappa_a\)&\(\psi(-\kappa_a)\)&\(\psi(1/5)\)&negative zero of \(\psi\)\\\hline
+3&0.709985&0.20424&0.20424&\(-0.003368\)&\(-0.02701\)&\(-0.3192\)\\
+4&0.586434&0.35261&1/4&\(-0.010615\)&\(-0.03196\)&\(-0.5630\)\\
+5&0.515405&0.47011&1/4&\(-0.015055\)&\(-0.03480\)&\(-0.7610\)\\
+6&0.468310&0.56767&1/4&\(-0.017998\)&\(-0.03668\)&\(-0.9279\)\\
+8&0.408413&0.72425&1/4&\(-0.021742\)&\(-0.03908\)&\(-1.200\)\\
+10&0.371000&0.84771&1/4&\(-0.024080\)&\(-0.04057\)&\(-1.417\)\\
+20&0.287376&1.2399&1/4&\(-0.029306\)&\(-0.04392\)&\(-2.121\)\\
+100&0.187021&2.1735&1/4&\(-0.035579\)&\(-0.04793\)&\(-3.843\)
+\end{tabular}
+\end{center}
+In these rows \(\kappa^*>\frac14\) for \(a\ge4\). We did not prove this for all \(a\ge4\), and it is not needed, since \(\kappa_a\) is defined as a minimum. The restriction \(\kappa_a\le\frac14\) is used in Lemma~\ref{lem:c3-vth} and in Section~\ref{ssec:c3-U0}. The number \(\kappa_a\) cannot be taken much larger: numerically (reduced model, \(b=40960\)), with \(k_1=p-\kappa\varepsilon\) the supremum that defines \(U_1\) exceeds \(T\) for \(\kappa=0.4\) when \(a=3\) and for \(\kappa=1\) when \(a=4\).
+\end{remark}
+
+\subsection{Return to the exact model}\label{ssec:c3-exact}
+Lemma~\ref{lem:reduction} compares the reduced and the exact model for pairs and triples. Here we need a comparison of the quadratic forms for pairs that is multiplicative and holds for all data, without any restriction on their size. We prove it directly.
+
+\emph{Euler coordinates.} Since \(f_a\) and \(g\) are homogeneous, \(z\cdot\nabla f(z)-af(z)=(b-a)g(z)\). Given the data \((h',l')\) at \(z\) we put
+\begin{equation}\label{eq:c3-euler}
+ H_g=\frac{\sqrt p\,l'-ah'}{b-a},\qquad H_a=h'-H_g,\qquad\hat g=\frac{H_g}\varsigma .
+\end{equation}
+These are the data of \(g(z)\), of \(f_a(z)\), and of \(g(z)/\varsigma\), which has \(N\) times variance \(1\). The map \((h',l')\mapsto(H_a,\hat g)\) is linear and invertible, and \(l'/\sqrt p=(aH_a+b\varsigma\hat g)/p\). For the reference data \((h,\sqrt p\lambda)\) we get \((H_a^\circ,\hat g^\circ)\) of Lemma~\ref{lem:c3-data}(i). Let
+\[
+ \chi^2=\Bigl(\frac{k^2}p\Bigr)^b,\qquad\epsilon_v=\varsigma\Bigl(\frac kp\Bigr)^b\Bigl(1,\ b,\ \frac{br_k}k,\ 0,\ 0\Bigr),\qquad P_{\mathrm{ex}}=P_{\mathrm{red}}+\Delta,
+\]
+where the symmetric matrix \(\Delta\) has the entries
+\begin{equation}\label{eq:c3-Delta}
+\begin{gathered}
+ \Delta_{11}=-\frac\rho b\chi^2,\qquad\Delta_{12}=-\rho\chi^2,\qquad\Delta_{22}=-\rho b\chi^2,\\
+ \Delta_{13}=-\rho\chi^2\frac{r_k}k,\qquad\Delta_{23}=-\rho b\chi^2\frac{r_k}k,\qquad\Delta_{33}=-\rho b\chi^2\frac{r_k^2}{k^2},\\
+ \Delta_{15}=\frac{\rho k^{b-1}r_k}{\sqrt p},\quad\Delta_{25}=\frac{\rho bk^{b-1}r_k}{\sqrt p},\quad\Delta_{35}=\frac{\rho k^{b-2}\bigl((b-1)r_k^2-k^2\bigr)}{\sqrt p},\quad\Delta_{55}=\rho p^{b-1},
+\end{gathered}
+\end{equation}
+and \(\Delta_{i4}=0\) for all \(i\).
+
+\begin{lemma}\label{lem:c3-S}
+Let \(k>0\), \(k^2<p\). For all data, with \(d=(E,y',0,H_a,\rho')\),
+\begin{equation}\label{eq:c3-S}
+ Q(E,y',k,h',l',\rho')=\hat g^2+(d-\hat g\,\epsilon_v)^{\mathsf T}P_{\mathrm{ex}}^{-1}(d-\hat g\,\epsilon_v),
+\end{equation}
+and \(P_{\mathrm{ex}}\) is positive definite.
+\end{lemma}
+\begin{proof}
+The six functionals of the pair are equivalent, by an invertible linear map, to
+\[
+ \tilde X=\bigl(f(\tau),\ \tau\cdot\nabla f(\tau),\ \partial_ef(\tau),\ f_a(z),\ \partial_{\hat x}f(z)\bigr)\quad\text{and}\quad g(z)/\varsigma,
+\]
+with data \(d\) and \(\hat g\). Let \(P=N\Cov\tilde X\). The vector \(N\Cov(\tilde X,g(z)/\varsigma)\) is \(\epsilon_v\): by \eqref{eq:c3-cov} for \(g\), the covariances of \(g(z)\) with \(g(\tau)\), \(\tau\cdot\nabla g(\tau)=bg(\tau)\), \(\partial_eg(\tau)\), \(f_a(z)\), \(\partial_{\hat x}g(z)\) are \(\frac\rho bk^b\), \(\rho k^b\), \(\rho k^{b-1}r_k\), \(0\), \(\rho p^{b-1}\hat x\cdot z=0\), and \(\varsigma^2=\frac\rho bp^b\). The inverse of a covariance matrix in block form gives \eqref{eq:c3-S} with the conditional covariance \(P_{\mathrm{ex}}=P-\epsilon_v\epsilon_v^{\mathsf T}\), which is positive definite because the six functionals are linearly independent (Lemma~2.1 of \cite{E}). It remains to compare with \(P_{\mathrm{red}}\). The part of \(P\) that comes from \(f_a\) is \(P_a\). The part that comes from \(g\) is \(P_g\) plus the covariances that involve \(\partial_{\hat x}g(z)\), which by \eqref{eq:c3-cov} are \(\rho k^{b-1}\hat x\cdot\tau\) with \(g(\tau)\), \(b\) times this with \(\tau\cdot\nabla g(\tau)\), \(\rho k^{b-1}e\cdot\hat x+\rho(b-1)k^{b-2}(e\cdot z)(\hat x\cdot\tau)\) with \(\partial_eg(\tau)\), and the variance \(\rho p^{b-1}\). These are the entries \(\Delta_{i5}\). The entries of \(-\epsilon_v\epsilon_v^{\mathsf T}\) are the remaining ones, since \(\varsigma^2(k/p)^{2b}=\frac\rho b\chi^2\).
+\end{proof}
+
+\begin{lemma}[multiplicative comparison]\label{lem:c3-mult}
+Let \(k>0\), \(k^2<p\), and
+\[
+ \varpi_1=\sqrt{\epsilon_v^{\mathsf T}P_{\mathrm{red}}^{-1}\epsilon_v},\qquad\varpi_2=\bigl\|P_{\mathrm{red}}^{-1/2}\Delta P_{\mathrm{red}}^{-1/2}\bigr\|,\qquad\varpi=\varpi_1+\varpi_2 .
+\]
+If \(\varpi<1\), then for all data
+\begin{equation}\label{eq:c3-mult}
+ Q(E,y',k,h',l',\rho')\ge(1-\varpi)\bigl(\hat g^2+Q_{\mathrm{red}}(E,y',H_a,\rho')\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since \(P_{\mathrm{ex}}\le(1+\varpi_2)P_{\mathrm{red}}\), we have \(P_{\mathrm{ex}}^{-1}\ge(1-\varpi_2)P_{\mathrm{red}}^{-1}\). Let \(|\cdot|\) be the norm of \(P_{\mathrm{red}}^{-1}\), so \(|d|^2=Q_{\mathrm{red}}\) and \(|\epsilon_v|=\varpi_1\). If \(\varpi_1>0\), the inequality \((A-B)^2\ge(1-\theta)A^2-(\frac1\theta-1)B^2\) with \(\theta=\varpi_1\) gives
+\[
+ |d-\hat g\epsilon_v|^2\ge(1-\varpi_1)|d|^2-(1-\varpi_1)\varpi_1\hat g^2\ge(1-\varpi_1)|d|^2-\varpi_1\hat g^2 .
+\]
+By \eqref{eq:c3-S}, \(Q\ge\hat g^2+(1-\varpi_2)\bigl[(1-\varpi_1)Q_{\mathrm{red}}-\varpi_1\hat g^2\bigr]\ge(1-\varpi_1-\varpi_2)(\hat g^2+Q_{\mathrm{red}})\).
+\end{proof}
+
+To bound \(\varpi\), and for Section~\ref{ssec:c3-U0}, we consider complex \(\kappa\) in
+\begin{equation}\label{eq:c3-Omega}
+ \Omega=\bigl\{\kappa\in\mathbb C:\ \mathrm{dist}(\kappa,[-\tfrac14,\tfrac14])<\tfrac1{40}\bigr\}.
+\end{equation}
+For \(\kappa\in\Omega\) we define \(k,\nu,\nu_\varepsilon,s\) by the same formulas, \(r_k=\sqrt{\varepsilon\nu_\varepsilon}\) with the principal branch, and the matrices \(P_{\mathrm{red}}\), \(\Delta\), \(P_{\mathrm{ex}}\) and the vector \(\epsilon_v\) by \eqref{eq:c3-Pa} and \eqref{eq:c3-Delta}. Their entries are analytic in \(\Omega\). Norms of complex vectors and matrices are the Euclidean norm and the operator norm.
+
+\begin{lemma}\label{lem:c3-Omega}
+Let \(\varepsilon\le\frac1{100}\), \(R\ge1\) and \(\kappa\in\Omega\). Then \(|\kappa|<0.275\), \(\mathrm{Re}\,\nu>0.45\), \(|\nu|<1.55\),
+\begin{gather}
+ |\nu_\varepsilon-\nu|\le1.63\,\varepsilon,\qquad\mathrm{Re}\,\nu_\varepsilon\ge0.43,\qquad\Bigl|\frac p{\nu_\varepsilon}-\frac1\nu\Bigr|\le C\varepsilon,\qquad0.42\,\varepsilon\le|s|\le1.6\,\varepsilon,\label{eq:c3-O1}\\
+ 0.98\le|k|\le1,\qquad|r_k|\le1.26\sqrt\varepsilon,\qquad|c_h-1|\le C\varepsilon,\qquad\Bigl|\frac{c_h-1}\varepsilon-a\kappa\Bigr|\le C\varepsilon,\label{eq:c3-O2}\\
+ |\chi^2|\le\theta_R:=e^{-0.444R},\qquad|k|^b\le e^{-0.722R},\qquad p^b\le e^{-R}.\label{eq:c3-O3}
+\end{gather}
+Moreover, if \(\varepsilon_*\) is small, then on \(\Omega\)
+\begin{equation}\label{eq:c3-O4}
+ |D_M(s)|\ge\frac{\rho v_a}4,\qquad\|P_{\mathrm{red}}^{-1}\|\le\frac{C_P}{\varepsilon^2},\qquad\|\Delta\|\le Cb\,\theta_R,\qquad|\epsilon_v|\le C\sqrt{b\,\theta_R},
+\end{equation}
+with a constant \(C_P\) that depends only on \((a,\rho)\).
+\end{lemma}
+\begin{proof}
+The first three bounds are clear. \(|\nu_\varepsilon-\nu|=\varepsilon|1-\kappa|^2\le1.275^2\varepsilon\). By \eqref{eq:c3-nu}, \(|p/\nu_\varepsilon-1/\nu|=\varepsilon|\kappa|^2/|\nu\nu_\varepsilon|\). The bounds on \(s=\varepsilon\nu_\varepsilon/p\) follow from \(0.43\le|\nu_\varepsilon|\le1.57\). Next \(|k-p|\le0.275\varepsilon\) and \(|r_k|^2=\varepsilon|\nu_\varepsilon|\le1.57\varepsilon\). With \(\kappa_p=1+\kappa\varepsilon/p\) we have \(c_h=\kappa_p^a\), and the bounds on \(c_h\) follow from the binomial formula. For \eqref{eq:c3-O3}, \(|k/p|^b\le(1+0.275\varepsilon/p)^b\le e^{0.278R}\) and \(p^b\le e^{-R}\), so \(|k|^b\le e^{-0.722R}\) and \(|\chi^2|=|k/p|^{2b}p^b\le e^{-0.444R}\).
+
+The function \(D_M\) is a polynomial in \(s\) with \(D_M(0)=\rho v_a/2\), which gives the first bound of \eqref{eq:c3-O4} for \(|s|\le1.6\,\varepsilon_*\). The identity \eqref{eq:c3-det} holds for real \(\kappa\in\Omega\), and both sides are analytic in \(\Omega\), so it holds in \(\Omega\). Hence
+\[
+ |\det P_{\mathrm{red}}|\ge\frac{b^2}4\cdot\frac\rho b\cdot\frac{\alpha^2a}{4}\cdot(0.42\,\varepsilon)^2\cdot\frac{\rho v_a}4\ge c\,b\,\varepsilon^2
+\]
+(for \(b\ge2a\) and \(p^{2a-1}\ge\frac14\)). By \eqref{eq:c3-Pa} and \eqref{eq:c3-O2} the entries of \(P_{\mathrm{red}}\) are bounded by \(C\), except the entry \((2,2)\), which is \(\rho b+\alpha a^2\). Each entry of the adjugate matrix is a sum of \(24\) products of four entries from different rows and columns, so it is at most \(Cb\). This gives \(\|P_{\mathrm{red}}^{-1}\|\le C/\varepsilon^2\). By \eqref{eq:c3-O2}, \eqref{eq:c3-O3} and \(|r_k/k|\le1.3\sqrt\varepsilon\), every entry of \(\Delta\) in \eqref{eq:c3-Delta} is at most \(Cb\,\theta_R\) in absolute value (for the entries \(\Delta_{i5}\) use \(|k|^{b-2}\le1.05\,e^{-0.722R}\), \((b-1)|r_k|^2\le1.6R\) and \(Re^{-0.722R}\le Ce^{-0.444R}\)). Finally \(|\varsigma(k/p)^b|^2=\frac\rho b|\chi^2|\), so \(|\epsilon_v|^2\le\frac\rho b\theta_R(1+b^2+1.7\,b^2\varepsilon)\).
+\end{proof}
+
+\begin{lemma}\label{lem:c3-vth}
+For real \(\kappa\in[-\frac14,\frac14]\), \(b\ge b_*\) and \(p\in I_b\),
+\[
+ \varpi\le CR^Ce^{-0.222R}\le e^{-R/5}.
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:c3-O4}, \(\varpi_1^2\le\|P_{\mathrm{red}}^{-1}\||\epsilon_v|^2\le Cb\,\theta_R/\varepsilon^2\) and \(\varpi_2\le\|P_{\mathrm{red}}^{-1}\|\|\Delta\|\le Cb\,\theta_R/\varepsilon^2\). By Lemma~\ref{lem:c3-data}(a), \(1/\varepsilon\le b\le R^3\).
+\end{proof}
+
+\subsection{A global dual bound}\label{ssec:c3-dual}
+Fix \(k=p+\kappa\varepsilon\) with real \(\kappa\in[-\frac14,\frac14]\), and assume \(\varpi<1\). Put \(\varpi'=1-\varpi\) and, with the notation of Lemmas~\ref{lem:c3-data} and \ref{lem:c3-closed},
+\begin{equation}\label{eq:c3-dualdef}
+\begin{gathered}
+ L_y=m-\frac{\varpi'bG_0}{\rho(b-a)},\qquad\gamma=-(b-a)L_y,\qquad v_1^0=E-G_0-c_hH_a^\circ,\\
+ L_H=\frac{ta}p-\frac{\varpi'H_a^\circ}{\alpha p^a},\qquad C_H=L_H+\gamma c_h,\qquad C_r=-tc_\mu+\gamma c_r,\\
+ c_g=\frac{tb\varsigma}p-\varpi'\hat g^\circ-C_H\varsigma,\qquad\omega_y=\frac{\varpi'b}{\rho(b-a)^2}-\frac1{2B},
+\end{gathered}
+\end{equation}
+\begin{equation}\label{eq:c3-Psiex}
+ \Psi_{\mathrm{ex}}(\kappa)=1+\Theta_B(y)+\Theta_v(\lambda)+\mathrm{vol}_{\mathrm{ex}}(k)-T-\frac{\varpi'}2\Bigl[\frac{G_0^2b}\rho+(\hat g^\circ)^2+\frac{(H_a^\circ)^2}{\alpha p^a}\Bigr]-\gamma v_1^0+\frac{\gamma^2\Sigma_{11}}{2\varpi'}.
+\end{equation}
+
+\begin{lemma}[dual bound]\label{lem:c3-dual}
+Assume \(n\le1\), \(t\sqrt v<1\), \(\varpi<1\) and \(C_H\ge0\). Then for all data with \(y'\in\R\), \(h'\le h\), \(\mu\ge2\sqrt v\) and \(C_r\rho'\le0\),
+\begin{equation}\label{eq:c3-dual}
+ T(E,y',k,h',l',\rho')-T\le\Psi_{\mathrm{ex}}(\kappa)+\frac{c_g^2}{2\varpi'}-\frac{\omega_y}2(y'-y)^2-C_H(h-h')-|C_r|\,|\rho'| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+(i) The function \(J(y')=\Theta_B(y')-y'^2/(4B)\) is concave and \(C^1\) on \(\R\): it is constant on \([-2\sqrt B,2\sqrt B]\), and outside \(J'(y')=-\mathrm{sign}(y')\sqrt{y'^2-4B}/(2B)\) is decreasing. Since \(n\le1\), \(\Theta_B'(y)=m\). Hence
+\[
+ \Theta_B(y')\le\frac{y'^2}{4B}+J(y)+\Bigl(m-\frac y{2B}\Bigr)(y'-y)\qquad(y'\in\R).
+\]
+(ii) \(\Theta_v\) is concave on \([2\sqrt v,\infty)\), \(\lambda=1/t+vt>2\sqrt v\) and \(\Theta_v'(\lambda)=t\). So \(\Theta_v(\mu)\le\Theta_v(\lambda)+t(\mu-\lambda)\) for \(\mu\ge2\sqrt v\). Here we use the true \(v\) and \(\lambda\).
+
+(iii) By \eqref{eq:c3-mult}, \eqref{eq:c3-Qred} and \eqref{eq:c3-schur}, dropping the term with \(\rho'^2\),
+\[
+ Q\ge\varpi'\Bigl[\hat g^2+\frac{G^2b}\rho+\frac{H_a^2}{\alpha p^a}+\frac{v_1^2}{\Sigma_{11}}\Bigr],\qquad v_1=E-G-c_hH_a-c_r\rho' .
+\]
+(iv) Put \(\mathrm dy=y'-y\), \(\mathrm dH=H_a-H_a^\circ\), \(\mathrm dg=\hat g-\hat g^\circ\) and \(\mathsf w=\frac{\mathrm dy}{b-a}+c_h\mathrm dH+c_r\rho'\), so that \(G=G_0+\frac{\mathrm dy}{b-a}\) and \(v_1=v_1^0-\mathsf w\). Then
+\begin{align*}
+ \frac{y'^2}{4B}-\frac{\varpi'bG^2}{2\rho}&=\frac{y^2}{4B}-\frac{\varpi'bG_0^2}{2\rho}+\Bigl[\frac y{2B}-\frac{\varpi'bG_0}{\rho(b-a)}\Bigr]\mathrm dy-\frac{\omega_y}2\mathrm dy^2,\\
+ -\frac{\varpi'H_a^2}{2\alpha p^a}&\le-\frac{\varpi'(H_a^\circ)^2}{2\alpha p^a}-\frac{\varpi'H_a^\circ}{\alpha p^a}\mathrm dH,\qquad-\frac{\varpi'\hat g^2}2=-\frac{\varpi'(\hat g^\circ)^2}2-\varpi'\hat g^\circ\mathrm dg-\frac{\varpi'}2\mathrm dg^2,
+\end{align*}
+and by Lemma~\ref{lem:c3-data}(i), \(\mu-\lambda=(a\,\mathrm dH+b\varsigma\,\mathrm dg)/p-c_\mu\rho'\). Inserting (i), (ii), (iii) in \eqref{eq:c3-Tex},
+\begin{align*}
+ T(E,y',k,h',l',\rho')-T\le{}&\Psi_0+L_y\mathrm dy+L_H\mathrm dH-tc_\mu\rho'+\Bigl(\frac{tb\varsigma}p-\varpi'\hat g^\circ\Bigr)\mathrm dg\\
+ &-\frac{\varpi'}2\mathrm dg^2-\frac{\varpi'(v_1^0-\mathsf w)^2}{2\Sigma_{11}}-\frac{\omega_y}2\mathrm dy^2,
+\end{align*}
+where \(\Psi_0\) is the sum of the terms of \eqref{eq:c3-Psiex} before \(-\gamma v_1^0\).
+
+(v) By the definition of \(\gamma\), \(L_y\mathrm dy+L_H\mathrm dH-tc_\mu\rho'=-\gamma\mathsf w+C_H\mathrm dH+C_r\rho'\). The constraint is on \(h'=H_a+\varsigma\hat g\), so \(\mathrm dH=-(h-h')-\varsigma\,\mathrm dg\) and \(C_H\mathrm dH=-C_H(h-h')-C_H\varsigma\,\mathrm dg\). By assumption \(C_r\rho'=-|C_r||\rho'|\). Finally
+\[
+ \sup_{\mathrm dg}\Bigl[c_g\mathrm dg-\frac{\varpi'}2\mathrm dg^2\Bigr]=\frac{c_g^2}{2\varpi'},\qquad\sup_{\mathsf w}\Bigl[-\gamma\mathsf w-\frac{\varpi'(v_1^0-\mathsf w)^2}{2\Sigma_{11}}\Bigr]=-\gamma v_1^0+\frac{\gamma^2\Sigma_{11}}{2\varpi'}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:c3-duallim}
+For \(b\ge b_*\), \(p\in I_b\) and \(\kappa\in[-\frac14,\frac14]\),
+\begin{gather*}
+ \Psi_{\mathrm{ex}}(\kappa)+\frac{c_g^2}{2\varpi'}=\psi(\kappa)+O\Bigl(\frac1R\Bigr),\\
+ \varepsilon C_H=t_a+O\Bigl(\frac1R\Bigr),\qquad\sqrt\varepsilon\,C_r=-\frac{2\kappa t_a}{\sqrt\nu}+O\Bigl(\frac1R\Bigr),\qquad\omega_y>0 .
+\end{gather*}
+\end{lemma}
+\begin{proof}
+Put \(A=\frac12-(1+w)\kappa/w\). By Lemma~\ref{lem:c3-vth}, \(\varpi\) is exponentially small, and \(\omega_yB=\varpi'\gamma_B-\frac12>0\).
+
+\emph{The multipliers.} \(\gamma=\gamma_0-\varpi bG_0/\rho\), and \(\varepsilon bG_0/\rho=\frac b{b-a}\varepsilon(\sqrt BY_n-aE)/\rho\) is bounded, by the proof of Lemma~\ref{lem:c3-data}(h). So \(\varepsilon\gamma=t_a+O(\varepsilon)\) up to an exponentially small term. Since \(L_H\) is bounded and \(c_h=1+O(\varepsilon)\), \(\varepsilon C_H=\varepsilon L_H+(\varepsilon\gamma)c_h=t_a+O(\varepsilon)\). Next \(\sqrt\varepsilon\,c_\mu=k/\sqrt{p\nu_\varepsilon}=1/\sqrt\nu+O(\varepsilon)\) and \(c_r/\sqrt\varepsilon=(k/p)^{a-1}\sqrt{\nu_\varepsilon/p}=\sqrt\nu+O(\varepsilon)\), so
+\[
+ \sqrt\varepsilon\,C_r=-\frac{t_a}{\sqrt\nu}+t_a\sqrt\nu+O(\varepsilon)=-\frac{2\kappa t_a}{\sqrt\nu}+O(\varepsilon).
+\]
+
+\emph{The terms with \(\gamma\).} By Lemma~\ref{lem:c3-data}(g), (i), (b) and \eqref{eq:c3-O2},
+\[
+ \frac{v_1^0}\varepsilon=\Delta_0+\frac{H_g^\circ}\varepsilon-H_a^\circ\frac{c_h-1}\varepsilon=\frac{v_at_a}2-ah_a\kappa+O\Bigl(\frac1R\Bigr)=v_at_aA+O\Bigl(\frac1R\Bigr),
+\]
+and \(\Sigma_{11}/\varepsilon^2=(\nu_\varepsilon/p)^2\sigma_{11}(s)=v_a\nu^2/2+O(\varepsilon)\). Hence
+\[
+ -\gamma v_1^0+\frac{\gamma^2\Sigma_{11}}{2\varpi'}=-wA+\frac{w\nu^2}4+O\Bigl(\frac1R\Bigr).
+\]
+
+\emph{The remaining terms.} Let \(q_4^\circ\) be \(q_4\) at the data \((E,y,h,0)\). By \eqref{eq:c3-Tred} and \eqref{eq:c3-Qred}, the value of \(\Phi_\varepsilon\) at \(\sigma=\eta=\varrho=0\) is
+\[
+ \Phi_\varepsilon(\kappa,0,0,0)=1+\Theta_B(y)+\Theta_{V_a}\Bigl(\frac{ah}p\Bigr)+\mathrm{vol}_{\mathrm{red}}(k)-\frac12\Bigl[\frac{G_0^2b}\rho+\frac{h^2}{\alpha p^a}+q_4^\circ\Bigr]-T .
+\]
+So the sum \(\Psi_0\) of the terms of \eqref{eq:c3-Psiex} before \(-\gamma v_1^0\) equals \(\Phi_\varepsilon(\kappa,0,0,0)+\frac12q_4^\circ\) plus
+\[
+ \Bigl[\Theta_v(\lambda)-\Theta_{V_a}\Bigl(\frac{ah}p\Bigr)\Bigr]+\bigl[\mathrm{vol}_{\mathrm{ex}}-\mathrm{vol}_{\mathrm{red}}\bigr]+\frac\varpi2\Bigl[\frac{G_0^2b}\rho+\frac{(H_a^\circ)^2}{\alpha p^a}\Bigr]-\frac{\varpi'}2(\hat g^\circ)^2+\frac{H_g^\circ(h+H_a^\circ)}{2\alpha p^a}.
+\]
+All five terms are exponentially small. For the first, \(\lambda-ah/p=(b-a)H_g^\circ/p\), \(|\Theta_V'|\le V^{-1/2}\), and \(|\partial_V\Theta_V(\mu)|\le\frac1{2V}+\frac{|\mu|}{2V^{3/2}}\) for \(V\ge V_a\ge v_a/2\), with \(v-V_a=\rho(b-1)p^{b-2}\). For the second,
+\begin{equation}\label{eq:c3-vol}
+ \mathrm{vol}_{\mathrm{ex}}-\mathrm{vol}_{\mathrm{red}}=-\frac12\log\Bigl[1+\frac{e_k}{A_p-A_k^2}\Bigr],\qquad e_k=\rho p^{b-1}-2\rho A_kk^{b-1}-\rho^2k^{2b-2},
+\end{equation}
+and \(|e_k|\le Ce^{-0.72R}\) by \eqref{eq:c3-O3}. For the third, \(G_0^2b/\rho=\gamma_B(Y_n-\varepsilon_E)^2\le C\log R\). For the last two use Lemma~\ref{lem:c3-data}(i). By Lemma~\ref{lem:c3-limit} with \(c_0=\frac14\), \(\Phi_\varepsilon(\kappa,0,0,0)=\frac12\log\nu+\frac w4-\frac w{\nu^2}A^2+O(1/R)\). By \eqref{eq:c3-v1}, at these data \(a_1=(v_at_aA+O(1/R))p/\nu_\varepsilon\), \(a_2\) is bounded and \(s\le2\varepsilon\), so by \eqref{eq:c3-Qred}
+\[
+ \frac12q_4^\circ=\frac{a_1^2}{2\sigma_{11}(0)}+O(\varepsilon)=\frac w{\nu^2}A^2+O\Bigl(\frac1R\Bigr).
+\]
+Finally \(c_g^2\le C(b^2\varsigma^2+(\hat g^\circ)^2+\varsigma^2/\varepsilon^2)\le Cb^2p^b\) is exponentially small. Altogether
+\[
+ \Psi_{\mathrm{ex}}+\frac{c_g^2}{2\varpi'}=\frac12\log\nu+\frac w4-wA+\frac{w\nu^2}4+O\Bigl(\frac1R\Bigr),
+\]
+and \(\frac w4-wA+\frac w4(1-2\kappa)^2=-\frac w2+(1+w)\kappa+\frac w2-w\kappa+w\kappa^2=\kappa+w\kappa^2\).
+\end{proof}
+
+\begin{lemma}[\(U_1\) and \(U_2\)]\label{lem:c3-U12}
+For \(b\ge b_*\) and \(p\in I_b\), with \(k_1,k_2\) as in \eqref{eq:c3-k}, \(U_i-T\le\psi(\kappa_i)+C/R<0\) for \(i=1,2\), where \(\kappa_1=-\kappa_a\) and \(\kappa_2=\frac15\).
+\end{lemma}
+\begin{proof}
+Note that \(-\sqrt p<k_1<p<k_2<\sqrt p\), because \(p-k_i^2=\varepsilon\nu_\varepsilon>0\). By Lemma~\ref{lem:c3-duallim}, for \(R\) large \(C_H>0\), \(C_r>0\) at \(\kappa_1<0\) and \(C_r<0\) at \(\kappa_2>0\). So the constraints of \(U_1\) (\(h'\le h\), \(\rho'\le0\), \(\mu\ge2\sqrt v\)) and of \(U_2\) (the same with \(\rho'\ge0\)) are the assumptions of Lemma~\ref{lem:c3-dual}; \(n<1\) holds on \(I_b\) by definition and \(t\sqrt v<1\) by Lemma~\ref{lem:c3-data}(b). The last three terms of \eqref{eq:c3-dual} are nonpositive. So \(U_i-T\le\Psi_{\mathrm{ex}}(\kappa_i)+c_g^2/(2\varpi')=\psi(\kappa_i)+O(1/R)\), and \(\psi(\kappa_i)<0\) by Lemma~\ref{lem:c3-psi}(b). The numbers \(\psi(\kappa_i)\) depend only on \(a\).
+\end{proof}
+
+\subsection{The bound for \texorpdfstring{\(U_0\)}{U0}}\label{ssec:c3-U0}
+The dual bound of Lemma~\ref{lem:c3-dual} is not sharp at the reference point: it loses a term of order \(\varepsilon\), so it cannot be used for \(k\) near \(p\), where \(U_0\) must be compared with \(T\) itself. Here we construct an upper bound that touches \(T\) at the reference point.
+
+\emph{Construction.} Let \(\rho'=0\), so \(\mu=l'/\sqrt p\), and use the variables \(\mathbf x=(y',H_a,\hat g)\in\R^3\) of \eqref{eq:c3-euler}. At one point \(f_a(z)\) and \(g(z)\) are independent, so the one point exponent of \cite{E} is
+\[
+ c(h',l'/\sqrt p)=\frac12+\Theta_v\Bigl(\frac{l'}{\sqrt p}\Bigr)+\frac12\log\frac p{\xi'(p)}-\frac12\Bigl[\frac{H_a^2}{\alpha p^a}+\hat g^2\Bigr].
+\]
+With \(\vartheta=(\beta-b_0)/b_0>0\) of Lemma~\ref{lem:c3-data}(e) and \(J\) as in the proof of Lemma~\ref{lem:c3-dual} define
+\begin{equation}\label{eq:c3-M}
+\begin{aligned}
+ \mathcal M(k;\mathbf x)={}&1+\mathrm{vol}_{\mathrm{ex}}(k)+\frac{y'^2}{4B}+J(y)+J'(y)(y'-y)+(1+\vartheta)\Bigl[\Theta_v(\lambda)+t\Bigl(\frac{aH_a+b\varsigma\hat g}p-\lambda\Bigr)\Bigr]\\
+ &-\frac12Q(E,y',k,h',l',0)-\frac\vartheta2\Bigl[\frac{H_a^2}{\alpha p^a}+\hat g^2\Bigr]+\vartheta\Bigl[\frac12+\frac12\log\frac p{\xi'(p)}\Bigr],
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:c3-W}
+ W(\kappa)=\max_{\mathbf x\in\R^3}\mathcal M(p+\kappa\varepsilon;\mathbf x)-T .
+\end{equation}
+
+\begin{lemma}\label{lem:c3-M}
+Let \(B>1\), \(n\le1\), \(t\sqrt v<1\), and \(0<k\), \(k^2<p\).
+\begin{enumerate}
+\item[(a)] \(\mathcal M(k;\cdot)\) is a quadratic polynomial with negative definite quadratic part. So the maximum in \eqref{eq:c3-W} exists and is attained at one point.
+\item[(b)] For all \(y'\in\R\), \(h'\in\R\) and \(l'\ge2\sqrt{pv}\) with \(c(h',l'/\sqrt p)\ge0\),
+\[
+ T(E,y',k,h',l',0)\le\mathcal M(k;\mathbf x).
+\]
+Hence \(U_0-T\le\sup\{W(\kappa):\kappa\in[-\kappa_a,\frac15]\}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The quadratic part is \(-\frac12Q+\frac{y'^2}{4B}-\frac\vartheta2[H_a^2/(\alpha p^a)+\hat g^2]\), where \(Q=\tilde d^{\mathsf T}\mathcal S^{-1}\tilde d\) for the vector \(\tilde d\) of the six data and \(N\) times their covariance \(\mathcal S\). For a unit coordinate vector \(e_y\) we have \(\mathcal S^{-1}-e_ye_y^{\mathsf T}/(2B)>0\) if and only if \(e_y^{\mathsf T}\mathcal Se_y<2B\), and \(e_y^{\mathsf T}\mathcal Se_y=N\Var(\tau\cdot\nabla f(\tau))=\xi'(1)+\xi''(1)=1+B<2B\). The restriction of a positive definite form to the subspace of the data \((y',h',l')\) is positive definite, and \(\vartheta>0\).
+
+(b) On this set \(T(E,y',k,h',l',0)\le T(E,y',k,h',l',0)+\vartheta c(h',l'/\sqrt p)\), and the right side is
+\[
+ 1+\Theta_B(y')+(1+\vartheta)\Theta_v\Bigl(\frac{l'}{\sqrt p}\Bigr)+\mathrm{vol}_{\mathrm{ex}}-\frac12Q-\frac\vartheta2\Bigl[\frac{H_a^2}{\alpha p^a}+\hat g^2\Bigr]+\vartheta\Bigl[\frac12+\frac12\log\frac p{\xi'(p)}\Bigr].
+\]
+Now use the tangent inequalities (i) and (ii) of the proof of Lemma~\ref{lem:c3-dual}, the second with \(\mu=l'/\sqrt p\ge2\sqrt v\).
+\end{proof}
+
+\begin{lemma}[contact]\label{lem:c3-contact}
+\(W(0)=0\) and \(W'(0)=0\).
+\end{lemma}
+\begin{proof}
+Let \(k=p\) and let \(\mathbf x^\circ=(y,H_a^\circ,\hat g^\circ)\) be the reference point, that is \((y',h',l')=(y,h,\sqrt p\lambda)\). Consider \(\Lambda_\vartheta(y',h',l')=T(E,y',p,h',l',0)+\vartheta c(h',l'/\sqrt p)\). By Proposition~3.2 of \cite{E}, the functional \(\ell\) given there has covariances with the six functionals of the pair equal to the reference data (\(N\) times the covariances, as always). So its coefficients with respect to these functionals are the entries of \(\mathcal S^{-1}\tilde d\), where \(\mathcal S\) and \(\tilde d\) are as in the proof of Lemma~\ref{lem:c3-M}, and the gradient of \(-\frac12Q\) in the data is minus the vector of these coefficients. By the formula for \(\ell\) in \cite{E} they are \(m\) for \(\tau\cdot\nabla f(\tau)\), \(b_0-\beta\) for \(f(z)\), and \(t/\sqrt p\) for \((z/\sqrt p)\cdot\nabla f(z)\): the part of \(\ell\) at \(z\) is \((b_0-\beta)f(z)\) plus \(\frac tpz\cdot\nabla f(z)\) plus a multiple of \(\partial_{\hat x}f(z)\), and the part at \(\tau\) contains \(\tau\cdot\nabla f(\tau)\) with the coefficient called \(\omega_\tau\cdot\tau=m\) in \cite{E}. With \(\Theta_B'(y)=m\), \(\Theta_v'(\lambda)=t\) and \(\partial_hc=-b_0\), \(\partial_\lambda c=0\) (Proposition~3.2 of \cite{E}), we get at the reference point
+\[
+ \nabla\Lambda_\vartheta=\bigl(0,\ \beta-b_0-\vartheta b_0,\ 0\bigr)=0 .
+\]
+Near the reference point \(l'>2\sqrt{pv}\), so \(\mathcal M(p;\cdot)\ge\Lambda_\vartheta\) there by the two tangent inequalities, with equality at the reference point. Hence the gradient of \(\mathcal M(p;\cdot)\) vanishes at \(\mathbf x^\circ\), and by Lemma~\ref{lem:c3-M}(a) this is the maximum point. By (3.3) of \cite{E},
+\[
+ W(0)=T(E,y,p,h,\sqrt p\lambda,0)+\vartheta c(h,\lambda)-T=0 .
+\]
+The maximum point is nondegenerate and \(\mathcal M\) is smooth in \((k,\mathbf x)\), so \(W\) is differentiable and \(W'(0)=\varepsilon\,\partial_k\mathcal M(k;\mathbf x^\circ)|_{k=p}\). For \(\rho'=0\) the multiplier \(\mu=l'/\sqrt p\) does not depend on \(k\), so \(\mathcal M(k;\mathbf x)\) and \(T(E,y',k,h',l',0)\) depend on \(k\) through the same terms \(\mathrm{vol}_{\mathrm{ex}}(k)-\frac12Q\). Thus \(\partial_k\mathcal M(k;\mathbf x^\circ)=\partial_kT(E,y,k,h,\sqrt p\lambda,0)\), which vanishes at \(k=p\) by Proposition~3.2 of \cite{E}.
+\end{proof}
+
+The main step is the comparison of \(W\) with \(\psi\) in \(C^2\). We obtain the derivatives from Cauchy's inequality, so we extend \(W\) to the complex domain \(\Omega\) of \eqref{eq:c3-Omega}. For \(\kappa\in\Omega\) the polynomial \(\mathcal M(k;\cdot)\) is defined by \eqref{eq:c3-M}, with \(Q\) given by the right side of \eqref{eq:c3-S} (with \(\rho'=0\)) and \(\mathrm{vol}_{\mathrm{ex}}=\mathrm{vol}_{\mathrm{red}}-\frac12\log[1+e_k/(A_p-A_k^2)]\), \(\mathrm{vol}_{\mathrm{red}}=\frac12\log(\varepsilon\nu_\varepsilon)-\frac12\log(A_p-A_k^2)\), with principal branches. (By Lemma~\ref{lem:c3-Omega} the arguments of the logarithms are close to positive numbers, and \(P_{\mathrm{ex}}\) is invertible in \(\Omega\) by Step~C below.) We write \(\mathcal M-T=K+\mathbf c^{\mathsf T}\mathbf x-\frac12\mathbf x^{\mathsf T}H\mathbf x\) and let \(W(\kappa)=K+\frac12\mathbf c^{\mathsf T}H^{-1}\mathbf c\) be the critical value, when \(H\) is invertible. For real \(\kappa\) this is \eqref{eq:c3-W}.
+
+\begin{lemma}\label{lem:c3-WC2}
+For \(b\ge b_*\) and \(p\in I_b\), \(W\) is analytic in \(\Omega\) and
+\[
+ \sup_\Omega|W-\psi|\le\frac CR,\qquad\text{hence}\qquad\|W-\psi\|_{C^2[-\frac14,\frac14]}\le\frac CR .
+\]
+\end{lemma}
+\begin{proof}
+Let \(\mathcal M_{\mathrm{red}}\) be \(\mathcal M\) with \(Q\) replaced by \(\hat g^2+Q_{\mathrm{red}}(E,y',H_a,0)\) and \(\mathrm{vol}_{\mathrm{ex}}\) by \(\mathrm{vol}_{\mathrm{red}}\), and let \(W_{\mathrm{red}}\) be its critical value minus \(T\).
+
+\emph{Step A: coefficients of \(\mathcal M_{\mathrm{red}}\).} We use the variables
+\[
+ \mathrm dY=\frac{y'-y}{\sqrt B},\qquad\eta=\frac{H_a-H_a^\circ}\varepsilon,\qquad\tilde s=c_\sigma\frac{\mathrm dY}n+c_h\eta,\qquad\mathrm dg=\hat g-\hat g^\circ .
+\]
+We claim that
+\begin{equation}\label{eq:c3-Pi}
+\begin{gathered}
+ \mathcal M_{\mathrm{red}}-T=\Pi(\mathrm dY,\tilde s;\pi)+\mathfrak h(\mathrm dg),\qquad\mathfrak h(\mathrm dg)=(1+\vartheta)\Bigl[\Bigl(\frac{tb\varsigma}p-\hat g^\circ\Bigr)\mathrm dg-\frac{\mathrm dg^2}2\Bigr],\\
+ \Pi=\pi_1+\pi_2\mathrm dY+\pi_3\tilde s-\pi_4\mathrm dY^2-\bigl(\pi_5\tilde s^2-2\pi_6\tilde s\,\mathrm dY+\pi_7\mathrm dY^2\bigr)-\frac12q_4,\\
+ q_4=\frac{(\rho+\pi_{13}\pi_{16})a_1^2-2\pi_{13}\pi_{15}a_1a_2+\pi_{13}\pi_{14}a_2^2}{\pi_{14}(\rho+\pi_{13}\pi_{16})-\pi_{13}\pi_{15}^2},\\
+ a_1=\pi_8(\pi_9-\tilde s),\qquad a_2=\pi_{10}+\pi_{11}\tilde s-\pi_{12}\mathrm dY,
+\end{gathered}
+\end{equation}
+with the following coefficients \(\pi_i=\pi_i(\kappa)\) and limits \(\pi_{0,i}(\kappa)\), where \(A=\frac12-(1+w)\kappa/w\), \(a_c=ak^{a-1}p^{1/2-a}\),
+\begin{gather*}
+ l_\sigma=n^2-\gamma_B(n^2+1-n\varepsilon_E),\qquad l_\eta=(1+\vartheta)\varepsilon\Bigl(\frac{ta}p-\frac{H_a^\circ}{\alpha p^a}\Bigr),\\
+ q_\eta=\frac{(1+\vartheta)\varepsilon^2}{2\alpha p^a},\qquad\Delta'=\frac{E-G_0-c_hH_a^\circ}\varepsilon :
+\end{gather*}
+\begin{center}
+\begin{tabular}{rll@{\qquad}rll}
+\(i\)&\(\pi_i\)&\(\pi_{0,i}\)&\(i\)&\(\pi_i\)&\(\pi_{0,i}\)\\\hline
+1&\(K_W(\kappa)\)&\(\frac12\log\nu+\frac w4\)&9&\(\Delta'\)&\(v_at_aA\)\\
+2&\((l_\sigma-l_\eta c_\sigma/c_h)/n\)&\(0\)&10&\(a_cH_a^\circ\)&\(ah_a\)\\
+3&\(l_\eta/c_h\)&\(-t_a\)&11&\(a_c\varepsilon/c_h\)&\(0\)\\
+4&\(\gamma_B/2-1/4\)&\(1/4\)&12&\(a_c\varepsilon c_\sigma/(nc_h)\)&\(0\)\\
+5&\(q_\eta/c_h^2\)&\(0\)&13&\(s=\varepsilon\nu_\varepsilon/p\)&\(0\)\\
+6&\(q_\eta c_\sigma/(nc_h^2)\)&\(0\)&14&\(\sigma_{11}(s)\)&\(v_a/2\)\\
+7&\(q_\eta c_\sigma^2/(nc_h)^2\)&\(0\)&15&\(\sigma_{12}(s)\)&\(v_a\)\\
+8&\(p/\nu_\varepsilon\)&\(1/\nu\)&16&\(\sigma_{22}(s)\)&\(2v_a\)
+\end{tabular}
+\end{center}
+Here \(K_W(\kappa)=\mathcal M_{\mathrm{red}}(k;\mathbf x^\circ)-T+\frac12q_4^\circ(\kappa)\), where \(q_4^\circ\) is \(q_4\) at \(\mathbf x^\circ\). For complex \(\kappa\) we read \(\sigma_{12}(s)=v_ac_k^{2a-3}\).
+
+To prove \eqref{eq:c3-Pi} for real \(\kappa\) we collect the terms of \eqref{eq:c3-M}. Put \(\sigma=\mathrm dY/n\). First,
+\[
+ \frac{y'^2}{4B}+J(y)+J'(y)(y'-y)=\Theta_B(y)+m(y'-y)+\frac{(y'-y)^2}{4B}=\Theta_B(y)+n\,\mathrm dY+\frac{\mathrm dY^2}4 .
+\]
+With \eqref{eq:c3-ypart} (where now \(n\sigma=\mathrm dY\)), the terms with \(y'\) outside \(q_4\) are a constant plus \(l_\sigma\sigma-(\frac{\gamma_B}2-\frac14)\mathrm dY^2\). The terms with \(H_a=H_a^\circ+\varepsilon\eta\) outside \(q_4\) are
+\[
+ (1+\vartheta)\frac{ta}pH_a-(1+\vartheta)\frac{H_a^2}{2\alpha p^a}=\mathrm{const}+l_\eta\eta-q_\eta\eta^2 .
+\]
+The terms with \(\hat g\) are \((1+\vartheta)[\frac{tb\varsigma}p\hat g-\frac12\hat g^2]\), which is a constant plus \(\mathfrak h(\mathrm dg)\). In \(q_4\), by \eqref{eq:c3-a12} with \(\rho'=0\) and \(G=G_0+\varepsilon c_\sigma\sigma\),
+\[
+ a_1=\frac p{\varepsilon\nu_\varepsilon}\bigl(E-G_0-\varepsilon c_\sigma\sigma-c_hH_a^\circ-c_h\varepsilon\eta\bigr)=\frac p{\nu_\varepsilon}(\Delta'-\tilde s),\qquad a_2=a_c(H_a^\circ+\varepsilon\eta).
+\]
+Substituting \(\eta=(\tilde s-c_\sigma\mathrm dY/n)/c_h\) gives \eqref{eq:c3-Pi}: the linear terms are \(l_\sigma\frac{\mathrm dY}n+\frac{l_\eta}{c_h}(\tilde s-c_\sigma\frac{\mathrm dY}n)\) and the quadratic terms outside \(q_4\) are \(-\pi_4\mathrm dY^2-\frac{q_\eta}{c_h^2}(\tilde s-c_\sigma\frac{\mathrm dY}n)^2\). The constant is the value at \(\mathrm dY=\tilde s=\mathrm dg=0\) plus \(\frac12q_4^\circ\). Both sides of \eqref{eq:c3-Pi} are polynomials in the variables with coefficients analytic in \(\kappa\in\Omega\) (by Lemma~\ref{lem:c3-Omega}, \(\nu_\varepsilon\), \(c_h\), \(D_M(s)\) do not vanish), so the identity holds in \(\Omega\).
+
+\emph{Step A': \(\sup_\Omega|\pi-\pi_0|\le C/R\).} The facts about real quantities that do not depend on \(\kappa\) are in Lemma~\ref{lem:c3-data}: \(l_\sigma=-1+O(1/b)+O(\varepsilon)\) by (f), \(c_\sigma=1/t_a+O(\varepsilon)\), \(q_\eta\le C\varepsilon\) by (e), \(H_a^\circ=h_a+O(\varepsilon)\) by (b), (i), and by (e), (b), (i)
+\[
+ l_\eta=\Bigl(\frac{t_a}{b_a}+O(\varepsilon)\Bigr)\Bigl(at_a-\frac{ah_a}{1-\rho}+O(\varepsilon)\Bigr)=-t_a+O(\varepsilon),
+\]
+because \(at_a-\frac{ah_a}{1-\rho}=\frac{au_a-1-w}{(1-\rho)t_a}=-\frac{1-u_a}{(1-\rho)t_a}=-b_a\). We also use \(\varepsilon\le C/R\), \(\varepsilon/n=\sqrt\varepsilon\sqrt{\varepsilon n^{-2}}\le C/R\) and \(\varepsilon n^{-2}\le C/R\) (Lemma~\ref{lem:c3-data}(a), (c)), and Lemma~\ref{lem:c3-Omega} for the dependence on \(\kappa\).
+
+Rows 3, 4, 5, 8, 10, 11, 13 to 16: immediate from these facts, \(|1/c_h-1|\le C\varepsilon\), \(|a_c-a|\le C\varepsilon\) and \(|s|\le1.6\varepsilon\). Rows 6, 7, 12: these are at most \(C\varepsilon/n\), \(C\varepsilon n^{-2}\), \(C\varepsilon/n\). Row 2: \(l_\sigma-l_\eta c_\sigma/c_h=(l_\sigma+1)-(l_\eta c_\sigma+1)+l_\eta c_\sigma(1-1/c_h)=O(\varepsilon)\), so \(|\pi_2|\le C\varepsilon/n\). Row 9: since \(h-H_a^\circ=H_g^\circ\),
+\[
+ \Delta'=\Delta_0+\frac{H_g^\circ}\varepsilon-H_a^\circ\frac{c_h-1}\varepsilon=\frac{v_at_a}2-ah_a\kappa+O\Bigl(\frac1R\Bigr)=v_at_aA+O\Bigl(\frac1R\Bigr)
+\]
+by Lemma~\ref{lem:c3-data}(g), (i) and \eqref{eq:c3-O2}. Row 1: in \(\mathcal M_{\mathrm{red}}(k;\mathbf x^\circ)\) only \(\mathrm{vol}_{\mathrm{red}}\) and \(q_4^\circ\) depend on \(\kappa\), so, since \(\nu_\varepsilon=p\) at \(\kappa=0\) and \(A_k^2=A_p^2(k/p)^{2a-2}\),
+\[
+ K_W(\kappa)-K_W(0)=\mathrm{vol}_{\mathrm{red}}(\kappa)-\mathrm{vol}_{\mathrm{red}}(0)=\frac12\log\nu+\frac12\log\frac{\nu_\varepsilon}{p\nu}-\frac12\log\frac{1-A_p(k/p)^{2a-2}}{1-A_p}.
+\]
+By \eqref{eq:c3-nu}, \(\nu_\varepsilon/(p\nu)=1-\varepsilon\kappa^2/(p\nu)\), and \(1-A_p\ge\rho\), \(|(k/p)^{2a-2}-1|\le C\varepsilon\). So \(|K_W(\kappa)-K_W(0)-\frac12\log\nu|\le C\varepsilon\) on \(\Omega\). It remains to show \(K_W(0)=\frac w4+O(1/R)\). By Lemma~\ref{lem:c3-contact}, \(\mathcal M(p;\mathbf x^\circ)-T=0\). By Step~C below (which does not use row 1), \(\mathcal M_{\mathrm{red}}(p;\mathbf x^\circ)-\mathcal M(p;\mathbf x^\circ)\) is exponentially small. Hence \(K_W(0)=\frac12q_4^\circ(0)\) up to an exponentially small term. At \(\kappa=0\) we have \(s=\varepsilon\), \(a_1=\Delta_0+H_g^\circ/\varepsilon=v_at_a/2+O(1/R)\), and \(a_2\) is bounded, so \(q_4^\circ(0)=a_1^2/\sigma_{11}(0)+O(\varepsilon)=\frac2{v_a}(\frac{v_at_a}2)^2+O(1/R)=\frac w2+O(1/R)\).
+
+\emph{Step B: \(W_{\mathrm{red}}-\psi\).} At the limit coefficients, \(\pi_{0,13}=0\) and \(q_4=a_1^2/\pi_{0,14}\), so
+\begin{equation}\label{eq:c3-Pi0}
+ \Pi(\mathrm dY,\tilde s;\pi_0)=\frac12\log\nu+\frac w4-t_a\tilde s-\frac{\mathrm dY^2}4-\frac w{\nu^2}\Bigl[A-\frac{\tilde s}{v_at_a}\Bigr]^2,
+\end{equation}
+with Hessian \(-H_0\), \(H_0=\mathrm{diag}(\frac12,\frac2{\nu^2v_a})\). With \(\mathsf z=\tilde s/(v_at_a)\) the critical value of \(-w\mathsf z-\frac w{\nu^2}(A-\mathsf z)^2\) is attained at \(A-\mathsf z=\nu^2/2\) and equals \(-wA+\frac{w\nu^2}4\). So the critical value of \eqref{eq:c3-Pi0} is \(\frac12\log\nu+\frac w4-wA+\frac{w\nu^2}4=\psi(\kappa)\), as at the end of the proof of Lemma~\ref{lem:c3-duallim}. This algebra holds for complex \(\kappa\).
+
+Let \(\mathrm{CV}(\pi)\) be the critical value of \(\Pi(\cdot,\cdot;\pi)\). It is a rational function of \(\pi\), analytic where the denominator of \(q_4\) and the determinant of the Hessian \(H(\pi)\) do not vanish. On the compact set \(\{\pi_0(\kappa):\kappa\in\overline\Omega\}\) the denominator is \(\rho v_a/2\) and \(|\det H_0|=1/(|\nu|^2v_a)\ge1/(2.41\,v_a)\). Hence there are \(\rho_0>0\) and \(L\), depending only on \((a,\rho)\), such that for \(|\pi-\pi_0(\kappa)|\le\rho_0\), \(\kappa\in\Omega\),
+\[
+ |\mathrm{CV}(\pi)-\psi(\kappa)|\le L|\pi-\pi_0(\kappa)|,\qquad\|H(\pi)^{-1}\|\le L,\qquad|\nabla\Pi(0,0;\pi)|\le L .
+\]
+The maximum of \(\mathfrak h\) is \(M_g=\frac12(1+\vartheta)(\frac{tb\varsigma}p-\hat g^\circ)^2\le Cb^2p^b\), by Lemma~\ref{lem:c3-data}(e), (i). By Step~A', for \(R\) large,
+\begin{equation}\label{eq:c3-Wred}
+ W_{\mathrm{red}}(\kappa)=\mathrm{CV}(\pi(\kappa))+M_g\ \text{ is analytic in }\Omega,\qquad\sup_\Omega|W_{\mathrm{red}}-\psi|\le\frac CR .
+\end{equation}
+
+\emph{Step C: \(W-W_{\mathrm{red}}\).} By \eqref{eq:c3-S}, the terms with \(\Theta\), \(J\) and the one point quadratic form are the same in \(\mathcal M\) and \(\mathcal M_{\mathrm{red}}\), and
+\begin{equation}\label{eq:c3-MN}
+ \mathcal M-\mathcal M_{\mathrm{red}}=-\frac12\mathcal N(\mathbf x)+(\mathrm{vol}_{\mathrm{ex}}-\mathrm{vol}_{\mathrm{red}}),\qquad\mathcal N(\mathbf x)=(d-\hat g\epsilon_v)^{\mathsf T}P_{\mathrm{ex}}^{-1}(d-\hat g\epsilon_v)-d^{\mathsf T}P_{\mathrm{red}}^{-1}d,
+\end{equation}
+with \(d=(E,y',0,H_a,0)\). No function \(\Theta\) occurs on the right. (This is why the tangents in \eqref{eq:c3-M} are taken at the true \(v\), \(\lambda\), \(y\): a comparison of \(\Theta_v\) and \(\Theta_{V_a}\) near the edge \(2\sqrt v\) of the spectrum would not be uniform in \(C^2\).) By \eqref{eq:c3-O4} and Lemma~\ref{lem:c3-data}(a),
+\[
+ \|\Delta\|\,\|P_{\mathrm{red}}^{-1}\|\le\frac{Cb\,\theta_R}{\varepsilon^2}\le CR^9e^{-0.444R}\le\frac12
+\]
+on \(\Omega\). So \(P_{\mathrm{ex}}=P_{\mathrm{red}}+\Delta\) is invertible there, with \(\|P_{\mathrm{ex}}^{-1}\|\le2C_P/\varepsilon^2\) and \(\|P_{\mathrm{ex}}^{-1}-P_{\mathrm{red}}^{-1}\|\le Cb\,\theta_R/\varepsilon^4\) (Neumann series). Since
+\[
+ \mathcal N=d^{\mathsf T}(P_{\mathrm{ex}}^{-1}-P_{\mathrm{red}}^{-1})d-2\hat g\,\epsilon_v^{\mathsf T}P_{\mathrm{ex}}^{-1}d+\hat g^2\epsilon_v^{\mathsf T}P_{\mathrm{ex}}^{-1}\epsilon_v ,
+\]
+all coefficients of \(\mathcal N\), as a quadratic form in \((E,y',H_a,\hat g)\), are at most \(\mu_*:=Cb^5\theta_R^{1/2}\). At the reference point \(|y|=\sqrt BY_n\le C\sqrt{b\log R}\) and \(|E|,|H_a^\circ|,|\hat g^\circ|\le C\). With \eqref{eq:c3-vol} and \(|e_k|\le Ce^{-0.72R}\), \(|A_p-A_k^2|\ge(1-\rho)\rho/2\) on \(\Omega\), we see that the coefficients of \(\mathcal M-\mathcal M_{\mathrm{red}}\) as a polynomial in \(\mathbf x-\mathbf x^\circ\) (constant, linear and quadratic) are at most \(m_*:=Cb^2\mu_*\). In particular this holds for the value at \(\mathbf x^\circ\), \(\kappa=0\), which was used in Step~A'.
+
+Write \(\mathcal M_{\mathrm{red}}-T=K_r+\mathbf c_r^{\mathsf T}(\mathbf x-\mathbf x^\circ)-\frac12(\mathbf x-\mathbf x^\circ)^{\mathsf T}H_r(\mathbf x-\mathbf x^\circ)\). By \eqref{eq:c3-Pi}, \((\mathrm dY,\tilde s)^{\mathsf T}=A_c\,(y'-y,H_a-H_a^\circ)^{\mathsf T}\) with
+\[
+ A_c=\begin{pmatrix}1/\sqrt B&0\\c_\sigma/(n\sqrt B)&c_h/\varepsilon\end{pmatrix},\qquad A_c^{-1}=\begin{pmatrix}\sqrt B&0\\-\varepsilon c_\sigma/(nc_h)&\varepsilon/c_h\end{pmatrix},
+\]
+and \(H_r=A_c^{\mathsf T}H(\pi)A_c\oplus(1+\vartheta)\). Since \(\varepsilon/n\le C\), \(\|A_c^{-1}\|\le C\sqrt b\) and \(\|A_c\|\le Cb\). By Step~B, \(\|H_r^{-1}\|\le CbL\) and \(|\mathbf c_r|\le Cb\). For a quadratic polynomial with coefficients \(K_r+\mathrm dK\), \(\mathbf c_r+\mathrm d\mathbf c\), \(H_r+\mathrm dH\), where \(|\mathrm dK|,|\mathrm d\mathbf c|,\|\mathrm dH\|\le m_*\) and \(m_*\|H_r^{-1}\|\le\frac12\), the matrix \(H_r+\mathrm dH\) is invertible with inverse of norm at most \(2\|H_r^{-1}\|\), and the critical values differ by at most
+\[
+ m_*+\frac12\Bigl[(2|\mathbf c_r|+m_*)\,m_*\cdot2\|H_r^{-1}\|+|\mathbf c_r|^2\cdot2\|H_r^{-1}\|^2m_*\Bigr]\le Cb^6\mu_* .
+\]
+Therefore \(W\) is analytic in \(\Omega\), and for \(R\) large
+\begin{equation}\label{eq:c3-WWred}
+ \sup_\Omega|W-W_{\mathrm{red}}|\le Cb^{11}\theta_R^{1/2}\le CR^{33}e^{-0.222R}\le e^{-R/5}.
+\end{equation}
+
+\emph{Step D: Cauchy's inequality.} By \eqref{eq:c3-Wred} and \eqref{eq:c3-WWred}, \(W-\psi\) is analytic in \(\Omega\) with \(\sup_\Omega|W-\psi|\le C/R\). For \(\kappa_0\in[-\frac14,\frac14]\) the closed disc of radius \(\frac1{50}\) about \(\kappa_0\) lies in \(\Omega\), so \(|(W-\psi)^{(j)}(\kappa_0)|\le j!\,50^j\sup_\Omega|W-\psi|\) for \(j=0,1,2\).
+\end{proof}
+
+\begin{lemma}[\(U_0\)]\label{lem:c3-U0}
+For \(b\ge b_*\) and \(p\in I_b\), with \(k_1,k_2\) as in \eqref{eq:c3-k}, \(U_0\le T\).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:c3-psi}(c) and Lemma~\ref{lem:c3-WC2}, for \(R\) large \(W''\le-(1-w)/2\) on \([-\kappa_0,\frac15]\subset[-\frac14,\frac14]\). With Lemma~\ref{lem:c3-contact} this gives \(W(\kappa)\le-(1-w)\kappa^2/4\le0\) there. If \(\kappa_0<\kappa_a\), then on \([-\kappa_a,-\kappa_0]\), by Lemma~\ref{lem:c3-psi}(b),
+\[
+ W\le\psi+\frac CR\le\psi(-\kappa_0)+\frac CR<0
+\]
+for \(R\) large. So \(W\le0\) on \([-\kappa_a,\frac15]\), and the claim follows from Lemma~\ref{lem:c3-M}(b). Its assumptions hold: \(B\ge\rho(b-1)>1\), \(n<1\), and \(t\sqrt v<1\) by Lemma~\ref{lem:c3-data}(b).
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proposition}\label{prop:c3}
+Let \(a\ge3\) and \(0<\rho<1\). If \(\varepsilon_*\) is small enough and \(b_*\) is large enough, both depending only on \((a,\rho)\), then for all \(b\ge b_*\) and \(p\in I_b\) condition \textup{(C3)} of \cite{E} holds with
+\[
+ k_1=p-\kappa_a\varepsilon,\qquad k_2=p+\frac\varepsilon5,\qquad\kappa_a=\min\Bigl(\frac14,\frac{1-w}{2w}\Bigr).
+\]
+\end{proposition}
+\begin{proof}
+We have \(-\sqrt p<k_1<p<k_2<\sqrt p\) (proof of Lemma~\ref{lem:c3-U12}). The inequalities \(U_1,U_2\le T\) are Lemma~\ref{lem:c3-U12} and \(U_0\le T\) is Lemma~\ref{lem:c3-U0}.
+\end{proof}
+
+\begin{remark}[what is used and what is only numerical]\label{rem:c3-status}
+(a) The proof uses Proposition~3.2 and equation (3.3) of \cite{E} (Lemma~\ref{lem:c3-contact} and Lemma~\ref{lem:c3-data}(i)), and the definitions of \cite{E}. We quote them and did not verify them again here.
+
+(b) The constants \(C\), \(R_0\), \(\varepsilon_*\), \(b_*\) are not explicit. They come from compactness (Step~B of Lemma~\ref{lem:c3-WC2}, Step~2 of Lemma~\ref{lem:c3-limit}) and from crude norm bounds. For instance the condition \(\|\Delta\|\|P_{\mathrm{red}}^{-1}\|\le\frac12\) of Step~C holds, with the norms estimated as in the text, only for \(R\) of the order of \(60\) to \(100\) (checked numerically, script \texttt{s4\_const.py}), although numerically \(|W-W_{\mathrm{red}}|\) is small already for \(R\approx15\).
+
+(c) The dual bound of Lemma~\ref{lem:c3-dual} is loose by a term of order \(\varepsilon\) whose coefficient grows like \(1/\rho\). Numerically \((\Psi_{\mathrm{ex}}(\kappa)-\psi(\kappa))/\varepsilon\) is close to \(\nu(1+2w\kappa)^2/(2\rho t_a^2)\), which is the size of the term discarded in \eqref{eq:c3-schur}. For \((a,\rho)=(5,0.1)\), \(\kappa=-0.2\) it is about \(31\), and for \(b=40960\), \(n=0.85\) one finds \(\Psi_{\mathrm{ex}}(-0.2)\approx+0.0052>0\), while the supremum itself is about \(-0.0124\) at this point (checked numerically, script \texttt{v3b\_coef.py}). So the \(b_*\) obtained from this proof is large and grows as \(\rho\to0\). This does not affect the statement.
+
+(d) The section uses \(n\) only through \(n\le1\) (Lemmas~\ref{lem:c3-dual} and~\ref{lem:c3-M}, and the compact set \(0\le n^2\le1\) in the proof of Lemma~\ref{lem:c3-limit}), through \(n<1\) (Proposition~3.2 of \cite{E}, used in Lemma~\ref{lem:c3-contact}), and through Lemmas~\ref{lem:expansion} and \ref{lem:confine}, which assume \(n\le1\) at most. No lower bound for \(1-n\) is used, which is why the constants do not depend on how close \(n\) is to \(1\). The inequality \(n\le1\) is used through \(\Theta_B'(y)=m\). For \(n>1\) this fails, \(\Theta_B'(y)=1/(Bm)\), and the argument of this section does not apply; see Subsection~\ref{ssec:Z-num}, item 6, for what is observed numerically there.
+
+(e) All identities and limits of this section were compared numerically with direct computations from the \(6\times6\) covariance matrix in high precision arithmetic (scripts \texttt{v1} to \texttt{v6} and \texttt{s1} to \texttt{s4}). These comparisons are checks and are not part of the proof. For \eqref{eq:c3-dual} with \(\kappa>0\) the random test had few admissible points (between \(0\) and \(44\)).
+\end{remark}

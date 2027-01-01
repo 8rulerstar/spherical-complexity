@@ -1,0 +1,393 @@
+\section{Condition (C1) for even \texorpdfstring{\(a\)}{a} and odd \texorpdfstring{\(b\)}{b}}\label{sec:par}
+In this section \(a\ge4\) is even and \(b\) is odd. This is the case that Proposition~\ref{prop:c1} does not cover. We show that \(\Lone(q)\le0\) for \(|q|<p\) also in this case, for large \(b\) (Proposition~\ref{prop:par-c1}). The difference to Section~\ref{sec:c1} is at overlaps close to \(-p\). Now \(f_a\) is even and \(g\) is odd, so the antipode \(-z\) of a critical point \(z\) of \(f|_{\S_p}\) is almost a critical point, and in a band of width of order \(p^{b-a}\) in the variable \(1-(q/p)^2\) the function \(\Lone\) is not close to the function \(Q_a^{u_\circ}\) of the pure model. Our upper bound for \(\Lone\) in that band is negative, but only of order \(b^{-2}\). Outside the band, and for \(q\ge-p/2\), the bounds of Section~\ref{sec:c1} are used.
+
+The argument has three steps: an exact formula for \(\Lone\) at negative overlaps (Proposition~\ref{prop:par-closed}), a bound outside the band by the pure model (Lemma~\ref{lem:par-out}), and inside the band a comparison with an explicit function \(\Upsilon\) of one variable, whose maximum is computed (Lemmas~\ref{lem:par-in} to~\ref{lem:par-band}). The status of this section differs from that of Sections~\ref{sec:c2} to~\ref{sec:c1}: it was written later and has been through two rounds of independent checking only (Remark~\ref{rem:par-status}).
+
+\subsection{Notation and the facts that are quoted}\label{ssec:par-notation}
+The setting is that of Sections~\ref{ssec:c3-setting} and~\ref{sec:c1}: \(f=f_a+g\), \(\alpha=(1-\rho)/a\), \(A_p=(1-\rho)p^{a-1}\), \(V_a=v_ap^{a-2}=(1-\rho)(a-1)p^{a-2}\), \(\varsigma=\sqrt{\rho p^b/b}\), and \(b\ge b_*\), \(p\in I_b\), \(\varepsilon=1-p\), \(R=b\varepsilon\). Only the reference data occur, and we drop the circle from them:
+\[
+ H_g=H_g^\circ=\rho p^b\Bigl(\frac{b_0}b+\frac tp\Bigr),\qquad H_a=H_a^\circ=h-H_g,\qquad\hat g=\hat g^\circ=\frac{H_g}\varsigma,\qquad u_\circ=\frac{H_a}{\sqrt{\alpha p^a}},
+\]
+so that \(u_\circ^2=H_a^2/(\alpha p^a)\), \(\hat g^2=bH_g^2/(\rho p^b)\) and \(\lambda=(aH_a+bH_g)/p\) (Lemma~\ref{lem:c3-data}(i)). The letter \(t\) is the datum \(t\) of \cite{E}; the tangent vectors \(t,t'\) of Section~\ref{sec:c1} are not used. The following symbols are used in this section only.
+\begin{equation}\label{eq:par-not}
+\begin{gathered}
+ x=-\frac qp\in(0,1),\qquad\sigma=1-x^2,\qquad\mathfrak s=\sqrt\sigma,\qquad\gamma=\frac{\rho\,p^{b-a}}{1-\rho}=\frac{\rho p^{b-1}}{A_p},\\
+ V=V_a,\qquad w_p=Vt^2,\qquad\hat t=\frac{H_g}{\rho p^{b-1}}=t\,(1+\mathfrak e),\qquad\mathfrak e=\frac{p\,b_0}{b\,t},\\
+ \lambda_\circ=\frac{aH_a}p,\qquad\lambda_V=\frac1t+Vt,\qquad K_*=\frac1t-Vt,\qquad K=\frac{4H_g}{p\,\sigma}.
+\end{gathered}
+\end{equation}
+(This \(x\) is not the quantity \(\sqrt{\varepsilon R}\) of Section~\ref{sec:c3}, and \(\gamma\) carries no index, unlike \(\gamma_0\), \(\gamma_B\) there. In terms of the variable \(r=q/p\) of Section~\ref{sec:c1}, \(x=-r\) and \(\mathfrak s\) is the same.) The number \(K>0\) measures the position inside the band: \(K\to\infty\) as \(\sigma\to0\), and \(K\) is of order \(1\) when \(\sigma\) is of order \(p^{b}\). The identity \(\hat t=t+pb_0/b\) follows from the formula for \(H_g\). By \(v=V+\rho(b-1)p^{b-2}\) and Lemma~\ref{lem:c3-data}(b), \(w_p=w+O(\varepsilon)\), where \(w=v_at_a^2<1\) is the constant of the limit.
+
+We quote the following facts.
+\begin{enumerate}
+\item[(F1)] The formula \eqref{eq:c1-L1} for \(\Lone\), in which \(Q_2\) is the quadratic form of the data with respect to \(N\) times the covariance of the six functionals of the pair.
+\item[(F2)] \(c(h,\lambda)=0\), from \eqref{eq:Z-ident} (Proposition~3.2 of \cite{E}). With the formula for \(c(h,\lambda)\) before \eqref{eq:c1-L1} this reads \(1+2\Theta_v(\lambda)+\log\frac p{\xi'(p)}=u_\circ^2+\hat g^2\). Moreover \(\lambda=\frac1t+vt\) and \(t\sqrt v<1\) (Lemma~\ref{lem:c3-data}(b) and its proof), so that by the conventions on \(\Theta\) in Section~\ref{ssec:c3-setting}, \(\Theta_v(\lambda)=\frac{vt^2}2-\log t\). Hence
+\begin{equation}\label{eq:par-F2}
+ u_\circ^2=1+vt^2-2\log t+\log\frac p{\xi'(p)}-\hat g^2 .
+\end{equation}
+\item[(F3)] Lemma~\ref{lem:c3-data}(a), (b), (i) and Lemma~\ref{lem:c1-E0}: \(b^jp^{b-j'}\le e^{-R/2}\) for \(j\le10\), \(j'\le2a+10\); \(t=t_a+O(\varepsilon)\), \(b_0=b_a+O(\varepsilon)\) with \(t_a>0\), \(b_a>0\); \(0<H_g\le Cp^b\); \(H_a=h_a+O(\varepsilon)\) with \(h_a>0\); \(u_\circ=E_0(a)+O(\varepsilon)\).
+\item[(F4)] Lemma~\ref{lem:c1-margin} with \eqref{eq:c1-c1}: \(Q_a^{u_\circ}(r)\le-c_1r^2\) for \(0\le r<1\). This rests on the lemma of Subag (Lemma~\ref{lem:c1-subag}, Remark~\ref{rem:c1-subag}).
+\item[(F5)] Lemma~\ref{lem:c1-ends}(a) and Lemma~\ref{lem:c1-zero}. Their statements and proofs do not use the parity of \(a\) or \(b\).
+\end{enumerate}
+By (F3) we may and do assume, after decreasing \(\varepsilon_*\) and increasing \(b_*\), that
+\begin{equation}\label{eq:par-stand}
+ H_a>0,\qquad H_g>0,\qquad0<\gamma<1,\qquad p\ge\tfrac{99}{100},\qquad\tfrac w2\le w_p\le\tfrac{1+w}2<1 .
+\end{equation}
+The inequalities \(H_a>0\), \(H_g>0\) and \(\gamma<1\) are used throughout Lemmas~\ref{lem:par-elem} to~\ref{lem:par-in} and are assumptions of those lemmas. In this section all variances and covariances are multiplied by \(N\).
+
+\subsection{An exact formula at negative overlaps}
+\begin{proposition}\label{prop:par-closed}
+Let \(a\) be even, \(b\) odd, \(-p<q<0\), and let \(x\), \(\sigma\) be as in \eqref{eq:par-not}. Then
+\begin{equation}\label{eq:par-closed}
+ \Lone(q)=\frac12\log\frac{\sigma}{1-\hat r^2}+u_\circ^2\frac{x^a}{1+x^a}-\hat g^2\frac{x^b}{1-x^b}-\frac{\sigma\,\mathsf m^2}{2\mathsf W},
+\end{equation}
+where
+\begin{equation}\label{eq:par-mW}
+\begin{gathered}
+ \hat r=\frac{x^{a-1}-\gamma x^{b-1}}{1+\gamma}=-\frac{\xi'(q)}{\xi'(p)},\qquad\mathsf m=\mathsf m_g-\mathsf m_a,\qquad\mathsf m_a=\frac{a\,x^{a-1}H_a}{1+x^a},\qquad\mathsf m_g=\frac{b\,x^{b-1}H_g}{1-x^b},\\
+ \mathsf W=\mathsf W_a+\mathsf W_g,\qquad\mathsf W_a=\frac{\alpha ap^a}2\,\frac{D_2(x)}{1+x^a},\\
+ \mathsf W_g=\frac{\rho p^b}2\Bigl[1+x^b-(b-1)x^{b-2}\sigma-\frac{b\,x^{2b-2}\sigma}{1-x^b}\Bigr],
+\end{gathered}
+\end{equation}
+and \(D_2(x)=1-x^{2a-2}+(a-1)x^{a-2}\sigma\) is the function of \eqref{eq:c1-D}.
+\end{proposition}
+\begin{proof}
+\emph{The logarithm.} Since \(a-1\) is odd and \(b-1\) is even, \(\xi'(q)=A_q+\rho q^{b-1}=-A_px^{a-1}+\rho p^{b-1}x^{b-1}\), and \(\xi'(p)=A_p(1+\gamma)\). So \(\xi'(q)/\xi'(p)=-\hat r\), and \(1-r^2=\sigma\). The first term of \eqref{eq:c1-L1} is the first term of \eqref{eq:par-closed}.
+
+\emph{Coordinates.} Let \(z'=-z''\), so that \(z\cdot z''=px\). Let \(\theta\in(0,\frac\pi2)\) with \(\cos\theta=x\) and \(\sin\theta=\mathfrak s\), and choose orthonormal coordinates in the span of \(z,z'\) with
+\[
+ z=\sqrt p\,\bigl(\cos\tfrac\theta2,-\sin\tfrac\theta2\bigr),\qquad z''=\sqrt p\,\bigl(\cos\tfrac\theta2,\sin\tfrac\theta2\bigr).
+\]
+Put \(\phi_a(\vartheta)=f_a(\sqrt p\,(\cos\vartheta,\sin\vartheta))\) and \(\phi_g(\vartheta)=g(\sqrt p\,(\cos\vartheta,\sin\vartheta))\). These are independent stationary processes with
+\begin{align*}
+ N\,\E\phi_a(\vartheta)\phi_a(\vartheta')&=\mathsf c_a(\vartheta-\vartheta'),&\mathsf c_a(d)&=\alpha p^a\cos^ad,\\
+ N\,\E\phi_g(\vartheta)\phi_g(\vartheta')&=\mathsf c_g(\vartheta-\vartheta'),&\mathsf c_g(d)&=\frac\rho bp^b\cos^bd .
+\end{align*}
+The point \(z\) is at the angle \(-\frac\theta2\) and \(z'\) is at the angle \(\frac\theta2+\pi\). Since \(f_a\) is even and \(g\) is odd, \(\phi_a(\vartheta+\pi)=\phi_a(\vartheta)\) and \(\phi_g(\vartheta+\pi)=-\phi_g(\vartheta)\), and the same holds for the derivatives. Hence \(f_a(z')=\phi_a(\frac\theta2)\), \(g(z')=-\phi_g(\frac\theta2)\), and the derivative of \(f\) at \(z'\) in the direction of the unit tangent of the circle is \(p^{-1/2}\bigl(\phi_a'(\frac\theta2)-\phi_g'(\frac\theta2)\bigr)\), while at \(z\) it is \(p^{-1/2}\bigl(\phi_a'(-\frac\theta2)+\phi_g'(-\frac\theta2)\bigr)\).
+
+\emph{The six functionals.} By Euler's relation the value and the radial derivative at a point are equivalent to the values of \(f_a\) and \(g\) there, with data \(H_a\) and \(H_g\) (see \eqref{eq:c3-euler} and Lemma~\ref{lem:c3-data}(i)). The quadratic form \(Q_2\) does not change under an invertible linear change of the functionals, in particular not when a functional with datum \(0\) is multiplied by a nonzero constant. So \(Q_2\) is the quadratic form of the data \(d\) with respect to the covariance of \(\mathsf Y\), where
+\begin{gather*}
+ \mathsf Y=\Bigl(\phi_a(-\tfrac\theta2),\ \phi_a(\tfrac\theta2),\ \phi_g(-\tfrac\theta2),\ -\phi_g(\tfrac\theta2),\ \phi_a'(-\tfrac\theta2)+\phi_g'(-\tfrac\theta2),\ \phi_a'(\tfrac\theta2)-\phi_g'(\tfrac\theta2)\Bigr),\\
+ d=(H_a,\ H_a,\ H_g,\ H_g,\ 0,\ 0).
+\end{gather*}
+
+\emph{A reflection.} Let \(\mathcal S(x_1,x_2,x_3,\dots)=(x_1,-x_2,x_3,\dots)\) and let \(\mathcal T\) map \((f_a,g)\) to \((f_a\circ\mathcal S,-g\circ\mathcal S)\). The fields \(f_a\) and \(g\) are independent, centred, and their laws are invariant under orthogonal maps, so \(\mathcal T\) preserves the law of \((f_a,g)\). Under \(\mathcal T\),
+\[
+ \phi_a(\vartheta)\mapsto\phi_a(-\vartheta),\qquad\phi_g(\vartheta)\mapsto-\phi_g(-\vartheta),\qquad\phi_a'(\vartheta)\mapsto-\phi_a'(-\vartheta),\qquad\phi_g'(\vartheta)\mapsto\phi_g'(-\vartheta).
+\]
+Therefore \(\mathsf Y_1\leftrightarrow\mathsf Y_2\), \(\mathsf Y_3\leftrightarrow\mathsf Y_4\), \(\mathsf Y_5\mapsto-\mathsf Y_6\) and \(\mathsf Y_6\mapsto-\mathsf Y_5\). The combinations \(\mathsf Y_1-\mathsf Y_2\), \(\mathsf Y_3-\mathsf Y_4\), \(\mathsf Y_5+\mathsf Y_6\) change sign under \(\mathcal T\), and \(\mathsf Y_1+\mathsf Y_2\), \(\mathsf Y_3+\mathsf Y_4\), \(\mathsf Y_6-\mathsf Y_5\) are invariant. A variable that changes sign and an invariant one are uncorrelated, because their covariance equals its own negative. The data of the three combinations that change sign are \(0\). In the basis of these six combinations the covariance is block diagonal, so \(Q_2\) is the quadratic form of the data \((H_a,H_g,0)\) with respect to the covariance of
+\[
+ \mathsf S_a=\frac{\mathsf Y_1+\mathsf Y_2}2,\qquad\mathsf D_g=\frac{\mathsf Y_3+\mathsf Y_4}2=\frac{\phi_g(-\frac\theta2)-\phi_g(\frac\theta2)}2,\qquad\mathsf X=\frac{\mathsf Y_6-\mathsf Y_5}2=\mathsf D_a'-\mathsf S_g',
+\]
+where \(\mathsf D_a'=\frac12\bigl(\phi_a'(\frac\theta2)-\phi_a'(-\frac\theta2)\bigr)\) and \(\mathsf S_g'=\frac12\bigl(\phi_g'(\frac\theta2)+\phi_g'(-\frac\theta2)\bigr)\).
+
+\emph{The covariance of \((\mathsf S_a,\mathsf D_g,\mathsf X)\).} For a stationary process with covariance \(\mathsf c\) we have \(\Cov(\phi(\vartheta),\phi'(\vartheta'))=-\mathsf c'(\vartheta-\vartheta')\) and \(\Cov(\phi'(\vartheta),\phi'(\vartheta'))=-\mathsf c''(\vartheta-\vartheta')\), and \(\mathsf c'\) is odd. For \(\mathsf c(d)=\mathsf c(0)\cos^kd\),
+\[
+ \mathsf c'(d)=-\mathsf c(0)\,k\cos^{k-1}d\,\sin d,\qquad\mathsf c''(d)=\mathsf c(0)\,k\bigl[(k-1)\cos^{k-2}d\,\sin^2d-\cos^kd\bigr].
+\]
+Hence
+\begin{align*}
+ \Var\mathsf S_a&=\frac{\mathsf c_a(0)+\mathsf c_a(\theta)}2=\frac{\alpha p^a}2(1+x^a),&\Var\mathsf D_g&=\frac{\mathsf c_g(0)-\mathsf c_g(\theta)}2=\frac{\rho p^b}{2b}(1-x^b),\\
+ \Cov(\mathsf S_a,\mathsf X)&=\frac{\mathsf c_a'(\theta)}2=-\frac{\alpha a}2p^ax^{a-1}\mathfrak s,&\Cov(\mathsf D_g,\mathsf X)&=-\frac{\mathsf c_g'(\theta)}2=\frac\rho2p^bx^{b-1}\mathfrak s,
+\end{align*}
+\(\Cov(\mathsf S_a,\mathsf D_g)=0\), and
+\begin{align*}
+ \Var\mathsf X&=\frac{\mathsf c_a''(\theta)-\mathsf c_a''(0)}2-\frac{\mathsf c_g''(0)+\mathsf c_g''(\theta)}2\\
+ &=\frac{\alpha ap^a}2\bigl[(a-1)x^{a-2}\sigma+1-x^a\bigr]+\frac{\rho p^b}2\bigl[1+x^b-(b-1)x^{b-2}\sigma\bigr].
+\end{align*}
+(For \(\Cov(\mathsf S_a,\mathsf X)\): the four covariances of \(\phi_a(\mp\frac\theta2)\) with \(\phi_a'(\pm\frac\theta2)\) and \(\phi_a'(\mp\frac\theta2)\) give \(\frac14[-\mathsf c_a'(-\theta)+\mathsf c_a'(0)-\mathsf c_a'(0)+\mathsf c_a'(\theta)]=\frac12\mathsf c_a'(\theta)\). For \(\Cov(\mathsf D_g,\mathsf X)\): \(-\frac14[-\mathsf c_g'(-\theta)-\mathsf c_g'(0)+\mathsf c_g'(0)+\mathsf c_g'(\theta)]=-\frac12\mathsf c_g'(\theta)\). The first bracket in \(\Var\mathsf X\) is \(D_1(x)\) of \eqref{eq:c1-D}.)
+
+\emph{Conditioning.} Since \(\mathsf S_a\) and \(\mathsf D_g\) are uncorrelated, the conditional mean of \(\mathsf X\) given \(\mathsf S_a=H_a\), \(\mathsf D_g=H_g\) is
+\[
+ \frac{\Cov(\mathsf S_a,\mathsf X)}{\Var\mathsf S_a}H_a+\frac{\Cov(\mathsf D_g,\mathsf X)}{\Var\mathsf D_g}H_g=\mathfrak s\Bigl(-\frac{a\,x^{a-1}H_a}{1+x^a}+\frac{b\,x^{b-1}H_g}{1-x^b}\Bigr)=\mathfrak s\,\mathsf m,
+\]
+and the conditional variance is
+\[
+ \Var\mathsf X-\frac{\Cov(\mathsf S_a,\mathsf X)^2}{\Var\mathsf S_a}-\frac{\Cov(\mathsf D_g,\mathsf X)^2}{\Var\mathsf D_g}=\frac{\alpha ap^a}2\Bigl[D_1(x)-\frac{a\,x^{2a-2}\sigma}{1+x^a}\Bigr]+\mathsf W_g=\mathsf W_a+\mathsf W_g,
+\]
+by the identity \((1+x^a)D_1-ax^{2a-2}\sigma=D_2\) from the proof of Lemma~\ref{lem:c1-pure}. Here \(\mathsf W_a>0\) by Lemma~\ref{lem:c1-pure}, and \(\mathsf W_g\ge0\) because \(\mathsf W_g\) is a conditional variance (Lemma~\ref{lem:par-elem}(b), whose proof does not use the present proposition); so \(\mathsf W\ge\mathsf W_a>0\). Therefore
+\[
+ Q_2=\frac{H_a^2}{\Var\mathsf S_a}+\frac{H_g^2}{\Var\mathsf D_g}+\frac{(0-\mathfrak s\,\mathsf m)^2}{\mathsf W}=\frac{2u_\circ^2}{1+x^a}+\frac{2\hat g^2}{1-x^b}+\frac{\sigma\,\mathsf m^2}{\mathsf W}.
+\]
+Inserting this in \eqref{eq:c1-L1} gives \eqref{eq:par-closed}.
+\end{proof}
+If the terms that come from \(g\) are deleted, \eqref{eq:par-closed} becomes \(Q_a^{u_\circ}(x)\); this is Lemma~\ref{lem:par-elem}(f). The formula \eqref{eq:par-closed} was compared numerically with the definition of the pair exponent in \cite{E} by two separate programs (Remark~\ref{rem:par-status}).
+
+\subsection{Elementary inequalities}
+\begin{lemma}\label{lem:par-elem}
+Let \(a\ge4\) be even, \(b>a\) odd, \(0<x<1\), and assume \(H_a>0\), \(H_g>0\), \(0<\gamma<1\). Then:
+\begin{enumerate}
+\item[(a)] \(0<\hat r\le x^{a-1}\).
+\item[(b)] \(0\le\mathsf W_g\le\rho p^b\), and \(\mathsf W_g\le\frac{3\pi^2}{16}\rho\,b\,p^b\sigma\le2\rho\,b\,p^b\sigma\).
+\item[(c)] \(\sigma\le D_2(x)\le2(a-1)\sigma\).
+\item[(d)] \(\dfrac{2H_g}\sigma(1-2b\sigma)\le\mathsf m_g\le\dfrac{2H_g}\sigma\), and \(\dfrac{x^b}{1-x^b}\ge\dfrac2{b\sigma}(1-2b\sigma)\).
+\item[(e)] \(\dfrac{aH_a}2\bigl(1-(a-1)\sigma\bigr)\le\mathsf m_a\le\dfrac{aH_a}2\).
+\item[(f)] \(\dfrac12\log\dfrac\sigma{1-x^{2a-2}}+u_\circ^2\dfrac{x^a}{1+x^a}-\dfrac{\sigma\,\mathsf m_a^2}{2\mathsf W_a}=Q_a^{u_\circ}(x)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) \(x^{a-1}>x^{b-1}>\gamma x^{b-1}\), and \(x^{a-1}-\gamma x^{b-1}\le(1+\gamma)x^{a-1}\).
+
+(b) \(\mathsf W_g\) is the conditional variance of \(\mathsf S_g'\) given \(\mathsf D_g\). So it is nonnegative and at most \(\Var\mathsf S_g'=\frac{\rho p^b}2[1+x^b-(b-1)x^{b-2}\sigma]\le\rho p^b\). It is also at most \(\Var(\mathsf S_g'+\frac2\theta\mathsf D_g)\). Now
+\[
+ \mathsf S_g'+\frac2\theta\mathsf D_g=\frac1\theta\int_{-\theta/2}^{\theta/2}\bigl[\mathsf S_g'-\phi_g'(\vartheta)\bigr]\,d\vartheta,\qquad\mathsf S_g'-\phi_g'(\vartheta)=\frac12\int_\vartheta^{\theta/2}\phi_g''-\frac12\int_{-\theta/2}^\vartheta\phi_g'' .
+\]
+The standard deviation of the last expression is at most \(\frac12(\frac\theta2-\vartheta)+\frac12(\vartheta+\frac\theta2)=\frac\theta2\) times that of \(\phi_g''\), and \(\Var\phi_g''=\frac\rho bp^b(3b^2-2b)\le3\rho bp^b\), as in the proof of Lemma~\ref{lem:c1-ends}(a). So \(\mathsf W_g\le\frac{\theta^2}4\cdot3\rho bp^b\). Since \(\mathfrak s=\sin\theta\ge\frac2\pi\theta\), \(\frac{\theta^2}4\le\frac{\pi^2}{16}\sigma\).
+
+(c) \(D_2/\sigma=(1+x^2+\dots+x^{2a-4})+(a-1)x^{a-2}\). The sum has \(a-1\) terms, each at most \(1\), and the first is \(1\).
+
+(d) \(1-x^b=(1-x)(1+x+\dots+x^{b-1})\) lies between \(b\,x^{b-1}(1-x)\) and \(b(1-x)\). Hence \(\mathsf m_g\le H_g/(1-x)=H_g(1+x)/\sigma\le2H_g/\sigma\). For the lower bounds we may assume \(b\sigma<1\), since otherwise the right sides are negative. Then
+\[
+ \frac{b\,x^{b-1}}{1-x^b}\ge\frac{x^{b-1}}{1-x}=\frac{x^{b-1}(1+x)}\sigma,\qquad\frac{x^b}{1-x^b}\ge\frac{x^b}{b(1-x)}=\frac{x^b(1+x)}{b\sigma},
+\]
+and, because \(1-x\le\sigma\), we have \(x^{b-1}\ge x^b\ge1-b(1-x)\ge1-b\sigma\) and \(1+x\ge2-\sigma\). Finally \((1-b\sigma)(1-\frac\sigma2)\ge1-b\sigma-\frac\sigma2\ge1-2b\sigma\).
+
+(e) The function \(x^{a-1}/(1+x^a)\) is increasing on \((0,1)\), because the numerator of its derivative is \(x^{a-2}(a-1-x^a)>0\), and its value at \(x=1\) is \(\frac12\). For the lower bound, \(x^{a-1}/(1+x^a)\ge\frac12x^{a-1}\ge\frac12x^{2a-2}=\frac12(1-\sigma)^{a-1}\ge\frac12(1-(a-1)\sigma)\).
+
+(f) By \eqref{eq:par-mW}, \(\sigma\mathsf m_a^2/(2\mathsf W_a)=a\,x^{2a-2}\sigma\,u_\circ^2/((1+x^a)D_2)\). Since
+\[
+ x^aD_2-a\,x^{2a-2}\sigma=x^a-x^{3a-2}-x^{2a-2}(1-x^2)=(1+x^a)(x^a-x^{2a-2}),
+\]
+we get \(u_\circ^2\frac{x^a}{1+x^a}-\frac{\sigma\mathsf m_a^2}{2\mathsf W_a}=u_\circ^2\frac{x^a-x^{2a-2}}{D_2}=u_\circ^2g_0(x)\), and the claim is \eqref{eq:c1-Q}.
+\end{proof}
+
+\subsection{Outside the band}
+\begin{lemma}\label{lem:par-out}
+Under the assumptions of Lemma~\ref{lem:par-elem}, for all \(-p<q<0\),
+\begin{equation}\label{eq:par-out}
+ \Lone(q)\le Q_a^{u_\circ}(x)+\frac{C_{\mathrm{out}}}\sigma,\qquad C_{\mathrm{out}}=\frac{4\rho\,a\,u_\circ^2}{1-\rho}\,p^{b-a}+\frac{4H_aH_g}{\alpha p^a}.
+\end{equation}
+This is an inequality without error term. By \textup{(F3)}, \(C_{\mathrm{out}}\le Cp^{b-a}\).
+\end{lemma}
+\begin{proof}
+We bound the four terms of \eqref{eq:par-closed}. By Lemma~\ref{lem:par-elem}(a), \(1-\hat r^2\ge1-x^{2a-2}\). The term with \(\hat g^2\) is at most \(0\). Since \(\mathsf m^2\ge\mathsf m_a^2-2\mathsf m_a\mathsf m_g\),
+\[
+ -\frac{\sigma\,\mathsf m^2}{2\mathsf W}\le-\frac{\sigma\,\mathsf m_a^2}{2\mathsf W}+\frac{\sigma\,\mathsf m_a\mathsf m_g}{\mathsf W}.
+\]
+For the second term on the right we use \(\mathsf W\ge\mathsf W_a\ge\frac{\alpha ap^a}4\sigma\), by Lemma~\ref{lem:par-elem}(c) and \(1+x^a\le2\), and \(\mathsf m_a\le\frac{aH_a}2\), \(\mathsf m_g\le\frac{2H_g}\sigma\). It is at most \(4H_aH_g/(\alpha p^a\sigma)\). For the first term, \(\frac1{\mathsf W}=\frac1{\mathsf W_a}-\frac{\mathsf W_g}{\mathsf W_a\mathsf W}\) and \(\mathsf W\ge\mathsf W_a\) give
+\[
+ -\frac{\sigma\,\mathsf m_a^2}{2\mathsf W}\le-\frac{\sigma\,\mathsf m_a^2}{2\mathsf W_a}+\frac{\sigma\,\mathsf m_a^2}{2\mathsf W_a}\cdot\frac{\mathsf W_g}{\mathsf W_a}.
+\]
+Here \(\frac{\sigma\mathsf m_a^2}{2\mathsf W_a}=\frac{a\,x^{2a-2}\sigma\,u_\circ^2}{(1+x^a)D_2}\le a\,u_\circ^2\), and \(\frac{\mathsf W_g}{\mathsf W_a}\le\rho p^b\cdot\frac4{\alpha ap^a\sigma}=\frac{4\rho p^{b-a}}{(1-\rho)\sigma}\) by Lemma~\ref{lem:par-elem}(b), because \(\alpha a=1-\rho\). The remaining terms are \(Q_a^{u_\circ}(x)\) by Lemma~\ref{lem:par-elem}(f).
+\end{proof}
+Let \(c_1\) be the constant of \eqref{eq:c1-c1} and put
+\begin{equation}\label{eq:par-K0}
+ K_0=\frac{8\,C_{\mathrm{out}}}{c_1\,p^{b-a}},
+\end{equation}
+which is bounded by a constant. If \(x\ge\frac12\) and \(\sigma\ge K_0p^{b-a}\), then by \eqref{eq:par-out} and \textup{(F4)}
+\begin{equation}\label{eq:par-outside}
+ \Lone(q)\le-c_1x^2+\frac{c_1}8\le-\frac{c_1}4+\frac{c_1}8=-\frac{c_1}8 .
+\end{equation}
+We call the set \(\{\sigma\le K_0p^{b-a}\}\) \emph{the band}. The constant \(c_1\) is very small (see the text after Lemma~\ref{lem:c1-margin}), so \(K_0\) is very large.
+
+\subsection{Inside the band}
+\begin{lemma}\label{lem:par-in}
+Under the assumptions of Lemma~\ref{lem:par-elem}, if \(2b\sigma+2\gamma\le\frac12\), then
+\begin{equation}\label{eq:par-in}
+ \Lone(q)\le\widehat\Upsilon(K)+\mathsf E,\qquad\widehat\Upsilon(K)=-\frac12\log(a-1)+\frac{u_\circ^2}2-\frac12\log\Bigl(1+\frac K{V\hat t}\Bigr)-\frac{K\hat t}2-\frac{(K-\lambda_\circ)^2}{4V},
+\end{equation}
+where
+\begin{equation}\label{eq:par-E}
+\begin{gathered}
+ \mathsf E=\frac{4b\,H_g\hat t}p+2b\sigma+2\gamma+\frac{\delta_{\mathsf W}(K-\lambda_\circ)^2+2\delta_{\mathsf m}|K-\lambda_\circ|}{4V},\\
+ \delta_{\mathsf W}=\frac{a\sigma}2+\frac{4\rho\,b\,p^{b-2}}V,\qquad\delta_{\mathsf m}=\frac{8b\,H_g}p+(a-1)\sigma\lambda_\circ .
+\end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+We bound the four terms of \eqref{eq:par-closed} in turn. Note that \(b\sigma\le\frac14\).
+
+(i) \(u_\circ^2x^a/(1+x^a)\le u_\circ^2/2\).
+
+(ii) By Lemma~\ref{lem:par-elem}(d), \(-\hat g^2\frac{x^b}{1-x^b}\le-\frac{2H_g^2}{\rho p^b\sigma}(1-2b\sigma)\). By the definitions of \(K\) and \(\hat t\), \(\frac{2H_g^2}{\rho p^b\sigma}=\frac{K\hat t}2\), and \(K\hat t\,b\sigma=4bH_g\hat t/p\), because \(K\sigma=4H_g/p\). So this term is at most \(-\frac{K\hat t}2+\frac{4bH_g\hat t}p\).
+
+(iii) We have \(1-\hat r=[1-x^{a-1}+\gamma(1+x^{b-1})]/(1+\gamma)\). Since \(1-x=\sigma/(1+x)\ge\sigma/2\) and \(x\ge x^2=1-\sigma\),
+\[
+ 1-x^{a-1}=(1-x)(1+x+\dots+x^{a-2})\ge\frac\sigma2(a-1)x^{a-2}\ge\frac{(a-1)\sigma}2\bigl(1-(a-2)\sigma\bigr)\ge\frac{(a-1)\sigma}2(1-b\sigma),
+\]
+and \(1+x^{b-1}\ge2-(b-1)(1-x)\ge2(1-b\sigma)\). So
+\[
+ 1-\hat r\ge\Bigl[\frac{(a-1)\sigma}2+2\gamma\Bigr]\frac{1-b\sigma}{1+\gamma}.
+\]
+Also \(1-\hat r\le1-x^{a-1}+2\gamma\le(a-1)\sigma+2\gamma\), so \(1+\hat r\ge2-(a-1)\sigma-2\gamma\ge2(1-b\sigma-\gamma)\). With \(y=b\sigma\), \((1-y)(1-y-\gamma)\ge1-2y-\gamma\ge0\) and \(1/(1+\gamma)\ge1-\gamma\), hence
+\[
+ 1-\hat r^2\ge\bigl[(a-1)\sigma+4\gamma\bigr](1-2b\sigma-2\gamma).
+\]
+By the definitions, \(\frac K{V\hat t}=\frac{4H_g}{p\sigma}\cdot\frac{\rho p^{b-1}}{H_gV}=\frac{4\gamma}{(a-1)\sigma}\), so \((a-1)\sigma+4\gamma=(a-1)\sigma\bigl(1+\frac K{V\hat t}\bigr)\). Since \(-\log(1-y')\le2y'\) for \(0\le y'\le\frac12\),
+\[
+ \frac12\log\frac\sigma{1-\hat r^2}\le-\frac12\log(a-1)-\frac12\log\Bigl(1+\frac K{V\hat t}\Bigr)+2b\sigma+2\gamma .
+\]
+
+(iv) We have \(\frac1{1+x^a}\le\frac12\bigl(1+\frac{a\sigma}2\bigr)\): with \(y''=1-x^a\in(0,1)\), \(\frac1{2-y''}\le\frac{1+y''}2\), and \(x^a=(1-\sigma)^{a/2}\ge1-\frac{a\sigma}2\). With Lemma~\ref{lem:par-elem}(c), (b) and \(\alpha a(a-1)p^a=Vp^2\) this gives
+\[
+ \mathsf W_a\le\frac{Vp^2\sigma}2\Bigl(1+\frac{a\sigma}2\Bigr),\qquad\mathsf W_g\le2\rho\,b\,p^b\sigma=\frac{Vp^2\sigma}2\cdot\frac{4\rho\,b\,p^{b-2}}V,\qquad\mathsf W\le\frac{Vp^2\sigma}2(1+\delta_{\mathsf W}).
+\]
+By Lemma~\ref{lem:par-elem}(d), (e), \(\mathsf m_g=\frac{pK}2(1-e_g)\) with \(0\le e_g\le2b\sigma\), and \(\mathsf m_a=\frac{p\lambda_\circ}2(1-e_a)\) with \(0\le e_a\le(a-1)\sigma\). So \(\mathsf m=\frac p2(K-\lambda_\circ+e)\) with \(|e|\le2b\sigma K+(a-1)\sigma\lambda_\circ=\delta_{\mathsf m}\). Then
+\[
+ \frac{\sigma\,\mathsf m^2}{2\mathsf W}\ge\frac{(K-\lambda_\circ)^2-2\delta_{\mathsf m}|K-\lambda_\circ|}{4V(1+\delta_{\mathsf W})}\ge\frac{(K-\lambda_\circ)^2(1-\delta_{\mathsf W})-2\delta_{\mathsf m}|K-\lambda_\circ|}{4V};
+\]
+the last step uses \(\frac1{1+\delta_{\mathsf W}}\ge1-\delta_{\mathsf W}\) if the numerator in the middle is nonnegative, and \(\frac1{1+\delta_{\mathsf W}}\le1\) otherwise.
+
+Adding (i) to (iv) gives \eqref{eq:par-in}.
+\end{proof}
+
+\begin{lemma}[the constants]\label{lem:par-const}
+For \(K\ge0\) and \(s>0\) let
+\begin{equation}\label{eq:par-Ups}
+ \Upsilon(K,s)=-\frac12\log(Vt^2)+\frac12+\frac{Vt^2}2-\frac12\log\Bigl(1+\frac K{Vs}\Bigr)-\frac{Ks}2-\frac{(K-\lambda_V)^2}{4V}.
+\end{equation}
+Then
+\begin{equation}\label{eq:par-const}
+ \widehat\Upsilon(K)=\Upsilon(K,\hat t)+\zeta_0+\frac{(\lambda_\circ-\lambda_V)(2K-\lambda_V-\lambda_\circ)}{4V},
+\end{equation}
+where
+\begin{equation}\label{eq:par-zeta}
+ \zeta_0=-\frac12\log(1+\gamma)+\frac{(v-V)t^2}2-\frac{\hat g^2}2\le\frac{\rho(b-1)p^{b-2}t^2}2,\qquad\lambda_\circ-\lambda_V=-\rho p^{b-2}t-\rho p^{b-1}b_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The functions \(\widehat\Upsilon(K)\) and \(\Upsilon(K,\hat t)\) have the same two terms \(-\frac12\log(1+\frac K{V\hat t})-\frac{K\hat t}2\), and \((K-\lambda_V)^2-(K-\lambda_\circ)^2=(\lambda_\circ-\lambda_V)(2K-\lambda_V-\lambda_\circ)\). So \eqref{eq:par-const} holds with
+\[
+ \zeta_0=-\frac12\log(a-1)+\frac{u_\circ^2}2+\frac12\log(Vt^2)-\frac12-\frac{Vt^2}2 .
+\]
+Inserting \eqref{eq:par-F2},
+\[
+ \zeta_0=\frac12\log\frac{pV}{(a-1)\xi'(p)}+\frac{(v-V)t^2}2-\frac{\hat g^2}2,
+\]
+and \(pV/(a-1)=A_p\), \(\xi'(p)=A_p(1+\gamma)\). The inequality follows from \(v-V=\rho(b-1)p^{b-2}\). Next, \(\lambda_\circ=\lambda-bH_g/p\) and \(\lambda=\frac1t+vt\), so \(\lambda_\circ-\lambda_V=(v-V)t-bH_g/p\), and \(bH_g/p=\rho p^{b-1}b_0+\rho bp^{b-2}t\).
+\end{proof}
+
+The next lemma concerns the function \(\Upsilon\) alone. In it \(V\) and \(t\) are arbitrary positive numbers.
+
+\begin{lemma}[the model function]\label{lem:par-model}
+Let \(V>0\), \(t>0\) with \(w_p=Vt^2<1\), let \(\lambda_V=\frac1t+Vt\), \(K_*=\frac1t-Vt\), and let \(\Upsilon\) be as in \eqref{eq:par-Ups}. For \(K\ge0\) and \(t\le s<1/\sqrt V\):
+\begin{enumerate}
+\item[(a)] \(\partial_K\Upsilon(K,s)=-\dfrac{\mathsf P_s(K)}{2V(Vs+K)}\) with \(\mathsf P_s(K)=K^2+K(2Vs-\lambda_V)+V(s-t)\bigl(Vs-\frac1t\bigr)\). For \(s=t\), \(\mathsf P_t(K)=K(K-K_*)\); so \(\Upsilon(\cdot,t)\) is increasing on \([0,K_*]\) and decreasing on \([K_*,\infty)\), and its maximum is \(\Upsilon(K_*,t)=0\).
+\item[(b)] If \(t<s<1/\sqrt V\), then \(\mathsf P_s\) has exactly one positive root \(K_+(s)\), and \(\Upsilon(\cdot,s)\) is increasing on \([0,K_+(s)]\) and decreasing on \([K_+(s),\infty)\). Put \(K_+(t)=K_*\) and
+\[
+ \mathsf M(s)=\sup_{K\ge0}\Upsilon(K,s)=\Upsilon(K_+(s),s).
+\]
+\item[(c)] \(\partial_s\Upsilon(K,s)=\dfrac{K\,[1-s(Vs+K)]}{2s(Vs+K)}\). With \(K_1(s)=\frac1s-Vs\) we have \(\partial_K\Upsilon(K_1(s),s)=\frac{s-t}2\bigl(\frac1{Vts}-1\bigr)>0\) for \(s>t\), hence \(K_1(s)<K_+(s)\) and \(\mathsf M'(s)=\partial_s\Upsilon(K_+(s),s)<0\). So \(\mathsf M\) is strictly decreasing on \([t,1/\sqrt V)\), and \(\mathsf M(t)=0\).
+\item[(d)] If \(0\le e\le\frac{1-w_p}4\), then \(t(1+e)<1/\sqrt V\) and
+\[
+ \mathsf M\bigl(t(1+e)\bigr)\le-\frac{49}{3200}(1-w_p)^2e^2 .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) We have
+\[
+ \partial_K\Upsilon=-\frac1{2(Vs+K)}-\frac s2-\frac{K-\lambda_V}{2V}=-\frac{V+Vs(Vs+K)+(K-\lambda_V)(Vs+K)}{2V(Vs+K)},
+\]
+and the numerator is \(K^2+K(2Vs-\lambda_V)+V(1+Vs^2-\lambda_Vs)\), with \(1+Vs^2-\lambda_Vs=1+Vs^2-\frac st-Vts=(s-t)(Vs-\frac1t)\). For \(s=t\), \(2Vt-\lambda_V=-K_*\), and \(K_*>0\) because \(w_p<1\). The value at \(K_*\): since \(Vt+K_*=\frac1t\), we have \(1+\frac{K_*}{Vt}=\frac1{w_p}\), \(\frac{K_*t}2=\frac{1-w_p}2\), and \(K_*-\lambda_V=-2Vt\), so \(\frac{(K_*-\lambda_V)^2}{4V}=w_p\). Hence
+\[
+ \Upsilon(K_*,t)=-\frac12\log w_p+\frac12+\frac{w_p}2+\frac12\log w_p-\frac{1-w_p}2-w_p=0 .
+\]
+
+(b) \(Vs<\sqrt V<\frac1t\), so \(\mathsf P_s(0)=V(s-t)(Vs-\frac1t)<0\). Since \(\mathsf P_s\) is a quadratic polynomial with leading coefficient \(1\), it has roots \(K_-(s)<0<K_+(s)\) and is negative exactly on \((K_-,K_+)\). So \(\partial_K\Upsilon>0\) on \([0,K_+)\) and \(\partial_K\Upsilon<0\) on \((K_+,\infty)\). For \(s=t\) the roots are \(0\) and \(K_*\). In all cases the two roots are different, so \(K_+\) is a continuously differentiable function of \(s\in[t,1/\sqrt V)\).
+
+(c) Since \(-\frac12\log(1+\frac K{Vs})=-\frac12\log(Vs+K)+\frac12\log(Vs)\),
+\[
+ \partial_s\Upsilon=-\frac V{2(Vs+K)}+\frac1{2s}-\frac K2=\frac K{2s(Vs+K)}-\frac K2 .
+\]
+At \(K=K_1(s)\) we have \(Vs+K_1=\frac1s\), so by the first formula in (a)
+\[
+ \partial_K\Upsilon(K_1,s)=-s-\frac1{2V}\Bigl(\frac1s-Vs-\frac1t-Vt\Bigr)=\frac{t-s}2+\frac{s-t}{2Vts}=\frac{s-t}2\Bigl(\frac1{Vts}-1\Bigr).
+\]
+This is positive for \(s>t\), because \(t\) and \(s\) are smaller than \(1/\sqrt V\). Note that \(K_1(s)>0\). By (b), \(K_1<K_+\), and then \(s(Vs+K_+)>s(Vs+K_1)=1\), so \(\partial_s\Upsilon(K_+(s),s)<0\). Since \(\partial_K\Upsilon(K_+(s),s)=0\), the chain rule gives \(\mathsf M'(s)=\partial_s\Upsilon(K_+(s),s)\) for \(t<s<1/\sqrt V\). Finally \(\mathsf M\) is continuous at \(t\) and \(\mathsf M(t)=0\) by (a).
+
+(d) Let \(e_0=\frac{1-w_p}4\le\frac14\) and \(t\le s\le t(1+e_0)\). Then
+\[
+ Vts\le Vs^2\le w_p(1+e_0)^2\le w_p\Bigl(1+\frac94e_0\Bigr)=w_p\Bigl(1+\frac9{16}(1-w_p)\Bigr)\le w_p+\frac9{16}(1-w_p),
+\]
+so \(1-Vs^2\ge\frac7{16}(1-w_p)>0\) and \(1-Vts\ge\frac7{16}(1-w_p)\). In particular \(s<1/\sqrt V\). Let \(t<s\) and
+\[
+ y=s\bigl(Vs+K_+(s)\bigr)-1=s\,(K_+-K_1)>0 .
+\]
+By (c), \(-\mathsf M'(s)=\frac{K_+\,y}{2(1+y)}\). We bound \(y\) from below. First, \(\mathsf P_s(\lambda_V)=V(1+Vs^2+\lambda_Vs)>0\) and \(\lambda_V>0>K_-\), so \(K_+<\lambda_V\). Next, by (a) and (c),
+\[
+ \mathsf P_s(K_1)=-2V(Vs+K_1)\,\partial_K\Upsilon(K_1,s)=-\frac{(s-t)(1-Vts)}{t\,s^2},
+\]
+and, since \(\mathsf P_s(K_+)=0\),
+\[
+ -\mathsf P_s(K_1)=(K_+-K_1)\bigl(K_++K_1+2Vs-\lambda_V\bigr).
+\]
+The left side and the first factor on the right are positive, so the second factor is positive, and it is smaller than \(K_1+2Vs=\frac1s+Vs\). Therefore
+\[
+ y=s(K_+-K_1)>y_0:=\frac{(s-t)(1-Vts)}{t\,(1+Vs^2)}.
+\]
+Now \(1+Vs^2\le2\), so \(y_0\ge\frac7{32}(1-w_p)\frac{s-t}t\), and \(y_0\le\frac{s-t}t\le\frac14\), so \(\frac y{1+y}\ge\frac{y_0}{1+y_0}\ge\frac45y_0\). Also \(K_+>K_1=\frac{1-Vs^2}s\ge\frac7{16}(1-w_p)\frac1{t(1+e_0)}\ge\frac7{20}\frac{1-w_p}t\). Multiplying,
+\[
+ -\mathsf M'(s)\ge\frac12\cdot\frac7{20}\cdot\frac45\cdot\frac7{32}\,(1-w_p)^2\,\frac{s-t}{t^2}=\frac{49}{1600}(1-w_p)^2\,\frac{s-t}{t^2}.
+\]
+Integration from \(t\) to \(t(1+e)\), with \(\mathsf M(t)=0\), gives the claim.
+\end{proof}
+The constant \(\frac{49}{3200}\) is not sharp. As \(s\downarrow t\) the factor \(K_++K_1+2Vs-\lambda_V\) tends to \(K_*=(1-w_p)/t\), which gives \(\mathsf M(t(1+e))=-\frac{1-w_p}4e^2\,(1+O(e))\) as \(e\to0\) for fixed \(V\), \(t\). This expansion is not used below.
+
+\begin{lemma}[the band]\label{lem:par-band}
+Assume \eqref{eq:par-stand}, \(\mathfrak e\le\frac{1-w_p}4\), and \(\sigma\le K_0p^{b-a}\). If \(b\,p^{b-a}\) is small enough, depending on \((a,\rho)\), on \(K_0\) and on bounds for \(t\), \(1/t\), \(b_0\), \(|u_\circ|\), \(H_a\), \(H_gp^{-b}\), then
+\begin{equation}\label{eq:par-band}
+ \Lone(q)\le\max\bigl(-1,\ \mathsf M(\hat t)+C_4\,b\,p^{b-a}\bigr)\le-\frac{49}{3200}(1-w_p)^2\mathfrak e^2+C_4\,b\,p^{b-a},
+\end{equation}
+where \(C_4\) depends on the same quantities.
+\end{lemma}
+\begin{proof}
+In this proof \(C\) depends only on \((a,\rho)\) and the bounds named in the statement; recall that \(V\ge(1-\rho)(a-1)(\frac{99}{100})^{a-2}\), that \(w_p\ge\frac w2\) and that \(\lambda_\circ\) and \(\lambda_V\) are bounded. If \(b\,p^{b-a}\) is small, then \(2b\sigma+2\gamma\le2bK_0p^{b-a}+2\gamma\le\frac12\), so Lemma~\ref{lem:par-in} applies. We bound the terms of \(\mathsf E\) in \eqref{eq:par-E}, using \(K\sigma=4H_g/p\):
+\begin{gather*}
+ \frac{4bH_g\hat t}p\le Cb\,p^b,\qquad2b\sigma+2\gamma\le C(1+K_0)\,b\,p^{b-a},\\
+ \frac{a\sigma}2(K-\lambda_\circ)^2\le a\sigma(K^2+\lambda_\circ^2)=\frac{4aH_g}pK+a\sigma\lambda_\circ^2\le Cp^bK+CK_0p^{b-a},\\
+ \frac{4\rho\,b\,p^{b-2}}V(K-\lambda_\circ)^2\le Cb\,p^{b-2}(1+K)^2,\qquad\delta_{\mathsf m}|K-\lambda_\circ|\le C\bigl(b\,p^b+K_0p^{b-a}\bigr)(1+K).
+\end{gather*}
+By \eqref{eq:par-zeta} the two additional terms in \eqref{eq:par-const} are at most \(Cb\,p^{b-2}\) and \(Cp^{b-2}(1+K)\). Since \(p^b\le p^{b-2}\le p^{b-a}\), Lemmas~\ref{lem:par-in} and~\ref{lem:par-const} give
+\[
+ \Lone(q)\le\Upsilon(K,\hat t)+\epsilon_4\,(1+K)^2,\qquad\epsilon_4\le C(1+K_0)\,b\,p^{b-a}.
+\]
+In \eqref{eq:par-Ups} the two terms \(-\frac12\log(1+\frac K{Vs})\) and \(-\frac{Ks}2\) are at most \(0\), so \(\Upsilon(K,s)\le c_w-\frac{(K-\lambda_V)^2}{4V}\) with \(c_w=-\frac12\log w_p+\frac12+\frac{w_p}2\). Also \((1+K)^2\le2(1+\lambda_V)^2+2(K-\lambda_V)^2\). Let \(b\,p^{b-a}\) be so small that \(2\epsilon_4\le\frac1{8V}\) and \(2\epsilon_4(1+\lambda_V)^2\le1\). Then
+\[
+ \Upsilon(K,\hat t)+\epsilon_4(1+K)^2\le c_w+1-\frac{(K-\lambda_V)^2}{8V}.
+\]
+If \(|K-\lambda_V|\ge K_2:=\sqrt{8V(c_w+2)}\), the right side is at most \(-1\). If \(|K-\lambda_V|\le K_2\), then \(\Upsilon(K,\hat t)\le\mathsf M(\hat t)\) by Lemma~\ref{lem:par-model}(b), which applies because \(t\le\hat t=t(1+\mathfrak e)<1/\sqrt V\) by Lemma~\ref{lem:par-model}(d), and \(\epsilon_4(1+K)^2\le\epsilon_4(1+\lambda_V+K_2)^2\). This is the first inequality of \eqref{eq:par-band}, with \(C_4=C(1+K_0)(1+\lambda_V+K_2)^2\). The second follows from Lemma~\ref{lem:par-model}(d) with \(e=\mathfrak e\), and from \(\frac{49}{3200}(1-w_p)^2\mathfrak e^2<1\).
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proposition}\label{prop:par-c1}
+Let \(a\ge4\) be even and \(0<\rho<1\). If \(\varepsilon_*\) is small enough and \(b_*\) is large enough, both depending only on \((a,\rho)\), then there is \(c>0\), depending only on \((a,\rho)\), such that for all odd \(b\ge b_*\) and all \(p\in I_b\)
+\begin{align*}
+ \Lone(q)&\le-c\,q^2&&(-p/2\le q<p),\\
+ \Lone(q)&\le-\frac c{b^2}&&(-p<q\le-p/2).
+\end{align*}
+In particular \(\Lone(q)\le0\) for \(|q|<p\), that is, condition \textup{(C1)} of \cite{E} holds.
+\end{proposition}
+\begin{proof}
+By (F3) the bounds \eqref{eq:par-stand} hold, the constants of Lemmas~\ref{lem:c1-ends}, \ref{lem:c1-zero}, \ref{lem:par-out} and~\ref{lem:par-band} are uniform in \(b\) and \(p\in I_b\), \(R\ge R_0\) with \(R_0\) large, and \(b^3p^{b-a}\le e^{-R/2}\). In particular \(K_0\) of \eqref{eq:par-K0} is bounded by a constant.
+
+Let \(-p/2\le q<p\). The first two paragraphs of the proof of Proposition~\ref{prop:c1} apply without change: for \(|q|\le p/2\) they use Lemma~\ref{lem:c1-zero} and Lemma~\ref{lem:c1-margin}, where for \(r<0\) only the fact that \(Q_a^u\) is even for even \(a\) is used, and for \(p/2\le q<p\) they use Lemma~\ref{lem:c1-ends}(a). None of these uses the parity of \(b\). This gives \(\Lone(q)\le-c\,q^2\) with \(c=\frac{c_1}8\), if \(R_0\) is large.
+
+Let \(-p<q\le-p/2\), that is \(x\ge\frac12\). If \(\sigma\ge K_0p^{b-a}\), then \(\Lone(q)\le-\frac{c_1}8\) by \eqref{eq:par-outside}. Let \(\sigma\le K_0p^{b-a}\). By (F3), \(\mathfrak e=pb_0/(bt)\) satisfies \(c'/b\le\mathfrak e\le C/b\) with \(c'>0\) depending only on \((a,\rho)\), because \(b_0\to b_a>0\) and \(t\to t_a>0\); and \(1-w_p\ge\frac{1-w}2\) by \eqref{eq:par-stand}. So \(\mathfrak e\le\frac{1-w_p}4\) for \(b_*\) large, and \(b\,p^{b-a}\le e^{-R/2}/b^2\) is as small as Lemma~\ref{lem:par-band} requires if \(R_0\) is large. By \eqref{eq:par-band},
+\[
+ \Lone(q)\le-\frac{49}{3200}\Bigl(\frac{1-w}2\Bigr)^2\frac{c'^2}{b^2}+\frac{C_4e^{-R/2}}{b^2}\le-\frac{49}{6400}\Bigl(\frac{1-w}2\Bigr)^2\frac{c'^2}{b^2}
+\]
+for \(R_0\) large. Since \(b\ge1\), the bound \(-\frac{c_1}8\) is also of the form \(-c/b^2\).
+\end{proof}
+
+\begin{remark}[size of the margin and of the threshold]\label{rem:par-margin}
+(1) Proposition~\ref{prop:par-c1} gives an upper bound only. We do not prove a lower bound for \(\sup\Lone\) in the band. The leading term of Lemma~\ref{lem:par-model}, \(-\frac{1-w_p}4\mathfrak e^2\), and the numerical values in Remark~\ref{rem:par-status} suggest that the supremum over \(-p<q\le-p/2\) is \(-\frac{1-w}4\bigl(\frac{b_a}{t_a}\bigr)^2b^{-2}(1+o(1))\), so that a bound \(\Lone(q)\le-cq^2\) with \(c\) independent of \(b\) fails in this case. This is a numerical observation and not a statement proved here.
+
+(2) The threshold \(b_*\) of Proposition~\ref{prop:par-c1} depends on \((a,\rho)\) and is not computed. It is very large: the band is defined with \(K_0\) of \eqref{eq:par-K0}, which is of order \(1/c_1\), and \(c_1\) is about \(2.5\cdot10^{-7}\) for \(a=4\). The proof needs \(K_0\,b\,p^{b-a}\) to be small. So the proposition is an asymptotic statement, and for values of \(b\) of the size that can be examined numerically the inequality \(\Lone\le0\) is supported by the numerical evidence only. It is likely that \(K_0\) can be reduced by using, outside the band, a direct bound near \(x=1\) in place of \textup{(F4)}; we have not done this.
+\end{remark}
+
+\begin{remark}[what the criterion of \cite{E} requires in this case]\label{rem:par-crit}
+(1) Condition (C1), as stated in Section~4 of \cite{E} and recalled in Section~\ref{sec:assembly}, is \(\Lone(q)\le0\) for \(|q|<p\), with equality allowed. No margin is required, and none could be required at \(q=0\), where \(\Lone(0)=0\). In the proof of Proposition~4.1 of \cite{E} the condition is used once, in the second moment of the number of points \(z\), to bound the exponent of pairs by \(0\) up to \(o(1)\) on a compact set of overlaps. So the margin of order \(b^{-2}\) is enough, and no uniformity in \(b\) is needed, because Proposition~4.1 of \cite{E} is applied for fixed \(b\) and \(N\to\infty\) (Remark~\ref{rem:Z-fit}(4)). The band reaches \(q=-p\); Proposition~\ref{prop:par-c1} gives \(\Lone\le0\) on all of \(|q|<p\), so the excluded neighbourhood of \(q=-p\) in the proof of \cite{E} can be taken as small as needed.
+
+(2) The hypothesis of Proposition~4.1 of \cite{E} on the degrees is that they are not both odd. For degrees of different parity the neighbourhood of \(q=-p\) is treated in that proof by one sentence: the covariance of the gradients stays nondegenerate as \(z\cdot z'\to-p\), the volume factor tends to \(-\infty\), and these overlaps are negligible. Both facts can be seen in the present family: \(\xi'(p)^2-\xi'(-p)^2=4A_p\rho p^{b-1}>0\), and in \eqref{eq:par-closed} the first, third and fourth term tend to \(-\infty\) as \(\sigma\to0\) while the second is bounded.
+
+(3) \emph{A limitation that we inherit.} The Kac--Rice lemma of \cite{E} and the exclusion of the overlaps near \(-p\) are proved there in outline only, and for degrees of different parity the outline is the one sentence quoted in (2). In particular it does not repeat the statement, made there for the overlaps near \(2p-1\), that the density of the finitely many conditions in the span grows at most like a fixed power of the inverse distance. We believe that the same argument applies, but this is our reading and it has not been written out. The numerical checks of \cite{E} that we inspected (its script \texttt{identities.py}) contain no mixture with even \(a\) and odd \(b\). So in the case of this section, part (c) of Theorem~\ref{thm:main} rests on a part of \cite{E} that is less developed than the part used for even \(b\).
+\end{remark}
+
+\begin{remark}[status, and what is used]\label{rem:par-status}
+(1) \emph{What is used.} The proof of Proposition~\ref{prop:par-c1} uses (F1) to (F5). Thus it depends on Proposition~3.2 of \cite{E} (for \(c(h,\lambda)=0\)), on Proposition~3.3 of \cite{E} (through Lemma~\ref{lem:c1-zero}), and on the lemma of Subag with its computer verification (through (F4); Remark~\ref{rem:c1-subag}). The lemma of Subag is used for \(q\ge-p/2\) and outside the band. Inside the band, Lemmas~\ref{lem:par-in} to~\ref{lem:par-band} do not use it.
+
+(2) \emph{Checking.} This section was written after the rest of the text. Its source was checked once by an independent pass (carried out, like the writing, with AI assistance), in which every step was derived again by hand; no error in the mathematics was reported. The text of the section was then checked by a second independent pass of the same kind, which did not see the earlier one; it reported no error in the formulas and proofs and one false sentence in a remark, which has been replaced. No human expert has checked it, and it has had fewer rounds of checking than Sections~\ref{sec:c2} to~\ref{sec:c1}.
+
+(3) \emph{Numerical checks.} The following are checks and not part of the proof. They were made in floating point arithmetic of high precision on grids, without interval arithmetic. (i) The formula \eqref{eq:par-closed} agrees with the definition of the pair exponent in \cite{E}, to relative error below \(10^{-25}\), in two programs, one of which uses the check script of \cite{E} and the other builds the \(6\times6\) covariance matrix from the formulas of \cite{E} independently (scripts \texttt{t1\_check.py} and \texttt{m8lib.py}, \texttt{s2\_lemmas.py}). (ii) The inequalities of Lemmas~\ref{lem:par-elem}, \ref{lem:par-out}, \ref{lem:par-in}, the identity of Lemma~\ref{lem:par-const} and the statements of Lemma~\ref{lem:par-model} were tested at random and grid points, with no violation (scripts \texttt{t3\_lemmas.py}, \texttt{s2\_lemmas.py}). (iii) The sign of \(\Lone\) on \(-p<q<0\) was examined in two surveys by the two programs. The first covers \(a=4,6,8\), \(b=641\), \(2561\), \(10241\), \(40961\), \(\rho=0.2,0.5,0.6,0.8\) and four positions in the interval \(\{T\ge0,\ n<1\}\), \(187\) data points in all (script \texttt{t2\_scan.py}). The second covers \(a=4,6\), odd \(b\) up to \(10241\), \(\rho=0.2,0.5,0.8\) and nine positions; it has \(229\) data points in \(I_b\) and \(133{,}063\) evaluations of \(\Lone\) (script \texttt{s1\_scan.py}). Neither found a positive value. (iv) In these surveys the maximum of \(\Lone\) over \(-p<q\le-p/2\) lies in the band, and \(b^2\) times this maximum approaches, as \(b\) grows, a value that does not depend on \(\rho\) or on the position: about \(-1.751\) for \(a=4\), \(-12.44\) for \(a=6\) and \(-38.5\) for \(a=8\) (the last from the first survey only). The number \(-12.44\) is the value found at \(b=40961\), which is \(-12.443\); the limit \(-\frac{1-w}4(b_a/t_a)^2\) is \(-1.7513\), \(-12.447\) and \(-38.52\) for \(a=4,6,8\), and the values found agree with it to the accuracy that this difference indicates. For \(b=641\) and \(\rho=0.2\), where \(R\) is between \(3\) and \(6\), the product differs from the limit by up to \(30\) percent. (v) Some of the data with small \(b\) in these surveys are outside the range \(b\ge b_*\) of the proposition; see Remark~\ref{rem:par-margin}(2).
+\end{remark}

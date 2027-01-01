@@ -1,0 +1,53 @@
+a 4 rho .6 b 2560 p^b 1.17e-10 u 1.794085028 u_th 1.815444 c_a(h) (순수 한 점 지수) -7.32e-11 라그랑주 어긋남 la - a h/p 1.29e-7
+  r        .3 Q -0.027733764  (i) 순수-2c_a-Q 2.5e-78   alpha-uD1/D2 0.0       gamma s+u r^(a-1)(1-r^2)/D2 6.7e-80   | (ii) L1정확-Q -2.55e-12  | (iii) l'S_g l 3.81e-12  alpha 1.783    gamma*s -0.03541
+  r       -.3 Q -0.027733764  (i) 순수-2c_a-Q 2.5e-78   alpha-uD1/D2 0.0       gamma s+u r^(a-1)(1-r^2)/D2 -6.7e-80  | (ii) L1정확-Q -2.55e-12  | (iii) l'S_g l 3.81e-12  alpha 1.783    gamma*s 0.03541
+  r        .6 Q -0.036913821  (i) 순수-2c_a-Q 5.7e-79   alpha-uD1/D2 5.4e-79   gamma s+u r^(a-1)(1-r^2)/D2 3.0e-79   | (ii) L1정확-Q -1.22e-11  | (iii) l'S_g l 5.33e-11  alpha 1.704    gamma*s -0.1508
+  r       -.6 Q -0.036913821  (i) 순수-2c_a-Q 5.7e-79   alpha-uD1/D2 5.4e-79   gamma s+u r^(a-1)(1-r^2)/D2 -3.0e-79  | (ii) L1정확-Q -1.22e-11  | (iii) l'S_g l 5.33e-11  alpha 1.704    gamma*s 0.1508
+  r        .9 Q -0.019992814  (i) 순수-2c_a-Q 5.4e-79   alpha-uD1/D2 6.9e-77   gamma s+u r^(a-1)(1-r^2)/D2 8.3e-78   | (ii) L1정확-Q -1.05e-11  | (iii) l'S_g l 5.47e-10  alpha 1.554    gamma*s -0.2671
+  r       -.9 Q -0.019992814  (i) 순수-2c_a-Q 5.4e-79   alpha-uD1/D2 6.9e-77   gamma s+u r^(a-1)(1-r^2)/D2 -8.3e-78  | (ii) L1정확-Q -1.05e-11  | (iii) l'S_g l 5.47e-10  alpha 1.554    gamma*s 0.2671
+  r       .99 Q -0.013577194  (i) 순수-2c_a-Q 2.2e-77   alpha-uD1/D2 1.0e-73   gamma s+u r^(a-1)(1-r^2)/D2 1.0e-75   | (ii) L1정확-Q 1.82e-10   | (iii) l'S_g l 6.4e-9    alpha 1.501    gamma*s -0.296
+  r      -.99 Q -0.013577194  (i) 순수-2c_a-Q 2.2e-77   alpha-uD1/D2 1.0e-73   gamma s+u r^(a-1)(1-r^2)/D2 -1.0e-75  | (ii) L1정확-Q 1.82e-10   | (iii) l'S_g l 6.4e-9    alpha 1.501    gamma*s 0.296
+  r     .9999 Q -0.012856587  (i) 순수-2c_a-Q -5.7e-72  alpha-uD1/D2 -2.2e-68  gamma s+u r^(a-1)(1-r^2)/D2 -2.2e-72  | (ii) L1정확-Q 9.83e-9    | (iii) l'S_g l 4.03e-7   alpha 1.495    gamma*s -0.299
+  r    -.9999 Q -0.012856587  (i) 순수-2c_a-Q -5.7e-72  alpha-uD1/D2 -2.2e-68  gamma s+u r^(a-1)(1-r^2)/D2 2.2e-72   | (ii) L1정확-Q 9.83e-9    | (iii) l'S_g l 4.03e-7   alpha 1.495    gamma*s 0.299
+  r   .999999 Q -0.012849369  (i) 순수-2c_a-Q -3.3e-65  alpha-uD1/D2 1.0e-61   gamma s+u r^(a-1)(1-r^2)/D2 1.0e-67   | (ii) L1정확-Q 1.12e-8    | (iii) l'S_g l 4.96e-7   alpha 1.495    gamma*s -0.299
+  (iv) 격자 sup Q/r^2 = -0.0128986 (r = 0.9995 ), Q(1) = -0.0128493 , r0 = 0.04267 , (u_th^2-u^2) g0(r0) = 2.537e-7 , max_{0<r<=r0} (Q + r^2/4) = -1.14e-8 , max_r Q^{u_th} = -1.25e-7
+a 3 rho .3 b 2560 p^b 1.92e-8 u 1.656998368 u_th 1.6651092 c_a(h) (순수 한 점 지수) -2.71e-9 라그랑주 어긋남 la - a h/p 1.07e-5
+  r        .3 Q -0.0093463006 (i) 순수-2c_a-Q 6.1e-75   alpha-uD1/D2 0.0       gamma s+u r^(a-1)(1-r^2)/D2 1.2e-75   | (ii) L1정확-Q -2.06e-10  | (iii) l'S_g l 4.83e-10  alpha 1.637    gamma*s -0.08824
+  r       -.3 Q -0.25921823   (i) 순수-2c_a-Q 8.8e-75   alpha-uD1/D2 -2.2e-75  gamma s+u r^(a-1)(1-r^2)/D2 1.7e-75   | (ii) L1정확-Q 4.75e-9    | (iii) l'S_g l 5.18e-9   alpha 1.787    gamma*s -0.3043
+  r        .6 Q -0.0089525511 (i) 순수-2c_a-Q 7.7e-75   alpha-uD1/D2 1.5e-74   gamma s+u r^(a-1)(1-r^2)/D2 7.2e-75   | (ii) L1정확-Q -6.28e-10  | (iii) l'S_g l 4.32e-9   alpha 1.57     gamma*s -0.233
+  r       -.6 Q -9.4202895    (i) 순수-2c_a-Q 2.5e-73   alpha-uD1/D2 -1.5e-73  gamma s+u r^(a-1)(1-r^2)/D2 9.3e-74   | (ii) L1정확-Q 6.42e-7    | (iii) l'S_g l 1.09e-6   alpha 7.249    gamma*s -3.728
+  r        .9 Q -0.0048462222 (i) 순수-2c_a-Q 1.1e-75   alpha-uD1/D2 2.9e-73   gamma s+u r^(a-1)(1-r^2)/D2 3.6e-74   | (ii) L1정확-Q -7.46e-10  | (iii) l'S_g l 3.66e-8   alpha 1.481    gamma*s -0.3718
+  r       -.9 Q -2001.8708    (i) 순수-2c_a-Q -1.4e-69  alpha-uD1/D2 8.4e-70   gamma s+u r^(a-1)(1-r^2)/D2 -9.5e-71  | (ii) L1정확-Q 0.00241    | (iii) l'S_g l 0.0048    alpha 1210.0   gamma*s -134.2
+  r       .99 Q -0.0035162206 (i) 순수-2c_a-Q -2.2e-73  alpha-uD1/D2 -4.6e-70  gamma s+u r^(a-1)(1-r^2)/D2 -4.6e-72  | (ii) L1정확-Q 4.65e-9    | (iii) l'S_g l 4.25e-7   alpha 1.453    gamma*s -0.4101
+  r      -.99 Q -2664095.6    (i) 순수-2c_a-Q -3.9e-63  alpha-uD1/D2 2.3e-63   gamma s+u r^(a-1)(1-r^2)/D2 -2.4e-65  | (ii) L1정확-Q 333.0      | (iii) l'S_g l 718.0     alpha 1.608e+6 gamma*s -1.624e+4
+  r     .9999 Q -0.0033696222 (i) 순수-2c_a-Q 5.7e-67   alpha-uD1/D2 7.6e-64   gamma s+u r^(a-1)(1-r^2)/D2 7.6e-68   | (ii) L1정확-Q 2.76e-7    | (iii) l'S_g l 2.68e-5   alpha 1.45     gamma*s -0.4142
+  r    -.9999 Q -2.74482e+12  (i) 순수-2c_a-Q 1.1e-51   alpha-uD1/D2 -6.6e-52  gamma s+u r^(a-1)(1-r^2)/D2 6.6e-56   | (ii) L1정확-Q 9.91e+11   | (iii) l'S_g l 1.21e+14  alpha 1.657e+12 gamma*s -1.657e+8
+  r   .999999 Q -0.0033681562 (i) 순수-2c_a-Q -7.7e-61  alpha-uD1/D2 2.1e-57   gamma s+u r^(a-1)(1-r^2)/D2 2.1e-63   | (ii) L1정확-Q 3.15e-7    | (iii) l'S_g l 3.3e-5    alpha 1.45     gamma*s -0.4142
+  (iv) 격자 sup Q/r^2 = -0.00337892 (r = 0.9995 ), Q(1) = -0.00336814 , r0 = 0.05072 , (u_th^2-u^2) g0(r0) = 3.031e-6 , max_{0<r<=r0} (Q + r^2/4) = -1.6e-8 , max_r Q^{u_th} = -1.25e-7
+a 3 rho .3 b 640 p^b 0.000134 u 1.657029393 u_th 1.6651092 c_a(h) (순수 한 점 지수) -1.94e-5 라그랑주 어긋남 la - a h/p 0.019
+  r        .3 Q -0.009345037  (i) 순수-2c_a-Q -2.8e-67  alpha-uD1/D2 4.5e-67   gamma s+u r^(a-1)(1-r^2)/D2 1.9e-68   | (ii) L1정확-Q -1.48e-6   | (iii) l'S_g l 4.58e-6   alpha 1.637    gamma*s -0.08824
+  r       -.3 Q -0.25922632   (i) 순수-2c_a-Q -2.2e-67  alpha-uD1/D2 5.9e-67   gamma s+u r^(a-1)(1-r^2)/D2 -7.4e-68  | (ii) L1정확-Q 3.4e-5     | (iii) l'S_g l 3.84e-5   alpha 1.787    gamma*s -0.3044
+  r        .6 Q -0.0089471291 (i) 순수-2c_a-Q -8.2e-67  alpha-uD1/D2 1.5e-67   gamma s+u r^(a-1)(1-r^2)/D2 -7.4e-68  | (ii) L1정확-Q -4.51e-6   | (iii) l'S_g l 3.19e-5   alpha 1.57     gamma*s -0.233
+  r       -.6 Q -9.4206365    (i) 순수-2c_a-Q -2.5e-65  alpha-uD1/D2 1.5e-65   gamma s+u r^(a-1)(1-r^2)/D2 -9.5e-66  | (ii) L1정확-Q 0.00459    | (iii) l'S_g l 0.00784   alpha 7.25     gamma*s -3.728
+  r        .9 Q -0.0048352944 (i) 순수-2c_a-Q -1.2e-66  alpha-uD1/D2 4.5e-67   gamma s+u r^(a-1)(1-r^2)/D2 -2.6e-67  | (ii) L1정확-Q -5.38e-6   | (iii) l'S_g l 0.000263  alpha 1.481    gamma*s -0.3718
+  r       -.9 Q -2001.9458    (i) 순수-2c_a-Q -2.4e-61  alpha-uD1/D2 1.5e-61   gamma s+u r^(a-1)(1-r^2)/D2 -1.6e-62  | (ii) L1정확-Q 17.1       | (iii) l'S_g l 34.9      alpha 1210.0   gamma*s -134.2
+  r       .99 Q -0.0035035613 (i) 순수-2c_a-Q -2.3e-65  alpha-uD1/D2 1.1e-61   gamma s+u r^(a-1)(1-r^2)/D2 1.1e-63   | (ii) L1정확-Q 3.39e-5    | (iii) l'S_g l 0.0031    alpha 1.453    gamma*s -0.4101
+  r      -.99 Q -2664195.3    (i) 순수-2c_a-Q -1.6e-55  alpha-uD1/D2 9.7e-56   gamma s+u r^(a-1)(1-r^2)/D2 -9.8e-58  | (ii) L1정확-Q 1.27e+6    | (iii) l'S_g l 6.35e+6   alpha 1.608e+6 gamma*s -1.624e+4
+  r     .9999 Q -0.003356772  (i) 순수-2c_a-Q -5.3e-59  alpha-uD1/D2 1.1e-55   gamma s+u r^(a-1)(1-r^2)/D2 1.1e-59   | (ii) L1정확-Q 0.000498   | (iii) l'S_g l 0.0557    alpha 1.45     gamma*s -0.4142
+  r    -.9999 Q -2.7449228e+12 (i) 순수-2c_a-Q 4.9e-43   alpha-uD1/D2 -2.9e-43  gamma s+u r^(a-1)(1-r^2)/D2 2.9e-47   | (ii) L1정확-Q 2.74e+12   | (iii) l'S_g l 3.18e+18  alpha 1.657e+12 gamma*s -1.657e+8
+  r   .999999 Q -0.0033553041 (i) 순수-2c_a-Q 3.8e-54   alpha-uD1/D2 -2.3e-54  gamma s+u r^(a-1)(1-r^2)/D2 -1.8e-59  | (ii) L1정확-Q 0.000513   | (iii) l'S_g l 0.0588    alpha 1.45     gamma*s -0.4143
+  (iv) 격자 sup Q/r^2 = -0.00336607 (r = 0.9995 ), Q(1) = -0.00335529 , r0 = 0.05072 , (u_th^2-u^2) g0(r0) = 3.019e-6 , max_{0<r<=r0} (Q + r^2/4) = -1.6e-8 , max_r Q^{u_th} = -1.25e-7
+a 5 rho .5 b 2560 p^b 1.5e-9 u 1.887988827 u_th 1.9227025 c_a(h) (순수 한 점 지수) -6.81e-10 라그랑주 어긋남 la - a h/p 1.0e-6
+  r        .3 Q -0.039448374  (i) 순수-2c_a-Q 3.3e-77   alpha-uD1/D2 1.0e-76   gamma s+u r^(a-1)(1-r^2)/D2 9.4e-79   | (ii) L1정확-Q -8.93e-12  | (iii) l'S_g l 2.44e-11  alpha 1.884    gamma*s -0.01267
+  r       -.3 Q -0.056988405  (i) 순수-2c_a-Q 1.8e-77   alpha-uD1/D2 6.9e-77   gamma s+u r^(a-1)(1-r^2)/D2 1.2e-78   | (ii) L1정확-Q 1.5e-11    | (iii) l'S_g l 2.59e-11  alpha 1.893    gamma*s -0.01543
+  r        .6 Q -0.073214156  (i) 순수-2c_a-Q -1.9e-76  alpha-uD1/D2 8.6e-77   gamma s+u r^(a-1)(1-r^2)/D2 -1.5e-77  | (ii) L1정확-Q -8.81e-11  | (iii) l'S_g l 2.73e-10  alpha 1.813    gamma*s -0.1019
+  r       -.6 Q -0.9980569    (i) 순수-2c_a-Q -2.8e-76  alpha-uD1/D2 1.4e-76   gamma s+u r^(a-1)(1-r^2)/D2 -3.5e-77  | (ii) L1정확-Q 2.63e-9    | (iii) l'S_g l 3.26e-9   alpha 2.303    gamma*s -0.364
+  r        .9 Q -0.041228522  (i) 순수-2c_a-Q -1.0e-76  alpha-uD1/D2 8.6e-77   gamma s+u r^(a-1)(1-r^2)/D2 -1.3e-77  | (ii) L1정확-Q -5.29e-11  | (iii) l'S_g l 3.62e-9   alpha 1.619    gamma*s -0.2095
+  r       -.9 Q -235.4455     (i) 순수-2c_a-Q 9.1e-74   alpha-uD1/D2 -5.0e-74  gamma s+u r^(a-1)(1-r^2)/D2 5.8e-75   | (ii) L1정확-Q 9.78e-6    | (iii) l'S_g l 1.9e-5    alpha 126.3    gamma*s -15.19
+  r       .99 Q -0.026505912  (i) 순수-2c_a-Q -7.0e-76  alpha-uD1/D2 -8.0e-73  gamma s+u r^(a-1)(1-r^2)/D2 -8.2e-75  | (ii) L1정확-Q 1.89e-9    | (iii) l'S_g l 4.28e-8   alpha 1.543    gamma*s -0.2336
+  r      -.99 Q -342419.13    (i) 순수-2c_a-Q -8.9e-67  alpha-uD1/D2 4.7e-67   gamma s+u r^(a-1)(1-r^2)/D2 -4.8e-69  | (ii) L1정확-Q 1.34       | (iii) l'S_g l 2.88      alpha 1.814e+5 gamma*s -1850.0
+  r     .9999 Q -0.024820176  (i) 순수-2c_a-Q -4.5e-71  alpha-uD1/D2 2.4e-66   gamma s+u r^(a-1)(1-r^2)/D2 2.4e-70   | (ii) L1정확-Q 9.88e-8    | (iii) l'S_g l 2.69e-6   alpha 1.534    gamma*s -0.236
+  r    -.9999 Q -3.5630762e+11 (i) 순수-2c_a-Q 4.8e-57   alpha-uD1/D2 -2.5e-57  gamma s+u r^(a-1)(1-r^2)/D2 2.5e-61   | (ii) L1정확-Q 6.13e+9    | (iii) l'S_g l 4.88e+11  alpha 1.887e+11 gamma*s -1.888e+7
+  r   .999999 Q -0.024803262  (i) 순수-2c_a-Q 6.5e-64   alpha-uD1/D2 2.4e-60   gamma s+u r^(a-1)(1-r^2)/D2 2.4e-66   | (ii) L1정확-Q 1.13e-7    | (iii) l'S_g l 3.31e-6   alpha 1.534    gamma*s -0.236
+  (iv) 격자 sup Q/r^2 = -0.0249134 (r = 0.9995 ), Q(1) = -0.0248031 , r0 = 0.03804 , (u_th^2-u^2) g0(r0) = 1.053e-8 , max_{0<r<=r0} (Q + r^2/4) = -9.04e-9 , max_r Q^{u_th} = -1.25e-7
+~/Projects/mdo/.venv/bin/python -W ignore s5_c1.py  0.85s user 0.01s system 99% cpu 0.863 total

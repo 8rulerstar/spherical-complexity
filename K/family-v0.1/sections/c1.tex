@@ -1,0 +1,253 @@
+\section{Condition (C1)}\label{sec:c1}
+Condition (C1) of \cite{E} is \(\Lone(q)\le0\) for \(|q|<p\), where \(\Lone(q)\) is the exponent of pairs \(z,z'\in\S_p\) of critical points of \(f|_{\S_p}\) with \(z\cdot z'=q\), both with the data \((h,\lambda)\), minus \(2c(h,\lambda)\). We prove it, with a quadratic margin, when \(a\) is odd and \(b\) is even, or when both are even (Proposition~\ref{prop:c1}). The idea is that for large \(b\) the field \(g\) is negligible on \(\S_p\), so \(\Lone\) is close to the corresponding function of the pure \(a\)-spin model, which was analysed by Subag \cite{Subag17}. The closeness must be uniform up to the ends \(q\to\pm p\) and of second order at \(q=0\), where \(\Lone\) vanishes. The case of even \(a\) and odd \(b\) is different. It is not covered by Proposition~\ref{prop:c1} and is treated in Section~\ref{sec:par} (see Remark~\ref{rem:c1-parity}).
+
+The notation is that of Section~\ref{ssec:c3-setting}: \(f=f_a+g\), \(\alpha=(1-\rho)/a\), \(A_q=(1-\rho)q^{a-1}\), \(\varsigma=\sqrt{\rho p^b/b}\), and \(H_g^\circ\), \(H_a^\circ\), \(\hat g^\circ\) are as in Lemma~\ref{lem:c3-data}(i). As there, \(b\ge b_*\), \(p\in I_b\), \(\varepsilon=1-p\), \(R=b\varepsilon\), and \(\varepsilon_*\) is small and \(b_*\) large. In this section
+\[
+ r=\frac qp\in(-1,1),\qquad\mathfrak s=\sqrt{1-r^2},\qquad u_\circ=\frac{H_a^\circ}{\sqrt{\alpha p^a}} .
+\]
+(This \(r\) is the overlap of the two points on the unit sphere. It is not the variable \(b(1-q)\) of Section~\ref{sec:c2}.)
+
+\subsection{The exact formula}
+Let \(z,z'\in\S_p\), \(z\cdot z'=q\), \(|q|<p\), and let \(t\), \(t'\) be unit vectors in the span of \(z,z'\) with \(t\cdot z=0\), \(t'\cdot z'=0\). The data are \(f=h\), radial derivative \(\sqrt p\lambda\) and tangential derivative \(0\) at both points. Let \(Q_2(q)\) be the quadratic form of these data with respect to \(N\) times the covariance of the six functionals. By (2.1) of \cite{E} the exponent of the pair is \(1+2\Theta_v(\lambda)+\frac12\log(p^2-q^2)-\frac12\log(\xi'(p)^2-\xi'(q)^2)-\frac12Q_2\). At one point \(f_a(z)\) and \(g(z)\) are independent, with data \(H_a^\circ\) and \(H_g^\circ\) (see \eqref{eq:c3-euler}), so \(c(h,\lambda)=\frac12+\Theta_v(\lambda)+\frac12\log\frac p{\xi'(p)}-\frac12[u_\circ^2+(\hat g^\circ)^2]\). Hence, exactly,
+\begin{equation}\label{eq:c1-L1}
+ \Lone(q)=\frac12\log\frac{1-r^2}{1-(\xi'(q)/\xi'(p))^2}-\frac12Q_2(q)+u_\circ^2+(\hat g^\circ)^2 .
+\end{equation}
+The functions \(\Theta\) have cancelled. We shall use the variational formula
+\begin{equation}\label{eq:c1-leg}
+ Q_2\ge2\langle\ell,d\rangle-N\Var(\ell)
+\end{equation}
+for every linear combination \(\ell\) of the six functionals, where \(\langle\ell,d\rangle\) is the same combination of the data.
+
+\subsection{The pure model and Subag's function}
+Let \(P_a(q)\) be \(N\) times the covariance matrix of
+\[
+ \bigl(f_a(z),\ \partial_tf_a(z),\ f_a(z'),\ \partial_{t'}f_a(z')\bigr),
+\]
+and for \(u\in\R\) let \(d_a=\sqrt{\alpha p^a}\,(u,0,u,0)\). We define
+\begin{equation}\label{eq:c1-Qdef}
+ Q_a^u(r)=\frac12\log\frac{1-r^2}{1-r^{2a-2}}-\frac12d_a^{\mathsf T}P_a^{-1}d_a+u^2 .
+\end{equation}
+This is \eqref{eq:c1-L1} for the pure model \(\xi(q)=\alpha q^a\) with the value \(u\sqrt{\alpha p^a}\) at both points. Put
+\begin{equation}\label{eq:c1-D}
+\begin{gathered}
+ D_1(r)=1-r^a+(a-1)r^{a-2}(1-r^2),\qquad D_2(r)=1-r^{2a-2}+(a-1)r^{a-2}(1-r^2),\\
+ g_0(r)=\frac{r^a-r^{2a-2}}{D_2(r)}.
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:c1-pure}
+For \(|r|<1\) we have \(D_2(r)>0\), and \(D_2(r)\ge1-r^2\) for \(0\le r<1\). Moreover
+\begin{equation}\label{eq:c1-Q}
+ d_a^{\mathsf T}P_a^{-1}d_a=2u^2\frac{D_1(r)}{D_2(r)},\qquad Q_a^u(r)=\frac12\log\frac{1-r^2}{1-r^{2a-2}}+u^2g_0(r),
+\end{equation}
+and \(P_a^{-1}d_a=(A',\Gamma',A',\Gamma')\) with
+\begin{equation}\label{eq:c1-src}
+ A'=\frac{u\,D_1}{\sqrt{\alpha p^a}\,D_2},\qquad\Gamma'=-\frac{u\,r^{a-1}\mathfrak s}{\sqrt{\alpha p^{a-1}}\,D_2},
+\end{equation}
+if \(t\), \(t'\) are chosen as in \eqref{eq:c1-coord} below. In particular \(Q_a^u\) does not depend on \(p\), \(\rho\), and \(Q_a^u(0)=(Q_a^u)'(0)=0\).
+\end{lemma}
+\begin{proof}
+\(D_2=(1-r^2)\bigl[(1+r^2+\dots+r^{2a-4})+(a-1)r^{a-2}\bigr]\), and the bracket is positive because \(\frac1{a-1}(1+r^2+\dots+r^{2a-4})>|r|^{a-2}\) by the inequality between the arithmetic and geometric means, as in \cite{Subag17}. For \(r\ge0\) clearly \(D_2\ge1-r^{2a-2}\ge1-r^2\).
+
+Choose coordinates in the span with
+\begin{equation}\label{eq:c1-coord}
+ z=\sqrt p\,(1,0),\qquad z'=\sqrt p\,(r,\mathfrak s),\qquad t=(0,1),\qquad t'=(\mathfrak s,-r).
+\end{equation}
+Then \(t\cdot z'=t'\cdot z=\sqrt p\,\mathfrak s\) and \(t\cdot t'=-r\). (Changing the sign of \(t\) or \(t'\) changes neither the quadratic form nor the data.) By \eqref{eq:c3-cov} for \(f_a\), the entries of \(P_a\) are
+\begin{equation}\label{eq:c1-Pa}
+\begin{gathered}
+ (P_a)_{11}=(P_a)_{33}=\alpha p^a,\qquad(P_a)_{22}=(P_a)_{44}=\alpha ap^{a-1},\\
+ (P_a)_{12}=(P_a)_{34}=0,\qquad(P_a)_{13}=\alpha p^ar^a,\\
+ (P_a)_{14}=(P_a)_{23}=\alpha ap^{a-1/2}r^{a-1}\mathfrak s,\qquad(P_a)_{24}=\alpha ap^{a-1}\bigl[-r^a+(a-1)r^{a-2}(1-r^2)\bigr].
+\end{gathered}
+\end{equation}
+The matrix is invariant under exchanging the two points, and so is \(d_a\). So \(P_a^{-1}d_a=(A',\Gamma',A',\Gamma')\), where
+\[
+ \alpha p^a(1+r^a)A'+\alpha ap^{a-1/2}r^{a-1}\mathfrak s\,\Gamma'=u\sqrt{\alpha p^a},\qquad\alpha ap^{a-1/2}r^{a-1}\mathfrak s\,A'+\alpha ap^{a-1}D_1\,\Gamma'=0 .
+\]
+The determinant of this system is \(\alpha^2ap^{2a-1}[(1+r^a)D_1-ar^{2a-2}(1-r^2)]=\alpha^2ap^{2a-1}D_2\), since
+\[
+ (1+r^a)D_1-ar^{2a-2}(1-r^2)=1-r^{2a}+(a-1)(r^{a-2}+r^{2a-2})(1-r^2)-ar^{2a-2}(1-r^2)=D_2 .
+\]
+Cramer's rule gives \eqref{eq:c1-src}, and \(d_a^{\mathsf T}P_a^{-1}d_a=2u\sqrt{\alpha p^a}A'=2u^2D_1/D_2\). Finally \(D_1/D_2=1-g_0\). Since \(a\ge3\), \(g_0(r)=O(r^3)\) and the logarithm is \(-\frac12\log(1+r^2+\dots+r^{2a-4})=O(r^2)\) with vanishing derivative at \(0\).
+\end{proof}
+
+The function \(Q_a^u\) of \eqref{eq:c1-Q} is the function \(Q_p^u\) with \(p=a\) that Subag introduces in the proof of Lemma~7 of \cite{Subag17}. (Numbers of statements of \cite{Subag17} refer to the arXiv version. Lemma~7 is the lemma that introduces \(u_{th}(p)\).) More precisely, let \(\phi(\sigma)=f_a(\sqrt p\,\sigma)/\sqrt{\alpha p^a}\) for \(|\sigma|=1\). Then \(N\,\E\phi(\sigma)\phi(\sigma')=(\sigma\cdot\sigma')^a\), so \(\phi\) is the pure \(a\)-spin model on the unit sphere, with the normalization in which the value of \(\phi\) corresponds to Subag's \(H_N/N\). The dictionary is: degree \(p\to a\), overlap \(r=q/p\), value \(u=H_a/\sqrt{\alpha p^a}\). The multiplier of \(f_a|_{\S_p}\) at a critical point with value \(H_a\) is \(aH_a/p\), and \(\frac{aH_a/p}{\sqrt{V_a}}=u\sqrt{\frac a{a-1}}\). With these substitutions the exponent of pairs of the pure model is
+\begin{multline*}
+ 1+2\Theta_{V_a}\Bigl(\frac{aH_a}p\Bigr)+\frac12\log\frac{p^2-q^2}{A_p^2-A_q^2}-\frac12d_a^{\mathsf T}P_a^{-1}d_a\\
+ =1+\log(a-1)+\frac12\log\frac{1-r^2}{1-r^{2a-2}}-u^2\frac{D_1}{D_2}+2\Theta_1\Bigl(u\sqrt{\tfrac a{a-1}}\Bigr),
+\end{multline*}
+which is Subag's \(\Psi_a(r,u,u)\), by the first display in his proof of Lemma~7, and \(Q_a^u(r)=\Psi_a(r,u,u)-\Psi_a(0,u,u)\). The exponent of one point is
+\[
+ \Theta_a(u)=\frac12+\frac12\log(a-1)-\frac{u^2}2+\Theta_1\Bigl(u\sqrt{\tfrac a{a-1}}\Bigr),
+\]
+the complexity function of the pure model. It is strictly decreasing for \(u>2\sqrt{(a-1)/a}\) (because \(\Theta_1'(x)\le x/2\) and \(\frac a{2(a-1)}<1\)), and \(E_0(a)\) denotes its zero there. Only the explicit function \eqref{eq:c1-Q} and the three facts of Lemma~\ref{lem:c1-subag} enter our proof.
+
+\begin{lemma}\label{lem:c1-E0}
+\(E_0(a)=(1+w)/\sqrt{au_a}=h_a/\sqrt\alpha\), and \(u_\circ=E_0(a)+O(\varepsilon)\) for \(p\in I_b\).
+\end{lemma}
+\begin{proof}
+Let \(u=(1+w)/\sqrt{au_a}\). Then \(u\sqrt{a/(a-1)}=(1+w)/\sqrt w=L_a>2\), so by Lemma~\ref{lem:c3-data}(j)
+\[
+ \Theta_a(u)=\frac12+\frac12\log(a-1)-\frac{(1+w)^2}{2au_a}+\frac w2-\frac12\log w=\frac12\log(a-1)+\frac12\log u_a-\frac12\log w=0 .
+\]
+Since \(h_a=(1+w)/(at_a)\) and \((1-\rho)t_a^2=u_a\), \(h_a/\sqrt\alpha=(1+w)/\sqrt{au_a}\). By Lemma~\ref{lem:c3-data}(b), (i), \(H_a^\circ=h_a+O(\varepsilon)\) and \(p^a=1+O(\varepsilon)\).
+\end{proof}
+
+\begin{lemma}[Subag]\label{lem:c1-subag}
+Let \(a\ge3\) and \(u_{th}(a)=\sqrt{2\frac{a-1}{a-2}\log(a-1)}\).
+\begin{enumerate}
+\item[(i)] \(u_{th}(a)>E_0(a)\).
+\item[(ii)] \(g_0\) is strictly increasing on \([0,1)\), and \(g_0(0)=0\).
+\item[(iii)] \(Q_a^{u_{th}(a)}(r)<0\) for \(0<r<1\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All three are in Lemma~7 of \cite{Subag17} and its proof. (i) is part of the statement of that lemma. (ii) is the formula for \(g_0'\) displayed in the proof. (iii) is part (3) of the lemma, in the form to which it is reduced in the proof: \(\Psi_a(r,u,u)\) is maximal on \([0,1)\) only at \(r=0\) when \(|u|=u_{th}(a)\), that is \(Q_a^{u_{th}(a)}(r)<0\) for \(r\in(0,1)\).
+\end{proof}
+
+\begin{remark}[a computer verification in \cite{Subag17}]\label{rem:c1-subag}
+The proof of part (3) of Lemma~7 in \cite{Subag17} is not purely analytic. For degrees \(p\le10\) the inequality \(Q_p^{u_{th}(p)}(r)<0\) is proved near \(r=0\) and \(r=1\) by Taylor expansion and in between by evaluating the function on a finite mesh by computer. For \(p>10\) it is proved for \(r\in(0,0.65]\) by hand. For \(r\in[0.65,1)\) the function is bounded by an auxiliary function \(\widetilde Q_p\), which for \(r\in[0.6,1)\) is decreasing in \(p\ge10\), so that the claim is reduced to the inequality \(\widetilde Q_{10}(r)<0\) on \([0.6,1)\), which was again verified numerically by computer. Thus Lemma~\ref{lem:c1-subag}(iii), and with it Proposition~\ref{prop:c1}, depends on these verifications for every \(a\). We did not repeat them rigorously. Our own evaluation on a mesh of \(2000\) points for \(3\le a\le50\) (script \texttt{v5\_c1.py}) agrees with (iii), but it is not a proof. We use (i) as stated in \cite{Subag17}. Numerically \(E_0(a)\) and \(u_{th}(a)\) are \(1.6570\) and \(1.6651\) for \(a=3\), \(1.7941\) and \(1.8154\) for \(a=4\), \(2.1354\) and \(2.2235\) for \(a=10\).
+\end{remark}
+
+\subsection{The margin in the pure model}
+\begin{lemma}\label{lem:c1-margin}
+Let \(|u|<u_{th}(a)\), \(r_0=\min\bigl(\frac12,\frac9{64u_{th}(a)^2}\bigr)\) and
+\[
+ c(a,u)=\min\Bigl(\frac14,\ (u_{th}(a)^2-u^2)\,g_0(r_0)\Bigr)>0 .
+\]
+Then \(Q_a^u(r)\le-c(a,u)\,r^2\) for \(0\le r<1\). If \(a\) is even, \(Q_a^u\) is an even function. If \(a\) is odd, \(Q_a^u(r)\le-\frac{\log2}2r^2\) for \(-1<r<0\).
+\end{lemma}
+\begin{proof}
+By \eqref{eq:c1-Q}, \(Q_a^u=Q_a^{u_{th}}-(u_{th}^2-u^2)g_0\). Let \(0<r\le r_0\). Then \(\frac12\log\frac{1-r^2}{1-r^{2a-2}}=-\frac12\log(1+r^2+\dots+r^{2a-4})\le-\frac12\log(1+r^2)\le-\frac7{16}r^2\), because \(\log(1+x)\ge\frac78x\) for \(0\le x\le\frac14\). Also \(0\le g_0\le r^a/D_2\le r^3/(1-r^2)\le\frac43r^3\). Hence
+\[
+ Q_a^u(r)\le-\frac7{16}r^2+\frac43u_{th}^2r_0\,r^2\le-\frac7{16}r^2+\frac3{16}r^2=-\frac{r^2}4 .
+\]
+Let \(r_0\le r<1\). By Lemma~\ref{lem:c1-subag}(iii) and (ii), \(Q_a^u(r)\le-(u_{th}^2-u^2)g_0(r)\le-(u_{th}^2-u^2)g_0(r_0)\,r^2\), and \(g_0(r_0)>0\).
+
+If \(a\) is even, only even powers of \(r\) occur in \eqref{eq:c1-D}. If \(a\) is odd and \(r<0\), then \(r^a-r^{2a-2}<0\) and \(D_2>0\), so \(g_0<0\) and \(Q_a^u(r)\le-\frac12\log(1+r^2)\le-\frac{\log2}2r^2\), by concavity of the logarithm.
+\end{proof}
+The constant is small (for \(a=4\) and \(u=E_0(4)\) it is about \(2.5\cdot10^{-7}\)). Numerically the supremum of \(Q_a^{E_0(a)}(r)/r^2\) over \(0<r<1\) is the limit at \(r=1\), which is \(-0.00337\), \(-0.0128\), \(-0.0248\) for \(a=3,4,5\). Since \(c(a,u)\) is continuous in \(u\), Lemmas~\ref{lem:c1-E0} and \ref{lem:c1-subag}(i) give, for \(\varepsilon_*\) small, a constant \(c_1=c_1(a)>0\) with
+\begin{equation}\label{eq:c1-c1}
+ |u_\circ|<u_{th}(a)\qquad\text{and}\qquad c(a,u_\circ)\ge c_1\qquad(p\in I_b).
+\end{equation}
+
+\subsection{An upper bound up to the ends}
+\begin{lemma}\label{lem:c1-ends}
+Let \(\varepsilon\le\frac1{100}\). There is \(C\), depending only on \((a,\rho)\) and on a bound for \(|u_\circ|\), \(t\), \(b_0\), such that:
+\begin{enumerate}
+\item[(a)] for \(0\le q<p\), \(\Lone(q)\le Q_a^{u_\circ}(r)+Cb\,p^{b-a}\);
+\item[(b)] if \(a\) is odd, then for \(-p<q<0\), \(\Lone(q)\le-\frac{\log2}2r^2+Cb\,p^{b-a}\);
+\item[(c)] if \(a\) and \(b\) are both even, then \(\Lone(q)=\Lone(-q)\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{The logarithm.} For \(|q|\le p\) we have \(p^{b-1}\pm q^{b-1}\ge0\), so \(\xi'(p)\pm\xi'(q)\ge A_p\pm A_q\ge0\) and \(\xi'(p)^2-\xi'(q)^2\ge A_p^2-A_q^2=A_p^2(1-r^{2a-2})\). Since \(\xi'(p)/A_p=1+\frac\rho{1-\rho}p^{b-a}\),
+\begin{equation}\label{eq:c1-log}
+ \frac12\log\frac{1-r^2}{1-(\xi'(q)/\xi'(p))^2}\le\frac12\log\frac{1-r^2}{1-r^{2a-2}}+\frac\rho{1-\rho}p^{b-a}\qquad(|q|<p).
+\end{equation}
+Also \((\hat g^\circ)^2=\rho bp^b(b_0/b+t/p)^2\le Cbp^b\) by Lemma~\ref{lem:c3-data}(i).
+
+\emph{The quadratic form.} The functional \(H_a[x]=(bf(x)-x\cdot\nabla f(x))/(b-a)\) equals \(f_a(x)\), because \(g\) is homogeneous of degree \(b\) and \(f_a\) of degree \(a\). At \(z\) and \(z'\) it is a combination of the value and the radial derivative, with data \((bh-p\lambda)/(b-a)=H_a^\circ\).
+
+(a) With \(t,t'\) as in \eqref{eq:c1-coord} and \(A',\Gamma'\) as in \eqref{eq:c1-src} for \(u=u_\circ\), let
+\[
+ \ell=A'\bigl(H_a[z]+H_a[z']\bigr)+\Gamma'\bigl(\partial_tf(z)+\partial_{t'}f(z')\bigr).
+\]
+Then \(\ell=\ell_a+\ell_g\) with independent parts \(\ell_a=A'(f_a(z)+f_a(z'))+\Gamma'(\partial_tf_a(z)+\partial_{t'}f_a(z'))\) and \(\ell_g=\Gamma'(\partial_tg(z)+\partial_{t'}g(z'))\). The data of the tangential derivatives vanish, so \(\langle\ell,d\rangle=2A'H_a^\circ\), and by Lemma~\ref{lem:c1-pure}, \(N\Var(\ell_a)=d_a^{\mathsf T}P_a^{-1}d_a=2A'H_a^\circ=2u_\circ^2D_1/D_2\). By \eqref{eq:c1-leg},
+\[
+ Q_2\ge2u_\circ^2\frac{D_1}{D_2}-N\Var(\ell_g)=2u_\circ^2-2u_\circ^2g_0(r)-N\Var(\ell_g).
+\]
+To bound the last term let \(\phi_g(\theta)=g(\sqrt p\,(\cos\theta,\sin\theta))\), a process with \(N\,\E\phi_g(\theta)\phi_g(\theta')=\frac\rho bp^b\cos^b(\theta-\theta')\). Since \(\cos^bx=1-\frac b2x^2+\frac{3b^2-2b}{24}x^4+O(x^6)\), \(N\Var\phi_g''(\theta)=\frac\rho bp^b(3b^2-2b)\le3\rho bp^b\). The point \(z'\) is at the angle \(\theta_q\in(0,\frac\pi2]\) with \(\cos\theta_q=r\), and \(\partial_tg(z)=\phi_g'(0)/\sqrt p\), \(\partial_{t'}g(z')=-\phi_g'(\theta_q)/\sqrt p\). So
+\begin{gather*}
+ \partial_tg(z)+\partial_{t'}g(z')=-\frac1{\sqrt p}\int_0^{\theta_q}\phi_g''(\theta)\,d\theta,\\
+ N\Var\bigl(\partial_tg(z)+\partial_{t'}g(z')\bigr)\le\theta_q^2\cdot3\rho bp^{b-1}\le\frac{\pi^2}4(1-r^2)\cdot3\rho bp^{b-1},
+\end{gather*}
+because \(\mathfrak s=\sin\theta_q\ge\frac2\pi\theta_q\). By \eqref{eq:c1-src} and \(D_2\ge1-r^2\), \(\Gamma'^2\le u_\circ^2/(\alpha p^{a-1}(1-r^2))\). Hence \(N\Var(\ell_g)\le\frac{3\pi^2}4\frac\rho\alpha u_\circ^2\,b\,p^{b-a}\), uniformly as \(r\to1\). Inserting this, \eqref{eq:c1-log} and the bound on \((\hat g^\circ)^2\) in \eqref{eq:c1-L1} gives (a).
+
+(b) Take \(\ell=A_0(H_a[z]+H_a[z'])\). Then \(\langle\ell,d\rangle=2A_0H_a^\circ\) and \(N\Var\ell=2A_0^2\alpha p^a(1+r^a)\), and the best \(A_0\) gives \(Q_2\ge2u_\circ^2/(1+r^a)\ge2u_\circ^2\), since \(-1<r^a<0\). By \eqref{eq:c1-L1} and \eqref{eq:c1-log},
+\[
+ \Lone(q)\le-\frac12\log(1+r^2+\dots+r^{2a-4})+Cbp^{b-a}\le-\frac{\log2}2r^2+Cbp^{b-a}.
+\]
+
+(c) If both degrees are even, then \(f(-x)=f(x)\). The pair \((z,-z')\) has overlap \(-q\), and \(-z'\) is critical with the same data as \(z'\). The six functionals of the pair \((z,-z')\) are, up to signs, those of \((z,z')\), with the same data up to the same signs.
+\end{proof}
+Part (b) does not use the parity of \(b\). It is stated for odd \(a\) and even \(b\) in Proposition~\ref{prop:c1} only because the criterion of \cite{E} excludes the case that both degrees are odd.
+
+\subsection{Near \texorpdfstring{\(q=0\)}{q=0}}
+At \(q=0\) both \(\Lone\) and \(Q_a^{u_\circ}\) vanish to first order, so an error term that is merely small is not enough. We need the difference in \(C^2\).
+
+\begin{lemma}\label{lem:c1-N}
+Let \(z,z'\) and \(P_a\) be as above, with \(|q|<p\le1\) and \(a\ge3\). Then the smallest eigenvalue of \(P_a\) is at least \(\alpha(p-|q|)^{a+1}/(2a^2+2)\).
+\end{lemma}
+\begin{proof}
+On the forms of degree \(a\) in two variables we use the inner product in which the monomials are orthogonal and \(\|X_1^{j}X_2^{a-j}\|^2=\binom aj^{-1}\). In orthonormal coordinates \((X_1,X_2)\) of the span, the restriction of \(f_a\) is \(\sqrt\alpha\sum_j\binom aj^{1/2}\gamma_jX_1^jX_2^{a-j}\) with independent Gaussian \(\gamma_j\) of variance \(1/N\), since this has the covariance \(\alpha(x\cdot x')^a\). Hence for a linear functional \(L\) on forms, \(N\Var L(f_a)=\alpha\sup_FL(F)^2/\|F\|^2\). For a linear map \(M\) we have \(\|F\circ M\|\le\|M\|^a\|F\|\), because the norm is the Hilbert--Schmidt norm of the symmetric tensor of \(F\).
+
+Let \(A\) be the matrix with columns \(x_1=z\), \(x_2=z'\). Its smallest singular value \(\sigma_A\) satisfies \(\sigma_A^2=p-|q|\le1\). First consider \(L(F)=c_1F(x_1)+c_2F(x_2)+c_{12}\,x_2\cdot\nabla F(x_1)+c_{21}\,x_1\cdot\nabla F(x_2)\). Let \(\tilde F(y)=c_1y_1^a+c_2y_2^a+c_{12}y_1^{a-1}y_2+c_{21}y_2^{a-1}y_1\) and \(F=\tilde F\circ A^{-1}\). Then \(F(x_i)=\tilde F(e_i)=c_i\) and \(x_j\cdot\nabla F(x_i)=\partial_{y_j}\tilde F(e_i)=c_{ij}\); here we use \(a\ge3\), so that the four monomials are different and \(\partial_{y_2}(y_2^{a-1}y_1)\) vanishes at \(e_1\). Thus \(L(F)=|c|^2\), \(\|\tilde F\|^2=c_1^2+c_2^2+(c_{12}^2+c_{21}^2)/a\le|c|^2\) and \(\|F\|\le\sigma_A^{-a}|c|\). Therefore \(N\Var L(f_a)\ge\alpha\sigma_A^{2a}|c|^2\).
+
+Now let \(L'=c_1'f_a(z)+c_t'\partial_tf_a(z)+c_2'f_a(z')+c_{t'}'\partial_{t'}f_a(z')\). Write \(t=\beta_1x_1+\beta_2x_2\). Then \(|\beta|\le1/\sigma_A\), and \(1=t\cdot t=\beta_2\,x_2\cdot t\) gives \(|\beta_2|\ge1\). By Euler's relation \(\partial_tf_a(z)=a\beta_1f_a(x_1)+\beta_2\,x_2\cdot\nabla f_a(x_1)\). So \(L'\) is of the first form with \(c_1=c_1'+a\beta_1c_t'\), \(c_{12}=\beta_2c_t'\), and similarly at \(z'\). Then \(|c_t'|\le|c_{12}|\) and \(|c_1'|\le|c_1|+\frac a{\sigma_A}|c_{12}|\), so \(c_1'^2+c_t'^2\le(2a^2+2)\sigma_A^{-2}(c_1^2+c_{12}^2)\), and \(N\Var L'(f_a)\ge\alpha\sigma_A^{2a+2}|c'|^2/(2a^2+2)\).
+\end{proof}
+
+\begin{lemma}\label{lem:c1-zero}
+Let \(\varepsilon\le\frac1{100}\), let \(b^3p^{b-a}\) be small enough, depending on \((a,\rho)\) and the bounds of Lemma~\ref{lem:c1-ends}, and let \(\delta_1(q)=\Lone(q)-Q_a^{u_\circ}(q/p)\) for \(|q|\le p/2\). Then \(\delta_1(0)=\delta_1'(0)=0\) and \(\|\delta_1\|_{C^2[-p/2,p/2]}\le Cb^3p^{b-a}\), with \(C\) as in Lemma~\ref{lem:c1-ends}. Hence
+\[
+ |\delta_1(q)|\le Cb^3p^{b-a}q^2\qquad(|q|\le p/2).
+\]
+\end{lemma}
+\begin{proof}
+\emph{An exact formula.} The six functionals of the pair are equivalent to
+\[
+ \tilde Y=\bigl(f_a(z),\ \partial_tf(z),\ f_a(z'),\ \partial_{t'}f(z')\bigr)\quad\text{and}\quad\bigl(g(z),g(z')\bigr)/\varsigma,
+\]
+with data \(d_a=(H_a^\circ,0,H_a^\circ,0)\) and \((\hat g^\circ,\hat g^\circ)\). The second vector has \(N\) times covariance \(\bigl(\begin{smallmatrix}1&r^b\\r^b&1\end{smallmatrix}\bigr)\). By \eqref{eq:c3-cov} for \(g\), \(g(z)\) is uncorrelated with \(f_a\) and with \(\partial_tg(z)\), and \(N\Cov(\partial_tg(z),g(z'))=\rho q^{b-1}t\cdot z'\). As in the proof of Lemma~\ref{lem:c3-S}, conditioning on the second vector gives
+\begin{equation}\label{eq:c1-S2}
+ Q_2=\frac{2(\hat g^\circ)^2}{1+r^b}+(d_a-\tilde e)^{\mathsf T}\tilde P^{-1}(d_a-\tilde e),\qquad\tilde e=(0,e_t,0,e_t),\quad e_t=\frac{b\,r^{b-1}\mathfrak s}{\sqrt p\,(1+r^b)}H_g^\circ,
+\end{equation}
+where \(\tilde P=P_a+\tilde\Delta\) is the conditional covariance of \(\tilde Y\). The matrix \(\tilde\Delta\) comes from \(g\). Its only nonzero entries are
+\begin{align*}
+ \tilde\Delta_{22}=\tilde\Delta_{44}&=\rho p^{b-1}\Bigl[1-\frac{b\,r^{2b-2}(1-r^2)}{1-r^{2b}}\Bigr],\\
+ \tilde\Delta_{24}&=\rho p^{b-1}\Bigl[-r^b+(b-1)r^{b-2}(1-r^2)+\frac{b\,r^{3b-2}(1-r^2)}{1-r^{2b}}\Bigr].
+\end{align*}
+(The unconditional covariances of \(\partial_tg(z)\), \(\partial_{t'}g(z')\) are \(\rho p^{b-1}\) and \(\rho q^{b-1}t\cdot t'+\rho(b-1)q^{b-2}(t\cdot z')(t'\cdot z)\), and the correction is \(-\mathsf C\bigl(\begin{smallmatrix}1&r^b\\r^b&1\end{smallmatrix}\bigr)^{-1}\mathsf C^{\mathsf T}\) with \(\mathsf C_{22}=\mathsf C_{41}=\rho q^{b-1}\sqrt p\,\mathfrak s/\varsigma\) and the other entries of \(\mathsf C\) zero.) By \eqref{eq:c1-L1}, \eqref{eq:c1-Qdef} and \eqref{eq:c1-S2},
+\begin{equation}\label{eq:c1-delta}
+ \delta_1=\frac12\log\frac{1-r^{2a-2}}{1-(\xi'(q)/\xi'(p))^2}+(\hat g^\circ)^2\frac{r^b}{1+r^b}-\frac12\Bigl[(d_a-\tilde e)^{\mathsf T}\tilde P^{-1}(d_a-\tilde e)-d_a^{\mathsf T}P_a^{-1}d_a\Bigr].
+\end{equation}
+
+\emph{Bounds in \(C^2\).} All terms are smooth functions of \(r\in[-\frac12,\frac12]\), and \(\frac d{dq}=\frac1p\frac d{dr}\) with \(p\ge\frac12\). In the first term, \(\xi'(q)/\xi'(p)=(r^{a-1}+\frac\rho{1-\rho}p^{b-a}r^{b-1})/(1+\frac\rho{1-\rho}p^{b-a})\) differs from \(r^{a-1}\), together with two derivatives in \(r\), by at most \(Cb^2p^{b-a}\), and \(1-r^{2a-2}\ge\frac{15}{16}\). In the second term \((\hat g^\circ)^2\le Cbp^b\), and \(r^b\) with two derivatives is at most \(b^22^{-(b-2)}\). In the third term, the entries of \(P_a\) in \eqref{eq:c1-Pa} and their derivatives in \(r\) are bounded by \(C\), and by Lemma~\ref{lem:c1-N} the smallest eigenvalue of \(P_a\) is at least \(\alpha(p/2)^{a+1}/(2a^2+2)\ge c\). The entries of \(\tilde\Delta\) and of \(\tilde e\), with two derivatives, are at most \(Cb^3p^{b-1}\) (recall \(H_g^\circ\le Cp^b\)). So \(\tilde P\) is invertible with bounded inverse, and by differentiating \(\tilde P^{-1}-P_a^{-1}=-\tilde P^{-1}\tilde\Delta P_a^{-1}\) twice we see that \(\tilde P^{-1}-P_a^{-1}\) and its first two derivatives are at most \(Cb^3p^{b-1}\). Since \(d_a\) is constant and bounded, the bracket in \eqref{eq:c1-delta} is at most \(Cb^3p^{b-1}\) in \(C^2\).
+
+\emph{The contact.} \(\Lone(0)=\Lone'(0)=0\) by Proposition~3.3 of \cite{E}, and \(Q_a^{u_\circ}(0)=(Q_a^{u_\circ})'(0)=0\) by Lemma~\ref{lem:c1-pure}. The last claim follows from Taylor's formula.
+\end{proof}
+
+\subsection{Conclusion}
+\begin{proposition}\label{prop:c1}
+Let \(a\ge3\) and \(0<\rho<1\). Assume that \(a\) is odd and \(b\) is even, or that \(a\) and \(b\) are both even. If \(\varepsilon_*\) is small enough and \(b_*\) is large enough, both depending only on \((a,\rho)\), then for all such \(b\ge b_*\) and all \(p\in I_b\) there is \(c>0\), depending only on \(a\), with
+\[
+ \Lone(q)\le-c\,q^2\qquad(|q|<p).
+\]
+In particular condition \textup{(C1)} of \cite{E} holds.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:c3-data}(a), (b), the constants of Lemmas~\ref{lem:c1-ends} and \ref{lem:c1-zero} are uniform, \(R\ge R_0\) with \(R_0\) large, and \(b^3p^{b-a}\le e^{-R/2}\). Let \(c_1\) be as in \eqref{eq:c1-c1} and \(c_2=\min(c_1,\frac{\log2}2)\).
+
+Let \(|q|\le p/2\). By Lemma~\ref{lem:c1-zero} and Lemma~\ref{lem:c1-margin} (for \(r<0\) use that \(Q_a^u\) is even if \(a\) is even, and the bound \(-\frac{\log2}2r^2\) if \(a\) is odd),
+\[
+ \Lone(q)\le Q_a^{u_\circ}(r)+Ce^{-R/2}q^2\le-\bigl(c_2-Ce^{-R/2}\bigr)q^2 ,
+\]
+using \(r^2\ge q^2\).
+
+Let \(p/2\le q<p\). By Lemma~\ref{lem:c1-ends}(a) and Lemma~\ref{lem:c1-margin}, \(\Lone(q)\le-c_1r^2+Ce^{-R/2}\le-\frac{c_1}4+Ce^{-R/2}\le-\frac{c_1}8q^2\) for \(R_0\) large.
+
+Let \(-p<q\le-p/2\). If \(a\) is odd, Lemma~\ref{lem:c1-ends}(b) gives \(\Lone(q)\le-\frac{\log2}8+Ce^{-R/2}\le-\frac{\log2}{16}q^2\). If \(a\) and \(b\) are even, \(\Lone(q)=\Lone(-q)\) by Lemma~\ref{lem:c1-ends}(c), and the previous case applies.
+\end{proof}
+
+\begin{remark}[even \(a\) and odd \(b\)]\label{rem:c1-parity}
+This case is excluded from Proposition~\ref{prop:c1}. It is the subject of Section~\ref{sec:par}, where \(\Lone\le0\) is shown for large \(b\) with a bound of order \(b^{-2}\) near \(q=-p\) (Proposition~\ref{prop:par-c1}). Numerically the uniform bound \(\Lone(q)\le-cq^2\), with \(c>0\) independent of \(b\), fails in this case, and we expect that it is false; we have not proved this, since Section~\ref{sec:par} contains upper bounds only. The following explanation is heuristic. Now \(f_a\) is even and \(g\) is odd, so \(f(-z)=H_a-H_g\) and \(\nabla f(-z)=\lambda(-z)+2\nabla g(z)\). If \(z\) is a critical point of \(f|_{\S_p}\), the tangential gradient at \(-z\) is \(2\nabla_Tg(z)\), whose components have variance \(4\rho p^{b-1}/N\). So one expects a critical point \(z'\) at squared distance of order \(p^{b-1}\) from \(-z\), with a value that differs from \(h\) by an exponentially small amount. Then in the narrow band \(1-r^2=O(p^{b-a})\) near \(q=-p\) there should be almost as many pairs as critical points, and \(\Lone\) should rise almost to \(0\). The argument of Lemma~\ref{lem:c1-ends}(a) gives there only an error \(Cp^{b-a}/(1-r^2)\), which is not small in the band, and parts (b) and (c) are not available. The leading term of the upper bound of Section~\ref{sec:par} (Lemma~\ref{lem:par-model} and the text after it) is
+\[
+ \sup_{\text{band}}\Lone\approx-\frac{1-V_at^2}4\Bigl(\frac{p\,b_0}{b\,t}\Bigr)^2 .
+\]
+Numerically, for \(a=4\), \(\rho=0.6\), \(\varepsilon\sqrt b=0.45\) and \(b=641\), \(2561\), \(10241\), \(40961\), the maximum of \(\Lone\) over the band is \(-4.26\cdot10^{-6}\), \(-2.66\cdot10^{-7}\), \(-1.67\cdot10^{-8}\), \(-1.04\cdot10^{-9}\), that is about \(-1.75/b^2\), in agreement with this formula (script \texttt{s8c\_max.py}). In two later surveys by independently written programs, the second with \(229\) data points and \(133{,}063\) evaluations of \(\Lone\), no positive value was found, and \(b^2\) times the maximum over the band approached \(-1.751\), \(-12.44\) and \(-38.5\) for \(a=4,6,8\) (Remark~\ref{rem:par-status}). These computations are evidence and not a proof. For \(|q|\le p/2\) and for \(0<q<p\) the bounds of Lemmas~\ref{lem:c1-zero} and \ref{lem:c1-ends}(a) hold for every parity.
+\end{remark}
+
+\begin{remark}[what is used]\label{rem:c1-status}
+Besides Lemma~\ref{lem:c1-subag} (see Remark~\ref{rem:c1-subag}), the proof uses Proposition~3.3 of \cite{E} for \(\Lone(0)=\Lone'(0)=0\), and Lemma~\ref{lem:c3-data}, which rests on Lemmas~\ref{lem:expansion} and \ref{lem:confine} and on Proposition~3.2 of \cite{E}. We quote the two propositions of \cite{E} and did not verify them again here. The proof uses only that \(\varepsilon\) is small and \(R\) is large. The condition \(T>0\) enters only through Lemma~\ref{lem:confine}. The formulas \eqref{eq:c1-L1}, \eqref{eq:c1-Q}, \eqref{eq:c1-delta} and the bounds of Lemmas~\ref{lem:c1-ends} and \ref{lem:c1-zero} were compared numerically with direct computations from the covariance matrices (script \texttt{v5\_c1.py}). This is a check and not part of the proof.
+\end{remark}

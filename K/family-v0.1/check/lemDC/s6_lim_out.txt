@@ -1,0 +1,5 @@
+b 2560 zeta0 1.06e-5 eps 0.0069175 T 0.352075 m sqrtB 0.867 p^b 1.92e-8 y eps 0.387597 (E-h)/eps 3.54901
+  kap -0.60 base +1.2935e-02 | U0 +1.6201e-02 [dy/y -0.0220 dh/eps -0.0000 zeta +1.1e-05 rho +0.0000] | U12 +1.6201e-02 [dy/y -0.0220 dh/eps +0.0000 zeta +1.0e-05 rho -0.0000]
+  kap -0.20 base -3.3545e-03 | U0 -3.3511e-03 [dy/y +0.0005 dh/eps -0.0000 zeta +1.1e-05 rho +0.0000] | U12 -3.3511e-03 [dy/y +0.0005 dh/eps +0.0000 zeta +1.0e-05 rho -0.0000]
+  kap +0.20 base -7.2961e-02 | U0 -3.8049e-02 [dy/y -0.0389 dh/eps -0.0000 zeta +1.1e-05 rho +0.0000] | U12 -3.8034e-02 [dy/y -0.0389 dh/eps +0.0000 zeta +3.2e-05 rho +0.0000]
+~/Projects/mdo/.venv/bin/python -W ignore lim.py 3 .3 .35 2560 -.6,-.2,.2  0.31s user 0.03s system 99% cpu 0.343 total

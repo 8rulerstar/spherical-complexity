@@ -85,3 +85,10 @@ references:
         given-names: Byungkun
     year: 2026
     notes: "Version 0.1, computer-assisted research draft, not peer reviewed."
+  - type: unpublished
+    title: "The typical number of critical points of spherical spin glasses q^a + c q^b for large b"
+    authors:
+      - family-names: Jang
+        given-names: Byungkun
+    year: 2027
+    notes: "Version 0.1, research draft, not peer reviewed."

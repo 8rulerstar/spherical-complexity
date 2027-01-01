@@ -1,0 +1,36 @@
+a=4 rho=0.5 eps=0.014: T,n at b=640: 0.06026 0.7599;  T(E,y,p,h,l,0)-T at the three b: [2.2293066692352367e-38, 2.2224190070233873e-38, 2.2499696558707847e-38]
+   T                  even  6.026076e-02  odd  6.133507e-02  even  6.240620e-02 | odd-mean(even)  1.6e-06  half step  1.1e-03
+   n                  even  7.598570e-01  odd  7.604453e-01  even  7.610332e-01 | odd-mean(even)  2.1e-07  half step  5.9e-04
+   L2(c=-0.9)         even -6.805284e-01  odd -6.805474e-01  even -6.805661e-01 | odd-mean(even) -1.3e-07  half step -1.9e-05
+   L2(c=-0.5)         even -7.947971e-02  odd -7.948895e-02  even -7.949806e-02 | odd-mean(even) -6.2e-08  half step -9.2e-06
+   L2(c=0)            even -5.581302e-38  odd -5.592782e-38  even -5.562935e-38 | odd-mean(even) -2.1e-40  half step  9.2e-41
+   L2(c=0.3)          even -1.883158e-02  odd -1.885520e-02  even -1.887858e-02 | odd-mean(even) -1.1e-07  half step -2.4e-05
+   L2(c=0.7)          even -1.088510e-01  odd -1.093160e-01  even -1.097793e-01 | odd-mean(even) -8.7e-07  half step -4.6e-04
+   L2(c=0.95)         even -9.018487e-02  odd -9.106991e-02  even -9.195278e-02 | odd-mean(even) -1.1e-06  half step -8.8e-04
+   Tpair-T(kap=-0.2)  even -8.481873e-03  odd -8.487379e-03  even -8.492813e-03 | odd-mean(even) -3.6e-08  half step -5.5e-06
+   Tpair-T(kap=0.1)   even -1.118502e-02  odd -1.119415e-02  even -1.120318e-02 | odd-mean(even) -5.1e-08  half step -9.1e-06
+   Tpair-T(kap=0.2)   even -9.338617e-02  odd -9.346948e-02  even -9.355191e-02 | odd-mean(even) -4.4e-07  half step -8.3e-05
+a=3 rho=0.5 eps=0.008: T,n at b=2560: 0.20447 0.6662;  T(E,y,p,h,l,0)-T at the three b: [-5.510129769479473e-40, 1.8367099231598242e-40, -2.2958874039497803e-40]
+   T                  even  2.044696e-01  odd  2.048775e-01  even  2.052851e-01 | odd-mean(even)  1.6e-07  half step  4.1e-04
+   n                  even  6.661540e-01  odd  6.662841e-01  even  6.664141e-01 | odd-mean(even)  1.3e-08  half step  1.3e-04
+   L2(c=-0.9)         even -6.649253e-01  odd -6.649253e-01  even -6.649253e-01 | odd-mean(even) -1.4e-12  half step -3.6e-10
+   L2(c=-0.5)         even -7.108002e-02  odd -7.108002e-02  even -7.108002e-02 | odd-mean(even) -7.7e-13  half step -1.9e-10
+   L2(c=0)            even  6.428485e-40  odd  6.428485e-40  even  1.561203e-39 | odd-mean(even) -4.6e-40  half step  4.6e-40
+   L2(c=0.3)          even -1.728957e-02  odd -1.728958e-02  even -1.728958e-02 | odd-mean(even) -2.3e-11  half step -7.7e-09
+   L2(c=0.7)          even -2.090068e-01  odd -2.090241e-01  even -2.090414e-01 | odd-mean(even) -2.2e-08  half step -1.7e-05
+   L2(c=0.95)         even -3.240600e-01  odd -3.243464e-01  even -3.246326e-01 | odd-mean(even) -1.0e-07  half step -2.9e-04
+   Tpair-T(kap=-0.2)  even -3.370598e-03  odd -3.370598e-03  even -3.370598e-03 | odd-mean(even) -3.6e-13  half step -8.9e-11
+   Tpair-T(kap=0.1)   even -8.254626e-03  odd -8.254627e-03  even -8.254627e-03 | odd-mean(even) -1.6e-12  half step -4.2e-10
+   Tpair-T(kap=0.2)   even -7.562993e-02  odd -7.562992e-02  even -7.562992e-02 | odd-mean(even)  2.5e-12  half step  5.2e-09
+a=6 rho=0.3 eps=0.005: T,n at b=1280: 0.05057 0.8413;  T(E,y,p,h,l,0)-T at the three b: [-1.8045674995045273e-38, -1.6782936922872894e-38, -1.6782936922872894e-38]
+   T                  even  5.056576e-02  odd  5.092391e-02  even  5.128163e-02 | odd-mean(even)  2.2e-07  half step  3.6e-04
+   n                  even  8.412857e-01  odd  8.416009e-01  even  8.419160e-01 | odd-mean(even)  4.0e-08  half step  3.2e-04
+   L2(c=-0.9)         even -6.905622e-01  odd -6.906095e-01  even -6.906565e-01 | odd-mean(even) -1.1e-07  half step -4.7e-05
+   L2(c=-0.5)         even -8.432452e-02  odd -8.434645e-02  even -8.436828e-02 | odd-mean(even) -4.9e-08  half step -2.2e-05
+   L2(c=0)            even  0.000000e+00  odd -4.591775e-41  even -4.591775e-41 | odd-mean(even) -2.3e-41  half step -2.3e-41
+   L2(c=0.3)          even -1.623079e-02  odd -1.625846e-02  even -1.628606e-02 | odd-mean(even) -3.9e-08  half step -2.8e-05
+   L2(c=0.7)          even -6.329711e-02  odd -6.351109e-02  even -6.372483e-02 | odd-mean(even) -1.1e-07  half step -2.1e-04
+   L2(c=0.95)         even -5.855312e-02  odd -5.887195e-02  even -5.919050e-02 | odd-mean(even) -1.5e-07  half step -3.2e-04
+   Tpair-T(kap=-0.2)  even -1.282640e-02  odd -1.284220e-02  even -1.285795e-02 | odd-mean(even) -3.0e-08  half step -1.6e-05
+   Tpair-T(kap=0.1)   even -1.256308e-02  odd -1.258114e-02  even -1.259914e-02 | odd-mean(even) -2.6e-08  half step -1.8e-05
+   Tpair-T(kap=0.2)   even -9.709654e-02  odd -9.723962e-02  even -9.738233e-02 | odd-mean(even) -1.9e-07  half step -1.4e-04

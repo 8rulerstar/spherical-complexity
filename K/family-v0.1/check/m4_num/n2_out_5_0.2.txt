@@ -1,0 +1,45 @@
+== a=5 rho=0.2 b=2560: 1 segment(s) of {T>0,n<1} on eps in [1e-3/b, 0.5]
+   eps 0.0028019..0.0037468  R 7.1727..9.5918  n 0.7559..0.9942  T 0.00361..0.202 t2v 0.5786..0.521
+   T=0 end: eps=0.00279198437732 R=7.14748 n=0.75337  R/(t_a sqrt(2 rho b/log b))=1.5591  (1/n^2)/(0.5 log b)=0.44902  R/R0(n)=0.614803
+   n=0.9: eps=0.00337026847282 R=8.627887 T=0.149718 R/(n t_a sqrt(rho b))=1.05567  dE=0.00124256 dE/sqrt(rho log b/(2b))=0.070968  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.95: eps=0.00356956147295 R=9.138077 T=0.180433 R/(n t_a sqrt(rho b))=1.05925  dE=0.00153607 dE/sqrt(rho log b/(2b))=0.087732  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.99: eps=0.00372986247842 R=9.548448 T=0.200012 R/(n t_a sqrt(rho b))=1.06209  dE=0.00173398 dE/sqrt(rho log b/(2b))=0.099035  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=1: eps=0.00377006177642 R=9.651358 T=0.204314 R/(n t_a sqrt(rho b))=1.06281  dE=0.00177882 dE/sqrt(rho log b/(2b))=0.1016  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   on [T=0, n=1]: T increasing in eps: True, E decreasing: True, n increasing: True;  (T-T_inf)*R in [1.738, 1.927];  (E-E_asym)*b in [-2.994, -2.779]
+== a=5 rho=0.2 b=40960: 1 segment(s) of {T>0,n<1} on eps in [1e-3/b, 0.5]
+   eps 0.00051413..0.00089107  R 21.059..36.498  n 0.5747..0.9895  T 0.0135..0.724 t2v 0.5154..0.5154
+   T=0 end: eps=0.000511314921968 R=20.94346 n=0.571564  R/(t_a sqrt(2 rho b/log b))=1.3286  (1/n^2)/(0.5 log b)=0.57645  R/R0(n)=0.853706
+   n=0.9: eps=0.000809292286917 R=33.14861 T=0.666908 R/(n t_a sqrt(rho b))=1.01398  dE=0.00104828 dE/sqrt(rho log b/(2b))=0.20587  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.95: eps=0.000854925757121 R=35.01776 T=0.701786 R/(n t_a sqrt(rho b))=1.01478  dE=0.00112231 dE/sqrt(rho log b/(2b))=0.22041  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.99: eps=0.00089148432425 R=36.5152 T=0.724119 R/(n t_a sqrt(rho b))=1.01542  dE=0.00117213 dE/sqrt(rho log b/(2b))=0.23019  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=1: eps=0.000900631170635 R=36.88985 T=0.72904 R/(n t_a sqrt(rho b))=1.01558  dE=0.00118341 dE/sqrt(rho log b/(2b))=0.23241  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   on [T=0, n=1]: T increasing in eps: True, E decreasing: True, n increasing: True;  (T-T_inf)*R in [1.656, 1.989];  (E-E_asym)*b in [-3.071, -2.589]
+== a=5 rho=0.2 b=1000000: 1 segment(s) of {T>0,n<1} on eps in [1e-3/b, 0.5]
+   eps 8.2759e-5..0.00017955  R 82.759..179.55  n 0.4604..0.9973  T 0.0158..1.48 t2v 0.5154..0.5154
+   T=0 end: eps=8.24490892746e-5 R=82.44909 n=0.458721  R/(t_a sqrt(2 rho b/log b))=1.2074  (1/n^2)/(0.5 log b)=0.68796  R/R0(n)=0.961576
+   n=0.9: eps=0.000161988025929 R=161.988 T=1.41479 R/(n t_a sqrt(rho b))=1.00283  dE=0.000379353 dE/sqrt(rho log b/(2b))=0.32275  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.95: eps=0.000171014294427 R=171.0143 T=1.45075 R/(n t_a sqrt(rho b))=1.00299  dE=0.000394328 dE/sqrt(rho log b/(2b))=0.33549  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.99: eps=0.000178237356925 R=178.2374 T=1.47381 R/(n t_a sqrt(rho b))=1.00311  dE=0.000404405 dE/sqrt(rho log b/(2b))=0.34406  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=1: eps=0.000180043407043 R=180.0434 T=1.47889 R/(n t_a sqrt(rho b))=1.00314  dE=0.000406687 dE/sqrt(rho log b/(2b))=0.346  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   on [T=0, n=1]: T increasing in eps: True, E decreasing: True, n increasing: True;  (T-T_inf)*R in [1.615, 2.007];  (E-E_asym)*b in [-3.093, -2.521]
+== a=5 rho=0.2 b=1000000000000: 1 segment(s) of {T>0,n<1} on eps in [1e-3/b, 0.5]
+   eps 5.2706e-8..1.7825e-7  R 52706.0..1.7825e+5  n 0.2937..0.9931  T 0.235..4.92 t2v 0.5154..0.5154
+   T=0 end: eps=5.16261384878e-8 R=51626.14 n=0.287644  R/(t_a sqrt(2 rho b/log b))=1.0692  (1/n^2)/(0.5 log b)=0.87483  R/R0(n)=0.99994
+   n=0.9: eps=1.61531782036e-7 R=161531.8 T=4.85547 R/(n t_a sqrt(rho b))=1.0  dE=9.20917e-7 dE/sqrt(rho log b/(2b))=0.55402  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.95: eps=1.70505796704e-7 R=170505.8 T=4.8917 R/(n t_a sqrt(rho b))=1.0  dE=9.35889e-7 dE/sqrt(rho log b/(2b))=0.56302  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=0.99: eps=1.77685010468e-7 R=177685.0 T=4.91494 R/(n t_a sqrt(rho b))=1.0  dE=9.45965e-7 dE/sqrt(rho log b/(2b))=0.56908  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   n=1: eps=1.79479814191e-7 R=179479.8 T=4.92007 R/(n t_a sqrt(rho b))=1.0  dE=9.48247e-7 dE/sqrt(rho log b/(2b))=0.57046  R<=1.15 sqrt(rho) tmax sqrt(b): True
+   on [T=0, n=1]: T increasing in eps: True, E decreasing: True, n increasing: True;  (T-T_inf)*R in [1.556, 2.011];  (E-E_asym)*b in [-3.099, -2.432]
+Traceback (most recent call last):
+  File "m4_num/n2_interval.py", line 15, in <module>
+    eps = mp.exp(lo + (hi-lo)*i/N); d = data(M, 1-eps); rows.append((eps, d))
+                                        ~~~~^^^^^^^^^^
+  File "m4_num/core.py", line 37, in data
+    d.m = (1-p)/((1-d.al)*d.t)
+          ~~~~~^^~~~~~~~~~~~~~
+  File "site-packages/mpmath/ctx_mp_python.py", line 286, in __truediv__
+    val = mpf_div(sval, oval, prec, rounding)
+  File "site-packages/mpmath/libmp/libmpf.py", line 840, in mpf_div
+    if t == fzero: raise ZeroDivisionError
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+ZeroDivisionError

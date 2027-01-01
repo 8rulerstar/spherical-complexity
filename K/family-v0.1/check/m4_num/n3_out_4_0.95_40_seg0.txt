@@ -1,0 +1,11 @@
+## a=4 rho=0.95 b=40: segments of {T>0,n<1} in eps: [('0.04347', '0.04691'), ('0.3005', '0.5')]
+n=0.9988 R=1.739 T=0.00409 t2v=0.7914 sig<0:True | U1-T(k=.2)=0.146 U1-T(kappa_a)=0.15 U2-T(.2)=0.129 | max U0-T=0.113@kappa=0.02 | min_kappa max(U1,U0)=0.121@0.02 | maxL2=-2.16e-5@c=0.025 | maxL1=0.0963@q/p=0.82
+n=0.9928 R=1.754 T=0.00382 t2v=0.7978 sig<0:True | U1-T(k=.2)=0.146 U1-T(kappa_a)=0.15 U2-T(.2)=0.128 | max U0-T=0.114@kappa=0.02 | min_kappa max(U1,U0)=0.122@0.02 | maxL2=-2.12e-5@c=0.025 | maxL1=0.0968@q/p=0.82
+n=0.9868 R=1.77 T=0.0035 t2v=0.8042 sig<0:True | U1-T(k=.2)=0.146 U1-T(kappa_a)=0.15 U2-T(.2)=0.128 | max U0-T=0.114@kappa=0.02 | min_kappa max(U1,U0)=0.122@0.02 | maxL2=-2.07e-5@c=0.025 | maxL1=0.0972@q/p=0.82
+n=0.9808 R=1.785 T=0.00315 t2v=0.8107 sig<0:True | U1-T(k=.2)=0.146 U1-T(kappa_a)=0.15 U2-T(.2)=0.128 | max U0-T=0.115@kappa=0.02 | min_kappa max(U1,U0)=0.122@0.02 | maxL2=-2.03e-5@c=0.025 | maxL1=0.0976@q/p=0.82
+n=0.9748 R=1.8 T=0.00275 t2v=0.8172 sig<0:True | U1-T(k=.2)=0.146 U1-T(kappa_a)=0.15 U2-T(.2)=0.127 | max U0-T=0.111@kappa=0.04 | min_kappa max(U1,U0)=0.123@0.02 | maxL2=-1.98e-5@c=0.025 | maxL1=0.0979@q/p=0.82
+n=0.9689 R=1.815 T=0.0023 t2v=0.8238 sig<0:True | U1-T(k=.2)=0.145 U1-T(kappa_a)=0.15 U2-T(.2)=0.127 | max U0-T=0.111@kappa=0.04 | min_kappa max(U1,U0)=0.123@0.02 | maxL2=-1.93e-5@c=0.025 | maxL1=0.0982@q/p=0.82
+n=0.963 R=1.831 T=0.0018 t2v=0.8304 sig<0:True | U1-T(k=.2)=0.145 U1-T(kappa_a)=0.149 U2-T(.2)=0.126 | max U0-T=0.111@kappa=0.04 | min_kappa max(U1,U0)=0.123@0.02 | maxL2=-1.87e-5@c=0.025 | maxL1=0.0985@q/p=0.82
+n=0.9571 R=1.846 T=0.00126 t2v=0.837 sig<0:True | U1-T(k=.2)=0.145 U1-T(kappa_a)=0.149 U2-T(.2)=0.125 | max U0-T=0.112@kappa=0.04 | min_kappa max(U1,U0)=0.123@0.02 | maxL2=-1.82e-5@c=0.025 | maxL1=0.0988@q/p=0.82
+n=0.9512 R=1.861 T=0.000657 t2v=0.8437 sig<0:True | U1-T(k=.2)=0.144 U1-T(kappa_a)=0.149 U2-T(.2)=0.125 | max U0-T=0.112@kappa=0.04 | min_kappa max(U1,U0)=0.123@0.02 | maxL2=-1.76e-5@c=0.025 | maxL1=0.099@q/p=0.82
+n=0.9454 R=1.876 T=4.29e-6 t2v=0.8504 sig<0:True | U1-T(k=.2)=0.144 U1-T(kappa_a)=0.148 U2-T(.2)=0.124 | max U0-T=0.112@kappa=0.04 | min_kappa max(U1,U0)=0.123@0.02 | maxL2=-1.69e-5@c=0.025 | maxL1=0.0992@q/p=0.82
